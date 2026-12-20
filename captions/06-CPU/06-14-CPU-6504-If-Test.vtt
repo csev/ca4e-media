@@ -1,0 +1,218 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.460
+ Hello and welcome to another walkthrough for Computer Architecture for Everybody.
+
+00:00:04.460 --> 00:00:11.980
+ We're playing with our 6504 emulator programming and kind of working through some increasingly complex samples as we go.
+
+00:00:11.980 --> 00:00:14.520
+ So we're going to go into the uppercase sample.
+
+00:00:14.520 --> 00:00:18.720
+ Now, the previous thing we did was a loop and this is really more of an if test.
+
+00:00:18.720 --> 00:00:23.640
+ We're not going to do a loop and the next thing we're going to have an if test and a loop.
+
+00:00:23.640 --> 00:00:27.440
+ So we're going to, we're not going to store any data here.
+
+00:00:27.440 --> 00:00:29.320
+ It's really simple. We're just doing an if statement.
+
+00:00:29.320 --> 00:00:32.120
+ We're going to check in this one, hard-coded valuables.
+
+00:00:32.120 --> 00:00:36.960
+ We're going to check to see if P is greater than or less than A.
+
+00:00:36.960 --> 00:00:40.760
+ So we're going to load into A the constant P.
+
+00:00:40.760 --> 00:00:44.360
+ We're going to compare the constant A with the accumulator.
+
+00:00:44.360 --> 00:00:47.000
+ We're doing a convert to uppercase here.
+
+00:00:47.000 --> 00:00:51.240
+ If it's already uppercase, we're going to skip down.
+
+00:00:51.240 --> 00:00:53.880
+ And if it's not uppercase, we're going to convert it to uppercase.
+
+00:00:53.880 --> 00:00:57.840
+ And this will only work for lowercase A through Z, but you get the idea.
+
+00:00:57.840 --> 00:01:01.400
+ Okay, so let's take a look here, convert to uppercase.
+
+00:01:01.400 --> 00:01:06.440
+ So let's go ahead and so if we look at these things, we got a load, we got our immediate.
+
+00:01:06.440 --> 00:01:09.720
+ So that's the letter P. We got our compare.
+
+00:01:09.720 --> 00:01:11.840
+ And then we have our immediate, which is the letter A.
+
+00:01:11.840 --> 00:01:17.640
+ And then we have the branch of minus down two.
+
+00:01:17.640 --> 00:01:22.920
+ And the branch of minus is really skipping this subtraction and going all the way to eight.
+
+00:01:22.920 --> 00:01:28.720
+ So the if then else that we've kind of got here is if it's minus, we're going to skip
+
+00:01:28.720 --> 00:01:32.320
+ down two instructions to eight.
+
+00:01:32.320 --> 00:01:38.440
+ If it is not minus, we're going to run six and then that's going to be a subtract immediate
+
+00:01:38.440 --> 00:01:40.480
+ of 0x20.
+
+00:01:40.480 --> 00:01:46.320
+ Hopefully you kind of see that that's a two and that's a zero because the 0x20, you can
+
+00:01:46.320 --> 00:01:47.320
+ see those.
+
+00:01:47.320 --> 00:01:49.800
+ At some point, you should start seeing the hex.
+
+00:01:49.800 --> 00:01:53.960
+ Okay, let's go ahead and just run this at full speed.
+
+00:01:53.960 --> 00:01:56.480
+ And maybe I'll talk a little bit about it afterwards.
+
+00:01:56.480 --> 00:01:58.840
+ I'm just going to turn on narration and fire.
+
+00:01:58.840 --> 00:02:01.480
+ Oh no, I'm going to step, I'm going to step.
+
+00:02:01.480 --> 00:02:03.460
+ So let's do the first one.
+
+00:02:03.460 --> 00:02:13.160
+ Let's load the letter P into the accumulator, PC 0x00 load accumulator immediate 0x70.
+
+00:02:13.160 --> 00:02:16.280
+ So that's a 0x70, which is lowercase P and ASCII.
+
+00:02:16.280 --> 00:02:17.280
+ Oh, hang on.
+
+00:02:17.280 --> 00:02:19.460
+ Let me bring up the ASCII chart, right?
+
+00:02:19.460 --> 00:02:21.040
+ So now we can bring up the ASCII chart.
+
+00:02:21.040 --> 00:02:22.440
+ So that's kind of fun.
+
+00:02:22.440 --> 00:02:25.380
+ So I got this little ASCII chart for you quick computation.
+
+00:02:25.380 --> 00:02:31.080
+ So 0x70 is a, hopefully, a lowercase P. Look at that.
+
+00:02:31.080 --> 00:02:38.120
+ So 0x70 is a lowercase P. The assembler converted this from a quote P quote, which is one of
+
+00:02:38.120 --> 00:02:45.560
+ its many load accumulator syntaxes and it changed it into 0111000 and which is the letter
+
+00:02:45.560 --> 00:02:46.820
+ P.
+
+00:02:46.820 --> 00:02:49.120
+ Now we're going to compare this with the letter A.
+
+00:02:49.120 --> 00:02:50.120
+ So where is that?
+
+00:02:50.120 --> 00:02:53.840
+ This is the, we're in instruction two now and we're going to compare it with the A and
+
+00:02:53.840 --> 00:03:01.280
+ A is just 61 hex and there it is, 61 hex.
+
+00:03:01.280 --> 00:03:04.440
+ And so let's just compare it.
+
+00:03:04.440 --> 00:03:05.440
+ Run one instruction.
+
+00:03:05.440 --> 00:03:11.240
+ PC 0x02, compare accumulator with immediate 0x61.
+
+00:03:11.240 --> 00:03:21.480
+ Okay, so now we basically have it set so that P, which was in the accumulator, is greater
+
+00:03:21.480 --> 00:03:27.680
+ than A. We didn't set the 0 flag and we didn't set the negative flag.
+
+00:03:27.680 --> 00:03:35.040
+ And if this character that we just compared is less than A, then we're going to skip.
+
+00:03:35.040 --> 00:03:37.680
+ If it's not, we're going to subtract 20 from it.
+
+00:03:37.680 --> 00:03:39.960
+ So it's not going to be very exciting.
+
+00:03:39.960 --> 00:03:45.400
+ This is going to become 0x50, because we're going to subtract 0x20.
+
+00:03:45.400 --> 00:03:47.720
+ So let's go ahead and run that step.
+
+00:03:47.720 --> 00:03:53.960
+ PC 0x04, branch if minus address 0x08.
+
+00:03:53.960 --> 00:03:59.200
+ The branch didn't get taken, it fell right through into position 0x06 and now we're going
+
+00:03:59.200 --> 00:04:00.720
+ to do a subtract.
+
+00:04:00.720 --> 00:04:07.360
+ PC 0x06, subtract with carry immediate 0x20.
+
+00:04:07.360 --> 00:04:12.320
+ So now the next instruction is to stop, but you'll notice that we did subtract that 70.
+
+00:04:12.320 --> 00:04:20.280
+ The accumulator was 70, which is the letter P, and we subtracted 20 hex to it, which just
+
+00:04:20.280 --> 00:04:27.000
+ happens to be uppercase P. So this was a convert to uppercase operation.
+
+00:04:27.000 --> 00:04:29.360
+ And the last step is just to stop.
+
+00:04:29.360 --> 00:04:34.140
+ PC 0x08, break, no printed output.
+
+00:04:34.140 --> 00:04:35.820
+ So we didn't store anything.
+
+00:04:35.820 --> 00:04:41.760
+ We just are showing a simple if, then, else, which turns into a sort of compare and skip
+
+00:04:41.760 --> 00:04:44.480
+ based on flag values.
+
+00:04:44.480 --> 00:04:50.200
+ So I hope you found this particular useful in the walkthrough, and cheers and see you
+
+00:04:50.200 --> 00:04:50.560
+ on the net.
+

@@ -17,49 +17,70 @@ entries:
   00-Welcome/00-01-Intro-NoBrand.m4v:
     logical_key: 00_Welcome_00_01_Intro_NoBrand
     title: 'CA 00.01 00 01 Intro NoBrand (3:32)'
+    title_ai: 'Peeling Back the Layers of Computer Architecture (3:32)'
     tags: ca4e, ca4e-lecture
+    tags_ai: computer architecture, digital logic, machine language, transistor, circuit, hardware, VLSI, logic pathways, software developer, computer science, ca4e, ca4e-lecture
     size: 255222702
     sha256: b722b8acded4542d89bbe42f5dfce4b4095e0c2ebaa70904b4cae915b5578fc0
     duration: 212
     duration_text: '03:32'
+    caption_media_size: 255222702
+    caption_at: 2026-12-19
+    caption_by: whisper
     ai_title: null
     youtube_id: null
     kaltura_id: null
     md5: bc6de72f6d5014cf2a882be8a63e4a73
     container_creation: '2026-03-26T00:59:44Z'
     qt_creation: null
+    description_ai: |
+      This course explores the fundamentals of computer architecture, focusing on hardware components like logic pathways, transistors, and circuits. It aims to provide a deeper understanding of how computers operate, from machine language to digital logic, making complex concepts more approachable for software developers and computer science students.
     description: |
       For more materials, auto graders, and more courses, please see www.masterprogrammer.com.
   00-Welcome/00-01-Intro.m4v:
     logical_key: 00_Welcome_00_01_Intro
     title: 'CA 00.02 00 01 Intro (3:32)'
+    title_ai: 'Understanding Computer Hardware Through a Developer''s Lens (3:32)'
     tags: ca4e, ca4e-lecture
+    tags_ai: computer architecture, hardware, digital logic, VLSI, machine language, transistor, logic circuits, software development, computer science, AI tools, ca4e, ca4e-lecture
     size: 255270121
     sha256: 30607f1a5f545cdc9c3ac30589b8b067395b001bf03e2bf497af42783877f0d3
     duration: 212
     duration_text: '03:32'
+    caption_media_size: 255270121
+    caption_at: 2026-12-19
+    caption_by: whisper
     ai_title: null
     youtube_id: null
     kaltura_id: null
     md5: 7ae914b12d82c968dcf16e869282f279
     container_creation: '2026-02-28T23:08:16Z'
     qt_creation: null
+    description_ai: |
+      This course explores the inner workings of computers, from high-level software to low-level hardware components like transistors and logic circuits. It aims to give software developers and computer science students a deeper intuition about how their code interacts with the physical world of computers, using AI as a collaborative tool for learning.
     description: |
       For more materials, auto graders, and more courses, please see www.masterprogrammer.com.
   01-Origins/01-01-Origins-StoneHenge.m4v:
     logical_key: 01_Origins_01_01_Origins_StoneHenge
     title: 'CA 01.01 Origins of Data, Computing: Lines, Curves, and Numbers - Part 1 (11:04)'
+    title_ai: 'Origins of Computing: From Sunlight to Electronics (11:04)'
     tags: ca4e, ca4e-lecture
+    tags_ai: sundial, slide rule, mechanical computer, human computer, analog computing, electronic computer, Colossus, solar calendar, Stonehenge, digital device, computing history, ca4e, ca4e-lecture
     size: 785531092
     sha256: 776212ec4a443fea627567b463ade6ad60e4f2f9ed8ee6bb83e9c3b1571abd48
     duration: 664
     duration_text: '11:04'
+    caption_media_size: 785531092
+    caption_at: 2026-12-19
+    caption_by: whisper
     ai_title: null
     youtube_id: TorNiFp_hyY
     kaltura_id: 1_fow2em5j
     md5: e0f57a1692d69c4d899191184768d30e
     container_creation: '2025-10-27T04:17:57Z'
     qt_creation: null
+    description_ai: |
+      This lecture explores the history of computing, starting with early human attempts to measure the sun and understand the natural world. It covers analog computing devices like slide rules, mechanical computers, and the evolution from human computers to the first electronic computers. The focus is on how our fascination with numbers and the physical world led to the development of computing technology.
     description: |
       In this video we look at how ancient humans tried to measure and understand the movent of the sun, moon, stars and other objects in the sky.  We look at Stonehenge as an early "data table" of solar and lunar movements throughout a 12-month period.
 
@@ -71,17 +92,24 @@ entries:
   01-Origins/01-02-Origins-SlideRule.m4v:
     logical_key: 01_Origins_01_02_Origins_SlideRule
     title: 'CA 01.02 Exploring Analog / Continuous Computing Devices - Part 2 (14:14)'
+    title_ai: 'Continuous Analog Computing Devices (14:14)'
     tags: ca4e, ca4e-lecture
+    tags_ai: analog computing, Antikythera mechanism, slide rule, continuous computation, mechanical gears, solar system modeling, wind correction, trigonometry, physical scales, historical computing, ca4e, ca4e-lecture
     size: 1074086186
     sha256: 67ea93d7286a1e85bf479b33fde59426234ef824fb3f784234cb815adc7e018b
     duration: 854
     duration_text: '14:14'
+    caption_media_size: 1074086186
+    caption_at: 2026-12-19
+    caption_by: whisper
     ai_title: null
     youtube_id: BruoDcgZzPQ
     kaltura_id: 1_610claom
     md5: cde48fae8dd32ce9c3ea41f39a2a2ba1
     container_creation: '2025-10-27T15:48:09Z'
     qt_creation: null
+    description_ai: |
+      This lecture explores the principles and history of continuous analog computing, focusing on devices like the Antikythera mechanism and slide rules. It discusses how these devices use physical scales and gears to perform computations, and how they are still relevant in modern contexts such as aviation and engineering.
     description: |
       In this video we look at analog computing devices that use mechanical mechanisms like slides, gears or rotation to do complex calculations physically.  Precision construction and precise scales on these devices is an important aspect of continuous analog computation devices.  We look at the Antikythera, Slide Rule, and the E6B calculator that pilots use to compute how airplanes adjust their heading to compensate for winds while in the air.
 
@@ -97,17 +125,24 @@ entries:
   01-Origins/01-03-Origins-Digital.m4v:
     logical_key: 01_Origins_01_03_Origins_Digital
     title: 'CA 01.03 Exploring Physical Digital Devices - Part 3 (11:03)'
+    title_ai: 'Digital Devices and Analog World (11:03)'
     tags: ca4e, ca4e-lecture
+    tags_ai: digital devices, analog systems, state transition, latching, ripple carry, counter, clock, VLSI, computer architecture, hardware, digital logic, ca4e, ca4e-lecture
     size: 828774686
     sha256: 1d8d860b9d86dc20b9367a1b7a98387746ae44542d033f9545c457a2de32af76
     duration: 663
     duration_text: '11:03'
+    caption_media_size: 828774686
+    caption_at: 2026-12-19
+    caption_by: whisper
     ai_title: null
     youtube_id: w5eWEZ4o6KM
     kaltura_id: 1_bznlkgqc
     md5: 9c98c7ede73e79a4efa7e0e32dab1c07
     container_creation: '2025-10-30T13:24:15Z'
     qt_creation: null
+    description_ai: |
+      This video explains the concept of digital devices as analog systems with two stable states, using examples like pens, clocks, and counting devices. It discusses the transition between states, the role of input, and how these principles form the basis of computer architecture and digital logic.
     description: |
       We look at the abstraction that identifies a device as digital.  A "digital" device has two stable states and with some input can be changed from one state to another.  We look at retractable pens, simple pocket adders, the Babbage Engine, and Human Computers.
 
@@ -117,17 +152,24 @@ entries:
   01-Origins/01-04-Origins-Iteration.m4v:
     logical_key: 01_Origins_01_04_Origins_Iteration
     title: 'CA 01.04 Exploring Hardware Iteration - Part 4 (10:58)'
+    title_ai: 'Mechanical and Electronic Computing Evolution (10:58)'
     tags: ca4e, ca4e-lecture
+    tags_ai: Babbage Difference Engine, Bombe, Enigma, relay, tube, Colossus, ENIAC, transistor, solid state, electronic computation, mechanical iteration, ca4e, ca4e-lecture
     size: 822018160
     sha256: cb42b777e50443bd023f50adc2f6d13db71369c6d165d460c880bace8c736d50
     duration: 658
     duration_text: '10:58'
+    caption_media_size: 822018160
+    caption_at: 2026-12-19
+    caption_by: whisper
     ai_title: null
     youtube_id: Um4UyGvlc44
     kaltura_id: 1_kdbma5ga
     md5: a4ea3718c1c36000d0c3722855dbe0f7
     container_creation: '2025-11-10T03:10:06Z'
     qt_creation: null
+    description_ai: |
+      This video explores the historical development of computing from mechanical devices like the Babbage Difference Engine and Bombe to early electronic computers using tubes and transistors, highlighting the transition from physical iteration to electronic computation.
     description: |
       In this video we look at how the addition of motors or cranks can speed up calculations.  Doing calculations over and over is iteration.  We look at the BOMBE, Colossus, Human Computers and the IBM 7090 from the Hidden Figures movie as examples of  Iteration in digital devices.
 
@@ -137,17 +179,24 @@ entries:
   02-SolidState/02-01-SolidState-Tubes.m4v:
     logical_key: 02_SolidState_02_01_SolidState_Tubes
     title: 'CA 02.01 Solid State: Starting with Tubes - Part 1 (10:29)'
+    title_ai: 'Transistors and the Evolution of Digital Logic (10:29)'
     tags: ca4e, ca4e-lecture
+    tags_ai: transistor, vacuum tubes, digital logic, VLSI, amplification, semiconductor, electronics, circuit, relay, analog digital transition, ca4e, ca4e-lecture
     size: 701366714
     sha256: 7bdc9c33b033dc00c93c93f325445966f06737829b5e21f53b92ac12b76b5f3e
     duration: 629
     duration_text: '10:29'
+    caption_media_size: 701366714
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: eRDh3t1QL5Y
     kaltura_id: 1_1inn4m1p
     md5: fb488be62d1e27f9c690b46a31f8cc30
     container_creation: '2025-11-03T22:12:47Z'
     qt_creation: null
+    description_ai: |
+      This lecture explores the transition from vacuum tubes to transistors in digital computing, highlighting the advantages of transistors over tubes in terms of speed, heat, and reliability. It covers the history of tubes, their role in early computing, and the impact of transistors on digital logic and Very Large Scale Integration (VLSI).
     description: |
       We look at the late 1940's digital technology and the transmission from relays to Tubes.    We continue on the theme of "what makes a device digital?" given that all devices are inherently analog.  We talk about indeterminate states between 0 and 1 and how tubes can be tuned to work well in digital applications.   
 
@@ -157,17 +206,24 @@ entries:
   02-SolidState/02-02-SolidState-Transistor.m4v:
     logical_key: 02_SolidState_02_02_SolidState_Transistor
     title: 'CA 02.02 Solid State: From Tubes to Transistors - Part 2 (10:23)'
+    title_ai: 'From Tubes to Transistors: The Evolution of Semiconductor Technology (10:23)'
     tags: ca4e, ca4e-lecture
+    tags_ai: semiconductor, doping, transistor, Bell Labs, vacuum tubes, CMOS, NMOS, PMOS, VLSI, digital logic, computer architecture, ca4e, ca4e-lecture
     size: 688186842
     sha256: eabe80c3032a227ca7cd3a7ed4a7bcc03b57d694fe23dc6480072371e4fade01
     duration: 623
     duration_text: '10:23'
+    caption_media_size: 688186842
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: V1BzdYrDakI
     kaltura_id: 1_wx51l1xo
     md5: 9fabeb54c719f9cac2b7666ced469c74
     container_creation: '2026-03-19T14:53:54Z'
     qt_creation: null
+    description_ai: |
+      This lecture explores the historical development of semiconductor technology, starting from vacuum tubes to modern transistors. It covers the discovery of transistors at Bell Labs, the role of doping in creating semiconductors, and the transition from tube-based to transistor-based electronics, including the example of an 8-transistor radio. The lecture also discusses the advantages and disadvantages of different transistor types, such as NMOS, PMOS, and CMOS, and their impact on computer architecture.
     description: |
       We look at the invention of transistors and the relationship between tubes and transistors.  We look at how the transistor enabled portable battery powered radio receivers and ho transistors are used in an analog audio amplification application.  We look at how transistors and their manufacturing evolved from BJT (Binary Junction Transistors) to NMOS,  PMOS, and eventually CMOS (Complimentary Metal on Silicon) that is in use inc chips today.  We look at how BJT transistors differ from digital transistors like NMOS and PMOS.
 
@@ -181,17 +237,24 @@ entries:
   02-SolidState/02-03-SolidState-Gates.m4v:
     logical_key: 02_SolidState_02_03_SolidState_Gates
     title: 'CA 02.03 Solid State: From Transistors to Gates - Part 3 (17:28)'
+    title_ai: 'Understanding Logic Gates in Computer Architecture (17:28)'
     tags: ca4e, ca4e-lecture
+    tags_ai: logic gates, digital logic, CMOS, transistors, PMOS, NMOS, NAND, NOR, abstraction, computer architecture, VLSI, hardware design, ca4e, ca4e-lecture
     size: 565291816
     sha256: 2904ff32591cd9d88244fbe5c19ec018ff92fb3aebdfe7970224c4bea4e11ead
     duration: 1048
     duration_text: '17:28'
+    caption_media_size: 565291816
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: -qNm_MewmzM
     kaltura_id: 1_4bltz2at
     md5: 8abd5e611d6fe8bb5556faef9df71155
     container_creation: '2026-03-31T23:53:19Z'
     qt_creation: null
+    description_ai: |
+      This video explains the concept of logic gates, their role in digital logic, and how they are implemented using transistors. It covers the history of logic gates, the difference between PMOS, NMOS, and CMOS technologies, and how these gates form the basis of digital circuits. The video also introduces a CMOS layout tool for simulating logic circuits.
     description: |
       In this lecture we explore the logic gate abstraction that we use to design digital circuity without worrying about the underlying transistor technology.  We look a the evolution from PMOS to NMOS to CMOS and how to implement a Not gate in each of those technologies.  We look at Note, And, Or, Exlcusive Or, Nand and Nor gates and then use an interactive CMOS 
       layout tool to build Not and Nor gates.
@@ -204,17 +267,24 @@ entries:
   02-SolidState/02-10-SolidState-CMOS-Nor.m4v:
     logical_key: 02_SolidState_02_10_SolidState_CMOS_Nor
     title: 'CA 02.04 Building a CMOS Nor Gate From Transistors (7:28)'
+    title_ai: 'CMOS NOR Gate Circuit Design Walkthrough (7:28)'
     tags: ca4e, ca4e-lecture
+    tags_ai: CMOS, NOR gate, transistor, circuit design, logic gate, CMOS layout, digital logic, VLSI, hardware layout, switch, probe, NMOS, PMOS, ca4e, ca4e-lecture
     size: 210883211
     sha256: c503bfcdb7b0f3ee1db0df484e03e5394df00f9da9992127c9042ac5cff8176c
     duration: 448
     duration_text: '07:28'
+    caption_media_size: 210883211
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: DBtucp_ukSE
     kaltura_id: 1_fexo85bi
     md5: 6d9933cc91556bb06a440c7cf399f192
     container_creation: '2026-03-16T12:34:00Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates how to design a CMOS NOR gate circuit using a hardware layout tool, covering the process of adding switches, probes, transistors, and connecting wires to create a functional logic circuit.
     description: |
       For more information and assessment and the CMOS layout editor used in this demonstration, see www.ca4e.com.
 
@@ -246,17 +316,24 @@ entries:
   03-VLSI/03-04-SolidState-Wafers.m4v:
     logical_key: 03_VLSI_03_04_SolidState_Wafers
     title: 'CA 03.01 Solid State: From Transistors to Wafers - Part 4 (9:18)'
+    title_ai: 'Evolution of Transistor Manufacturing (9:18)'
     tags: ca4e, ca4e-lecture
+    tags_ai: transistor manufacturing, photolithography, integrated circuits, VLSI, semiconductor, silicon wafer, microprocessor, planar transistor, integrated circuit design, semiconductor fabrication, ca4e, ca4e-lecture
     size: 700122317
     sha256: 1d3bcabcedae606ab86aa3675303830f1b136487293c0024b96ffd0de94a9bbb
     duration: 558
     duration_text: '09:18'
+    caption_media_size: 700122317
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: z4U3el4fgXo
     kaltura_id: 1_kwcvdjq0
     md5: 5da9f193a10e113f43a587f4e8a3c43a
     container_creation: '2025-11-17T15:03:15Z'
     qt_creation: null
+    description_ai: |
+      This video explores the historical development of transistor manufacturing, from early discrete components to modern VLSI processes. It covers the transition from three-dimensional assembly to two-dimensional fabrication techniques, the role of photolithography, and the impact of these advancements on computer architecture and chip design.
     description: |
       In this lecture we explore how transistor manufacturing went from bipolar junction transistors, to planar transistors and eventually photo-lithography and wafer scale manufacturing.  All of these innovations meant that transistors became smaller, denser and less expensive to make.  Coupling that with the improvements in power consumption and heat, led to the almost exponential increase in computing power from the 1950's to the present.
 
@@ -266,17 +343,24 @@ entries:
   03-VLSI/03-05-SolidState-VLSI.m4v:
     logical_key: 03_VLSI_03_05_SolidState_VLSI
     title: 'CA 03.02 Solid State: VLSI Design Layout - Part 5 (10:44)'
+    title_ai: 'VLSI Layout and CMOS Transistor Design (10:44)'
     tags: ca4e, ca4e-lecture
+    tags_ai: VLSI, CMOS, transistor, layout, polysilicon, doped silicon, metal, via, NMOS, PMOS, NAND gate, photolithography, VLSI layout, digital logic, ca4e, ca4e-lecture
     size: 188388819
     sha256: 446d81abc90720f2df7f1c6ed15f31e6e55039690f23fd007f8a549b3db7b86c
     duration: 644
     duration_text: '10:44'
+    caption_media_size: 188388819
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: 8pVwRnKecgc
     kaltura_id: 1_leysuek6
     md5: 61c9e6c193576fbd6c8153428159447e
     container_creation: '2026-04-07T19:17:13Z'
     qt_creation: null
+    description_ai: |
+      This lecture introduces the basics of VLSI (Very Large Scale Integration) layout, focusing on CMOS transistor design. It explains how to create simple circuits using a simplified VLSI layout tool, covering concepts like polysilicon, doped silicon, metal, and vias. The discussion includes the operation of NOT gates, PMOS, and NMOS transistors, as well as the design of NAND gates. The lecture also touches on the differences between VLSI layout and actual manufacturing processes.
     description: |
       In this lecture we explore the Mistic VLSI layout tool and construct a NOT and NAND gate using the tool.  Mistic can lay out Metal, Polysilicon, N-Doped silicon and P-Doped silicon and includes a simple circuit emulator.  Mistic works in the browser and is inspired by the open source Magic VLSI layout tool and circuit emulator developed at Berkeley in the 1980's.
 
@@ -288,17 +372,24 @@ entries:
   03-VLSI/03-11-SolidState-VLSI-Not.m4v:
     logical_key: 03_VLSI_03_11_SolidState_VLSI_Not
     title: 'CA 03.03 VLSI Not Gate Layout (8:29)'
+    title_ai: 'VLSI Design for NOT Gate (8:29)'
     tags: ca4e, ca4e-lecture
+    tags_ai: VLSI design, NOT gate, diffusion, polysilicon, metal, lithography, transistor, circuit design, photolithography, semiconductor, logic gate, ca4e, ca4e-lecture
     size: 118027184
     sha256: 1b65cea991e1bb7c13ffd8d1bee5cb39bf074f26deae4110c78684ff8c19e480
     duration: 509
     duration_text: '08:29'
+    caption_media_size: 118027184
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: qdpnzRvoGtk
     kaltura_id: 1_ksiszsir
     md5: 16f784aa62495f854d7915d6bfb8258e
     container_creation: '2026-02-02T14:32:11Z'
     qt_creation: null
+    description_ai: |
+      This video walks through the process of designing a NOT gate using a VLSI design layout tool, explaining how to create and connect various layers such as diffusion, polysilicon, and metal to form a functional circuit.
     description: |
       For more information and assessment and the VLSI layout editor used in this demonstration, see www.ca4e.com.
 
@@ -336,17 +427,24 @@ entries:
   03-VLSI/03-12-SolidState-VLSI-Nand.m4v:
     logical_key: 03_VLSI_03_12_SolidState_VLSI_Nand
     title: 'CA 03.04 VLSI NAND Gate Layout | Computer Architecture for Everybody (7:45)'
+    title_ai: 'Building a NAND Gate in VLSI (7:45)'
     tags: ca4e, ca4e-lecture
+    tags_ai: CMOS, NAND gate, VLSI, transistor, circuit design, logic gate, digital logic, semiconductor, layout, CMOS circuitry, ca4e, ca4e-lecture
     size: 118193554
     sha256: 4e91046e914f4b0596bd9a2b2157c653a98b6df438a0086619397102699c6409
     duration: 465
     duration_text: '07:45'
+    caption_media_size: 118193554
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: wb3MH8Lr6oM
     kaltura_id: 1_pkn1ymlh
     md5: aed3d55cff36cabacdf05570c8d89bc1
     container_creation: '2026-02-02T14:48:07Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates the process of designing a NAND gate using CMOS circuitry. The tutorial covers the layout of PMOS and NMOS transistors, the connection of inputs and outputs, and testing the circuit against a truth table to ensure it functions as a NAND gate.
     description: |
       For more information and assessment and the VLSI layout editor used in this demonstration, see www.ca4e.com.
 
@@ -380,17 +478,24 @@ entries:
   04-DigitalLogic/04-01-Digital-Arch.m4v:
     logical_key: 04_DigitalLogic_04_01_Digital_Arch
     title: 'CA 04.01 Digital Logic: Computer Architecture - Part 1 (7:23)'
+    title_ai: 'Gates and Arithmetic in Computer Architecture (7:23)'
     tags: ca4e, ca4e-lecture
+    tags_ai: logic gates, arithmetic operations, binary representation, hexadecimal, decimal, latches, flip-flops, adders, computer architecture, VLSI, photolithography, transistors, CPU, motherboard, ca4e, ca4e-lecture
     size: 479695487
     sha256: e992fe2d5cc70d04eb376e60f2ec1cc5736cca35c00f98c85f275bd83db1bfc2
     duration: 443
     duration_text: '07:23'
+    caption_media_size: 479695487
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: nZlKs4_ic14
     kaltura_id: 1_4jrcs6pw
     md5: 71c12db87350985065411f457200bb54
     container_creation: '2025-11-12T05:52:23Z'
     qt_creation: null
+    description_ai: |
+      This lecture introduces the fundamental building blocks of computer architecture, starting with logic gates and moving towards arithmetic operations. It covers how computers represent numbers in binary, hexadecimal, and decimal, and explores the role of latches, flip-flops, and adders in data storage and processing. The discussion also touches on the physical aspects of computer hardware, including motherboards, CPUs, and the evolution of transistor technology.
     description: |
       In this lecture we switch to talking mostly about gates.  Starting with gates we will move from half adders all the way up to a complete but very simple CPU.  This and following lectures build on the foundation of the first half of the class.
 
@@ -400,17 +505,24 @@ entries:
   04-DigitalLogic/04-02-Digital-Gates.m4v:
     logical_key: 04_DigitalLogic_04_02_Digital_Gates
     title: 'CA 04.02 Digital Logic: Adding Numbers with Gates - Part 2 (14:04)'
+    title_ai: 'Building Logic Gates for Binary Addition (14:04)'
     tags: ca4e, ca4e-lecture
+    tags_ai: binary addition, logic gates, half adder, full adder, carry propagation, binary to decimal, truth tables, digital logic, VLSI, computer architecture, ca4e, ca4e-lecture
     size: 585351589
     sha256: f12cb241c10e81cab88b3267fb01089a6be440d5fa612502499e809b61044dcc
     duration: 844
     duration_text: '14:04'
+    caption_media_size: 585351589
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: hkeYhDXvc2k
     kaltura_id: 1_gzb9v2hm
     md5: 496fb605a71d803c8cc4bc96d44c95ab
     container_creation: '2025-11-12T03:24:02Z'
     qt_creation: null
+    description_ai: |
+      This video explains how to use logic gates to perform binary addition, focusing on the concepts of half adders, full adders, and carry propagation. It covers the fundamentals of binary arithmetic, including truth tables for basic gates and the process of converting binary numbers to decimal. The video also introduces the concept of a three-bit adder and its components.
     description: |
       In this lecture we focus on representing numbers with 0's and 1's using base-2.  Then we look at who we can add base-2 numbers with gates (and transistors) using half-adder and full adder circuits.   We ultimately explore a reusable three-bit adder component.  Nixie tubes make a reappearance in the "Nixie Challenge" - a game to learn base-2 conversions.  There is also a game called "Truth" that helps students learn the truth tables of the various logic gates.
 
@@ -420,17 +532,24 @@ entries:
   04-DigitalLogic/04-03-Digital-Latch.m4v:
     logical_key: 04_DigitalLogic_04_03_Digital_Latch
     title: 'CA 04.03 Digital Logic: Storing Data with Gates - Part 3 (11:07)'
+    title_ai: 'Storing Data with Gates: The SR Latch (11:07)'
     tags: ca4e, ca4e-lecture
+    tags_ai: SR latch, NOR gate, feedback loop, memory system, digital logic, register, clock signal, binary data, computer architecture, logic gates, ca4e, ca4e-lecture
     size: 528111660
     sha256: 55fe1f6b2d77d5ec10275eca17770663b5984021be093f14bdb7b4907869e3e8
     duration: 667
     duration_text: '11:07'
+    caption_media_size: 528111660
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: a_EjfUA0Fpc
     kaltura_id: 1_s7o4ivrz
     md5: bd8c1bb36925f95ac93561fc4ec5de6f
     container_creation: '2025-11-12T06:07:58Z'
     qt_creation: null
+    description_ai: |
+      This video explains how to store binary data using logic gates, focusing on the SR latch circuit. It covers the concept of feedback loops, the function of NOR gates in creating memory systems, and the transition to more practical latches like the gated D latch. The video also demonstrates how these components can be used to build registers and basic memory systems, laying the foundation for understanding computer architecture.
     description: |
       In this lecture we look at how we can create feedback loops taking the outputs of gates and feeding them into inputs of gates.   We look at SR latches, Gated D latches and eventually construct a three-bit register component.
 
@@ -440,17 +559,24 @@ entries:
   04-DigitalLogic/04-11-Digital-Gates-Tool.m4v:
     logical_key: 04_DigitalLogic_04_11_Digital_Gates_Tool
     title: 'CA 04.04 Gates Layout Tool Walkthrough (5:45)'
+    title_ai: 'Understanding Gate Layout and Simulation in Computer Architecture (5:45)'
     tags: ca4e, ca4e-lecture
+    tags_ai: gate layout, simulation system, Nixie display, AND gate, waypoint, browser storage, automatic layout, circuit saving, component placement, digital logic, ca4e, ca4e-lecture
     size: 101268718
     sha256: 50af6b8465a44b68e4402ec9026ae8720a6116f7c08fc86b7c764eebbbf86563
     duration: 345
     duration_text: '05:45'
+    caption_media_size: 101268718
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: t3zuq1fu_mA
     kaltura_id: 1_e7a22wyt
     md5: 60e92efda216efc1c3422f343ba97d6b
     container_creation: '2026-02-02T14:52:21Z'
     qt_creation: null
+    description_ai: |
+      This video walkthrough introduces the gate layout system and simulation tools used in Computer Architecture for Everybody. It covers basic components like AND gates, Nixie displays, and circuits, as well as advanced features such as automatic layout, waypoints, and saving/loading circuits in browser storage.
     description: |
       In this walkthrough for Computer Architecture for Everybody, we explore the Gates Layout and Simulation Tool and demonstrate how to build, connect, and experiment with digital logic circuits.
 
@@ -464,17 +590,24 @@ entries:
   04-DigitalLogic/04-12-Digital-Gates-And.m4v:
     logical_key: 04_DigitalLogic_04_12_Digital_Gates_And
     title: 'CA 04.05 Autograded AND Gate Assignment Walkthrough (2:52)'
+    title_ai: 'Building an AND Gate Circuit (2:52)'
     tags: ca4e, ca4e-lecture
+    tags_ai: AND gate, circuit, input, output, auto-grading, labeling, digital logic, ca4e, ca4e-lecture
     size: 54995414
     sha256: 7a6d3749482349debe8d7a75354ef5af60aa1e6b26ccf60d9f4d867001dd6dfc
     duration: 172
     duration_text: '02:52'
+    caption_media_size: 54995414
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: Q_e187MplhI
     kaltura_id: 1_0k5c2ot8
     md5: 8ea7427b388d9c080a9e6881676fc389
     container_creation: '2026-02-02T14:59:25Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates how to build a simple AND gate circuit with two inputs and one output, including connecting the components and labeling them for auto-grading.
     description: |
       You can see additional materials and assessments at www.ca4e.com
 
@@ -492,17 +625,24 @@ entries:
   04-DigitalLogic/04-13-Digital-Gates-Half.m4v:
     logical_key: 04_DigitalLogic_04_13_Digital_Gates_Half
     title: 'CA 04.06 Half Adder Assignment Walkthrough (3:19)'
+    title_ai: 'Building a Half Adder in Computer Architecture (3:19)'
     tags: ca4e, ca4e-lecture
+    tags_ai: XOR gate, AND gate, sum output, carry out, half adder, logic gates, truth table, computer architecture, digital logic, ca4e, ca4e-lecture
     size: 62179050
     sha256: 626c6df4b4597322d320973b17a92f805be46990e42a98732140442eb2bc6cf8
     duration: 199
     duration_text: '03:19'
+    caption_media_size: 62179050
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: 1rFMW0ubwp8
     kaltura_id: 1_rdpvasr0
     md5: b257194aa2b1672a23ed81ee7201e400
     container_creation: '2026-02-02T15:10:15Z'
     qt_creation: null
+    description_ai: |
+      This video walks through the process of constructing a half adder using logic gates, explaining the function of XOR and AND gates in creating sum and carry outputs. The tutorial includes labeling inputs, outputs, and verifying the truth table for different input combinations.
     description: |
       For additional course materials and assessments, please see www.ca4e.com.
 
@@ -520,17 +660,24 @@ entries:
   05-Clock/05-00-Hi.m4v:
     logical_key: 05_Clock_05_00_Hi
     title: 'CA 05.01 Welcome to Clocked Circuits (1:11)'
+    title_ai: 'Understanding Clocks in Digital Circuits (1:11)'
     tags: ca4e, ca4e-lecture
+    tags_ai: clocks, propagation delay, synchronization, digital circuits, fetch execute cycle, computer architecture, ca4e, ca4e-lecture
     size: 90010097
     sha256: bc64014f35bb52e3a60d844454a312eb4d80250b23eb1f0024efccd5495b3a7d
     duration: 71
     duration_text: '01:11'
+    caption_media_size: 90010097
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: YOwm_Ux9zKQ
     kaltura_id: 1_axapkz7p
     md5: d5b2f81c60a559b4419a6670c0cc5d57
     container_creation: '2026-04-16T04:20:48Z'
     qt_creation: null
+    description_ai: |
+      This video explores the concept of clocks in digital circuits, explaining how timing is crucial for ensuring stability and correct operation in complex circuits. It discusses how clocks measure propagation delays and help synchronize circuit behavior, which is essential for the fetch-execute cycle in computers.
     description: |
       This is a quick intro to the Clocked Circuits module in Computer Architecture for Everybody.
 
@@ -540,17 +687,24 @@ entries:
   05-Clock/05-04-Digital-Clock.m4v:
     logical_key: 05_Clock_05_04_Digital_Clock
     title: 'CA 05.02 Digital Logic: Clocked Circuits and Clock Rates - Part 4 (7:34)'
+    title_ai: 'Clock Speed and Circuit Delay in Computer Architecture (7:34)'
     tags: ca4e, ca4e-lecture
+    tags_ai: clock speed, combinatorial circuit, adder, latch, clock rate, propagation delay, microprocessor, VLSI, CMOS, Moore's law, transistor, integrated circuit, ca4e, ca4e-lecture
     size: 293187281
     sha256: 403ab2d9eda87ce5bf3f6a8a467886bf1ce1d3a7e3845e140b5e20b9ced3e1bf
     duration: 454
     duration_text: '07:34'
+    caption_media_size: 293187281
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: 7HeXWTR6kxc
     kaltura_id: 1_is6b1sa2
     md5: 9b4474c28cc2a9b778f97e907bc0239f
     container_creation: '2025-11-13T05:09:56Z'
     qt_creation: null
+    description_ai: |
+      This lecture explains how clock speed relates to circuit delay in computer architecture, focusing on combinatorial circuits like adders and the role of latches in data storage. It discusses the importance of clock rate in determining computational speed and how hardware designers simulate and optimize circuits for reliability.
     description: |
       In this lecture we look at how how delay and speed is measured in circuits.  Once the delay in a particular CPU is determined, it is used to choose a clock rate for the circuit.  We take a quick look at Moore's Law where for a relatively long period transistor density doubled approximately every two years.
 
@@ -560,17 +714,24 @@ entries:
   05-Clock/05-05-Digital-CPU.m4v:
     logical_key: 05_Clock_05_05_Digital_CPU
     title: 'CA 05.03 Digital: Building a Two Instruction CPU with Gates - Part 5 (9:49)'
+    title_ai: 'Building a Simple Programmable CPU (9:49)'
     tags: ca4e, ca4e-lecture
+    tags_ai: arithmetic logic unit, registers, clock, machine language, memory, instruction, processor, logic gates, computer architecture, digital logic, VLSI, ca4e, ca4e-lecture
     size: 396183246
     sha256: 90081d30e4ac468b080c268aea3a16cbaf1c1b064661b0eda14252cb60b5d990
     duration: 589
     duration_text: '09:49'
+    caption_media_size: 396183246
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: MmIEGsTQp-Q
     kaltura_id: 1_9f9253pr
     md5: 4a7dc30a328aa3a5d95cd7eb03de96b8
     container_creation: '2025-11-13T15:57:36Z'
     qt_creation: null
+    description_ai: |
+      This video explains the process of building a simple programmable central processor using basic logic gates and registers. It covers the components of a CPU, such as the arithmetic logic unit (ALU), registers, and memory, and demonstrates how instructions are fetched, decoded, and executed. The video also introduces a basic CPU with two machine instructions and a clock mechanism.
     description: |
       In this lecture we build a CPU that executes one instruction per second.  The CPU as a single three-bit register and supports two instructions.  One instruction increments the current value in the register and the other instruction resets the register to zero.
 
@@ -580,17 +741,24 @@ entries:
   05-Clock/05-06-Digital-Code.m4v:
     logical_key: 05_Clock_05_06_Digital_Code
     title: 'CA 05.04 Digital: CPU Architecture - Storing Code in Memory - Part 6 (4:17)'
+    title_ai: 'Memory to Machine Language: Computer Architecture Basics (4:17)'
     tags: ca4e, ca4e-lecture
+    tags_ai: ALU, registers, program counter, instruction register, decoder, machine language, computer architecture, memory, hardware, VLSI, digital logic, ca4e, ca4e-lecture
     size: 213243267
     sha256: c553766ba4c5ac5eb855da4052c5bba2072437d599f3684e7254c1866c53f22a
     duration: 257
     duration_text: '04:17'
+    caption_media_size: 213243267
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: fM0-1Hc8vKM
     kaltura_id: 1_m8wwvl1l
     md5: dc64b2efd1e708d17faf2c7c0e2981de
     container_creation: '2025-11-13T17:15:11Z'
     qt_creation: null
+    description_ai: |
+      This video explores how computer architecture translates machine language instructions from memory to hardware components like the ALU and registers. It explains the role of the program counter, instruction register, and decoder in fetching and executing instructions, as well as the process of converting high-level languages into machine language.
     description: |
       In this lecture we build a CPU that executes one instruction per second.  The CPU as a single three-bit register and supports two instructions.  One instruction increments the current value in the register and the other instruction resets the register to zero.
 
@@ -600,17 +768,24 @@ entries:
   05-Clock/05-14-Digital-Gates-Counter.m4v:
     logical_key: 05_Clock_05_14_Digital_Gates_Counter
     title: 'CA 05.05 Building a Clocked Counter with Adders and Latches (9:26)'
+    title_ai: 'Building a Simple Counter in Digital Logic (9:26)'
     tags: ca4e, ca4e-lecture
+    tags_ai: counter, adder, latch, clock, digital logic, register, full adder, overflow, circuit design, computer architecture, ca4e, ca4e-lecture
     size: 143503256
     sha256: eff3c0c10b1c98367d45f0ea274853f863aee4d43a961859e4a1fe7b9ad0a8dc
     duration: 566
     duration_text: '09:26'
+    caption_media_size: 143503256
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: AkkL4aOWfSI
     kaltura_id: 1_4diegzj0
     md5: fb0a0d4e12d3760051e8540f2777bea6
     container_creation: '2026-02-02T15:10:50Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates how to construct a 3-bit counter using logic circuits, including an adder, latch, and clock. The counter increments values from 0 to 7 and resets, showing how digital circuits can be used to create time-based sequences.
     description: |
       For additional course materials and assessments, please see www.ca4e.com.
 
@@ -642,17 +817,24 @@ entries:
   05-Clock/05-15-Digital-Gates-Instruction.m4v:
     logical_key: 05_Clock_05_15_Digital_Gates_Instruction
     title: 'CA 05.06 Building a Tiny CPU: A Two-Instruction Computer Walkthrough (5:34)'
+    title_ai: 'Single Instruction CPU Design (5:34)'
     tags: ca4e, ca4e-lecture
+    tags_ai: counter circuit, register, adder, clock pulse, decode logic, increment instruction, reset instruction, CPU design, digital logic, VLSI, ca4e, ca4e-lecture
     size: 100749982
     sha256: 3110646021dfe9fcd457bd1f9edc3f5f5363d3f6b3a159294f40594ddf7b4f24
     duration: 334
     duration_text: '05:34'
+    caption_media_size: 100749982
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: EnZtPJLPbho
     kaltura_id: 1_ucrrf6kh
     md5: 12885d3b3b201a3c4c99ff2ca22610e5
     container_creation: '2026-02-02T15:22:19Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates the design of a simple single instruction CPU, focusing on a counter circuit that increments a register value on each clock pulse. The CPU includes decode logic to handle reset and increment instructions, with an explanation of how the clock and adder components work together to perform basic operations.
     description: |
       For additional material and exercises - please see www.ca4e.com
 
@@ -682,17 +864,24 @@ entries:
   06-CPU/06-00-Hi.m4v:
     logical_key: 06_CPU_06_00_Hi
     title: 'CA 06.01 Welcome to CPU Design (0:45)'
+    title_ai: 'Understanding the Fetch-Execute Cycle (0:45)'
     tags: ca4e, ca4e-lecture
+    tags_ai: fetch execute cycle, computer architecture, instruction execution, machine instructions, digital logic, ca4e, ca4e-lecture
     size: 57847232
     sha256: 19a021c2a9f9bb8f3268a5c747607fdfa77da372d7906dd876eb87917fb5d2e8
     duration: 45
     duration_text: '00:45'
+    caption_media_size: 57847232
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: 3yawCNgikLQ
     kaltura_id: 1_c97w0emk
     md5: 17198fa9f70086f378478b2bcebd55cc
     container_creation: '2026-04-16T04:19:02Z'
     qt_creation: null
+    description_ai: |
+      This video introduces the fundamental concepts of computer architecture, focusing on the fetch-execute cycle and the execution of instructions. It explains the process of retrieving and executing machine instructions, which is a core component of computer operation.
     description: |
       This is a quick intro to the Microprocessor Architecture module in Computer Architecture for Everybody.
 
@@ -702,17 +891,24 @@ entries:
   06-CPU/06-01-CPU-Intro.m4v:
     logical_key: 06_CPU_06_01_CPU_Intro
     title: 'CA 06.02 Exploring Microprocessors: From Python to Machine Language & the 6502 CPU - Part 1 (5:37)'
+    title_ai: 'Microprocessors and Machine Language Fundamentals (5:37)'
     tags: ca4e, ca4e-lecture
+    tags_ai: hexadecimal, machine language, assembly language, CPU architecture, ALU, registers, program counter, memory, instruction set, hexadecimal notation, computer architecture, ca4e, ca4e-lecture
     size: 230497975
     sha256: c8174f9e28ebac6cd8fd144c6d4dcc40f461550daa511f09e0074c240cd8fcb4
     duration: 337
     duration_text: '05:37'
+    caption_media_size: 230497975
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: hVWUQfINmYk
     kaltura_id: 1_lmfnj5gf
     md5: f4fb9e7dfe1d4a4d0d85bf1f4a0f3ed5
     container_creation: '2026-04-24T12:27:44Z'
     qt_creation: null
+    description_ai: |
+      This lecture introduces the basics of microprocessors, focusing on machine language and assembly language. It explores the architecture of CPUs, including registers, the ALU, the program counter, and the role of memory. The course covers hexadecimal notation, CPU instruction sets, and the differences between machine language and assembly language, with a focus on the CDC 6504 CPU and its historical context.
     description: |
       In this lecture, we dive deep into how computers really work — by exploring microprocessors through machine language, assembly language, and CPU architecture. We begin with a simple two-instruction CPU from the previous section and gradually build toward a simulated 6502-style CPU — the CDC 6504, inspired by the classic CDC 6500 and the legendary MOS 6502.
 
@@ -722,17 +918,24 @@ entries:
   06-CPU/06-02-CPU-Hex.m4v:
     logical_key: 06_CPU_06_02_CPU_Hex
     title: 'CA 06.03 Understanding Hexadecimal (Base 16) — Why Computers Use It & How to Think in It - Part 2 (12:24)'
+    title_ai: 'Hexadecimal: The Shortcut for Binary (12:24)'
     tags: ca4e, ca4e-lecture
+    tags_ai: hexadecimal, binary, base 16, ASCII, Unicode, UTF-8, computer architecture, hexadecimal conversion, base 10, base 2, character encoding, ca4e, ca4e-lecture
     size: 578521337
     sha256: 5373b6a46f35967dd9190465990713858840ad9468cad04bfd0a63770c4c46a4
     duration: 744
     duration_text: '12:24'
+    caption_media_size: 578521337
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: V_4Ord6x9H4
     kaltura_id: 1_96zx5a22
     md5: 033b188011317d07b2b04e2de188a614
     container_creation: '2025-11-23T05:21:11Z'
     qt_creation: null
+    description_ai: |
+      This video explains the concept of hexadecimal (base 16) and its importance in computer architecture. It covers how hexadecimal simplifies binary representation, the use of letters A-F to represent values 10-15, and the conversion between hexadecimal and decimal systems. The video also touches on ASCII, Unicode, and UTF-8 in the context of character representation in computing.
     description: |
       In this lecture, we explore base 16 (hexadecimal) — the number system widely used in machine language, character encoding, memory addresses, and CPU design. While binary (base 2) is foundational, it's too cumbersome to use directly for larger values like 8-bit characters, so hexadecimal becomes a practical and compact alternative.  We cover hexadecimal in anticipation of learning the architecture and instruction set of the CDC6504.
 
@@ -742,17 +945,24 @@ entries:
   06-CPU/06-03-CPU-Coding.m4v:
     logical_key: 06_CPU_06_03_CPU_Coding
     title: 'CA 06.04 What Is Programming? From Python to Machine Language & Into the CPU - Part 3 (11:10)'
+    title_ai: 'Understanding Machine Language and Programming Basics (11:10)'
     tags: ca4e, ca4e-lecture
+    tags_ai: machine language, central processing unit, memory, hexadecimal, computer architecture, programming basics, machine instructions, computer components, data storage, instruction execution, ca4e, ca4e-lecture
     size: 718702878
     sha256: 070ffcad90b398fe6fdf6d00cf0a7b78ff87dceb7e0a73c5515ec76d2089b593
     duration: 670
     duration_text: '11:10'
+    caption_media_size: 718702878
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: dh6pI8Xjysc
     kaltura_id: 1_380jkpmz
     md5: d3b299f3d1ad1e2516f11434e8f19061
     container_creation: '2025-11-24T01:23:49Z'
     qt_creation: null
+    description_ai: |
+      This video explores the fundamentals of programming by examining how high-level languages like Python and C are translated into machine language. It covers the role of machine language, the structure of a central processing unit, memory, and how instructions are executed through wires and hexadecimal representations. The video also discusses the evolution of computer components and how programming concepts are implemented at a lower level.
     description: |
       In this lecture, we connect high-level programming (Python & C) to the machine language that ultimately controls real computer hardware. Every line of code — no matter how elegant — must eventually be converted into zeros and ones that the CPU executes via wires and memory.
 
@@ -764,17 +974,24 @@ entries:
   06-CPU/06-04-CPU-Arch.m4v:
     logical_key: 06_CPU_06_04_CPU_Arch
     title: 'CA 06.05 Exploring the 6502 Architecture in the CDC6504 Emulator - Part 4 (9:48)'
+    title_ai: 'CDC 6504 Architecture and Its Historical Significance (9:48)'
     tags: ca4e, ca4e-lecture
+    tags_ai: computer architecture, historical processors, 6502 processor, CDC 6500, VLSI design, microprocessor history, machine language, digital logic, computer science education, ca4e, ca4e-lecture
     size: 610265090
     sha256: 51c79e6b69482f221fbee67b8868f585df268739fb153bd875af53a14ffa7f00
     duration: 588
     duration_text: '09:48'
+    caption_media_size: 610265090
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: L2fzgapBoOg
     kaltura_id: 1_grjvgjbb
     md5: 06af1b4ef79db627772b7ce7fc9183cd
     container_creation: '2025-11-24T18:09:17Z'
     qt_creation: null
+    description_ai: |
+      This lecture explores the CDC 6504 architecture, a processor simulator inspired by the CDC 6500, highlighting its historical context, design principles, and educational relevance in computer architecture.
     description: |
       In this lecture, we explore the CDC 6504 architecture—an emulator based on the historic MOS Technology 6502 and named in homage to the CDC 6500, the first computer I ever used. You’ll hear the story behind the 6502’s impact, why the emulator needed a unique name, and see artifacts from my own 1979–1980 compiler work on the CDC 6500. We then examine the key CPU registers, walk through a simple machine language program that computes 1 + 1 = 2, and connect it back to earlier latch-and-adder designs. By the end, you’ll understand how the foundations of transistor-level logic grow into a full working CPU—without needing a billion-dollar fabrication facility.
 
@@ -784,17 +1001,24 @@ entries:
   06-CPU/06-05-CPU-Machine.m4v:
     logical_key: 06_CPU_06_05_CPU_Machine
     title: 'CA 06.06 Machine Language — Loops, Branching & Assembly vs. Machine Code - Part 5 (18:43)'
+    title_ai: 'Understanding Machine Language in CDC 6504 Emulator (18:43)'
     tags: ca4e, ca4e-lecture
+    tags_ai: accumulator, flags, registers, instruction set, machine language, CPU, memory, program counter, conditional jump, assembly language, ca4e, ca4e-lecture
     size: 915684096
     sha256: 27d0b55c699e77e420dc0e2b474b48682e25e3b714039a3507d53257475a91e2
     duration: 1123
     duration_text: '18:43'
+    caption_media_size: 915684096
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: h92PhKl2elU
     kaltura_id: 1_1vc735bs
     md5: c6a730f91dd6dcdaf9dbdf1117165c69
     container_creation: '2025-11-24T20:40:14Z'
     qt_creation: null
+    description_ai: |
+      This video explores the machine language of the CDC 6504 emulator, focusing on registers, flags, and instruction sets. It explains how the accumulator, index registers, and flags are used to control program flow and data manipulation in a simple yet powerful machine language environment.
     description: |
       In this lecture, we take a focused dive into the machine language of the CDC 6504 emulator. Building on previous lectures, we review the key CPU registers, explain immediate 16-bit instructions, and explore how index registers enable loops and array access. From comparisons and flag setting (Z and N) to conditional jumps, we see how branching replaces high-level constructs like if, for, and while. We then transition to assembly language, showing how labels and two-pass assembly remove the pain of calculating jump addresses by hand. By the end, you'll understand how simple instructions—load, compare, jump, and increment—combine to form full control structures in assembly.
 
@@ -804,17 +1028,24 @@ entries:
   06-CPU/06-06-CPU-Assembly.m4v:
     logical_key: 06_CPU_06_06_CPU_Assembly
     title: 'CA 06.07 CDC 6504 Assembly Language: Hello World, Math, and Upper Casing Strings - Part 6 (13:05)'
+    title_ai: 'Assembly Language and Machine Code Basics (13:05)'
     tags: ca4e, ca4e-lecture
+    tags_ai: assembly language, machine code, registers, flags, data directives, memory, instruction memory, data memory, hexadecimal, ASCII, program counter, accumulator, load, store, uppercase, string manipulation, ca4e, ca4e-lecture
     size: 404751871
     sha256: 4daba10ed309be7ec54028f84a28d7d1f905ea0daea407dc9fa53dc8d77e0ab8
     duration: 785
     duration_text: '13:05'
+    caption_media_size: 404751871
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: BGIr2P2bpUY
     kaltura_id: 1_ibllrehz
     md5: c2fa6f53d059ce010a6b6ab5dd7e8024
     container_creation: '2025-11-25T16:41:54Z'
     qt_creation: null
+    description_ai: |
+      This video introduces the fundamentals of assembly language and machine code, including registers, flags, and data directives. It covers how to write simple programs, load data into memory, and perform basic operations like adding and storing values. The video also compares assembly language to higher-level languages like Python and C, showing how to uppercase a string in both contexts.
     description: |
       In this tutorial, we dive into building more advanced machine language programs on the CDC 6504 emulator. We start with a quick review of the architecture, including the program counter, accumulator, X and Y registers, and flags, before exploring how to use DATA directives to preload memory with strings and constants. You’ll see simple programs in action, from adding numbers to printing “HELLO,” and then progress to a more complex example that converts a string to uppercase. Along the way, we compare how this same task would look in C and Python, and break down the assembly language step by step, including loops, indexed memory access, and conditional branching. By the end, you’ll have a clear understanding of how to work with the CDC 6504 emulator and write practical machine language programs.
 
@@ -824,17 +1055,24 @@ entries:
   06-CPU/06-11-CPU-6504-UI-Walkthrough.m4v:
     logical_key: 06_CPU_06_11_CPU_6504_UI_Walkthrough
     title: 'CA 06.08 Learning CPU Emulation with the CDC6504: Registers, Memory, and Instructions (5:55)'
+    title_ai: 'Understanding Machine Language Emulator for CDC6504 (5:55)'
     tags: ca4e, ca4e-lecture
+    tags_ai: machine language, emulator, instruction memory, data memory, registers, flags, assembly language, CDC6504, binary, hex, memory, program counter, assembly, ca4e, ca4e-lecture
     size: 150199936
     sha256: db4bc484cb099bc76f09c9caccbf4ea927c16b0fdfd77c0936a2fae8cf5d8f78
     duration: 355
     duration_text: '05:55'
+    caption_media_size: 150199936
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: EXRg96qoX2Y
     kaltura_id: 1_as6u5h0y
     md5: 3a8866f5d6946cdaabd552ac3232b4a7
     container_creation: '2026-02-02T15:30:34Z'
     qt_creation: null
+    description_ai: |
+      This video explores the features of a CDC6504 machine language emulator, including instruction memory, data memory, registers, flags, and assembly language interpretation. It demonstrates how to load programs, view assembly code, and use narrate execution to step through instructions and understand the behavior of the emulator.
     description: |
       For additional materials and assessments please see www.ca4e.com
       In this video we switch to a new topic: CPU emulation — using the CDC6504 machine language emulator to explore how a simple CPU executes instructions step-by-step.
@@ -859,17 +1097,24 @@ entries:
   06-CPU/06-12-CPU-6504-Simple-Samples.m4v:
     logical_key: 06_CPU_06_12_CPU_6504_Simple_Samples
     title: 'CA 06.09 Stepping Through a CPU Emulator: CDC6504 Instructions, Memory, and State (4:53)'
+    title_ai: 'CPU Emulator Assembly Language Walkthrough (4:53)'
     tags: ca4e, ca4e-lecture
+    tags_ai: assembly language, CPU emulator, memory storage, register loading, break command, ASCII chart, data pseudo-operation, computer architecture, VLSI, digital logic, ca4e, ca4e-lecture
     size: 120809074
     sha256: 9c1af21268fee7c4c6f29f86904dd07f224e33a72cc15d892f177f2864ee57b6
     duration: 293
     duration_text: '04:53'
+    caption_media_size: 120809074
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: UwOHhsQe4QU
     kaltura_id: 1_2kas3f8j
     md5: fa7ac3debc41d33b7a192c1578d69bc9
     container_creation: '2026-02-02T16:25:16Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates a CPU emulator walkthrough, focusing on simple assembly language examples. It covers loading constants, adding values, storing data in memory, and using break commands for output. The video also explains how data pseudo-operations work and how memory is dumped and interpreted in ASCII.
     description: |
       For additional materials and assessments please see www.ca4e.com
 
@@ -895,17 +1140,24 @@ entries:
   06-CPU/06-13-CPU-6504-For-Loop.m4v:
     logical_key: 06_CPU_06_13_CPU_6504_For_Loop
     title: 'CA 06.10 Loops in Machine Language: Branching in the CDC6504 Emulator (9:09)'
+    title_ai: 'Building a Loop in CDC6504 Emulator (9:09)'
     tags: ca4e, ca4e-lecture
+    tags_ai: loop, assembly, branch, label, register, instruction, emulator, memory, program counter, flag, jump, ca4e, ca4e-lecture
     size: 223054264
     sha256: 63233f5e59da9c707a87f8a00f3964c84e3836472dd64a1a9e8651c76e36052a
     duration: 549
     duration_text: '09:09'
+    caption_media_size: 223054264
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: -5CVRhmOFoU
     kaltura_id: 1_r73zcpm9
     md5: 89adf2307855c37b5d71aabd2c36fa71
     container_creation: '2026-02-02T16:50:39Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates how to build a loop in the CDC6504 emulator, focusing on label syntax, branch instructions, and the execution flow of a simple loop that runs until a register reaches 5.
     description: |
       For additional materials and assessments please see www.ca4e.com
 
@@ -929,17 +1181,24 @@ entries:
   06-CPU/06-14-CPU-6504-If-Test.m4v:
     logical_key: 06_CPU_06_14_CPU_6504_If_Test
     title: 'CA 06.11 Understanding Conditional Branches in a CDC6504 (4:58)'
+    title_ai: 'Convert to Uppercase with Conditional Branch (4:58)'
     tags: ca4e, ca4e-lecture
+    tags_ai: conditional branch, compare instruction, 6504 emulator, ASCII chart, accumulator, immediate value, hexadecimal, character conversion, ca4e, ca4e-lecture
     size: 128617426
     sha256: 3377140b69da2ba154ce96c1f384e610beeb54dabbc0dad5d85b3b88202fd766
     duration: 298
     duration_text: '04:58'
+    caption_media_size: 128617426
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: WIBdo1Dh9cE
     kaltura_id: 1_24v2g9kt
     md5: 2261c6afc9db5e2723d5dc914c794ed3
     container_creation: '2026-02-02T16:52:08Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates a simple conditional branch in a 6504 emulator, where the program checks if a character is uppercase and converts it if necessary. The example uses a compare instruction and a branch based on flag values to skip instructions when the character is already uppercase.
     description: |
       For additional materials and assessments please see www.ca4e.com
 
@@ -967,17 +1226,24 @@ entries:
   06-CPU/06-15-CPU-6504-Upper.m4v:
     logical_key: 06_CPU_06_15_CPU_6504_Upper
     title: 'CA 06.12 String Processing in Machine Language: CDC6504 Uppercase Example (12:05)'
+    title_ai: 'Uppercase Conversion in Assembly Language (12:05)'
     tags: ca4e, ca4e-lecture
+    tags_ai: ASCII, uppercase, assembly, loop, memory, register, character, conversion, instruction, flag, branch, emulator, code, memory location, offset, iteration, register value, ca4e, ca4e-lecture
     size: 370457678
     sha256: 0bcb1642293fadc3c80ca08f2971c490a9289828ccbe5d4aa6bb4b4da0d1f639
     duration: 725
     duration_text: '12:05'
+    caption_media_size: 370457678
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: pccnXG8pooA
     kaltura_id: 1_6067g0zy
     md5: ca4e998845caee5d0ce80535bcf089e2
     container_creation: '2026-02-02T16:52:57Z'
     qt_creation: null
+    description_ai: |
+      This video demonstrates how to convert a string of characters to uppercase using assembly language. The code loops through each character, checks if it is already uppercase, and if not, subtracts 20 from its ASCII value to convert it. The process continues until a zero byte is encountered, indicating the end of the string.
     description: |
       For additional materials and assessments www.ca4e.com
 
@@ -1005,17 +1271,24 @@ entries:
   07-Emulator/07-07-CPU-Emulator.m4v:
     logical_key: 07_Emulator_07_07_CPU_Emulator
     title: 'CA 07.01 From 6502 to Web Assembly: Modern Day Emulators - Part 7 (10:56)'
+    title_ai: 'Emulator Design and WebAssembly in Modern Computing (10:56)'
     tags: ca4e, ca4e-lecture
+    tags_ai: emulator, 6502, JavaScript, WebAssembly, instruction set, memory management, CPU architecture, browser, machine code, WASM, ca4e, ca4e-lecture
     size: 450446633
     sha256: 5f2639e0e2426222d05d05f4e45624e1be9040f79fec481febef427e634570cd
     duration: 656
     duration_text: '10:56'
+    caption_media_size: 450446633
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: WwHwIBlmWWM
     kaltura_id: 1_gb7rsoul
     md5: a9db76333c66bb1fe62dd4530969c231
     container_creation: '2025-11-30T05:01:41Z'
     qt_creation: null
+    description_ai: |
+      This video explores the design of a 6502 CPU emulator implemented in JavaScript, highlighting its architecture, instruction set, and memory management. It also delves into WebAssembly, a high-performance machine code format for browsers, and its applications in modern computing.
     description: |
       Course materials and assessments: https://www.ca4e.com
 
@@ -1025,17 +1298,24 @@ entries:
   07-Emulator/07-08-CPU-History.m4v:
     logical_key: 07_Emulator_07_08_CPU_History
     title: 'CA 07.02 From 6502 to ARM: The 50-Year Journey of CPU Evolution & Apple’s CPU Strategy- Part 8 (7:30)'
+    title_ai: 'From 6502 to ARM: A Journey Through CPU Evolution (7:30)'
     tags: ca4e, ca4e-lecture
+    tags_ai: CPU architecture, microprocessor evolution, 6502, ARM, power efficiency, VLSI, instruction sets, Apple processors, Acorn, Rosetta, transistor count, computer history, ca4e, ca4e-lecture
     size: 482955159
     sha256: 714e15d8b7b11e1b313e5649d249efdd48c3c8904200094a4611676df3e0c544
     duration: 450
     duration_text: '07:30'
+    caption_media_size: 482955159
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: bsUKo48cMrA
     kaltura_id: 1_ysw5gqeq
     md5: a6c22bbd1bb13c545e4fb76ba41dbad0
     container_creation: '2025-11-30T01:17:30Z'
     qt_creation: null
+    description_ai: |
+      This video explores the evolution of computer processors from the 6502 microprocessor of the 1970s to modern ARM-based systems, highlighting key developments in CPU architecture, the shift from complex instruction sets to simpler ones, and the role of companies like Apple and Acorn in shaping modern processor design.
     description: |
       Additional materials and assessments are available at www.ca4e.com
 
@@ -1063,17 +1343,24 @@ entries:
   07-Emulator/07-11-WASM-Hello-JS.m4v:
     logical_key: 07_Emulator_07_11_WASM_Hello_JS
     title: 'CA 07.03 Introducing WebAssembly (WASM): From Hello World Source Code to Execution (3:58)'
+    title_ai: 'WASM and Hello World in JavaScript (3:58)'
     tags: ca4e, ca4e-lecture
+    tags_ai: WASM, WebAssembly, JavaScript, console.log, sandboxed execution, isolation, machine code, assembly language, WebAssembly to JavaScript, memory management, ca4e, ca4e-lecture
     size: 72012105
     sha256: 87b75822fa81b69fb9b49ef01446def54a89f24baeeb7cbc6167094bc8ddaabe
     duration: 238
     duration_text: '03:58'
+    caption_media_size: 72012105
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: Gr7uTE0CUfI
     kaltura_id: 1_ppb4itzw
     md5: 5f438d6429479f1a14f182703c572c94
     container_creation: '2026-02-02T17:03:30Z'
     qt_creation: null
+    description_ai: |
+      This video explains the basics of WebAssembly (WASM) and demonstrates a simple 'Hello World' example that uses JavaScript to run WASM code. It covers the structure of WASM, how it interacts with JavaScript, and the concept of sandboxed execution for safety and isolation.
     description: |
       For more materials and assessments, please see www.ca4e.com
 
@@ -1087,17 +1374,24 @@ entries:
   07-Emulator/07-12-WASM-Hello-C.m4v:
     logical_key: 07_Emulator_07_12_WASM_Hello_C
     title: 'CA 07.04 Compiling C to WebAssembly (WASM) and Running It in the Browser (6:49)'
+    title_ai: 'C to WASM: Compiling C Code for the Browser (6:49)'
     tags: ca4e, ca4e-lecture
+    tags_ai: WebAssembly, Emscripten, C programming, JavaScript, browser execution, compiler, WAT, WASM, code compilation, software development, ca4e, ca4e-lecture
     size: 213121883
     sha256: 9007126f9e469fa60394d4a6e0046f76452d1d774eeb6df7069ed519115c7d4c
     duration: 409
     duration_text: '06:49'
+    caption_media_size: 213121883
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: _ce9ty_4TfM
     kaltura_id: 1_olfxzim0
     md5: b04be4047c3eac804cdfbe5db8ad56b0
     container_creation: '2026-02-02T17:10:51Z'
     qt_creation: null
+    description_ai: |
+      This video explores how C code is compiled into WebAssembly (WASM) using Emscripten, allowing C programs to run efficiently in web browsers. The process involves converting C code into WASM, which is then executed in a JavaScript environment, demonstrating the integration of C programming with modern web technologies.
     description: |
       For additional materials and assessments see www.ca4e.com - to learn C using WASM-based autograders, please see www.cc4e.com
 
@@ -1111,17 +1405,24 @@ entries:
   07-Emulator/07-13-WASM-Upper.m4v:
     logical_key: 07_Emulator_07_13_WASM_Upper
     title: 'CA 07.05 Loops and the Stack: A String-to-Uppercase Example in WASM (10:39)'
+    title_ai: 'WASM Uppercase Converter Walkthrough (10:39)'
     tags: ca4e, ca4e-lecture
+    tags_ai: WASM, JavaScript, WebAssembly, stack, loop, block, conditional, WASM instructions, stack-oriented, WASM code, WASM execution, ca4e, ca4e-lecture
     size: 230372594
     sha256: f00643683816b74e70414ea627e366b50c1b5a2440f3d73c70ff0e7fb89d84be
     duration: 639
     duration_text: '10:39'
+    caption_media_size: 230372594
+    caption_at: 2026-12-20
+    caption_by: whisper
     ai_title: null
     youtube_id: vS4rty2_xys
     kaltura_id: 1_4m12wntv
     md5: 1f198cbfcdabcd12cba38aede9a35b80
     container_creation: '2026-02-02T17:23:00Z'
     qt_creation: null
+    description_ai: |
+      This video walks through the implementation of an uppercase converter using WebAssembly (WASM) in a JavaScript environment. The walkthrough explains the structure of WASM code, including loops, blocks, and conditional statements, and demonstrates how to modify the code to convert strings to lowercase instead of uppercase.
     description: |
       For more materials and assessments please see www.ca4e.com
 

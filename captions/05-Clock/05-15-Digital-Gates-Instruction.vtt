@@ -1,0 +1,161 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.560
+ Hello and welcome to another walkthrough from Computer Architecture for Everybody. So now what
+
+00:00:04.560 --> 00:00:12.240
+ we're going to do is we're going to do the single instruction CPU. And so before we walk through the
+
+00:00:12.240 --> 00:00:19.360
+ counter circuit and the counter basically takes an adder and a register and takes the outputs of the
+
+00:00:19.360 --> 00:00:23.280
+ register, one of the inputs of the adder, and then hardcodes the other one to one. So it's like an
+
+00:00:23.280 --> 00:00:28.160
+ increment instruction, okay? So it's incrementing whatever was in the register. And then we have a
+
+00:00:28.160 --> 00:00:33.600
+ clock and once the clock starts, it starts doing its increment thing. So you can see it's running
+
+00:00:33.600 --> 00:00:39.760
+ low to high, low to high, and then on every clock pulse, the registers goes up by one and the speed
+
+00:00:39.760 --> 00:00:44.880
+ of our clock is one second. And again, what we did is we made a simple wristwatch, but this is like
+
+00:00:44.880 --> 00:00:52.400
+ a wristwatch. This is not a programmable CPU. So what I talked about in lecture is I talked about
+
+00:00:52.400 --> 00:01:00.000
+ the simplest possible two instruction CPU. So we need something where it does something different
+
+00:01:00.000 --> 00:01:07.600
+ based on input from the outside world. What did happen there? Instruction. Did I type it wrong?
+
+00:01:07.600 --> 00:01:15.520
+ Yeah. Okay. So here we have an instruction. This is the single instruction computer. I'm going to,
+
+00:01:15.520 --> 00:01:23.440
+ let's add another output here so we can watch the clock going high and low just so that you can see
+
+00:01:23.440 --> 00:01:29.760
+ that clock going high and low. So the clock is high and so it's copied this in. So it's exactly
+
+00:01:29.760 --> 00:01:37.520
+ like the counter, except it has some decode logic. We think of this in a CPU as decode logic, where
+
+00:01:37.520 --> 00:01:44.000
+ we have an instruction and an instruction can be either a zero or a one. And when the instruction
+
+00:01:44.000 --> 00:01:50.320
+ is a zero, we are clearing the register. So let's go ahead and start the clock. And so now the
+
+00:01:50.320 --> 00:01:56.720
+ register is zero. And so the instruction is zero. So the way it works is the output of the adder is
+
+00:01:56.720 --> 00:02:02.960
+ in effect blocked because we're taking the output of an adder and running it through three AND gates.
+
+00:02:02.960 --> 00:02:08.800
+ And then the input to the register is all zeros when the instruction is zero. That's the reset
+
+00:02:08.800 --> 00:02:14.160
+ case. And as soon as we set the instruction to one, then it becomes an increment instruction.
+
+00:02:14.160 --> 00:02:19.680
+ And so you can now see the thing we saw before, except the AND gates, the decode logic is seeing
+
+00:02:19.680 --> 00:02:25.280
+ an instruction that is increment. And it's now passing every second it's passing through
+
+00:02:25.280 --> 00:02:30.160
+ the data from the output. And now we're doing just the increment, but it's incrementing, but
+
+00:02:30.160 --> 00:02:36.640
+ only when the instruction is one. So that's like one instruction, one instruction, one instruction,
+
+00:02:36.640 --> 00:02:42.000
+ one instruction. And now, oh, now your instruction are a reset. And so no matter what the value was,
+
+00:02:42.000 --> 00:02:46.720
+ as the clock continues to click, it's running reset instructions, which is setting the register
+
+00:02:46.720 --> 00:02:51.440
+ to zero. And again, all it's really doing is every time the clock ticks, it's copying from
+
+00:02:51.440 --> 00:02:57.280
+ the inputs into the register. But because the AND gates are suppressing the output of the adder,
+
+00:02:57.280 --> 00:03:02.960
+ in a sense, they're blocking it. And so let's go ahead and send some increment instructions.
+
+00:03:02.960 --> 00:03:14.800
+ Increment. Increment. Increment. Increment. Increment. And so you'll see that it copies it,
+
+00:03:14.800 --> 00:03:20.960
+ and away it goes. And so that is our little two instruction central processing unit with a one
+
+00:03:20.960 --> 00:03:29.120
+ second, one Hertz clock. It's adding one. Hey, so let's just do something fun. Let's just add two.
+
+00:03:29.120 --> 00:03:34.880
+ Let's tell it to stop first. Oh, wait, wait. Oh, crap. I didn't mean to delete it. Ah, hey,
+
+00:03:34.880 --> 00:03:39.200
+ wait. I can reload it again. There we go. Let's reload the instruction circuit.
+
+00:03:39.200 --> 00:03:45.120
+ I deleted it. That's a good reason to save and reload it. See how easy that was?
+
+00:03:45.120 --> 00:03:50.800
+ So let's go ahead and I'll have the clock be off. So what I'm going to do is I'm going to delete
+
+00:03:51.600 --> 00:03:59.680
+ this input. And I'm going to put the input here on to the two. So now we're going to be adding
+
+00:03:59.680 --> 00:04:04.080
+ two. It's going to be like two, four, six, eight kind of a thing. Now we have to put a one here.
+
+00:04:04.080 --> 00:04:09.120
+ So that's like B1 is zero, B2 is one, and B3 is zero. So that's adding two. So you'll notice
+
+00:04:09.120 --> 00:04:14.400
+ we're not even starting yet because the register has the value of zero inside of it. And it's
+
+00:04:14.400 --> 00:04:21.280
+ sending that to the adder and the adder is adding zero on the A's plus two on the B's. And so it's
+
+00:04:21.280 --> 00:04:25.920
+ got zero plus two. So now we're going to have a counter that counts two, four, six, eight,
+
+00:04:25.920 --> 00:04:31.120
+ which is too high and overflows. And then two, four, zero, two, four, six overflow. I think is
+
+00:04:31.120 --> 00:04:34.560
+ what we're going to get. So let's turn this baby on. So the clock is starting, but we still are
+
+00:04:34.560 --> 00:04:40.240
+ sending the clear instruction. So the two is being ignored because the AND gates, the decode logic in
+
+00:04:40.240 --> 00:04:45.040
+ this little baby CPU is blocking it. So let's go ahead and turn it into the increment. And we'll
+
+00:04:45.040 --> 00:04:54.480
+ start seeing this thing go up by two, zero, two, clock, clock, four. So we're making an adder that
+
+00:04:54.480 --> 00:05:01.840
+ counts by twos, six. The next thing will be overflow. And it's a zero again, right? And so
+
+00:05:01.840 --> 00:05:12.720
+ it goes zero, two, four, six overflow, zero, two, four, six overflow. Okay. So I hope that you found
+
+00:05:12.720 --> 00:05:18.400
+ this little thing interesting. You don't have to do it. You can build it. It's not that hard to build.
+
+00:05:18.400 --> 00:05:22.160
+ This one's a little hard because you got all these little wires. You got to get them to look pretty,
+
+00:05:22.160 --> 00:05:34.000
+ but you can always just load one up and then play with it yourself. Okay. Cheers. See you on the net.
+

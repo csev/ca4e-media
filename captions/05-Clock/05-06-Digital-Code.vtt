@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.800
+ So we're going to wrap up this section talking a little bit more about what we would do in
+
+00:00:05.800 --> 00:00:10.160
+ order to get the instructions, the machine language instructions, instead of coming from
+
+00:00:10.160 --> 00:00:15.300
+ a little switch, which is completely fake, but instead coming from the memory. And so
+
+00:00:15.300 --> 00:00:21.280
+ to do that, we look a little bit more into computer architecture. We talked before about
+
+00:00:21.280 --> 00:00:27.380
+ the ALU, the arithmetic and logic unit, as well as the registers. So the ALU has like
+
+00:00:27.380 --> 00:00:34.100
+ an adder in it, maybe a multiplier or a comparison module, all in hardware. Then we have registers,
+
+00:00:34.100 --> 00:00:40.080
+ which have, you know, bits in them, like numbers, and their temporary storage. And in addition,
+
+00:00:40.080 --> 00:00:44.240
+ we're going to talk a little more now about the logic. Now the load and store, the way
+
+00:00:44.240 --> 00:00:50.400
+ we're going to do it, goes to and from registers for like data memory. But for program memory,
+
+00:00:50.400 --> 00:00:57.360
+ there's a couple of things that the CPU uses to control program memory. So one is the PC.
+
+00:00:57.360 --> 00:01:04.080
+ Or program counter register. So this is a register that points to the next instruction
+
+00:01:04.080 --> 00:01:10.520
+ we're supposed to execute. So the CPU, when it's ready to execute an instruction, it says,
+
+00:01:10.520 --> 00:01:14.920
+ oh, the PC tells me where to load it. So I'm going to load that instruction from the memory
+
+00:01:14.920 --> 00:01:21.200
+ into CIR, current instruction register. And that's just some bits, zeros and one. And
+
+00:01:21.200 --> 00:01:26.020
+ then I mentioned the idea of a decoder. And in the previous example, we had some AND gates
+
+00:01:26.020 --> 00:01:31.720
+ that were, in a sense, our decoder. So when you have a real CPU, it has a lot more than
+
+00:01:31.720 --> 00:01:37.800
+ two instructions. And the decoder is looking at the pattern of bits in the instruction,
+
+00:01:37.800 --> 00:01:43.880
+ decoding it, and then sending logic to the ALU and the registers to activate the right
+
+00:01:43.880 --> 00:01:48.380
+ thing to get the right thing to happen. So maybe we're going to add two registers together
+
+00:01:48.380 --> 00:01:55.720
+ and store the result in a different register. Okay. And the decoder sees that instruction
+
+00:01:55.720 --> 00:02:00.200
+ that is the add two registers and store in another register instruction. And then the
+
+00:02:00.200 --> 00:02:05.600
+ decoder sees the pattern of that. And then it activates the right registers, the right
+
+00:02:05.600 --> 00:02:11.240
+ arithmetic logic unit, and then causes the instruction to happen in one or a couple of
+
+00:02:11.240 --> 00:02:16.200
+ clock cycles, depending on how difficult it is. In the previous example, we had like a
+
+00:02:16.200 --> 00:02:22.120
+ zero to reset and a one to add one every clock cycle. So it incremented or it stopped. It
+
+00:02:22.120 --> 00:02:28.080
+ went back to zero. But in reality, you need a series of machine language instructions,
+
+00:02:28.080 --> 00:02:37.280
+ like set register four to zero, compare register four to zero, increment register four, decrement
+
+00:02:37.280 --> 00:02:43.920
+ register four. And so there are binary patterns, which are part of the documentation of a microprocessor.
+
+00:02:43.920 --> 00:02:50.880
+ So if the decode unit looks at 0100 for the instruction, it says, oh, that's a zero instruction.
+
+00:02:50.880 --> 00:02:55.800
+ And then RRR is three bits for a register from zero through seven. So you're setting
+
+00:02:55.800 --> 00:03:03.140
+ register three to zero. And so these are just simple patterns. And they might seem really
+
+00:03:03.140 --> 00:03:07.980
+ complex to you. But in some ways, they're actually really easy. The number of things
+
+00:03:07.980 --> 00:03:15.080
+ you can do in this machine language is really limited. Now it makes programs a lot more
+
+00:03:15.080 --> 00:03:20.120
+ verbose. And usually we have, we don't even write the zeros and ones. We write this stuff
+
+00:03:20.120 --> 00:03:24.720
+ called assembly, which we'll talk about coming up. Or we write C, which is a higher level
+
+00:03:24.720 --> 00:03:29.320
+ language that then generates assembly, which generates machine language. Or we take a language
+
+00:03:29.320 --> 00:03:34.080
+ like Python, which sort of almost completely separates us from the machine language. But
+
+00:03:34.080 --> 00:03:39.600
+ then Python itself is written in machine language so that it's really fast. So coming up next,
+
+00:03:39.600 --> 00:03:46.040
+ we're going to design a very simple central processing unit. I call it the CDC 8512, inspired
+
+00:03:46.040 --> 00:03:52.480
+ by my first computer, the Control Data Corporation, CDC 6500. It'll have a complete
+
+00:03:52.480 --> 00:03:56.480
+ architecture. It'll be completely defined. It'll have a program counter. It'll have an
+
+00:03:56.480 --> 00:04:04.620
+ instruction register. And we will write real, very small programs in CDC 8512 machine code
+
+00:04:04.620 --> 00:04:17.320
+ and then run them on an emulator.
+

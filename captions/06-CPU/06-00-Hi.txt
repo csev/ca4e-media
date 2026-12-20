@@ -1,0 +1,7 @@
+ Hello everybody, this is Chuck. I'm here at the Mid-Ohio Racetrack where my car is out
+ there. I'll be driving in a little bit. I just want to welcome you to the computer architecture
+ part of this class where you're going to learn what instructions are and what the fetch execute
+ cycle is. And it's probably the most difficult part of the class, but I think it's worth
+ it. I tried to put as much as I could in the parts building up to this. So good luck, take
+ your time. It's a little bit more difficult than the other sections, but I'm confident
+ that you're going to be able to do it.

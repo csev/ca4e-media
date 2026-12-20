@@ -1,0 +1,254 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.200
+ Hello and welcome to our lecture on the CDC 6504 architecture. So as you'll soon see, this is a
+
+00:00:07.200 --> 00:00:12.560
+ blend of two names so that I can avoid confusion with the actual processor that you're simulating.
+
+00:00:12.560 --> 00:00:21.200
+ So the processor that we're simulating is the MOS Technology 6502. There are many microprocessors
+
+00:00:21.200 --> 00:00:28.080
+ that have deep historical significance. The 6502 is a very significant processor in terms of the
+
+00:00:28.080 --> 00:00:34.960
+ history of CPU architecture and its evolution. It was launched in 1975 and the key to it was low
+
+00:00:34.960 --> 00:00:42.640
+ cost of manufacture. It was simple. It only had 4,000 transistors. Remember the Intel 4004 had
+
+00:00:42.640 --> 00:00:50.480
+ 2,300 transistors. This ran into megahertz and they kept the price low at $25. So it just allowed
+
+00:00:50.480 --> 00:00:56.640
+ a whole series of hobbyist computers like the Apple One. That was a hobbyist computer and so it
+
+00:00:56.640 --> 00:01:04.800
+ sort of just opened up a whole bunch of things. And so the problem is that if I name my emulator
+
+00:01:04.800 --> 00:01:14.240
+ the 6502 emulator it would get lost in all of the confusion. So I changed it to the CDC 6504 to pay
+
+00:01:14.240 --> 00:01:22.080
+ homage to the first computer that I ever used in the 1970s from Control Data Corporation. I learned
+
+00:01:22.080 --> 00:01:26.160
+ Fortran on it. I learned assembly language on it. I learned machine language on it and I have a
+
+00:01:26.160 --> 00:01:32.800
+ picture here of a running version of this computer at the Living Computer Museum in Seattle, Washington
+
+00:01:32.800 --> 00:01:38.880
+ that sadly is now closed after Paul Allen passed away. But I have a video that I will share with
+
+00:01:38.880 --> 00:01:47.600
+ you that is a video of a running CDC 6500 from a couple of years ago. I further was lucky to meet
+
+00:01:48.320 --> 00:01:57.840
+ an important influencer in the CDC 6500 history, Niklaus Wirth, and he invented Pascal. I used
+
+00:01:57.840 --> 00:02:06.080
+ Pascal. I supported the Pascal compiler. It was a really important part of my own sort of education
+
+00:02:06.080 --> 00:02:14.080
+ was to build compilers. And so I'm going to show you an artifact from that time period. So this is
+
+00:02:14.080 --> 00:02:18.800
+ from I don't know if you can see it. Let's see if you can see it here. This is from
+
+00:02:18.800 --> 00:02:27.520
+ yeah there you go 1980. This was a one-year project in computer science where I
+
+00:02:27.520 --> 00:02:35.120
+ this is this is assembly language from the CDC 6500. This is a compiler and an optimizer and so
+
+00:02:35.120 --> 00:02:40.880
+ it was written in Fortran right. These are line printers. Let's see if I can find something
+
+00:02:40.880 --> 00:02:47.040
+ interesting to show you. You know with all kinds of documentation and so we wrote all this stuff
+
+00:02:47.040 --> 00:02:54.960
+ in 1979 and 1980. It was a two-student project and I have kept it for all this time.
+
+00:02:54.960 --> 00:03:04.880
+ Right there we go. Okay so that's an artifact from the CDC 6500 and again I named the CDC 6504
+
+00:03:04.880 --> 00:03:11.280
+ just so I had something to search on. So this is the architecture of the CDC 6504
+
+00:03:11.280 --> 00:03:16.000
+ and the first thing you have to understand is the registers and when you start using this
+
+00:03:16.000 --> 00:03:20.800
+ interactively online you'll be reading these registers. So the most important register the
+
+00:03:20.800 --> 00:03:27.040
+ what next register is the program counter also known as the PC. As we've seen in some earlier
+
+00:03:27.040 --> 00:03:31.680
+ lectures there's the current instruction register which is important and it often is not shown on
+
+00:03:31.680 --> 00:03:37.920
+ architecture diagrams even though it's very important. The accumulator so the CDC 6504 and
+
+00:03:37.920 --> 00:03:45.200
+ the 6502 is an accumulator based system and that's sort of like the most power they have one single
+
+00:03:45.200 --> 00:03:52.320
+ most powerful register and that is the accumulator. As you do operations they set flags after every
+
+00:03:52.320 --> 00:03:57.840
+ operation so that you can do if tests. So was the last result zero? Was the last result negative?
+
+00:03:57.840 --> 00:04:02.640
+ It has two more registers that are a little less powerful than the accumulator called the X and Y
+
+00:04:02.640 --> 00:04:09.120
+ registers and on the emulator itself that I've built it shows the instructions in base two which
+
+00:04:09.120 --> 00:04:14.800
+ makes it easier to decode and the data memory will be shown in hex given that most of the time we're
+
+00:04:14.800 --> 00:04:22.400
+ just going to be putting characters into the data memory. So we program the CDC 6504 in machine
+
+00:04:22.400 --> 00:04:28.480
+ language and so there's some really good documentation that is that I built with the help of AI.
+
+00:04:28.480 --> 00:04:36.640
+ So this is a semlanguage for the clear instruction clear X increment X etc etc so we'll cover these
+
+00:04:36.640 --> 00:04:43.200
+ in much more detail. So let's start right away with our first program so you can kind of go back.
+
+00:04:43.920 --> 00:04:53.280
+ So our program is going to compute one plus one equals two in the X register. So the PC tells
+
+00:04:53.280 --> 00:05:00.560
+ the system where to retrieve the next instruction from so when the program when the computer starts
+
+00:05:00.560 --> 00:05:07.200
+ before we start it running the PC starts at zero and so the first instruction is one one one zero
+
+00:05:07.200 --> 00:05:13.840
+ zero one zero which is clearing the X register. Now the system starts with zeros in there but it's
+
+00:05:13.840 --> 00:05:19.120
+ probably smart just to clear it anywhere anyway. Then it has two increment instructions and then
+
+00:05:19.120 --> 00:05:26.560
+ it has an all zeros instruction which says stop. Okay so let's walk this through. So when the first
+
+00:05:26.560 --> 00:05:32.960
+ execution of the first instruction is done well that sets the X register to zero but then the
+
+00:05:32.960 --> 00:05:40.720
+ side effect of that is to increment the PC register to one and then run that instruction and so when
+
+00:05:40.720 --> 00:05:46.880
+ that instruction runs we increment X and so you can see that X is now incremented to one but then
+
+00:05:46.880 --> 00:05:54.240
+ once that instruction is run then it moves to the O2 instruction and that is also an increment which
+
+00:05:54.240 --> 00:06:00.320
+ it reads and then it increments X to two and then it runs to the last instruction which is a break
+
+00:06:00.880 --> 00:06:06.800
+ and then that stops our program so it's uh it runs runs three instructions and then stops.
+
+00:06:06.800 --> 00:06:16.560
+ So at this point you might say to yourself oh wait a second this seems familiar clearing a register
+
+00:06:16.560 --> 00:06:25.040
+ and incrementing a register and then stopping that's something we've done before literally
+
+00:06:25.040 --> 00:06:31.600
+ in previous lectures you have built a two instruction computer with a latch and an adder
+
+00:06:31.600 --> 00:06:38.320
+ and a clock and so you can say oh well what is this well the register is like the latch
+
+00:06:38.320 --> 00:06:44.320
+ the the adder is the thing that does the increment for us because the latch's output
+
+00:06:44.320 --> 00:06:50.640
+ goes into the adder and we've hard coded a one to the other input of the adder and then we have a
+
+00:06:50.640 --> 00:06:56.960
+ clock that decides when things are going to run and then we have an instruction which is either
+
+00:06:56.960 --> 00:07:02.960
+ zero or one this is a this is a one bit computer right and the thing that I complained about
+
+00:07:02.960 --> 00:07:06.480
+ several times in previous lectures is that it's not reading instructions from memory
+
+00:07:06.480 --> 00:07:10.560
+ what we just got done doing is reading instructions from memory and then there's
+
+00:07:10.560 --> 00:07:15.360
+ the decode logic which is always a difficult thing for students to understand where it is looking at
+
+00:07:15.360 --> 00:07:23.120
+ literally the bits of the instruction and using AND gates and OR gates actually enabling or disabling
+
+00:07:23.120 --> 00:07:29.360
+ parts of the of the processor so so the the increment instruction or the the loading into
+
+00:07:29.360 --> 00:07:35.760
+ the latch based on the clock is turned off based on the instruction so the decoding and if you look
+
+00:07:35.760 --> 00:07:45.040
+ at the decoding of a typical typical microprocessor it's like a whole city block right and so the
+
+00:07:45.040 --> 00:07:50.960
+ instructions in a real computer sitting in memory the decoding has to look at all eight of those
+
+00:07:50.960 --> 00:07:59.040
+ bits in our 6502 and it has to send all those bits to various places to turn on and off elements
+
+00:07:59.040 --> 00:08:05.440
+ of the registers and elements of the arithmetic logic unit and so we had it this is eight bit
+
+00:08:05.440 --> 00:08:10.880
+ instructions which means we have a whole bunch of things that we can do and control now
+
+00:08:13.600 --> 00:08:18.320
+ if you think about it at this point if you had enough time
+
+00:08:18.320 --> 00:08:28.000
+ you could build a cdc 6504 and manufacturing capability because if you go to that simple
+
+00:08:28.000 --> 00:08:36.960
+ cpu and that simple cpu the latch the adder and the clock can be mapped to transistors
+
+00:08:36.960 --> 00:08:43.280
+ because underneath them they're transistors and we covered that and then we showed you how to make
+
+00:08:43.280 --> 00:08:49.760
+ vlsi logic design where you can lay out in a two-dimensional grid different materials that cause
+
+00:08:49.760 --> 00:08:58.160
+ transistors right and then all you would need is a billion dollar personal manufacturing facility
+
+00:08:58.160 --> 00:09:06.000
+ to turn those transistor layouts into chips and then you could cut those chips up
+
+00:09:06.880 --> 00:09:14.240
+ and then you could manufacture a 6502 now the goal of this course is not for you to go
+
+00:09:14.240 --> 00:09:20.000
+ and build a two billion dollar microprocessor fabrication facility but to understand that
+
+00:09:20.000 --> 00:09:30.560
+ really you know the essence of the entire process to build a complex cpu and produce it it's possible
+
+00:09:30.560 --> 00:09:36.320
+ and you understand the basics of it so up next we're just going to start going into more detail
+
+00:09:36.320 --> 00:09:48.080
+ of the entire machine language
+
