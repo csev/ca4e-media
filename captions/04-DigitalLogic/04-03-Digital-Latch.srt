@@ -1,0 +1,364 @@
+1
+00:00:00,000 --> 00:00:05,840
+ so we just got done adding numbers with gates with carry but now we're going to do something a little
+
+2
+00:00:05,840 --> 00:00:12,000
+ more difficult which is storing data with gates and so that basically is a way we can create memory
+
+3
+00:00:12,000 --> 00:00:19,120
+ systems whether it's registers inside of the cpu or high speed memory we can create ways to store
+
+4
+00:00:19,120 --> 00:00:26,560
+ zeros and ones over time the key there is over time so we'll it'll take us a while to develop
+
+5
+00:00:26,560 --> 00:00:33,120
+ this concept but the key thing here is that we use feedback loops and in this circuit which
+
+6
+00:00:33,120 --> 00:00:41,120
+ calls is called a set reset latch it basically has this q output and the q not output and you'll
+
+7
+00:00:41,120 --> 00:00:49,440
+ notice that the there's a top NOR gate and a bottom NOR gate and the top output is get
+
+8
+00:00:49,440 --> 00:00:54,080
+ put as one of the inputs to the bottom NOR gate and the bottom output is put as one of the inputs
+
+9
+00:00:54,080 --> 00:01:04,160
+ to the top NOR gate now you'll look at the little srq truth table and and what happens is if q has
+
+10
+00:01:04,160 --> 00:01:12,960
+ a value and s and r are zero the value of q will be maintained so let's just let's just trace that
+
+11
+00:01:12,960 --> 00:01:23,760
+ through so let's just assume that r and s are zero and q is one so the the one from q is the second
+
+12
+00:01:23,760 --> 00:01:34,000
+ input to the lower NOR gate and that is a one input so the output of this lower NOR gate is a zero
+
+13
+00:01:34,720 --> 00:01:45,200
+ which is then the input to the top NOR gate and as soon as the the the input the the q not input
+
+14
+00:01:45,200 --> 00:01:50,960
+ to the top NOR gate is zero and r is zero as well then that means that q is one because it's a NOR
+
+15
+00:01:50,960 --> 00:02:00,080
+ gate and q is one so it goes to the bottom but q q being one and s being zero means that q not is
+
+16
+00:02:00,080 --> 00:02:08,640
+ zero the zero goes back up r being zero and a zero zero zero equals one so what happens is once q is
+
+17
+00:02:08,640 --> 00:02:20,480
+ one it stays one it's sticky now you can put in combinations of s and r to set the value for q
+
+18
+00:02:20,480 --> 00:02:27,280
+ if you look at the truth table if you set s to zero and r to one then the q becomes a zero
+
+19
+00:02:28,960 --> 00:02:35,680
+ and then if you set the r back to zero it's q stays zero and if you set s to one and r to zero
+
+20
+00:02:35,680 --> 00:02:44,720
+ then q becomes a one but then if you set that s back to zero then q maintains so we can store
+
+21
+00:02:44,720 --> 00:02:52,720
+ either a zero in the q or a one in q and then as long as we keep the inputs s and r zero that one
+
+22
+00:02:52,720 --> 00:02:58,000
+ just goes round and round and round between those two NOR gates so we're going to cover
+
+23
+00:02:58,000 --> 00:03:03,760
+ this a little bit more here's the truth table now we're just not going to show those NOR gates
+
+24
+00:03:03,760 --> 00:03:08,720
+ we're just going to call this an sr latch again that's what we do we make take two gates and
+
+25
+00:03:08,720 --> 00:03:16,000
+ make a component so we can talk about it when s and r are zero the latch maintains its internal
+
+26
+00:03:16,000 --> 00:03:22,960
+ state that q output of one says that means that we set it to one at some previous time and now
+
+27
+00:03:22,960 --> 00:03:31,200
+ we're just putting inputs of zero zero and the output stays one so if we have s of one and r of
+
+28
+00:03:31,200 --> 00:03:36,800
+ zero then that makes the internal storage to one and then what you've got to do is you've got to
+
+29
+00:03:36,800 --> 00:03:44,160
+ take that s down to zero but then the output maintains so two zeros means keep your state
+
+30
+00:03:45,440 --> 00:03:52,640
+ now if we make the s be a zero and the r be a one that's going to set the output to zero and then the
+
+31
+00:03:52,640 --> 00:04:00,400
+ next thing you do is you set r to zero and then the output stays now how we do this is a little
+
+32
+00:04:00,400 --> 00:04:05,920
+ bit tricky right and we'll we'll make smarter latches but this is the simplest latch and it's
+
+33
+00:04:05,920 --> 00:04:11,680
+ literally two NOR gates okay that's it now we're going to have to build some more logic because
+
+34
+00:04:11,680 --> 00:04:16,640
+ this is kind of inconvenient because that 2-1 situation is kind of a pain in the neck now
+
+35
+00:04:16,640 --> 00:04:25,600
+ i'll just let you know that you can try to build an sr latch using two NOR gates in my simulator
+
+36
+00:04:25,600 --> 00:04:33,040
+ and it won't work now maybe someday i will make the circuit emulation of my digital logic simulator
+
+37
+00:04:33,040 --> 00:04:39,920
+ better but the problem is is that because this is a time-based circuit with feedback
+
+38
+00:04:40,960 --> 00:04:46,240
+ you have to build a circuit emulation that understands that these two things are happening
+
+39
+00:04:46,240 --> 00:04:52,720
+ round and round and round and round and you can build them but it's a lot harder to build them
+
+40
+00:04:52,720 --> 00:04:57,600
+ because you have to deal with time rather than just zeros and ones flowing through a circuit
+
+41
+00:04:57,600 --> 00:05:03,120
+ so my circuit emulator because i want to keep it simple and easy to use it really deals with what
+
+42
+00:05:03,120 --> 00:05:07,760
+ we call combinatoric circuits which kind of the ones and the zeros move from one side to the other
+
+43
+00:05:08,800 --> 00:05:15,120
+ but the feedback ones i can't do it so what you have to do in my circuit emulator is use the sr
+
+44
+00:05:15,120 --> 00:05:21,600
+ component which does work because it's not really two NOR gates it's a little component that the
+
+45
+00:05:21,600 --> 00:05:28,800
+ software understands so don't yell at me and don't file a github issue if you try to build
+
+46
+00:05:28,800 --> 00:05:36,160
+ an sr latch and it doesn't work and that's under under unfortunate okay so i mentioned that the sr
+
+47
+00:05:36,160 --> 00:05:46,320
+ latch is kind of clunky right the sr latch is you're you're not allowed to give it one one as input
+
+48
+00:05:46,320 --> 00:05:55,600
+ okay and so the latch that is more useful is what we call a gated d latch and the gated d latch has
+
+49
+00:05:55,600 --> 00:06:03,760
+ basically a clock input and a data input and the way it works is as long as the clock is zero q
+
+50
+00:06:03,760 --> 00:06:11,040
+ stays the same thing right so whatever it was before and as soon as clock is set to one
+
+51
+00:06:11,040 --> 00:06:20,320
+ that then copies d into the internal state so if you set clock to one and d to zero the internal
+
+52
+00:06:20,320 --> 00:06:26,320
+ state becomes zero and if you set clock equals one and d equals one then the internal state is one
+
+53
+00:06:26,320 --> 00:06:33,200
+ and then you set clock back back to zero and that zero or one stays over time if you look at it
+
+54
+00:06:33,200 --> 00:06:37,520
+ there's several ways to build it but in this case i'm using two nan gates with the feedback loop
+
+55
+00:06:37,520 --> 00:06:43,920
+ and then you're kind of there's like an s and an r in the middle of it but then there's this the d
+
+56
+00:06:43,920 --> 00:06:51,840
+ and the c are set up so that it can never send the wrong value into the the sr like latch right so
+
+57
+00:06:51,840 --> 00:07:00,800
+ you have this bit of logic in the beginning that says when c is one copy d into the latch part
+
+58
+00:07:00,800 --> 00:07:06,240
+ and when c is zero ignore what is happening on d so that's another way to look at this
+
+59
+00:07:06,240 --> 00:07:14,080
+ if we start with one in the state in the internal value and we have the clock of zero and the d is
+
+60
+00:07:14,080 --> 00:07:19,760
+ zero that at this point d is being ignored because the clock is zero then what we want to do is we
+
+61
+00:07:19,760 --> 00:07:27,120
+ want to store a zero in it so we we pulse the clock to be one and that at that moment copies the zero
+
+62
+00:07:27,760 --> 00:07:35,680
+ into the one bit latch and then we can set the clock back to zero and then the zero will be
+
+63
+00:07:35,680 --> 00:07:41,120
+ remembered so we don't really care what the d value is once the clock is back to zero you can
+
+64
+00:07:41,120 --> 00:07:48,960
+ flip the d value back as much as you like when the clock is zero so you can set d to one the clock is
+
+65
+00:07:48,960 --> 00:07:55,600
+ still zero and the output is still zero then you pulse the clock by setting it to one and then the
+
+66
+00:07:55,600 --> 00:08:01,360
+ one is copied into it and to the output and then when we're done copying we set the clock back to
+
+67
+00:08:01,360 --> 00:08:07,520
+ zero and the d is one but then you can set the d to zero because as the while the clock is zero
+
+68
+00:08:07,520 --> 00:08:14,080
+ the d is being ignored and so you can see how the you put whatever value you want on the d
+
+69
+00:08:14,080 --> 00:08:23,120
+ and then you pulse the clock to copy d into the latch that's why they called it a gated d latch
+
+70
+00:08:23,760 --> 00:08:30,560
+ the clock acts as the gate when the clock is high it copies its input when the clock is low
+
+71
+00:08:30,560 --> 00:08:38,320
+ it ignores its input and we're going to do what we always do and that is combine these things
+
+72
+00:08:38,320 --> 00:08:47,680
+ 3d latches and we're going to make a three bit register and we're going to represent in this
+
+73
+00:08:47,680 --> 00:08:55,280
+ three bit register numbers from zero through seven so we have three bits a ones bit a twos bit and a
+
+74
+00:08:55,280 --> 00:09:01,760
+ fours bit and we're going to we have a switch that has ones twos and fours that's going into the d
+
+75
+00:09:01,760 --> 00:09:06,000
+ of each of the corresponding ones and then we have a single clock pulse we're going to pulse them all
+
+76
+00:09:06,000 --> 00:09:13,840
+ at the same time so the internal storage of the bits is one zero one and so we can take the output
+
+77
+00:09:13,840 --> 00:09:20,400
+ of the three bits and feed it into a nixie tube and get it out once we can build this
+
+78
+00:09:20,400 --> 00:09:26,960
+ we don't need to make three one bit latches we can make a three bit latch and that's what we're
+
+79
+00:09:26,960 --> 00:09:36,560
+ going to use going forward and that's pretty much what a register is inside of a microprocessor
+
+80
+00:09:36,560 --> 00:09:43,120
+ in that it's a three bit latch and somewhere it's getting its operands a ones column a twos column
+
+81
+00:09:43,120 --> 00:09:50,320
+ and a fours column and then we pulse the clock to copy from those inputs into the register so the
+
+82
+00:09:50,320 --> 00:09:57,360
+ register then the clock goes back to zero so the register stores a value for a while until we hit
+
+83
+00:09:57,360 --> 00:10:02,240
+ the clock button and it copies its inputs again then we take the clock back to zero and then it
+
+84
+00:10:02,240 --> 00:10:10,080
+ stays the same after a while we'll we'll use the convenience stuff now we have registers and we have
+
+85
+00:10:10,080 --> 00:10:14,000
+ nixie tubes and we can copy the output of the register to the nixie tube and we can see what
+
+86
+00:10:14,000 --> 00:10:21,600
+ the value is inside of the nixie tube and so you can see that we're slowly but surely you know
+
+87
+00:10:21,600 --> 00:10:30,560
+ building all the stuff that might eventually become a microprocessor right you know we're
+
+88
+00:10:30,560 --> 00:10:35,360
+ building logic putting them together i don't know what this might be this might be a half adder for
+
+89
+00:10:35,360 --> 00:10:44,880
+ all i know from an old 1970s computer but slowly but surely we are deciding what to put on our cpu
+
+90
+00:10:44,880 --> 00:10:54,240
+ traces which is wires and gates transistors to do addition subtraction jumping the kinds of things
+
+91
+00:10:54,240 --> 00:11:07,040
+ that computers want to do
+

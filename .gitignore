@@ -1,5 +1,30 @@
+# Video and audio masters stay on disk only.
 *.m4v
-*.mp4
 *.mov
+*.mp4
+*.m4a
+*.mp3
+*.wav
+*.mkv
+*.webm
+*.avi
+*.mpg
+*.mpeg
+*.aac
+
+# Incomplete downloads (including dot-prefixed temps)
+*.m4v.*
+*.mov.*
+*.mp4.*
+.*m4v.*
+.*mov.*
+.*mp4.*
+*.part
+*.download
+*.crdownload
+
+# Whisper scratch and Finder metadata
+.whisper-tmp/
 *.whisper-temp.wav
+*.log
 .DS_Store

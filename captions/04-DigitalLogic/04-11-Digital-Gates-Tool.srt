@@ -1,0 +1,396 @@
+1
+00:00:00,000 --> 00:00:04,460
+ and welcome through another walkthrough for Computer Architecture for Everybody.
+
+2
+00:00:04,460 --> 00:00:10,160
+ In this walkthrough we're going to cover the gates, the gate layout system and the gate simulation system.
+
+3
+00:00:10,160 --> 00:00:17,160
+ It has an extensive help, probably more than you need if you get stuck or you want to paste some of this stuff into AI and figure out how to use it.
+
+4
+00:00:17,160 --> 00:00:19,400
+ So I'm just going to walk through the basic features.
+
+5
+00:00:19,400 --> 00:00:28,300
+ So we have a wide range of components all the way from something as simple as a single AND gate or an input or an output that we can put in
+
+6
+00:00:28,300 --> 00:00:31,400
+ or we can put something much more simpler like a Nixie display, right?
+
+7
+00:00:31,400 --> 00:00:37,100
+ So if we take this Nixie display and you can drag things around and you can connect them to the input.
+
+8
+00:00:37,100 --> 00:00:40,300
+ And so this is the Nixie display that's got a one, two and four input.
+
+9
+00:00:40,300 --> 00:00:45,700
+ So let's play with that a little bit, give ourselves another input, click to connect them.
+
+10
+00:00:45,700 --> 00:00:48,200
+ And then so I've got this Nixie input.
+
+11
+00:00:48,200 --> 00:00:50,200
+ It's a three because it's a one and a one.
+
+12
+00:00:50,200 --> 00:00:53,700
+ So it's the two input is one and the one input is one.
+
+13
+00:00:53,700 --> 00:00:56,800
+ Let's go ahead and bring another input in and connect it.
+
+14
+00:00:56,800 --> 00:00:58,800
+ Oops, connect, connect.
+
+15
+00:00:58,800 --> 00:00:59,800
+ There we go.
+
+16
+00:00:59,800 --> 00:01:03,700
+ So now it is a seven, right?
+
+17
+00:01:03,700 --> 00:01:05,100
+ You can do some practice.
+
+18
+00:01:05,100 --> 00:01:11,700
+ So that's a four and a two and a zero, which is a six.
+
+19
+00:01:11,700 --> 00:01:13,400
+ And you can rename these things.
+
+20
+00:01:13,400 --> 00:01:21,200
+ So I'm going to call this one ones and call this one twos.
+
+21
+00:01:21,200 --> 00:01:27,500
+ So this little tag, you can tag and then click on something and then fours.
+
+22
+00:01:27,500 --> 00:01:30,400
+ So we can have the bits for the ones, twos and fours.
+
+23
+00:01:30,400 --> 00:01:32,400
+ And if we turn it off, then that's going to be a two.
+
+24
+00:01:32,400 --> 00:01:33,800
+ So that's a two.
+
+25
+00:01:33,800 --> 00:01:35,700
+ If I add one to that, then that's three.
+
+26
+00:01:35,700 --> 00:01:37,800
+ And you can just build these little circuits.
+
+27
+00:01:37,800 --> 00:01:43,500
+ So one of the things that I'll just show you that is really weird is there's an automatic layout.
+
+28
+00:01:43,500 --> 00:01:48,500
+ So like, so like if I had to put this input over here, it's trying its hardest.
+
+29
+00:01:48,500 --> 00:01:52,400
+ Laying out circuits is a hard thing and I've got it using spline curves.
+
+30
+00:01:52,400 --> 00:01:57,100
+ But if you come over and you highlight and double click, you will create what's called a waypoint.
+
+31
+00:01:57,100 --> 00:02:02,900
+ And then I can sort of route these wires creatively and then drag these waypoints.
+
+32
+00:02:02,900 --> 00:02:04,600
+ It doesn't change the circuits at all.
+
+33
+00:02:04,600 --> 00:02:08,800
+ And so I can make this look a little bit better using waypoints.
+
+34
+00:02:08,800 --> 00:02:10,700
+ OK, and so a couple other things.
+
+35
+00:02:10,700 --> 00:02:12,700
+ Let's see.
+
+36
+00:02:12,700 --> 00:02:16,800
+ We can get a component, a full outer component.
+
+37
+00:02:16,800 --> 00:02:21,400
+ So it's a carry-in, an A and a B, and then a sum and a carry-out.
+
+38
+00:02:21,400 --> 00:02:25,900
+ And that is, you know, inside of that, inside of every one of these are transistors.
+
+39
+00:02:25,900 --> 00:02:27,900
+ A Nixie tube has got some glowing stuff.
+
+40
+00:02:27,900 --> 00:02:29,200
+ It's actually a tube.
+
+41
+00:02:29,200 --> 00:02:31,100
+ I just put it in because it's pretty.
+
+42
+00:02:31,100 --> 00:02:32,800
+ We got a JK flip-flop.
+
+43
+00:02:32,800 --> 00:02:34,400
+ And so a JK flip-flop.
+
+44
+00:02:34,400 --> 00:02:36,300
+ I'll go through this in a little bit more.
+
+45
+00:02:36,300 --> 00:02:40,700
+ We've got even a thing called a 3-bit latch, which we'll use later as a register.
+
+46
+00:02:40,700 --> 00:02:43,700
+ It has some inputs and outputs and it has an internal state.
+
+47
+00:02:43,700 --> 00:02:47,300
+ And the pulsing on the clock copies the input into the internal state.
+
+48
+00:02:47,300 --> 00:02:51,400
+ Then letting go of the clock will copy the internal state to the output.
+
+49
+00:02:51,400 --> 00:02:58,300
+ And we have a 3-bit adder that takes A and B in the ones, twos, and fours column.
+
+50
+00:02:58,300 --> 00:02:59,600
+ And then the sum comes out.
+
+51
+00:02:59,600 --> 00:03:04,100
+ And so that is basically the kinds of things that you can do.
+
+52
+00:03:04,100 --> 00:03:09,200
+ And remember that every one of these things eventually turns into transistors.
+
+53
+00:03:09,200 --> 00:03:11,900
+ OK, so I showed you the tag.
+
+54
+00:03:11,900 --> 00:03:17,200
+ The tag, you just grab something and then fun and you just give it a name.
+
+55
+00:03:17,200 --> 00:03:19,200
+ And so that gives these things names.
+
+56
+00:03:19,200 --> 00:03:23,400
+ You can delete something by clicking the trash can icon and then highlighting an item.
+
+57
+00:03:23,400 --> 00:03:24,500
+ And it deletes it.
+
+58
+00:03:24,500 --> 00:03:31,200
+ And if you click and delete something that has a wire associated with it, it deletes the wire as well.
+
+59
+00:03:31,200 --> 00:03:35,200
+ You can save a circuit, stuff.
+
+60
+00:03:35,200 --> 00:03:39,700
+ And it saves the circuit inside your browser in what's called local storage in your browser.
+
+61
+00:03:39,700 --> 00:03:40,800
+ And then you can load it.
+
+62
+00:03:40,800 --> 00:03:44,900
+ So if you're in the middle of working on something and you want to save it and load it,
+
+63
+00:03:44,900 --> 00:03:45,800
+ well, let me do this.
+
+64
+00:03:45,800 --> 00:03:47,300
+ I'm going to clear all of them.
+
+65
+00:03:47,300 --> 00:03:48,800
+ Clear everything.
+
+66
+00:03:48,800 --> 00:03:49,800
+ Get rid of everything.
+
+67
+00:03:49,800 --> 00:03:53,200
+ And now I can reload that circuit from the storage.
+
+68
+00:03:53,200 --> 00:03:54,100
+ That was called stuff.
+
+69
+00:03:54,100 --> 00:03:56,000
+ It was a crazy circuit.
+
+70
+00:03:56,000 --> 00:03:57,600
+ So I just loaded stuff back up.
+
+71
+00:03:57,600 --> 00:03:58,900
+ And so that was that circuit.
+
+72
+00:03:58,900 --> 00:03:59,500
+ I saved it.
+
+73
+00:03:59,500 --> 00:04:00,000
+ I loaded it.
+
+74
+00:04:00,000 --> 00:04:01,200
+ You could load it.
+
+75
+00:04:01,200 --> 00:04:02,400
+ You could add a thing.
+
+76
+00:04:02,400 --> 00:04:10,600
+ Let's add another input and then connect it up and then save it as stuff again.
+
+77
+00:04:10,600 --> 00:04:12,300
+ Save.
+
+78
+00:04:12,300 --> 00:04:18,100
+ Okay, now let's clear everything again.
+
+79
+00:04:18,100 --> 00:04:21,000
+ And then load stuff back up.
+
+80
+00:04:21,000 --> 00:04:26,000
+ And you should see.
+
+81
+00:04:26,000 --> 00:04:26,800
+ And it's edited.
+
+82
+00:04:26,800 --> 00:04:28,100
+ See, I can load it.
+
+83
+00:04:28,100 --> 00:04:31,600
+ I can edit it and then save it and then load it again.
+
+84
+00:04:31,600 --> 00:04:36,100
+ If you are to go and relaunch this, I'll just refresh the page and you'll see what happens here.
+
+85
+00:04:36,100 --> 00:04:37,300
+ It's gone.
+
+86
+00:04:37,300 --> 00:04:39,100
+ That's all just in the browser storage.
+
+87
+00:04:39,100 --> 00:04:44,600
+ But if you are clever enough to save it, you can load it back up.
+
+88
+00:04:44,600 --> 00:04:49,800
+ So again, depending on how complex the work that you're going to do, you can use load and save.
+
+89
+00:04:49,800 --> 00:04:51,900
+ So let's go through a couple of other things.
+
+90
+00:04:51,900 --> 00:04:57,400
+ Like I mentioned, if you're trying to make the wires route nicely, you can double click on a line and create a waypoint.
+
+91
+00:04:57,400 --> 00:05:02,400
+ And I don't know why, but I have a thing to hide the waypoints if you don't want to see them and then show them back.
+
+92
+00:05:02,400 --> 00:05:07,400
+ There's also a command down here and that's described in the help documentation.
+
+93
+00:05:07,400 --> 00:05:14,800
+ So you can say place NAND and so it'll put a NAND in there if you really want to read the instructions.
+
+94
+00:05:14,800 --> 00:05:24,100
+ And I did this to some degree for accessibility where you can, you know, place a NAND and give it a name and then you can connect the output of the NAND to the input of something.
+
+95
+00:05:24,100 --> 00:05:26,300
+ We'll see how well people find that to use.
+
+96
+00:05:26,300 --> 00:05:27,000
+ I put it in there.
+
+97
+00:05:27,000 --> 00:05:29,700
+ I may have to work on it and improve it over time.
+
+98
+00:05:29,700 --> 00:05:31,900
+ You can show and hide the command line interface.
+
+99
+00:05:31,900 --> 00:05:37,400
+ I hope that this basic walkthrough of the Gates Layout Tool has been helpful to you.
+

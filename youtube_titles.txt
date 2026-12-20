@@ -126,7 +126,7 @@ Wanting a visual, hands-on approach to digital logic
 Cheers, and happy building!
 
 
- 02-04-SolidState-Wafers.m4v 
+ 03-04-SolidState-Wafers.m4v 
 
 Solid State: From Transistors to Wafers - Part 4 (CA4E)
 https://youtu.be/lImCKB4IBig
@@ -137,7 +137,7 @@ Course materials and assessments: https://www.ca4e.com
 
 
 
- 02-05-SolidState-VLSI.m4v 
+ 03-05-SolidState-VLSI.m4v 
 
 Solid State: VLSI Layout- Part 5 (CA4E)
 https://youtu.be/qSJUfp3rJTA
@@ -222,7 +222,7 @@ If you’re learning how logic gates become silicon—or want hands-on practice 
 
 
 
- 03-01-Digital-Arch.m4v 
+ 04-01-Digital-Arch.m4v 
 
 Digital Logic: Computer Architecture (Part 1)
 https://youtu.be/FUZR4PY7q-E
@@ -232,7 +232,7 @@ In this lecture we switch to talking mostly about gates.  Starting with gates we
 Course materials and assessments: https://www.ca4e.com
 
 
- 03-02-Digital-Gates.m4v 
+ 04-02-Digital-Gates.m4v 
 
 Digital Logic: Gates and Adding Numbers (Part 2)
 https://youtu.be/U7EqhLBxKY4
@@ -242,7 +242,7 @@ In this lecture we focus on representing numbers with 0's and 1's using base-2. 
 Course materials and assessments: https://www.ca4e.com
 
 
- 03-03-Digital-Latch.m4v 
+ 04-03-Digital-Latch.m4v 
 
 Digital: Storing Data with Gates - Part 3 (11:08)
 https://youtu.be/7nonaHwMyTI
@@ -306,7 +306,7 @@ This walkthrough is designed to reinforce how half adders work at a logical leve
 I hope you find this half adder walkthrough helpful—happy building!
 
 
- 03-04-Digital-Clock.m4v 
+ 055555Digital-Clock.m4v 
 https://youtu.be/3QJ2IfDvJ6o
 
 
@@ -334,7 +334,7 @@ https://youtu.be/2Cn2WBLzSF8
 
 Digital: CPU Architecture - Storing Code in Memory (Part 6)
 
-In this lecture we build a CPU that executes one instruction per second.  The CPU is a single three-bit register and supports two instructions.  One instruction increments the current value in the register and the other instruction resets the register to zero.
+In this lecture we look at how a CPU might retrieve is instructions from memory versus reading a switch.
 
 Course materials and assessments: https://www.ca4e.com
 
@@ -405,7 +405,6 @@ Perfect for students learning how CPUs work from the ground up, or anyone curiou
 
 
 
- 04-01-CPU-Intro.m4v 
  06-01-CPU-Intro.m4v 
 https://youtu.be/KIRxO5kHxYk
 
@@ -415,7 +414,6 @@ In this lecture, we dive deep into how computers really work — by exploring mi
 
 Course materials and assessments: https://www.ca4e.com
 
- 04-02-CPU-Hex.m4v 
  06-02-CPU-Hex.m4v 
 https://youtu.be/AD8cUgWobSo
 
@@ -425,7 +423,6 @@ In this lecture, we explore base 16 (hexadecimal) — the number system widely u
 
 Course materials and assessments: https://www.ca4e.com
 
- 04-03-CPU-Coding.m4v 
  06-03-CPU-Coding.m4v 
 https://youtu.be/NvSQalptvNI
 
@@ -437,7 +434,6 @@ To truly understand programming, we must understand the machine that runs it - i
 
 Course materials and assessments: https://www.ca4e.com
 
- 04-04-CPU-Arch.m4v 
  06-04-CPU-Arch.m4v 
 https://youtu.be/PMQ5gOHpYf8
 
@@ -447,7 +443,6 @@ In this lecture, we explore the CDC 6504 architecture—an emulator based on the
 
 Course materials and assessments: https://www.ca4e.com
 
- 04-05-CPU-Machine.m4v 
  06-05-CPU-Machine.m4v 
 https://youtu.be/sP46MWHMWpk
 
@@ -459,7 +454,6 @@ Course materials and assessments: https://www.ca4e.com
 
 
 
- 04-06-CPU-Assembly.m4v 
  06-06-CPU-Assembly.m4v 
 
 CDC 6504 Assembly Language: Hello World, Math, and Upper Casing Strings (Part 6)
@@ -601,12 +595,13 @@ Debugging machine-language code by single-stepping
 This video is part of a beginner-friendly computer architecture series focused on understanding how computers really work, from gates to programs.
 
 
- 04-07-CPU-Emulator.m4v
+ 07-07-CPU-Emulator.m4v
 https://youtu.be/6eUX1E6HFK8
 
 From 6502 to WebAssembly: Modern Day Emulators (part 7)
 
 You just built code in a 6502 CPU emulator — but that’s only the beginning. In this video, I show how a simple JavaScript emulator running in a browser connects directly to modern computing, WebAssembly (WASM), and even full Atari 2600 emulation running faster than the original hardware.
+
 Course materials and assessments: https://www.ca4e.com
 
 What you’ll learn in this video:
@@ -629,7 +624,7 @@ Key Takeaway:
 Emulation isn’t just about history. JavaScript and WebAssembly now run machine code faster than 1970s hardware — and you might be writing production software for emulators sooner than you think.
 
 
- 04-07-CPU-History.m4v 
+ 07-07-CPU-History.m4v 
 https://youtu.be/DoC8uTGMF1Q
 
 From 6502 to ARM: The 50-Year Journey of CPU Evolution & Apple’s CPU Strategy (Part 8)

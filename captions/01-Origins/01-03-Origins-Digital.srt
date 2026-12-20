@@ -1,0 +1,396 @@
+1
+00:00:00,000 --> 00:00:07,200
+ Now we're going to talk about physical digital devices. So there are no real digital devices.
+
+2
+00:00:07,200 --> 00:00:13,840
+ Everything in this world is analog. So we sort of layer an abstraction on top of an analog world.
+
+3
+00:00:13,840 --> 00:00:22,400
+ And so think of digital as analog systems that are built to have two relatively stable states,
+
+4
+00:00:22,400 --> 00:00:29,120
+ and they require some kind of an input to change the state. But once the state is changed,
+
+5
+00:00:29,680 --> 00:00:36,560
+ it's stable again. Okay, so it there's a state state transition. So if we look at a pen,
+
+6
+00:00:36,560 --> 00:00:43,440
+ by the way, capturing the new state, the technical term for that is called latching, you know,
+
+7
+00:00:43,440 --> 00:00:48,720
+ here comes a change state, you like latch it, you grab it and you keep it. And then the stable time
+
+8
+00:00:48,720 --> 00:00:53,840
+ is when you've kept the state. So you often find, at least in physical digital devices,
+
+9
+00:00:53,840 --> 00:01:00,800
+ that there is a clicking associated with it. So here's a pen, a retractable pen. Right, there you
+
+10
+00:01:00,800 --> 00:01:09,600
+ go. retractable pen, click, click, click, click. Okay, now, so we'll decide that zero is when it's
+
+11
+00:01:09,600 --> 00:01:17,440
+ retracted. And one is when it's not. And so it's stable, I don't have to touch it to keep the one.
+
+12
+00:01:17,440 --> 00:01:22,720
+ And when it's zero, I don't have to touch it to keep the zero. But it's also, you have to put
+
+13
+00:01:22,720 --> 00:01:28,800
+ input to switch it from zero to one. But if you don't push it far enough, it goes back to zero.
+
+14
+00:01:28,800 --> 00:01:35,680
+ So zero is stable, and slight variations of input does not disturb the zero, it comes back to zero.
+
+15
+00:01:35,680 --> 00:01:43,760
+ But if you put enough input, hear the click, then it's a one. Right. And so there is a two states
+
+16
+00:01:43,760 --> 00:01:50,160
+ and a transition period. And that transition period is when there is some input required
+
+17
+00:01:50,160 --> 00:01:56,560
+ to change the state. And so that is the notion of digital. We call one of the states one and one of
+
+18
+00:01:56,560 --> 00:02:05,600
+ the states zero. So a classic use of this for hundreds of years is clocks. So clocks are sort
+
+19
+00:02:05,600 --> 00:02:13,760
+ of a digital, where the pendulum would go back and forth, tick, tock, tick, tock. And then inside of
+
+20
+00:02:13,760 --> 00:02:20,640
+ it, a little gear would move for each second. And then that would count up the seconds to make a
+
+21
+00:02:20,640 --> 00:02:25,520
+ minute and then count up the minutes to make an hour with a series of gears, very much like the
+
+22
+00:02:25,520 --> 00:02:33,840
+ Antikythera mechanism. And what's even cooler for a cuckoo clock is that at particular moments in time,
+
+23
+00:02:33,840 --> 00:02:39,680
+ it runs a little mechanical program to make a little birdie come out and tweet. So cuckoo clocks
+
+24
+00:02:39,680 --> 00:02:46,640
+ are an early form of programming that's all hardware and all analog, but it's analog digital
+
+25
+00:02:46,640 --> 00:02:50,080
+ because of the tick tock and the counters that count the ticks and the tocks.
+
+26
+00:02:50,080 --> 00:03:01,680
+ So another device that is a counter that carries, and frankly, this device could be the inside of a
+
+27
+00:03:01,680 --> 00:03:06,880
+ cuckoo clock. It's just a little easier for us to understand it. So what these are, let me show you
+
+28
+00:03:06,880 --> 00:03:13,520
+ close up here. So these are little devices that are used for shopping and they have dollars, let me
+
+29
+00:03:13,520 --> 00:03:19,280
+ get my pen here, they have dollars, dimes, and cents. And if you're going to buy something for
+
+30
+00:03:19,280 --> 00:03:27,040
+ 15 cents, you can put the five in for five cents and then one in. And then I buy something for
+
+31
+00:03:27,040 --> 00:03:36,400
+ 25 cents, put two dimes and five cents. And it's carrying all along, okay. Now, how does this work?
+
+32
+00:03:36,400 --> 00:03:42,800
+ It is a physical digital device. You can see that it's clicking. So let's take a look inside the
+
+33
+00:03:42,800 --> 00:03:50,880
+ device. So here's the inside of the device and you can see right away that there is some springs in
+
+34
+00:03:50,880 --> 00:03:57,920
+ here. Each one has a spring and there's a specific shape of the thing we're pushing down and there's
+
+35
+00:03:57,920 --> 00:04:05,040
+ some flexibility in it. So all of this is to get to the point where we can press an input and that
+
+36
+00:04:05,040 --> 00:04:11,360
+ input changes it, right? So if I press it down, it doesn't quite change. That's the old stable part.
+
+37
+00:04:11,360 --> 00:04:16,560
+ But if I press it far enough, it clicks and then it changes. Now we're about to see, we're on nine
+
+38
+00:04:16,560 --> 00:04:21,200
+ right now and we're going to click one more time and we're going to see the carry. This is a ripple
+
+39
+00:04:21,200 --> 00:04:25,680
+ carry. We're going to learn about later in half adders and full adders, we're going to learn about
+
+40
+00:04:25,680 --> 00:04:32,000
+ ripple carry. But you can watch as the ripple carry happens, this little white thing here is going
+
+41
+00:04:32,000 --> 00:04:37,680
+ to go up and push. It's going to act as if it pushed the middle one. It's going to move it,
+
+42
+00:04:37,680 --> 00:04:43,360
+ but instead pushing the sense is going to, oops I pushed the wrong one, pushing the sense
+
+43
+00:04:43,360 --> 00:04:50,080
+ is going to move that. So if I go around and do 10 more of these, you'll see it'll come down.
+
+44
+00:04:50,080 --> 00:04:58,480
+ It's seven and now it's clicked to eight. So that's how we carry when we get beyond 10.
+
+45
+00:04:58,480 --> 00:05:03,920
+ And so this notion of ripple carry and multiple values, we're going to build this into actually
+
+46
+00:05:03,920 --> 00:05:10,880
+ electronic hardware coming up. So once you can build an adding machine with some kind of iteration,
+
+47
+00:05:10,880 --> 00:05:16,800
+ you can turn addition into multiplication. And that's because multiplication is merely repeated
+
+48
+00:05:16,800 --> 00:05:23,440
+ addition. Now I don't have a multiplier, but I do have an adder that's a little tougher. This is
+
+49
+00:05:23,440 --> 00:05:28,800
+ metal, it's many things. It can do addition, it can do subtraction, and then eventually you would
+
+50
+00:05:28,800 --> 00:05:34,080
+ put something like this with a motor on it or a crank on it, and then you could build a physical
+
+51
+00:05:34,080 --> 00:05:41,440
+ mechanical multiplier. Addition and subtraction and multiplication are not the only things that
+
+52
+00:05:41,440 --> 00:05:49,440
+ we needed to do. We need to do things like logarithms, sine, and cosine. And today we would
+
+53
+00:05:49,440 --> 00:05:54,880
+ just use a hand calculator and we put in whatever and we click the sine button and out it comes.
+
+54
+00:05:54,880 --> 00:06:01,040
+ Now that to someone in the 1930s would be a miracle that you can ask for the sine or cosine
+
+55
+00:06:01,040 --> 00:06:07,600
+ or logarithm of any number and it just comes out on a little screen. This is more powerful than any
+
+56
+00:06:07,600 --> 00:06:14,560
+ computer in 1930. So what they had to do though, those functions are still there. Sine and cosine
+
+57
+00:06:14,560 --> 00:06:20,720
+ and logarithms have to do with things like curves and the motion of spacecraft etc. And so we needed
+
+58
+00:06:20,720 --> 00:06:25,440
+ to know all this stuff. So there's a couple ways to do it. Now one of the things we talked about
+
+59
+00:06:25,440 --> 00:06:35,760
+ already with logarithms was the fact that we have a slide rule. And the slide rule is not upside
+
+60
+00:06:35,760 --> 00:06:41,760
+ down. The slide rule that basically just converts linear numbers to logarithmic numbers and then it
+
+61
+00:06:41,760 --> 00:06:48,560
+ uses sliding and addition adding by moving along this line that equates to multiplication. So
+
+62
+00:06:48,560 --> 00:06:55,120
+ logarithms we we in the in the 30s 40s and 50s we use slide rules with carefully crafted scales
+
+63
+00:06:55,120 --> 00:07:02,160
+ and movement to turn the more complex multiplication into addition. But for things
+
+64
+00:07:02,160 --> 00:07:08,000
+ like sine and cosine and just looking up logarithms a little more precisely we basically created this
+
+65
+00:07:08,000 --> 00:07:14,960
+ book we had this book standard mathematical tables and this was a thing you every engineer would buy
+
+66
+00:07:14,960 --> 00:07:21,680
+ and if you wanted to look logarithms up this is the a book of four place decimal common logarithms
+
+67
+00:07:21,680 --> 00:07:26,880
+ and you would look things up and you would find four or five digits of precision and if you keep
+
+68
+00:07:26,880 --> 00:07:34,240
+ going you got logarithms of trigonometric functions square sine and cosine in their product
+
+69
+00:07:34,240 --> 00:07:41,360
+ hyperbolic functions okay we didn't want to know that stuff integrals okay so this was
+
+70
+00:07:41,360 --> 00:07:48,720
+ the way you did complex calculations before we had hand calculators this is all replaced
+
+71
+00:07:48,720 --> 00:07:53,440
+ for all intents and purposes by modern hand calculators but the transistor hasn't been
+
+72
+00:07:53,440 --> 00:08:01,840
+ invented yet. Now there were devices that were designed in a sense to create that book
+
+73
+00:08:02,880 --> 00:08:09,440
+ the Babbage Difference Engine was something that was imagined in the 1820s that was had gears and
+
+74
+00:08:09,440 --> 00:08:16,160
+ little cogs little caryaters just like the stuff we just saw that could compute up to seventh order
+
+75
+00:08:16,160 --> 00:08:22,240
+ polynomials like x to the seventh x to the sixth x to the fifth and the reason that was so important
+
+76
+00:08:22,240 --> 00:08:28,480
+ is you can approximate a lot of functions using polynomials with various constants on those
+
+77
+00:08:28,480 --> 00:08:34,000
+ polynomials so if you could put a seventh order polynomial into this machine and then run it for
+
+78
+00:08:34,000 --> 00:08:41,040
+ a while you could generate a table of sign or a different polynomial would generate a table cosine
+
+79
+00:08:41,040 --> 00:08:46,560
+ or logarithms and the cool thing about this is this was designed to actually have a printer
+
+80
+00:08:46,560 --> 00:08:51,600
+ which would do the computation and then print the result out so that you could make a book out of
+
+81
+00:08:51,600 --> 00:08:58,000
+ this thing and and Charles Babbage designed it all in the 1800s and he built a tiny prototype
+
+82
+00:08:58,000 --> 00:09:02,560
+ but turns out that you know ran out of money ran out of time a full-scale system based on
+
+83
+00:09:02,560 --> 00:09:09,280
+ his designs was built in 1991 and it worked exactly as Babbage expected it it was intended
+
+84
+00:09:09,280 --> 00:09:13,920
+ to be powered by a steam engine although if you ever see one running usually it's a human that's
+
+85
+00:09:13,920 --> 00:09:31,600
+ cranking it now another way that we built the content of these tables in these books
+
+86
+00:09:31,600 --> 00:09:38,800
+ is using computers except in the early days computer was a word for a job description
+
+87
+00:09:38,800 --> 00:09:44,080
+ for a human being so the idea of a computer is they would have some kind of a calculator
+
+88
+00:09:44,080 --> 00:09:49,440
+ probably could do addition and multiplication and this person would carefully put numbers in
+
+89
+00:09:49,440 --> 00:09:55,520
+ run the calculator and compute using some of those polynomial things often sign and log
+
+90
+00:09:55,520 --> 00:10:01,680
+ and then record the results and these these rooms full of people would do these calculations over
+
+91
+00:10:01,680 --> 00:10:06,240
+ and over and over for different input values and get the output values for various functions and
+
+92
+00:10:06,240 --> 00:10:12,240
+ then write them down and that's what built human computers built many of the early data in or these
+
+93
+00:10:12,240 --> 00:10:20,240
+ early books now computers when computers started electronic computers started to happen it was
+
+94
+00:10:20,240 --> 00:10:25,360
+ natural to think of the task that these electronic computers were doing as very similar to the task
+
+95
+00:10:25,360 --> 00:10:30,400
+ the repetitive tasks that the human computers were doing and so that's how things we call computers
+
+96
+00:10:30,400 --> 00:10:36,000
+ today were named computers they're named after people and the movie one of my favorite movies
+
+97
+00:10:36,000 --> 00:10:41,360
+ hidden figures explores the shift from sort of human to electronic computers where they were
+
+98
+00:10:41,360 --> 00:10:45,680
+ a bunch of people and they were doing human computer work
+
+99
+00:10:45,680 --> 00:11:02,320
+ and then they moved into the electronic computer work and using Fortran etc.
+

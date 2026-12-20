@@ -1,0 +1,448 @@
+1
+00:00:00,000 --> 00:00:04,440
+ Hello, and welcome to another walkthrough of Computer Architecture for Everybody.
+
+2
+00:00:04,440 --> 00:00:09,000
+ This is a walkthrough of our VLSI design layout tool, very large-scale integration.
+
+3
+00:00:09,000 --> 00:00:15,560
+ The tool where we sort of build circuits by painting layers that turn into photolithography,
+
+4
+00:00:15,560 --> 00:00:18,560
+ although it's probably these days laser lithography, but you get the idea.
+
+5
+00:00:18,560 --> 00:00:23,840
+ The basic idea is you can draw these pure areas that are going to have metal placed on them.
+
+6
+00:00:23,840 --> 00:00:28,120
+ You can also erase them, and it doesn't really matter how you place them,
+
+7
+00:00:28,120 --> 00:00:31,720
+ as long as you erase them and put them together, you can end up with quite weird shapes.
+
+8
+00:00:31,720 --> 00:00:36,360
+ I'll put some positive voltage in one area, and you see the positive voltage goes wherever the metal is,
+
+9
+00:00:36,360 --> 00:00:41,760
+ even though the way I drew it was I drew a piece, then I chopped a piece out of it, et cetera, et cetera.
+
+10
+00:00:41,760 --> 00:00:46,040
+ So let me clear this all out, and let me work on a not gate,
+
+11
+00:00:46,040 --> 00:00:51,560
+ because a not gate is a pretty good and simple way to understand how this works.
+
+12
+00:00:51,560 --> 00:00:56,680
+ So you could take a look at the image from the lecture and paint exactly the thing it does,
+
+13
+00:00:56,680 --> 00:01:00,000
+ and that's a good thing to do, but I'm going to do it a little differently.
+
+14
+00:01:00,000 --> 00:01:03,440
+ I'm going to start from the transistors outward,
+
+15
+00:01:03,440 --> 00:01:06,520
+ and so I'm going to start with the PMOS transistor at the top.
+
+16
+00:01:06,520 --> 00:01:09,440
+ So I'm going to have a vertical bit of P-doped silicon,
+
+17
+00:01:09,440 --> 00:01:12,600
+ and then I'm going to make a vertical piece of N-doped silicon,
+
+18
+00:01:12,600 --> 00:01:15,760
+ and then I'm going to take some polysilicon and run across,
+
+19
+00:01:15,760 --> 00:01:21,720
+ because where the intersection happens between a P-silicon and N-doped and a P-silicon and a P-doped,
+
+20
+00:01:21,720 --> 00:01:27,600
+ that's where transistors happen, so at these two intersections, there are transistors, okay?
+
+21
+00:01:27,600 --> 00:01:32,880
+ And so if we take a look at the layers, we can see, because there's always this layer viewer,
+
+22
+00:01:32,880 --> 00:01:36,200
+ then there is an NMOS transistor that is created.
+
+23
+00:01:36,200 --> 00:01:41,880
+ So we now have, oh, I've got to erase that.
+
+24
+00:01:41,880 --> 00:01:43,760
+ You can just erase stuff if you mess it up.
+
+25
+00:01:43,760 --> 00:01:46,880
+ So now what we've got to do is we've got to get some electricity to these,
+
+26
+00:01:46,880 --> 00:01:49,320
+ so we've got to draw the rest of the circuit, okay?
+
+27
+00:01:49,320 --> 00:01:51,640
+ So the first thing I'm going to do is I'm going to draw the output,
+
+28
+00:01:51,640 --> 00:01:54,400
+ and that's going to be a bit of metal, a bit of metal.
+
+29
+00:01:54,400 --> 00:01:58,400
+ So I overlap the metal with the P-diffusion and the N-diffusion.
+
+30
+00:01:58,400 --> 00:02:03,920
+ Now, if I take a look at the layers, you see that where I overlap the metal and the P-diffusion,
+
+31
+00:02:03,920 --> 00:02:08,960
+ there's still a gap, and where I met the N-diffusion and the metal, there's still a gap.
+
+32
+00:02:08,960 --> 00:02:13,080
+ If I want to actually connect them together, I have to explicitly connect them together.
+
+33
+00:02:13,080 --> 00:02:15,640
+ So I am going to do that by punching a via.
+
+34
+00:02:15,640 --> 00:02:22,520
+ It's like drilling a little hole and then pouring, I don't know, metal into it.
+
+35
+00:02:22,520 --> 00:02:26,560
+ But so now what we have is we have the P-diffusion overlapping the metal
+
+36
+00:02:26,560 --> 00:02:28,200
+ and the N-diffusion overlapping the metal,
+
+37
+00:02:28,200 --> 00:02:31,000
+ but now there's a little connector that goes down through the center.
+
+38
+00:02:31,000 --> 00:02:32,920
+ So we are working in three dimensions here.
+
+39
+00:02:32,920 --> 00:02:34,720
+ They are all kind of layered on top of one another,
+
+40
+00:02:34,720 --> 00:02:36,280
+ but then we want to connect the layers.
+
+41
+00:02:36,280 --> 00:02:37,080
+ Away we go.
+
+42
+00:02:37,080 --> 00:02:41,240
+ Okay, so now I want to actually make some input.
+
+43
+00:02:41,240 --> 00:02:44,320
+ So I'm going to take the input, these two polysilicons,
+
+44
+00:02:44,320 --> 00:02:47,000
+ and then I'll just drop a little input out here a little bit.
+
+45
+00:02:47,000 --> 00:02:52,760
+ And so the polysilicon and the metal do not touch until I punch a via there.
+
+46
+00:02:52,760 --> 00:02:55,440
+ So I punch a little hole, punch a little hole, and away we go.
+
+47
+00:02:55,440 --> 00:02:58,640
+ And then the next thing I want to do is I want to have a place to get the output.
+
+48
+00:02:58,640 --> 00:03:00,720
+ So I'll pull a little bit of metal out here.
+
+49
+00:03:00,720 --> 00:03:03,000
+ Metal touching metal doesn't need a via.
+
+50
+00:03:03,000 --> 00:03:05,800
+ So we're pretty much almost done at this point.
+
+51
+00:03:05,800 --> 00:03:14,520
+ If we put some voltage up here in the orange in the P-doped silicon,
+
+52
+00:03:14,520 --> 00:03:18,120
+ and we put some ground at the bottom in the N-doped silicon,
+
+53
+00:03:18,120 --> 00:03:20,280
+ what you see is that the voltage is flowing,
+
+54
+00:03:20,280 --> 00:03:22,280
+ but because there's no voltage on the transistor,
+
+55
+00:03:22,280 --> 00:03:26,000
+ the transistor ends up being a block to the whole thing.
+
+56
+00:03:26,000 --> 00:03:27,240
+ Okay?
+
+57
+00:03:27,240 --> 00:03:34,360
+ So if you recall, the PMOS is open on ground and closed on positive,
+
+58
+00:03:34,360 --> 00:03:38,280
+ and the NMOS is the opposite, where it is closed on ground and opened on positive.
+
+59
+00:03:38,280 --> 00:03:40,000
+ So let's just go ahead and put some voltage in.
+
+60
+00:03:40,000 --> 00:03:41,360
+ I probably should have done that.
+
+61
+00:03:41,360 --> 00:03:43,320
+ So now you see the transistor in operation.
+
+62
+00:03:43,320 --> 00:03:46,160
+ So I've got voltage on the input,
+
+63
+00:03:46,160 --> 00:03:51,400
+ and that is causing the upper PMOS transition to block voltage from flowing.
+
+64
+00:03:51,400 --> 00:03:55,000
+ So voltage would come into the PMOS transistor, but not leave the transistor.
+
+65
+00:03:55,000 --> 00:03:59,680
+ If we then look at the NMOS transistor in the bottom, you see the ground is flowing up,
+
+66
+00:03:59,680 --> 00:04:03,480
+ but in this case, it's flowing through the NMOS transistor to the output.
+
+67
+00:04:03,480 --> 00:04:05,120
+ And so the output is negative.
+
+68
+00:04:05,120 --> 00:04:09,880
+ Now, if we switch and put ground as the input, which we do like that,
+
+69
+00:04:09,880 --> 00:04:13,080
+ then you see that the PMOS at the top is conducting,
+
+70
+00:04:13,080 --> 00:04:15,720
+ and the plus is going all the way out to the output.
+
+71
+00:04:15,720 --> 00:04:18,560
+ Oops, I just put a ground there. That messes that thing up.
+
+72
+00:04:18,560 --> 00:04:22,760
+ But I can fix that. Watch. I can just say, "Erase. Come back. Come back."
+
+73
+00:04:22,760 --> 00:04:25,760
+ I just hovered and hit it. So I erased that guy.
+
+74
+00:04:25,760 --> 00:04:29,520
+ So now it's back to being a happy little NOT gate.
+
+75
+00:04:29,520 --> 00:04:33,960
+ OK? So that's a happy little NOT gate.
+
+76
+00:04:33,960 --> 00:04:38,200
+ Let's go ahead and turn this in for our assignment.
+
+77
+00:04:38,200 --> 00:04:41,920
+ It tells you to place a probe with the label A on the input to your NOT gate.
+
+78
+00:04:41,920 --> 00:04:47,200
+ So there's a thing called a probe, and we're going to replace this ground with input A.
+
+79
+00:04:47,200 --> 00:04:51,920
+ And it says, "Place a probe with the label Q on the output."
+
+80
+00:04:51,920 --> 00:04:54,920
+ So we got A and Q. So now I think we're in good shape.
+
+81
+00:04:54,920 --> 00:04:56,840
+ We already built the NOT gate and we tested it.
+
+82
+00:04:56,840 --> 00:04:59,200
+ So let's just go ahead and start the grading.
+
+83
+00:04:59,200 --> 00:05:01,680
+ So it checks to see if there's an A and a Q probe.
+
+84
+00:05:01,680 --> 00:05:03,160
+ And we named them correctly.
+
+85
+00:05:03,160 --> 00:05:05,800
+ It doesn't know. We may have them in the wrong place.
+
+86
+00:05:05,800 --> 00:05:10,720
+ We're going to set A to ground and check to see if the output is VCC, which is right.
+
+87
+00:05:10,720 --> 00:05:12,000
+ That's the first half of the NOT.
+
+88
+00:05:12,000 --> 00:05:16,560
+ Now it checks, sets A to VCC and then checks to see if the Q is ground.
+
+89
+00:05:16,560 --> 00:05:20,600
+ And that's correct. And so we are done and we have earned our grade in that.
+
+90
+00:05:20,600 --> 00:05:23,560
+ So before I stop here, a couple other things to show you.
+
+91
+00:05:23,560 --> 00:05:27,160
+ There is this really cool feature called read circuit.
+
+92
+00:05:27,160 --> 00:05:30,480
+ I'm going to press it and then just stay quiet.
+
+93
+00:05:30,480 --> 00:05:39,920
+ Draw VCC at 8, 1. Draw probe A at 4, 6 with voltage VCC.
+
+94
+00:05:39,920 --> 00:05:45,880
+ Draw P plus diffusion from 8, 1, 2, 8, 5.
+
+95
+00:05:45,880 --> 00:05:51,880
+ Draw polysilicon from 6, 3, 2, 10, 3.
+
+96
+00:05:51,880 --> 00:06:04,600
+ draw polysilicon from six nine two ten nine draw metal from six three two six nine draw metal from
+
+97
+00:06:04,600 --> 00:06:18,040
+ eight five two eight seven draw metal from four six two six six draw metal from eight six two eleven
+
+98
+00:06:18,040 --> 00:06:32,200
+ six draw via six three draw via eight five draw via eight seven draw via six nine draw probe a
+
+99
+00:06:32,200 --> 00:06:45,560
+ at four six with voltage vcc draw probe q at eleven six with voltage zero draw n plus diffusion from
+
+100
+00:06:45,560 --> 00:06:55,640
+ eight seven two eight twelve draw gnd at eight twelve so that's pretty cool there's also a way
+
+101
+00:06:55,640 --> 00:07:02,200
+ for you to load and save this is going to use um space on your on your browser this is using
+
+102
+00:07:02,200 --> 00:07:08,680
+ what's called browser local storage so i'll just call this one not two
+
+103
+00:07:11,480 --> 00:07:15,720
+ and so if you look and do load you could reload to not two so i'll just leave that for a bit
+
+104
+00:07:15,720 --> 00:07:21,480
+ the one last thing i will show you is there is this command line and so you can type you can
+
+105
+00:07:21,480 --> 00:07:30,920
+ type commands here i'm going to say draw metal from two comma two to ten comma ten
+
+106
+00:07:30,920 --> 00:07:37,160
+ this is going to ruin my circuit but you'll get the idea so that just drew the metal and so i
+
+107
+00:07:37,160 --> 00:07:41,560
+ messed up my whole circuit but you can see that you could place these things so if i started over
+
+108
+00:07:41,560 --> 00:08:00,200
+ from scratch i could type draw draw poly silicon from three comma six to ten comma six see so you
+
+109
+00:08:00,200 --> 00:08:05,000
+ could draw all those things that's actually what the save and the restore actually knows all of
+
+110
+00:08:05,000 --> 00:08:10,920
+ those items so there's some help for this that you might find useful talks a lot about how to do
+
+111
+00:08:10,920 --> 00:08:16,760
+ stuff it gives you hints as to how to complete your homework etc so i hope you found this
+
+112
+00:08:16,760 --> 00:08:27,880
+ interesting this walkthrough on the vlsi design system for Computer Architecture for Everybody
+

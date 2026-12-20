@@ -1,0 +1,33 @@
+ Hello and welcome to Computer Architecture for Everybody. Let me start with a question. Why
+ should a software developer, or honestly anyone, learn about hardware? Because today computers can
+ feel like magic. You open a laptop, you run a program, and somehow everything just works.
+ But before we decide that computer technology is magic, I want to take you on a journey.
+ Imagine that we're looking at that laptop together. We start zooming in, past the keyboard,
+ past the case, past the circuit boards, until we're staring at a Chinese chip. But we don't stop
+ there. Then we zoom in even further, into the wiring, into logic pathways, and finally a single
+ transistor. That's what this course is about. It's not about becoming a hardware engineer,
+ not memorizing electric equations, but gaining a little more x-ray vision into the machines that
+ we use every day. This course is for a few different kinds of learners. Maybe you're young
+ and just starting to learn programming, and you want deeper intuition about what your code is
+ really doing. Maybe you went to college years ago and took a hardware class that felt weird, or
+ abstract, or too difficult, or intimidating, and you never quite felt like you understood it.
+ Think of this course as a nice second chance to actually understand what you were taught back
+ then. Maybe you're a computer science student worried about an upcoming architecture class.
+ This course will not replace that class, but it will make it feel familiar, approachable,
+ and give you a rough outline of the concepts you're going to learn. Or maybe you're just
+ a long-time practicing software engineer, someone who already builds real systems,
+ but it would help you to understand a little bit more about what's going on under the hood.
+ Now, a quick word about AI. If you like using AI tools, this course is actually a great place to
+ use them. Many of the ideas we explore - NAND gates, logic circuits, machine instructions - are all
+ things that AI understands really well. So if something feels confusing and my lecture doesn't
+ go into enough detail, ask AI to explain it in a different way. Ask for diagrams. Ask for examples.
+ As a matter of fact, much of the software autograders that you're going to be using
+ was built with the help of AI. So in this class, AI is not cheating. It's a study partner,
+ a collaborator, another view, another lens that helps you see deeper. The exercises in this course
+ are meant to feel more like video games than traditional assignments. You'll experiment.
+ You'll explore. You'll gently design pieces of hardware logic without the pressure of actually
+ becoming a professional chip designer. My goal is simple. By the end of this course, I don't expect
+ you to be a hardware expert, but I do hope that when you look at a computer, you will imagine the
+ layers inside. Machine language, CPUs, circuits, transistors, and maybe you'll smile just a little
+ because computers won't feel so much like magic anymore. Welcome to Computer Architecture for
+ everybody. Let's start peeling back the layers.

@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.400
+ Hello and welcome to Computer Architecture for Everybody. Let me start with a question. Why
+
+00:00:06.400 --> 00:00:13.200
+ should a software developer, or honestly anyone, learn about hardware? Because today computers can
+
+00:00:13.200 --> 00:00:19.200
+ feel like magic. You open a laptop, you run a program, and somehow everything just works.
+
+00:00:19.200 --> 00:00:24.560
+ But before we decide that computer technology is magic, I want to take you on a journey.
+
+00:00:25.600 --> 00:00:32.160
+ Imagine that we're looking at that laptop together. We start zooming in, past the keyboard,
+
+00:00:32.160 --> 00:00:38.800
+ past the case, past the circuit boards, until we're staring at a Chinese chip. But we don't stop
+
+00:00:38.800 --> 00:00:46.400
+ there. Then we zoom in even further, into the wiring, into logic pathways, and finally a single
+
+00:00:46.400 --> 00:00:52.560
+ transistor. That's what this course is about. It's not about becoming a hardware engineer,
+
+00:00:52.560 --> 00:00:58.800
+ not memorizing electric equations, but gaining a little more x-ray vision into the machines that
+
+00:00:58.800 --> 00:01:05.440
+ we use every day. This course is for a few different kinds of learners. Maybe you're young
+
+00:01:05.440 --> 00:01:09.760
+ and just starting to learn programming, and you want deeper intuition about what your code is
+
+00:01:09.760 --> 00:01:14.320
+ really doing. Maybe you went to college years ago and took a hardware class that felt weird, or
+
+00:01:14.320 --> 00:01:20.000
+ abstract, or too difficult, or intimidating, and you never quite felt like you understood it.
+
+00:01:20.880 --> 00:01:25.280
+ Think of this course as a nice second chance to actually understand what you were taught back
+
+00:01:25.280 --> 00:01:29.520
+ then. Maybe you're a computer science student worried about an upcoming architecture class.
+
+00:01:29.520 --> 00:01:35.520
+ This course will not replace that class, but it will make it feel familiar, approachable,
+
+00:01:35.520 --> 00:01:40.400
+ and give you a rough outline of the concepts you're going to learn. Or maybe you're just
+
+00:01:40.400 --> 00:01:44.720
+ a long-time practicing software engineer, someone who already builds real systems,
+
+00:01:44.720 --> 00:01:50.080
+ but it would help you to understand a little bit more about what's going on under the hood.
+
+00:01:51.040 --> 00:01:58.480
+ Now, a quick word about AI. If you like using AI tools, this course is actually a great place to
+
+00:01:58.480 --> 00:02:06.560
+ use them. Many of the ideas we explore - NAND gates, logic circuits, machine instructions - are all
+
+00:02:06.560 --> 00:02:13.680
+ things that AI understands really well. So if something feels confusing and my lecture doesn't
+
+00:02:13.680 --> 00:02:20.240
+ go into enough detail, ask AI to explain it in a different way. Ask for diagrams. Ask for examples.
+
+00:02:20.240 --> 00:02:24.560
+ As a matter of fact, much of the software autograders that you're going to be using
+
+00:02:24.560 --> 00:02:31.680
+ was built with the help of AI. So in this class, AI is not cheating. It's a study partner,
+
+00:02:31.680 --> 00:02:38.320
+ a collaborator, another view, another lens that helps you see deeper. The exercises in this course
+
+00:02:38.320 --> 00:02:42.240
+ are meant to feel more like video games than traditional assignments. You'll experiment.
+
+00:02:42.240 --> 00:02:46.960
+ You'll explore. You'll gently design pieces of hardware logic without the pressure of actually
+
+00:02:46.960 --> 00:02:53.440
+ becoming a professional chip designer. My goal is simple. By the end of this course, I don't expect
+
+00:02:53.440 --> 00:02:59.040
+ you to be a hardware expert, but I do hope that when you look at a computer, you will imagine the
+
+00:02:59.040 --> 00:03:06.640
+ layers inside. Machine language, CPUs, circuits, transistors, and maybe you'll smile just a little
+
+00:03:06.640 --> 00:03:13.760
+ because computers won't feel so much like magic anymore. Welcome to Computer Architecture for
+
+00:03:13.760 --> 00:03:18.400
+ everybody. Let's start peeling back the layers.
+

@@ -1,0 +1,377 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.600
+ so now we're going to start building things with gates. Gates are our new low-level building blocks.
+
+00:00:05.600 --> 00:00:10.880
+ So the first thing we're going to do is add some numbers with gates and we're going to basically
+
+00:00:10.880 --> 00:00:17.280
+ use a pattern much like this except that this little adding hand calculator does numbers from
+
+00:00:17.280 --> 00:00:22.320
+ zero through nine. We're going to do the same thing with just zero and one so they're going to do base
+
+00:00:22.320 --> 00:00:28.080
+ two addition but we're still going to do things like carry. So when we click over to the next one
+
+00:00:28.080 --> 00:00:34.000
+ it carries and goes on to the next number and so we're going to solve the carry problem. At this
+
+00:00:34.000 --> 00:00:41.680
+ point you should know the truth tables for NOT and AND and OR and exclusive OR. Now NOT and AND and OR
+
+00:00:41.680 --> 00:00:46.400
+ are kind of like what you've done in programming for a long time now. Exclusive OR is just kind
+
+00:00:46.400 --> 00:00:52.480
+ of weird meaning that it's more of a counter than a simple OR which means if one of them is true
+
+00:00:52.480 --> 00:00:58.560
+ the output is true and if both are zero or both are one the output is zero and of course NAND and
+
+00:00:58.560 --> 00:01:04.400
+ NOR are just kind of inverted versions of AND and OR. So at this point I think you should be able to
+
+00:01:04.400 --> 00:01:08.400
+ fill these in and I probably won't need to explain these to you much more.
+
+00:01:08.400 --> 00:01:15.600
+ But we do want to represent numbers larger than zero and one. That would that be kind of a limited
+
+00:01:15.600 --> 00:01:22.080
+ range. So what we use is we use base two numbers and we take different wires and give them different
+
+00:01:22.080 --> 00:01:28.640
+ values and so in base two there's a one's position a two's position a four's and an eight's position
+
+00:01:28.640 --> 00:01:38.080
+ and so you can think of three wires can represent a number from zero through seven. So in base ten
+
+00:01:38.080 --> 00:01:46.080
+ 123 is one times a hundred two times ten and three times one which adds up to 123 which is kind of
+
+00:01:46.080 --> 00:01:55.200
+ redundant. But if you look at base two 110 that's one times four which is four plus one times two
+
+00:01:55.200 --> 00:02:02.000
+ which is two plus zero times one which is zero four plus two equals six. So to convert 110 base
+
+00:02:02.000 --> 00:02:07.760
+ two into base ten it's six base tenth. We're going to make things simple for now. We're not going to
+
+00:02:07.760 --> 00:02:14.080
+ make you generally be able to convert any base ten number. As a matter of fact for most of the rest
+
+00:02:14.080 --> 00:02:20.880
+ of this section of the class we will never encounter a number higher than zero through eight. Mostly
+
+00:02:20.880 --> 00:02:25.840
+ it'll be zero through seven and then once in a while we'll carry and into the eight's position.
+
+00:02:25.840 --> 00:02:32.320
+ So we represent the four's position the two's position and the one's position. So 110 equals
+
+00:02:32.320 --> 00:02:37.120
+ six but you can quickly say oh that's a four that's a two and no one which is four plus two
+
+00:02:37.120 --> 00:02:45.360
+ equals six. So you can quickly convert from that. So the idea of having one wire represent
+
+00:02:45.360 --> 00:02:51.840
+ the ones of a number another wire representing the two's of the number and another wire representing
+
+00:02:51.840 --> 00:02:58.320
+ the four's of the number is how we can represent a number from zero through seven. So in this example
+
+00:02:58.320 --> 00:03:04.960
+ that I've given you the two's wire is a one and the four's wire is a one and we hook that to a
+
+00:03:04.960 --> 00:03:13.600
+ nixie tube. Remember nixie tubes? The nixie tube shows decodes the ones two's and four's and converts
+
+00:03:13.600 --> 00:03:20.240
+ it to base ten. So if we're putting in two zero ones one two's and one four's well that's two
+
+00:03:20.240 --> 00:03:25.200
+ plus four equals six and the nixie tube has the logic to simply display that. So if we can send
+
+00:03:25.200 --> 00:03:32.160
+ it a set of wires three wires it will show us the base ten. And in order to help you have a
+
+00:03:32.880 --> 00:03:38.560
+ good understanding of quick conversion from base two to base ten at least for numbers between zero
+
+00:03:38.560 --> 00:03:44.400
+ and seven I've got a little game called the Nixie Challenge that both converts base two to base ten
+
+00:03:44.400 --> 00:03:50.480
+ base ten to base two and adding of base two numbers. Now speaking of adding base two numbers
+
+00:03:50.480 --> 00:03:57.360
+ let's start at the very beginning one plus one equals two. That's true in base ten but it's not
+
+00:03:57.360 --> 00:04:04.960
+ true in base two because you don't have the digit two in base two so one plus one is zero carry the
+
+00:04:04.960 --> 00:04:14.560
+ one just be like five plus five is in base ten is zero carry the one or ten. So one zero base two
+
+00:04:14.560 --> 00:04:20.080
+ is two because that's a one in the two's position and a zero in the one's position. So remember one
+
+00:04:20.080 --> 00:04:27.680
+ plus one equals zero carry the one. You see the same pattern when you do two plus two equals four.
+
+00:04:27.680 --> 00:04:32.640
+ Zero plus zero equals zero one plus one equals zero carry the one. And again the same thing happens
+
+00:04:32.640 --> 00:04:37.280
+ when you do four plus four equals eight. And so now we've seen our first number greater than seven
+
+00:04:37.280 --> 00:04:44.240
+ four plus four equals eight. Now you've got to carry you got a ripple carry in the three plus
+
+00:04:44.240 --> 00:04:49.680
+ one equals four example one plus one equals zero carry the one. Now in the second column you've got
+
+00:04:49.680 --> 00:04:56.240
+ to add that carry the carry one plus the top one equals zero carry the one. So now we end up with
+
+00:04:56.240 --> 00:05:02.960
+ one zero zero or four and so these carries can cruise along. Three plus two equals five you can
+
+00:05:02.960 --> 00:05:08.880
+ see there's a one plus zero equals one one plus one equals zero carry the one which gives us one
+
+00:05:08.880 --> 00:05:15.040
+ zero one which is a four and a one which is five. And then the last one which is seven all ones
+
+00:05:15.040 --> 00:05:21.920
+ which is a four plus a two plus a one which is seven. Seven plus one you start with one plus one
+
+00:05:21.920 --> 00:05:29.280
+ equals zero carry the one but then the carry plus the other one is zero again carry the one again
+
+00:05:29.280 --> 00:05:35.280
+ and then the carry plus the one is a zero carry the one again and then you end up with the one.
+
+00:05:35.280 --> 00:05:44.880
+ So seven plus one equals eight. So the logic that we do here to do one of these columns so just the
+
+00:05:44.880 --> 00:05:54.160
+ columns is a thing we call the half adder and half adder is a logic circuit that takes as its inputs
+
+00:05:54.160 --> 00:06:00.800
+ the a and the b and as output comes up with the sum and the carry. Now for now we're only thinking
+
+00:06:00.800 --> 00:06:07.520
+ about one column of addition zero plus zero is zero carry those zero zero plus one is one carry
+
+00:06:07.520 --> 00:06:14.320
+ the zero one plus zero equals one carry the zero one plus one equals zero carry the one. So if we
+
+00:06:14.320 --> 00:06:21.120
+ look at the circuit the circuit is a combination of the and and an exclusive or and if you look at
+
+00:06:21.120 --> 00:06:28.640
+ the two columns you look at the sum column the sum column zero one one zero is just the same as
+
+00:06:28.640 --> 00:06:34.080
+ occlusive or and the carry column is just the same as the and so we simply take the a and the b both
+
+00:06:34.080 --> 00:06:41.840
+ to an exclusive or gate and both to an and gate and out comes a sum and a carry so two gates gives us
+
+00:06:41.840 --> 00:06:49.600
+ a half adder. So if we look at the different values zero plus zero equals zero carry the zero
+
+00:06:49.600 --> 00:06:59.280
+ one plus zero equals one carry the zero and one plus one equals zero carry the one. So this solves one column of addition
+
+00:06:59.280 --> 00:07:05.360
+ but if you think about one column of addition other than the first column there's also a carry in and
+
+00:07:05.360 --> 00:07:13.440
+ that's how we solve it with the full adder. So the full adder its truth table has a carry in a sum a
+
+00:07:13.440 --> 00:07:21.200
+ sum b and then a sum total and a carry out so operands a and b a carry in sum and carry out.
+
+00:07:21.200 --> 00:07:28.400
+ So the if you get a carry in that's a one if you get a of one and a b of one well that is three
+
+00:07:28.400 --> 00:07:35.440
+ which is the sum is one carry the one so that's a little different right so now we have up to three
+
+00:07:35.440 --> 00:07:42.000
+ numbers it's kind of like a counter of three bits right and it's showing us that but we have a carry
+
+00:07:42.000 --> 00:07:48.320
+ in a and b and then a sum and a carry out okay and so it's pretty much what you would expect
+
+00:07:48.320 --> 00:07:54.160
+ you can think of the sum and the carry out is like the carry out is kind of like a two
+
+00:07:54.160 --> 00:07:59.280
+ when you're carrying to the next column okay so let's take a look at the circuit that needs to
+
+00:07:59.280 --> 00:08:07.360
+ solve this problem a full adder compensates for a carry in so we call a full adder a full adder
+
+00:08:07.360 --> 00:08:14.640
+ because it really is two half adders plus a little bit so if you look at the section that's the a and
+
+00:08:14.640 --> 00:08:21.520
+ the b that's just a half adder it's got an exclusive or and an and and then what we have is a another
+
+00:08:21.520 --> 00:08:29.920
+ half adder at the top exclusive or two and and two and the input to that half adder is the carry in
+
+00:08:30.720 --> 00:08:38.080
+ plus the output of exclusive or one exclusive or two produces the overall sum of the three numbers
+
+00:08:38.080 --> 00:08:44.720
+ and then we have to add an or gate that takes the output of the a and b and as well as the and and
+
+00:08:44.720 --> 00:08:50.240
+ we or it all together and get a carry out and you can look at that or as did we generate a carry out
+
+00:08:50.240 --> 00:08:58.320
+ by a and b or did we generate a carry out because a or b was one and the carry in was one and that's
+
+00:08:58.320 --> 00:09:04.000
+ what that or is doing so it's probably best to take a quick look at how this works with a working
+
+00:09:04.000 --> 00:09:10.720
+ circuit so here is a full adder circuit and so we're going to start and work through carry in
+
+00:09:10.720 --> 00:09:17.360
+ a and b and then the sum and the carry out so we're set them all to zero so the sum is zero
+
+00:09:17.360 --> 00:09:25.040
+ so let's just exercise this as a half adder for example so if we make a b 1 then we get a sum of
+
+00:09:25.040 --> 00:09:32.720
+ one and a carry out of zero and if we make b b 1 then we get a sum of zero and a carry out of one
+
+00:09:32.720 --> 00:09:39.440
+ and so the carry in is not participating in any way this is just a half adder that's working so
+
+00:09:39.440 --> 00:09:47.760
+ now if we add the carry in so now we have carry in of one a of one b of one and sum is one and
+
+00:09:47.760 --> 00:09:54.560
+ carry out is one and now you can pretty much put any combination of ones and zeros and this is kind
+
+00:09:54.560 --> 00:10:01.040
+ of a counter where the carry out plus the sum is like how many carry in is one and a is zero and b
+
+00:10:01.040 --> 00:10:06.880
+ is one we kind of have two ones and so we get a carry out of one and a sum of zero that's kind of
+
+00:10:06.880 --> 00:10:16.560
+ one zero which is a two okay so that's a full adder it's basically two half adders plus an
+
+00:10:16.560 --> 00:10:23.360
+ or gate now that we built this full adder and we won't go into too much detail here but this carry
+
+00:10:23.360 --> 00:10:30.240
+ out was designed to become the carry in for the next digit so if we look at two plus five equals
+
+00:10:30.240 --> 00:10:37.680
+ seven we can see that the full adder has the a a for the ones column and the b for the ones column
+
+00:10:37.680 --> 00:10:42.720
+ a for the twos column and b for the twos column and a for the fours column and b for the fours
+
+00:10:42.720 --> 00:10:53.280
+ column and so because a is two a one is zero a two is one and a four is zero so zero one zero b is
+
+00:10:53.280 --> 00:11:00.400
+ five and so it's one zero one so b one is one b two the twos column of b is zero and the fours
+
+00:11:00.400 --> 00:11:06.240
+ column of b is one and so they just go into these full adders and when we say full one in here that
+
+00:11:06.240 --> 00:11:12.560
+ is those gates that we just got done describing and they have a sum out and that goes to our
+
+00:11:12.560 --> 00:11:18.720
+ ultimate sum but the carry out of each column goes to the carry in of the next column that's
+
+00:11:18.720 --> 00:11:25.600
+ what's clever about the full adder so this is a ripple carry the carry is rippling from one
+
+00:11:25.600 --> 00:11:31.120
+ column to the next on the screen it's the top to the bottom so you just copy you connect the carry
+
+00:11:31.120 --> 00:11:36.000
+ outs to the carry into the next full adder and then that full adder has a carry out and away it
+
+00:11:36.000 --> 00:11:41.440
+ goes now if you look at the third one you have the carry out that indicates an overflow indicator
+
+00:11:41.440 --> 00:11:47.440
+ and that is this can only handle numbers from zero through seven but if you add five plus five
+
+00:11:47.440 --> 00:11:53.840
+ that's bigger than seven and the overflow indicator we're like oh now we just figured out how to take
+
+00:11:53.840 --> 00:11:59.840
+ three full adders and make a three bit adder so this is a three bit adder with the
+
+00:11:59.840 --> 00:12:07.040
+ a's on the left hand side zero one zero or two and the b's on the right hand side one zero one or five
+
+00:12:07.600 --> 00:12:12.800
+ and you can see the adder has a seven we put a little little display in there so you can see the
+
+00:12:12.800 --> 00:12:19.920
+ number seven and it has sums coming out the bottom and it has overflows coming out the top and so this
+
+00:12:19.920 --> 00:12:27.440
+ is part of how digital logic works is that we build something cool like a three bit adder that's
+
+00:12:27.440 --> 00:12:34.480
+ made up of three full adders which each full adder is made up of two half adders plus an or gate
+
+00:12:34.480 --> 00:12:40.160
+ but we don't have to draw that we just say give me a three bit adder and away you go and so we can
+
+00:12:40.160 --> 00:12:47.840
+ quickly build abstractions that are all really cool reusable componentry and so we only build
+
+00:12:47.840 --> 00:12:54.880
+ a full adder long enough to build a three bit adder to build then a three bit adder component
+
+00:12:54.880 --> 00:13:00.480
+ and so we can build these things pretty rapidly and now you can start to see how we might eventually
+
+00:13:00.480 --> 00:13:06.720
+ build a microprocessor at least now we have a three bit adder and if you listen carefully maybe
+
+00:13:06.720 --> 00:13:12.880
+ go back and watch this again if you look at it carefully you'll see you know if you go all the
+
+00:13:12.880 --> 00:13:18.560
+ way back you know how many transistors that you could make a three bit adder but it would be a
+
+00:13:18.560 --> 00:13:23.680
+ bunch of them it would be a bunch of them because remember an and an and gate is
+
+00:13:26.160 --> 00:13:31.280
+ four transistors plus the knot which is two transistors so an and gate is six transistors
+
+00:13:31.280 --> 00:13:37.840
+ and that's just an end gate so you you figure out after a while that building gates and then
+
+00:13:37.840 --> 00:13:44.080
+ building reusable components you know how to build them but you don't have to know how to build them
+
+00:13:44.080 --> 00:13:50.640
+ to use a component like a three bit adder in a circuit and that's the fun of it all and we're
+
+00:13:50.640 --> 00:14:02.160
+ going to keep doing this as we go forward
+
