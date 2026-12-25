@@ -1,4 +1,4 @@
-# CA4E Whisper replacements
+# CA4E caption replacements
 # Sorted from most specific to least specific.
 
 C programming for everybody => C Programming for Everybody
