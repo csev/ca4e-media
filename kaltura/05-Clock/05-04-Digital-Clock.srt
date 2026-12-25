@@ -1,0 +1,694 @@
+1
+00:00:00,000 --> 00:00:02,220
+So welcome to our lecture
+where we start talking
+
+2
+00:00:02,220 --> 00:00:06,160
+about the speed, clock speed,
+how circuits have delay.
+
+3
+00:00:06,160 --> 00:00:08,320
+In the previous lecture,
+we introduced for the
+
+4
+00:00:08,320 --> 00:00:11,040
+first time the notion of
+a clock, and that is a
+
+5
+00:00:11,040 --> 00:00:13,860
+value that is at zero, and
+then when we want something
+
+6
+00:00:13,860 --> 00:00:15,480
+to happen, we set it
+to one, and when we're
+
+7
+00:00:15,480 --> 00:00:17,900
+done, we set it back
+to zero. Now, this is a
+
+8
+00:00:17,900 --> 00:00:21,600
+circuit. It's a combinatoric
+circuit, and if you play
+
+9
+00:00:21,600 --> 00:00:24,140
+with this online, you'll
+see that you change a
+
+10
+00:00:24,140 --> 00:00:26,920
+number and it takes a
+little bit of time for the
+
+11
+00:00:27,380 --> 00:00:31,400
+propagation to end up at
+the output of this circuit.
+
+12
+00:00:31,400 --> 00:00:34,400
+And that's just because
+it's kind of slow in my
+
+13
+00:00:34,400 --> 00:00:37,960
+online emulator. This is
+a full adder circuit, and
+
+14
+00:00:37,980 --> 00:00:40,780
+this is not a very long
+circuit, but you can see
+
+15
+00:00:40,780 --> 00:00:44,080
+over time how these are going
+to get longer, especially
+
+16
+00:00:44,080 --> 00:00:46,820
+when we start chaining
+them, right? So if we
+
+17
+00:00:46,820 --> 00:00:50,060
+make a 4-bit adder, that's
+four full adders where the
+
+18
+00:00:50,060 --> 00:00:52,440
+carry out goes to the
+carry in, the carry out of
+
+19
+00:00:52,440 --> 00:00:54,280
+the second one goes the
+carry into the third, and
+
+20
+00:00:54,280 --> 00:00:56,320
+the carry out of the third
+one goes to the fourth.
+
+21
+00:00:58,480 --> 00:01:02,120
+Now, those values will
+only settle down after the
+
+22
+00:01:02,120 --> 00:01:05,040
+carries have propagated all
+the way down that chain,
+
+23
+00:01:05,040 --> 00:01:07,520
+and that's just a 4-bit
+adder. You could have a
+
+24
+00:01:07,520 --> 00:01:11,700
+32-bit adder, or a 64-bit
+adder, or even a multiplier
+
+25
+00:01:11,700 --> 00:01:15,240
+in hardware, and so the
+propagation through a
+
+26
+00:01:15,240 --> 00:01:19,760
+64-bit multiplier is going
+to take a little while.
+
+27
+00:01:20,090 --> 00:01:22,040
+And so these circuits get more
+
+28
+00:01:22,040 --> 00:01:23,500
+complex than what we've done.
+
+29
+00:01:23,700 --> 00:01:27,000
+But when they build them,
+they'll make a 64-bit
+
+30
+00:01:27,000 --> 00:01:30,320
+adder. It takes two operands
+and produces a result.
+
+31
+00:01:30,360 --> 00:01:33,200
+And the designers
+of the chip hardware
+
+32
+00:01:33,200 --> 00:01:35,640
+will simulate and simulate and
+
+33
+00:01:35,640 --> 00:01:37,900
+tweak it and simulate
+and simulate it.
+
+34
+00:01:38,620 --> 00:01:42,520
+How long is it that
+if you present inputs
+
+35
+00:01:42,520 --> 00:01:46,160
+to a 64-bit adder
+until the outputs are
+
+36
+00:01:46,160 --> 00:01:49,760
+reliable and no
+longer changing? okay,
+
+37
+00:01:50,020 --> 00:01:54,120
+and that's called the clock
+rate. And if we take a
+
+38
+00:01:54,120 --> 00:01:57,520
+microprocessor, we compute
+the delay of the slowest
+
+39
+00:01:57,520 --> 00:02:01,040
+element or longest path in
+the arithmetic and logic
+
+40
+00:02:01,040 --> 00:02:04,180
+unit, we can determine
+the number of times per
+
+41
+00:02:04,180 --> 00:02:08,000
+second we can reliably do
+computations, and then we
+
+42
+00:02:08,000 --> 00:02:11,420
+set the clock rate to be a
+little conservative, okay.
+
+43
+00:02:11,500 --> 00:02:16,140
+And so this is another
+example of the Intel 4004,
+
+44
+00:02:16,140 --> 00:02:19,180
+which is our favorite little
+first widely available
+
+45
+00:02:19,180 --> 00:02:24,000
+commercial microprocessor
+and so as microprocessors
+
+46
+00:02:24,000 --> 00:02:27,040
+have gotten smaller as
+the width of each wire
+
+47
+00:02:27,040 --> 00:02:29,340
+and the width of transistors
+have gotten smaller you
+
+48
+00:02:29,340 --> 00:02:31,320
+can make the distances
+between the transistors
+
+49
+00:02:31,320 --> 00:02:35,240
+smaller as we went to CMOS
+and we could manage heat
+
+50
+00:02:35,240 --> 00:02:37,920
+better we could put things
+more tightly packed the
+
+51
+00:02:37,920 --> 00:02:43,020
+more tightly packed we do
+the faster they go and so
+
+52
+00:02:43,790 --> 00:02:47,100
+So this is a graph of a
+thing called Moore's Law,
+
+53
+00:02:47,100 --> 00:02:50,860
+and it was something that
+people just started seeing
+
+54
+00:02:50,860 --> 00:02:53,980
+once we would improve the
+technology, then we would
+
+55
+00:02:53,980 --> 00:02:56,420
+build microprocessors
+with that new technology,
+
+56
+00:02:56,420 --> 00:02:58,220
+then we would improve
+the architecture of those
+
+57
+00:02:58,220 --> 00:03:00,540
+microprocessors, and then
+we would do new technology.
+
+58
+00:03:00,540 --> 00:03:03,280
+It turned out that the
+number of integrated
+
+59
+00:03:03,280 --> 00:03:06,680
+circuits, and pretty much
+for a while, the clock
+
+60
+00:03:06,680 --> 00:03:11,240
+speed of them, would double
+about every two years.
+
+61
+00:03:12,210 --> 00:03:14,860
+so how do we know what
+the clock rate is like I
+
+62
+00:03:14,860 --> 00:03:17,420
+mentioned the size of the
+chip because when we're doing
+
+63
+00:03:17,420 --> 00:03:20,100
+things this fast the
+speed of light matters the
+
+64
+00:03:20,100 --> 00:03:22,840
+number of transistors
+because each transistor takes
+
+65
+00:03:22,840 --> 00:03:26,660
+a little while to flip as
+you change its input and
+
+66
+00:03:26,660 --> 00:03:30,040
+its output needs to change
+the physical length of
+
+67
+00:03:30,040 --> 00:03:33,940
+any long path and just
+because a chip is one inch
+
+68
+00:03:33,940 --> 00:03:36,000
+wide doesn't mean there's
+not paths that are several
+
+69
+00:03:36,000 --> 00:03:38,700
+inches because they go
+round and go back and forth
+
+70
+00:03:38,970 --> 00:03:41,020
+and the speed at
+which transistors
+
+71
+00:03:41,020 --> 00:03:43,320
+switch. And this depends on the
+
+72
+00:03:43,320 --> 00:03:45,380
+technology, and it
+gets better over time.
+
+73
+00:03:45,480 --> 00:03:48,600
+And like I said, these
+chips are laid out and
+
+74
+00:03:48,600 --> 00:03:51,950
+simulated endlessly during
+development to figure out
+
+75
+00:03:51,950 --> 00:03:54,640
+how we can take this chip.
+And then you've probably
+
+76
+00:03:54,640 --> 00:03:57,400
+heard about people
+overclocking their chips, and
+
+77
+00:03:57,400 --> 00:04:00,660
+that's when someone changes
+the clock because they
+
+78
+00:04:00,660 --> 00:04:04,060
+think that the factory
+was being too conservative
+
+79
+00:04:04,060 --> 00:04:07,120
+on the clock rate. So
+let's add 10% and see if it
+
+80
+00:04:07,120 --> 00:04:09,880
+starts blowing up. and
+that's called overclocking.
+
+81
+00:04:10,260 --> 00:04:13,260
+So let's play with
+a simple circuit.
+
+82
+00:04:13,440 --> 00:04:16,580
+We're going to take two
+of the circuits that we
+
+83
+00:04:16,580 --> 00:04:19,700
+built in previous lectures
+and combine them together.
+
+84
+00:04:20,060 --> 00:04:21,580
+So what we're going to
+do is we're going to take
+
+85
+00:04:21,580 --> 00:04:26,100
+an adder and a clock and
+a register. So the adder
+
+86
+00:04:26,100 --> 00:04:30,020
+simply takes two 3-bit
+numbers from 0 through 7
+
+87
+00:04:30,260 --> 00:04:35,240
+on the A 1s, 2s and 4s for
+the A and 1s, 2s and 4s
+
+88
+00:04:35,240 --> 00:04:39,340
+for the B And so we have
+our two operands, we have
+
+89
+00:04:39,340 --> 00:04:42,520
+our sum values, which
+are the sum, and they are
+
+90
+00:04:42,520 --> 00:04:45,760
+copied to the input values
+of our latch, and we
+
+91
+00:04:45,760 --> 00:04:47,870
+have a clock on the latch.
+Because if you recall,
+
+92
+00:04:48,060 --> 00:04:50,520
+while the clock
+is low, we don't
+
+93
+00:04:50,520 --> 00:04:52,320
+care about the input changes.
+
+94
+00:04:52,320 --> 00:04:55,580
+Okay, so right now,
+our adder is zero.
+
+95
+00:04:55,940 --> 00:04:59,100
+We are adding zero plus
+zero and getting zero. our
+
+96
+00:04:59,100 --> 00:05:02,640
+latch is still a zero,
+not because the adder is
+
+97
+00:05:02,640 --> 00:05:04,900
+zero, but because the clock
+is zero and the latch was
+
+98
+00:05:04,900 --> 00:05:09,140
+zero before. If we change
+the input on the adder,
+
+99
+00:05:09,140 --> 00:05:14,480
+we are going to do a 2
+plus 4, A is 2, B is 4, and
+
+100
+00:05:14,480 --> 00:05:17,140
+the adder now has produced
+it. There's a delay
+
+101
+00:05:17,140 --> 00:05:19,960
+there, but you'll notice the
+latch hasn't changed because
+
+102
+00:05:19,960 --> 00:05:22,520
+we haven't pressed the
+clock yet. The clock is
+
+103
+00:05:22,520 --> 00:05:24,940
+still at zero, and the
+definition of the clock in
+
+104
+00:05:24,940 --> 00:05:27,880
+a latch is that the latch
+is ignoring its input
+
+105
+00:05:27,880 --> 00:05:32,640
+change, any changes on input,
+until the clock goes 1.
+
+106
+00:05:32,760 --> 00:05:35,500
+So when the clock
+goes 1, the sum values
+
+107
+00:05:35,500 --> 00:05:37,380
+are latched into
+the latch memory.
+
+108
+00:05:37,380 --> 00:05:40,740
+Now, if you keep the clock
+1 and fiddle with the
+
+109
+00:05:40,740 --> 00:05:43,920
+inputs of the adder, then
+you're not sure what's
+
+110
+00:05:43,920 --> 00:05:46,340
+happening, because it may
+take a while to go through the
+
+111
+00:05:46,340 --> 00:05:48,840
+adder, or it might come
+through very quickly. But
+
+112
+00:05:48,840 --> 00:05:52,060
+the smart thing to do is
+then set the clock back to
+
+113
+00:05:52,060 --> 00:05:55,300
+0, because we have the
+sum copied from the adder,
+
+114
+00:05:55,300 --> 00:05:58,640
+And now we can change
+the inputs, right?
+
+115
+00:05:58,640 --> 00:06:00,760
+Once we have the
+clock at zero, we can
+
+116
+00:06:00,760 --> 00:06:03,780
+just feed different
+inputs into the adder.
+
+117
+00:06:03,780 --> 00:06:06,600
+So now we're adding
+four plus three.
+
+118
+00:06:06,600 --> 00:06:09,420
+Now the clock is
+still zero, and we
+
+119
+00:06:09,420 --> 00:06:11,640
+have changed the
+inputs to the adder.
+
+120
+00:06:11,640 --> 00:06:14,120
+We're now adding
+four plus three.
+
+121
+00:06:14,120 --> 00:06:17,700
+The adder is reflecting the
+sum as soon as we change
+
+122
+00:06:17,700 --> 00:06:20,380
+those inputs, right? The
+adder just as a combinatoric
+
+123
+00:06:20,380 --> 00:06:23,880
+circuit takes its inputs,
+produces the output. But
+
+124
+00:06:23,880 --> 00:06:27,720
+because the clock is still
+0, the clock is low, the
+
+125
+00:06:27,720 --> 00:06:31,100
+latch hasn't accepted those
+values yet, right? When
+
+126
+00:06:31,100 --> 00:06:34,180
+the clock goes high, the
+7 is going to be copied
+
+127
+00:06:34,180 --> 00:06:40,060
+into the new latch value.
+Now, if we do this, you can
+
+128
+00:06:40,060 --> 00:06:42,480
+build this circuit with my
+little circuit emulator.
+
+129
+00:06:42,560 --> 00:06:44,120
+You can build the
+circuit where you
+
+130
+00:06:44,120 --> 00:06:45,600
+have the adder,
+you have a latch,
+
+131
+00:06:45,900 --> 00:06:49,660
+and you can interactively
+play with the 1s, 2s, and
+
+132
+00:06:49,660 --> 00:06:52,900
+4s for both the A input and
+the B input. but instead
+
+133
+00:06:52,900 --> 00:06:56,320
+of having a button for the
+clock we have a programmable
+
+134
+00:06:56,320 --> 00:07:01,080
+clock and the clock object
+goes from 0 to 1 back to
+
+135
+00:07:01,080 --> 00:07:05,620
+0 every second. So what
+happens is you can fiddle
+
+136
+00:07:05,620 --> 00:07:08,020
+with the inputs of this,
+see how fast you can change
+
+137
+00:07:08,020 --> 00:07:11,500
+them, and every second whatever
+is in the adder is going
+
+138
+00:07:11,500 --> 00:07:15,540
+to be copied into the
+latch. Now we're going to go
+
+139
+00:07:15,540 --> 00:07:19,400
+a little farther in the
+next lecture with what we're
+
+140
+00:07:19,400 --> 00:07:23,540
+doing with clocks and gates
+and adders and latches.

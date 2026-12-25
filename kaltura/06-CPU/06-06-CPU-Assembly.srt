@@ -1,0 +1,1194 @@
+1
+00:00:00,000 --> 00:00:02,870
+Now it is time to start
+building a little more complex
+
+2
+00:00:02,870 --> 00:00:06,270
+machine language, assembly
+language applications.
+
+3
+00:00:06,350 --> 00:00:09,570
+And as always, these slides
+are not necessarily the
+
+4
+00:00:09,570 --> 00:00:11,790
+best reference. Once you
+listen to them, you should
+
+5
+00:00:11,790 --> 00:00:14,300
+probably start looking at
+the online documentation
+
+6
+00:00:14,460 --> 00:00:19,470
+that I provide for
+the CDC 6504. So we'll
+
+7
+00:00:19,470 --> 00:00:21,470
+start with another review
+of the architecture.
+
+8
+00:00:21,470 --> 00:00:24,050
+By now, this should be
+pretty familiar to you.
+
+9
+00:00:24,050 --> 00:00:27,090
+We have a program counter,
+which is telling us
+
+10
+00:00:27,090 --> 00:00:29,230
+where in the instruction
+memory to retrieve the
+
+11
+00:00:29,230 --> 00:00:31,910
+next instruction. We have
+the accumulator register,
+
+12
+00:00:31,910 --> 00:00:33,760
+which is kind of the
+most flexible register.
+
+13
+00:00:33,840 --> 00:00:36,050
+We have the Z and the
+N flags that tell us
+
+14
+00:00:36,050 --> 00:00:37,970
+whether the last thing
+we did in a register was
+
+15
+00:00:37,970 --> 00:00:40,070
+zero or negative, or
+a compare instruction.
+
+16
+00:00:40,070 --> 00:00:42,970
+The X and the Y registers
+are registers that
+
+17
+00:00:42,970 --> 00:00:45,530
+are a little less capable
+than the accumulator.
+
+18
+00:00:45,690 --> 00:00:49,030
+We show instruction memory
+in base two, and data memory
+
+19
+00:00:49,030 --> 00:00:52,810
+we show in hex, because
+it usually contains ASCII.
+
+20
+00:00:53,470 --> 00:00:56,510
+So there is a new thing
+that's only in assembly.
+
+21
+00:00:56,510 --> 00:00:59,630
+Labels are something that's
+only in assembly, and this
+
+22
+00:00:59,630 --> 00:01:02,350
+data directive is the thing
+that's only in assembly.
+
+23
+00:01:02,740 --> 00:01:04,790
+Everything we've done so
+far in the assembler is
+
+24
+00:01:04,790 --> 00:01:07,970
+populating the instruction memory
+by parsing the instruction,
+
+25
+00:01:07,970 --> 00:01:10,050
+the assembly language
+instructions, and producing
+
+26
+00:01:10,050 --> 00:01:13,010
+the zeros and ones that
+are the machine language.
+
+27
+00:01:13,010 --> 00:01:15,210
+But there's also this thing
+called a data directive
+
+28
+00:01:15,210 --> 00:01:19,510
+where we can fill the data
+memory up with some pre, before
+
+29
+00:01:19,510 --> 00:01:22,390
+the program starts we
+load, there's an act called
+
+30
+00:01:22,390 --> 00:01:25,470
+loading, we We load the program
+into the memory, we load
+
+31
+00:01:25,470 --> 00:01:27,490
+the instruction memory,
+and we can preload the data
+
+32
+00:01:27,490 --> 00:01:30,210
+memory with this data
+directive. But it's not machine
+
+33
+00:01:30,210 --> 00:01:34,630
+code, it is something that
+assemblers do and give us a
+
+34
+00:01:34,630 --> 00:01:37,870
+loadable image that includes
+a data segment basically.
+
+35
+00:01:37,930 --> 00:01:41,450
+And it can either be a
+quoted string or a series of
+
+36
+00:01:41,450 --> 00:01:45,730
+hex digits, and we mostly
+will use quoted strings. So
+
+37
+00:01:45,730 --> 00:01:48,830
+you can print hello world
+by having a single line
+
+38
+00:01:48,830 --> 00:01:52,590
+of machine language break,
+which which means halt, but
+
+39
+00:01:52,590 --> 00:01:55,610
+then have the data filled
+with hello world. And it
+
+40
+00:01:55,610 --> 00:01:57,750
+just turns out that the
+emulator dumps out the data
+
+41
+00:01:57,750 --> 00:02:00,550
+when it's all done. So this
+is the simplest program.
+
+42
+00:02:01,710 --> 00:02:03,390
+It's not really
+machine language, but
+
+43
+00:02:03,390 --> 00:02:04,570
+it's the simplest
+program in the
+
+44
+00:02:04,570 --> 00:02:07,090
+emulator to make it
+print hello world.
+
+45
+00:02:08,390 --> 00:02:11,710
+So here's just a couple.
+So in this one, we're
+
+46
+00:02:11,710 --> 00:02:15,050
+going to add 27 plus
+15 and then store it in
+
+47
+00:02:15,050 --> 00:02:19,410
+memory location zero. So
+we load 27, an immediate
+
+48
+00:02:19,410 --> 00:02:22,870
+constant into the
+accumulator, then we add 15,
+
+49
+00:02:22,870 --> 00:02:25,490
+which is another immediate
+constant, so that's
+
+50
+00:02:25,490 --> 00:02:28,450
+42, and then we're going
+to store that in memory
+
+51
+00:02:28,550 --> 00:02:32,130
+location 0, so you can
+see, and then we halt.
+
+52
+00:02:32,130 --> 00:02:35,530
+So by the time the program
+counter makes 0, 0, 5
+
+53
+00:02:35,530 --> 00:02:40,530
+hex, there is a single
+0x2a, which is 42 in hex,
+
+54
+00:02:40,530 --> 00:02:43,410
+and then you can see that
+that prints out asterisk,
+
+55
+00:02:43,410 --> 00:02:45,090
+because if you go look
+at your ASCII chart,
+
+56
+00:02:46,030 --> 00:02:48,610
+Asterisk is 42 decimal.
+
+57
+00:02:48,750 --> 00:02:51,590
+Our next example is
+just printing hello.
+
+58
+00:02:52,150 --> 00:02:55,130
+And so we're going to end
+up putting this in memory
+
+59
+00:02:55,130 --> 00:02:57,470
+so that the program will
+dump out the memory starting
+
+60
+00:02:57,470 --> 00:03:00,250
+at memory location zero
+after the program finishes.
+
+61
+00:03:00,410 --> 00:03:03,570
+So we do an immediate load
+of the letter H and we
+
+62
+00:03:03,570 --> 00:03:06,110
+store it in memory location
+zero. We do an immediate
+
+63
+00:03:06,110 --> 00:03:08,730
+load of the letter E,
+store that in location one.
+
+64
+00:03:08,770 --> 00:03:11,770
+We do immediate load of the
+letter L and store that in
+
+65
+00:03:11,770 --> 00:03:14,890
+location two. And then we
+store that again in location
+
+66
+00:03:14,890 --> 00:03:17,230
+three because there's two
+Ls. Then we do an immediate
+
+67
+00:03:17,230 --> 00:03:20,320
+load of the letter O and
+we store that in location
+
+68
+00:03:20,320 --> 00:03:23,210
+four. And then we quit.
+And then if you look at the
+
+69
+00:03:23,210 --> 00:03:26,870
+memory, there is H-E-L-L-O in
+the memory in hex. And then
+
+70
+00:03:26,870 --> 00:03:29,950
+you can see that the program
+prints hello out when it's
+
+71
+00:03:29,950 --> 00:03:32,850
+all done. And again, this
+is just exploring some
+
+72
+00:03:32,850 --> 00:03:36,510
+assembly language slash
+machine language. So now we're
+
+73
+00:03:36,510 --> 00:03:39,610
+going to do a little more
+complicated and a little more
+
+74
+00:03:39,610 --> 00:03:45,050
+practical example. So we're
+going to uppercase a whole
+
+75
+00:03:45,050 --> 00:03:47,170
+string of characters, and
+we're going to take the
+
+76
+00:03:47,170 --> 00:03:50,030
+characters from memory, read
+them all from memory in a
+
+77
+00:03:50,030 --> 00:03:52,930
+loop, check them, convert
+them to uppercase, and then
+
+78
+00:03:52,930 --> 00:03:56,750
+store them back if necessary.
+So the key to this is our
+
+79
+00:03:56,750 --> 00:04:00,390
+data is going to be preloaded
+using the data directive
+
+80
+00:04:00,390 --> 00:04:04,910
+in memory locations zero
+through and that's the hello
+
+81
+00:04:04,910 --> 00:04:07,890
+with the h uppercased
+already. So now we've run it.
+
+82
+00:04:07,890 --> 00:04:10,030
+You can see the status is
+halted, and you see that it
+
+83
+00:04:10,030 --> 00:04:12,970
+printed out an uppercase
+hello, and the only real thing
+
+84
+00:04:12,970 --> 00:04:16,630
+that it changed was memory
+location one, two, three,
+
+85
+00:04:16,630 --> 00:04:21,210
+and four are now the uppercase
+versions of those letters.
+
+86
+00:04:21,210 --> 00:04:23,450
+Now before we go through
+that code in some detail,
+
+87
+00:04:23,450 --> 00:04:25,090
+let's think about uppercasing
+
+88
+00:04:25,090 --> 00:04:27,270
+this string in other languages.
+
+89
+00:04:27,270 --> 00:04:29,030
+Now if you're a Python person,
+
+90
+00:04:29,030 --> 00:04:31,990
+you'd be like hello
+.upper, there's a method.
+
+91
+00:04:32,290 --> 00:04:35,910
+hello the string is an object
+and you can call a method
+
+92
+00:04:35,910 --> 00:04:40,070
+dot upper. Now it's not
+changing the hello to upper.
+
+93
+00:04:40,070 --> 00:04:43,450
+It is just giving you a copy
+of that. Now if we didn't
+
+94
+00:04:43,450 --> 00:04:46,810
+have upper, we would have
+some pretty ugly Python.
+
+95
+00:04:46,970 --> 00:04:50,070
+So we couldn't, you can't
+change a Python string
+
+96
+00:04:50,070 --> 00:04:53,330
+in place. So you have to
+take and make a variable.
+
+97
+00:04:53,330 --> 00:04:55,390
+In this case I'll call
+it mem because it's like
+
+98
+00:04:55,390 --> 00:04:58,010
+the memory. But you
+can't change memory in
+
+99
+00:04:58,010 --> 00:05:01,030
+Python, you've got to make
+a new one. So then we're
+
+100
+00:05:01,030 --> 00:05:05,010
+going to have this for
+loop for XR, which kind of
+
+101
+00:05:05,010 --> 00:05:09,370
+is my way of saying X
+register, is range len of
+
+102
+00:05:09,370 --> 00:05:14,050
+mem, that's going to run
+XR through 0 through 4,
+
+103
+00:05:14,600 --> 00:05:18,320
+up to but not including 5.
+
+104
+00:05:18,630 --> 00:05:21,570
+And then we're going
+to retrieve memory, one
+
+105
+00:05:21,570 --> 00:05:24,930
+character of memory from
+XR to XR plus one, put
+
+106
+00:05:24,930 --> 00:05:27,690
+that in the accumulator,
+and if the accumulator is
+
+107
+00:05:27,690 --> 00:05:31,930
+greater than or equal
+to A and less than or
+
+108
+00:05:31,930 --> 00:05:36,170
+equal to Z, means it's
+between A and Z, inclusive,
+
+109
+00:05:36,210 --> 00:05:38,930
+then we're going to
+compute the new character.
+
+110
+00:05:38,930 --> 00:05:43,010
+Now you'll see this
+CHR and ORD, and
+
+111
+00:05:43,010 --> 00:05:45,910
+the problem is that
+in Python we're not
+
+112
+00:05:45,910 --> 00:05:48,690
+even using ASCII,
+The hello is Unicode.
+
+113
+00:05:48,890 --> 00:05:52,070
+So ORD says give me
+the ordinal of the
+
+114
+00:05:52,070 --> 00:05:54,490
+current character
+I'm looking at, ACC.
+
+115
+00:05:54,770 --> 00:05:57,650
+Subtract the ordinal
+of lowercase a and add
+
+116
+00:05:57,650 --> 00:06:01,530
+the ordinal of uppercase
+a. Now, this wouldn't
+
+117
+00:06:01,530 --> 00:06:04,090
+necessarily work for
+any set of characters,
+
+118
+00:06:04,090 --> 00:06:06,710
+because Unicode can have
+a lot of things, and so
+
+119
+00:06:06,710 --> 00:06:10,270
+the actual uppercase is
+a little more complex
+
+120
+00:06:10,270 --> 00:06:13,050
+inside of Python. So we've
+computed the uppercase
+
+121
+00:06:13,050 --> 00:06:15,930
+character if we know it's
+a lowercase character
+
+122
+00:06:15,930 --> 00:06:19,730
+by mathematics, and
+then we append it to the
+
+123
+00:06:19,730 --> 00:06:22,810
+new version of the
+memory, building that up
+
+124
+00:06:22,810 --> 00:06:25,690
+one string at a time,
+and then we print it out.
+
+125
+00:06:25,690 --> 00:06:29,070
+And so you can't even
+do this because Python
+
+126
+00:06:29,070 --> 00:06:33,470
+is not really designed
+for low-level array-like
+
+127
+00:06:33,470 --> 00:06:36,650
+things. Lists are not
+arrays, although if you
+
+128
+00:06:36,650 --> 00:06:39,170
+took my C programming
+class, you would understand
+
+129
+00:06:39,170 --> 00:06:41,790
+that they're kind of
+arrays, okay? Okay,
+
+130
+00:06:42,330 --> 00:06:46,270
+so let's take a look
+at this in C, which
+
+131
+00:06:46,270 --> 00:06:48,730
+is a lot more like
+assembly language.
+
+132
+00:06:48,830 --> 00:06:50,610
+So if we take a look
+at the top of this,
+
+133
+00:06:50,610 --> 00:06:52,870
+we include the standard
+I.O., and we have
+
+134
+00:06:52,870 --> 00:06:55,850
+a main program, and
+we use the register.
+
+135
+00:06:56,250 --> 00:06:59,970
+Register int XRACC. Now,
+for those of you who
+
+136
+00:06:59,970 --> 00:07:02,650
+don't know C, the register
+is a keyword in the C
+
+137
+00:07:02,650 --> 00:07:05,650
+language, and it says this
+is going to be something
+
+138
+00:07:05,650 --> 00:07:07,770
+that I'm going to want
+to make high performance.
+
+139
+00:07:08,130 --> 00:07:11,450
+So put it in a register
+if you possibly can. Then
+
+140
+00:07:11,450 --> 00:07:14,490
+I'm going to create a
+character array named mem.
+
+141
+00:07:14,730 --> 00:07:19,130
+Now this is going to
+be a six character
+
+142
+00:07:19,130 --> 00:07:21,910
+array with a zero termination,
+
+143
+00:07:21,990 --> 00:07:24,430
+the letters hello
+followed by a zero.
+
+144
+00:07:24,770 --> 00:07:25,790
+And so then what
+we're saying is
+
+145
+00:07:25,790 --> 00:07:28,270
+we're saying for
+xr equals zero,
+
+146
+00:07:28,770 --> 00:07:32,150
+as long as mem
+sub xr, we're now
+
+147
+00:07:32,150 --> 00:07:34,250
+looking for that zero
+terminated string,
+
+148
+00:07:34,270 --> 00:07:38,390
+as long as mem xr is non
+-zero, continue, and then
+
+149
+00:07:38,390 --> 00:07:43,130
+add one to xr. So then we
+take our, that's our index
+
+150
+00:07:43,780 --> 00:07:47,450
+variable, our loop iteration
+variable. So we say,
+
+151
+00:07:47,450 --> 00:07:50,270
+oh, let's take the
+accumulator and load in memory
+
+152
+00:07:50,270 --> 00:07:53,230
+sub xr, because xr is our
+sort of index variable.
+
+153
+00:07:53,610 --> 00:07:55,650
+And in this case, we're dealing
+
+154
+00:07:55,650 --> 00:07:57,410
+with ASCII, and we know it.
+
+155
+00:07:57,530 --> 00:08:00,230
+So if the accumulator minus a
+
+156
+00:08:00,230 --> 00:08:02,050
+is less than zero, we continue.
+
+157
+00:08:02,330 --> 00:08:05,690
+And if you recall, see the
+continue does mean that the
+
+158
+00:08:05,690 --> 00:08:09,190
+increment part of the for
+loop is executed, so xr++.
+
+159
+00:08:10,080 --> 00:08:13,610
+If not, we're just going
+to say memory x sub
+
+160
+00:08:13,610 --> 00:08:18,050
+xr equals the accumulator
+minus 0x20. So we're
+
+161
+00:08:18,050 --> 00:08:20,450
+doing the case conversion
+there and putting it
+
+162
+00:08:20,450 --> 00:08:24,110
+right back into memxr.
+That for loop runs five
+
+163
+00:08:24,110 --> 00:08:27,490
+times, and then we
+print out the uppercase.
+
+164
+00:08:27,590 --> 00:08:31,600
+So now we are going to
+finally walk through
+
+165
+00:08:31,600 --> 00:08:34,790
+the assembly language
+version of this. So, I've
+
+166
+00:08:34,790 --> 00:08:36,830
+got the code on the
+left and I've got the
+
+167
+00:08:36,830 --> 00:08:39,390
+before memory and the
+after memory on the right.
+
+168
+00:08:39,600 --> 00:08:41,530
+Now, one of the things that
+you'll notice is that I
+
+169
+00:08:41,530 --> 00:08:45,170
+have given you, on the right
+hand side, I've given you
+
+170
+00:08:45,170 --> 00:08:48,510
+the sort of pseudo code for
+the C code that corresponds
+
+171
+00:08:48,510 --> 00:08:50,410
+to the assembly language
+that we're going to do.
+
+172
+00:08:51,090 --> 00:08:54,210
+So, we're going to effectively
+construct a for loop
+
+173
+00:08:54,210 --> 00:08:56,870
+that's going to loop through
+an array of characters.
+
+174
+00:08:57,050 --> 00:08:58,970
+So the first thing we do
+is we're going to set x
+
+175
+00:08:58,970 --> 00:09:02,430
+to zero, clear x, and
+then we're going to have a
+
+176
+00:09:02,430 --> 00:09:05,010
+label to come back up to
+the top of our for loop.
+
+177
+00:09:05,170 --> 00:09:10,770
+The next instruction, LDA
+$00 comma X, is the new
+
+178
+00:09:10,770 --> 00:09:13,150
+instruction we haven't
+used so far, and this is
+
+179
+00:09:13,150 --> 00:09:17,470
+an index load into the
+accumulator. The $00 is
+
+180
+00:09:17,470 --> 00:09:20,030
+the starting address, and
+the X register contains
+
+181
+00:09:20,030 --> 00:09:23,550
+our offset. So it basically
+adds X to wherever
+
+182
+00:09:23,550 --> 00:09:26,610
+we're at, and then that
+becomes the address, and then
+
+183
+00:09:26,610 --> 00:09:28,680
+we're going to load that
+into the accumulator.
+
+184
+00:09:28,990 --> 00:09:31,630
+Now that act of loading
+into the accumulator
+
+185
+00:09:31,630 --> 00:09:34,170
+is going to set the
+Z flag and the N
+
+186
+00:09:34,170 --> 00:09:37,270
+flag as any change
+to any register does.
+
+187
+00:09:37,510 --> 00:09:40,610
+And so we're going to
+use a BEQ which is really
+
+188
+00:09:40,610 --> 00:09:43,210
+kind of branch zero. That
+means if the accumulator
+
+189
+00:09:43,210 --> 00:09:47,050
+is zero we're going to follow
+the branch. But in this
+
+190
+00:09:47,050 --> 00:09:49,880
+case the accumulator is
+going to have uppercase
+
+191
+00:09:50,100 --> 00:09:54,910
+H 0x48 and so BEQ is not
+going to branch so we're
+
+192
+00:09:54,910 --> 00:09:57,290
+going to fall through, and
+then we're going to start
+
+193
+00:09:57,290 --> 00:10:00,890
+our if test, in a sense.
+Compare the accumulator
+
+194
+00:10:00,890 --> 00:10:07,570
+to lowercase a. Now recall
+that in ASCII, uppercase
+
+195
+00:10:07,570 --> 00:10:11,370
+a is less than lowercase
+a in the ASCII chart.
+
+196
+00:10:11,990 --> 00:10:17,510
+So if it's already
+uppercase, that comparison is
+
+197
+00:10:17,510 --> 00:10:20,160
+going to be minus, right?
+It's going to be negative.
+
+198
+00:10:20,810 --> 00:10:23,630
+And so we're going to branch
+to, in effect, a label
+
+199
+00:10:23,630 --> 00:10:26,610
+that I called cont, which
+is sort of like a continue.
+
+200
+00:10:26,610 --> 00:10:32,130
+Okay, so we're going to
+skip the subtract if it's
+
+201
+00:10:32,130 --> 00:10:37,070
+already an uppercase. So bmi
+-cont skips the subtraction
+
+202
+00:10:37,070 --> 00:10:39,710
+if it's already uppercase.
+Then we come into
+
+203
+00:10:39,710 --> 00:10:43,830
+the continue label, and
+then we're incrementing x.
+
+204
+00:10:44,050 --> 00:10:46,370
+Now remember that
+continue actually
+
+205
+00:10:46,370 --> 00:10:48,410
+runs the increment
+of a for loop,
+
+206
+00:10:48,570 --> 00:10:51,170
+and then we're going
+to jump back up
+
+207
+00:10:51,170 --> 00:10:54,990
+to the top of the
+loop, but x is now 1.
+
+208
+00:10:55,210 --> 00:10:58,350
+And now we're going
+to load, index
+
+209
+00:10:58,350 --> 00:11:03,030
+load, at location
+0 with x of 1.
+
+210
+00:11:03,670 --> 00:11:09,710
+And so now we get the 0x65,
+which is the lowercase e,
+
+211
+00:11:10,440 --> 00:11:12,770
+and we're going to check
+to see if we're out of
+
+212
+00:11:12,770 --> 00:11:14,410
+the loop or not. We're
+going to fall through. We're
+
+213
+00:11:14,410 --> 00:11:18,690
+going to compare the
+lowercase e to lowercase a.
+
+214
+00:11:19,130 --> 00:11:22,030
+And in this case,
+it's not minus
+
+215
+00:11:22,030 --> 00:11:24,350
+because e is greater than a.
+
+216
+00:11:25,390 --> 00:11:26,950
+And so we're going to
+do the subtraction.
+
+217
+00:11:26,950 --> 00:11:28,210
+So we're going to convert that
+
+218
+00:11:28,210 --> 00:11:31,350
+to uppercase by
+subtracting 20 hex.
+
+219
+00:11:31,510 --> 00:11:33,990
+And then we're going to
+start right back into
+
+220
+00:11:33,990 --> 00:11:37,670
+that location, which is
+location 0 indexed by the
+
+221
+00:11:37,670 --> 00:11:40,230
+x register, which is 1.
+And so that's going to
+
+222
+00:11:40,230 --> 00:11:44,890
+put 0x45 into location
+1. then we drop into the
+
+223
+00:11:44,890 --> 00:11:48,030
+continuum, we add 1 to
+x, the x register becomes
+
+224
+00:11:48,030 --> 00:11:50,170
+2, and we jump to the
+top of the loop. So you
+
+225
+00:11:50,170 --> 00:11:52,970
+see how this is kind of
+working, right? So now
+
+226
+00:11:53,070 --> 00:11:56,850
+x is 2, and so we do an index
+
+227
+00:11:56,850 --> 00:12:00,830
+load of location 0 plus 2,
+
+228
+00:12:01,760 --> 00:12:04,940
+branch if it's equal to
+done, check to see if it's
+
+229
+00:12:05,210 --> 00:12:09,330
+uppercase already, and in this
+case it's not, so we subtract.
+
+230
+00:12:09,370 --> 00:12:12,150
+So at some point you can
+follow this, it will go
+
+231
+00:12:12,150 --> 00:12:18,170
+round and until we get to
+an offset of five, jump to
+
+232
+00:12:18,170 --> 00:12:21,850
+the top of the loop, we're
+going to load location zero
+
+233
+00:12:21,850 --> 00:12:25,630
+plus X which is five and in
+this case it's going to be
+
+234
+00:12:25,630 --> 00:12:29,130
+a zero and then the BEQ is
+going to be true in a sense
+
+235
+00:12:29,130 --> 00:12:32,470
+and then we're going to
+jump to done and then the
+
+236
+00:12:32,470 --> 00:12:37,470
+application is going to finish
+and print out its after data
+
+237
+00:12:37,470 --> 00:12:41,810
+which is fully uppercased
+hello. That's a bunch of
+
+238
+00:12:41,810 --> 00:12:45,490
+assembly language and C and
+Python and I would say that
+
+239
+00:12:45,490 --> 00:12:47,630
+you're going to spend a bunch
+of time with the emulator
+
+240
+00:12:47,630 --> 00:12:49,940
+and a bunch of time with
+the emulator documentation
+
+241
+00:12:50,710 --> 00:12:52,740
+and hopefully with some time
+
+242
+00:12:52,740 --> 00:12:54,590
+this will all
+make sense to you.

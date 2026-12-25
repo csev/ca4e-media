@@ -1,0 +1,823 @@
+1
+00:00:00,030 --> 00:00:02,130
+Hello, and welcome
+to our lecture
+
+2
+00:00:02,130 --> 00:00:05,370
+on the CDC6504 architecture.
+
+3
+00:00:05,590 --> 00:00:07,710
+So as you'll soon see,
+this is a blend of
+
+4
+00:00:07,710 --> 00:00:10,790
+two names so that I can
+avoid confusion with
+
+5
+00:00:10,790 --> 00:00:12,770
+the actual processor
+that you're simulating.
+
+6
+00:00:12,930 --> 00:00:15,790
+So the processor that we're
+
+7
+00:00:15,790 --> 00:00:18,650
+simulating is the
+MOS Technology 6502.
+
+8
+00:00:18,970 --> 00:00:22,030
+There are many
+microprocessors that have deep
+
+9
+00:00:22,030 --> 00:00:26,710
+historical significance. The
+6502 is a very significant
+
+10
+00:00:26,710 --> 00:00:29,010
+processor in terms
+of the history of CPU
+
+11
+00:00:29,010 --> 00:00:31,630
+architecture and its
+evolution. It was launched in
+
+12
+00:00:31,630 --> 00:00:36,150
+1975 and the key to it was
+low cost of manufacture.
+
+13
+00:00:36,150 --> 00:00:38,620
+It was simple. It only
+had 4,000 transistors.
+
+14
+00:00:39,010 --> 00:00:45,250
+Remember the Intel 4004 had
+2,300 transistors. This ran
+
+15
+00:00:45,250 --> 00:00:48,420
+into megahertz and they
+kept the price low at $25.
+
+16
+00:00:48,570 --> 00:00:52,650
+So it just allowed a whole
+series of hobbyist computers
+
+17
+00:00:52,650 --> 00:00:56,290
+like the Apple One. That
+was a hobbyist computer. And
+
+18
+00:00:56,290 --> 00:01:00,810
+so it sort of just opened
+up a whole bunch of things.
+
+19
+00:01:00,810 --> 00:01:04,230
+And so the problem
+is that if I named
+
+20
+00:01:04,230 --> 00:01:06,510
+my emulator the
+6502 emulator, it
+
+21
+00:01:06,510 --> 00:01:08,770
+would get lost in
+all of the confusion.
+
+22
+00:01:08,770 --> 00:01:15,190
+So I changed it to the
+CDC6504 to pay homage to
+
+23
+00:01:15,190 --> 00:01:18,140
+the first computer that
+I ever used in the 1970s
+
+24
+00:01:18,950 --> 00:01:21,050
+from Control Data Corporation.
+
+25
+00:01:21,110 --> 00:01:24,150
+I learned Fortran on it. I
+learned assembly language.
+
+26
+00:01:24,150 --> 00:01:26,130
+on it, I learned machine
+language on it, and I
+
+27
+00:01:26,130 --> 00:01:28,690
+have a picture here of a
+running version of this
+
+28
+00:01:28,690 --> 00:01:32,370
+computer at the Living
+Computer Museum in Seattle,
+
+29
+00:01:32,370 --> 00:01:35,870
+Washington that sadly is
+now closed after Paul Allen
+
+30
+00:01:35,870 --> 00:01:38,710
+passed away, but I have
+a video that I will share
+
+31
+00:01:38,710 --> 00:01:43,430
+with you that is a video
+of a running CDC 6500
+
+32
+00:01:43,430 --> 00:01:47,410
+from a couple of years
+ago. I further was lucky to
+
+33
+00:01:47,410 --> 00:01:52,430
+meet an important influencer
+in the C6500 history,
+
+34
+00:01:53,310 --> 00:01:57,530
+Nicholas Werth, and
+he invented Pascal. I
+
+35
+00:01:57,530 --> 00:02:01,390
+used Pascal. I supported
+the Pascal compiler.
+
+36
+00:02:01,390 --> 00:02:05,470
+It was a really important
+part of my own sort of
+
+37
+00:02:05,470 --> 00:02:09,450
+education was to build
+compilers. And so I'm going
+
+38
+00:02:09,450 --> 00:02:12,790
+to show you an artifact
+from that time period.
+
+39
+00:02:12,790 --> 00:02:17,130
+So this is from, I don't
+know if you can see it,
+
+40
+00:02:17,130 --> 00:02:19,160
+let's see if you can see
+it here. This is from,
+
+41
+00:02:20,230 --> 00:02:21,790
+yeah, there you go,
+
+42
+00:02:21,910 --> 00:02:22,850
+1980.
+
+43
+00:02:23,210 --> 00:02:26,630
+This was a one-year
+project in computer science
+
+44
+00:02:26,630 --> 00:02:31,670
+where I, this is assembly
+language from the CD6500.
+
+45
+00:02:31,670 --> 00:02:35,530
+This is a compiler and an
+optimizer, and so it was
+
+46
+00:02:35,530 --> 00:02:39,070
+written in Fortran, right?
+These are line printers.
+
+47
+00:02:39,410 --> 00:02:40,850
+Let's see if I
+can find something
+
+48
+00:02:40,850 --> 00:02:42,410
+interesting to show you.
+
+49
+00:02:42,590 --> 00:02:46,190
+you know with all kinds
+of documentation and so we
+
+50
+00:02:46,190 --> 00:02:50,350
+wrote all this stuff in
+1979 and 1980 it was a two
+
+51
+00:02:50,350 --> 00:02:54,650
+-student project and I have
+kept it for all this time
+
+52
+00:02:54,650 --> 00:02:59,370
+right there we go okay so
+that's an artifact from the
+
+53
+00:02:59,370 --> 00:03:06,030
+CDC 6500 and again I named
+the CDC 6504 just so I had
+
+54
+00:03:06,030 --> 00:03:09,450
+something to search on So
+this is the architecture
+
+55
+00:03:09,450 --> 00:03:13,030
+of the CDC 6504 and the
+first thing you have to
+
+56
+00:03:13,030 --> 00:03:16,070
+understand is the registers
+and when you start using this
+
+57
+00:03:16,070 --> 00:03:19,310
+interactively online you'll
+be reading these registers.
+
+58
+00:03:19,310 --> 00:03:21,350
+So the most important
+register, the what next
+
+59
+00:03:21,350 --> 00:03:25,230
+register, is the program
+counter also known as the PC.
+
+60
+00:03:25,390 --> 00:03:27,950
+As we've seen in some
+earlier lectures there's the
+
+61
+00:03:27,950 --> 00:03:29,950
+current instruction
+register which is important
+
+62
+00:03:29,950 --> 00:03:32,830
+and it often is not shown
+on architecture diagrams
+
+63
+00:03:32,830 --> 00:03:35,810
+even though it's very
+important. The accumulator,
+
+64
+00:03:35,810 --> 00:03:40,670
+so the CDC 6504 and the
+6502 is an accumulator
+
+65
+00:03:41,170 --> 00:03:44,310
+based system and that's
+sort of like the most power,
+
+66
+00:03:44,310 --> 00:03:47,970
+they have one single most
+powerful register and that
+
+67
+00:03:47,970 --> 00:03:51,410
+is the accumulator. As
+you do operations they set
+
+68
+00:03:51,410 --> 00:03:53,790
+flags after every operation
+so that you can do if
+
+69
+00:03:53,790 --> 00:03:57,170
+tests. So was the last result
+zero? Was the last result
+
+70
+00:03:57,170 --> 00:03:59,810
+negative? It has two
+more registers that are a
+
+71
+00:03:59,810 --> 00:04:02,290
+little less powerful than
+the accumulator called the X
+
+72
+00:04:02,290 --> 00:04:06,810
+and Y registers and on the
+emulator itself that I've
+
+73
+00:04:06,810 --> 00:04:09,190
+built it shows the
+instructions in base 2 which
+
+74
+00:04:09,190 --> 00:04:12,690
+makes it easier to decode
+and the data memory will be
+
+75
+00:04:12,690 --> 00:04:15,090
+shown in hex given that
+most of the time we're just
+
+76
+00:04:15,090 --> 00:04:17,870
+going to be putting characters
+into the data memory.
+
+77
+00:04:18,310 --> 00:04:22,870
+So we program the CDC6504
+in machine language
+
+78
+00:04:22,870 --> 00:04:24,050
+and so there's some really good
+
+79
+00:04:24,050 --> 00:04:28,250
+documentation that I
+built with the help of AI.
+
+80
+00:04:28,250 --> 00:04:30,610
+So this is a semi
+-language for the clear
+
+81
+00:04:30,610 --> 00:04:35,270
+instruction, clear x,
+increment x, etc, etc.
+
+82
+00:04:35,270 --> 00:04:38,070
+So we'll cover these
+in much more detail.
+
+83
+00:04:38,070 --> 00:04:41,550
+So let's start right
+away with our first
+
+84
+00:04:41,550 --> 00:04:43,550
+program. So you can
+kind of go back.
+
+85
+00:04:43,700 --> 00:04:46,410
+So our program is
+going to compute
+
+86
+00:04:46,410 --> 00:04:50,390
+1 plus 1 equals 2
+in the x register.
+
+87
+00:04:50,670 --> 00:04:54,870
+So the PC tells
+the system where to
+
+88
+00:04:54,870 --> 00:04:57,750
+retrieve the next
+instruction from.
+
+89
+00:04:58,010 --> 00:05:01,510
+So when the computer
+starts, before we start it
+
+90
+00:05:01,510 --> 00:05:04,530
+running, the PC starts
+at zero. And so the first
+
+91
+00:05:04,530 --> 00:05:10,890
+instruction is 1110010, which
+is clearing the X register.
+
+92
+00:05:10,890 --> 00:05:13,610
+Now, the system starts
+at zeros in there, but
+
+93
+00:05:13,610 --> 00:05:16,330
+it's probably smart just
+to clear it anyway. anyway.
+
+94
+00:05:16,330 --> 00:05:19,270
+Then it has two increment
+instructions and then
+
+95
+00:05:19,270 --> 00:05:22,010
+it has an all zeroes
+instruction which says stop.
+
+96
+00:05:22,250 --> 00:05:26,570
+Okay, so let's walk this
+through. So when the first
+
+97
+00:05:26,570 --> 00:05:30,550
+execution of the first
+instruction is done, well that
+
+98
+00:05:30,550 --> 00:05:33,690
+sets the X register to zero.
+But then the side effect
+
+99
+00:05:33,690 --> 00:05:38,390
+of that is to increment the
+PC register to one and then
+
+100
+00:05:38,390 --> 00:05:41,490
+run that instruction. And
+so when that instruction
+
+101
+00:05:41,490 --> 00:05:44,830
+runs we increment X and so
+you can see that X is now
+
+102
+00:05:44,830 --> 00:05:48,370
+incremented to one. But then
+once that instruction is
+
+103
+00:05:48,370 --> 00:05:53,050
+run, then it moves to the
+O2 instruction, and that is
+
+104
+00:05:53,050 --> 00:05:55,730
+also an increment, which it
+reads, and then it increments
+
+105
+00:05:55,730 --> 00:05:59,470
+x to two, and then it runs
+to the last instruction,
+
+106
+00:05:59,470 --> 00:06:03,310
+which is a break, and then
+that stops our program.
+
+107
+00:06:03,310 --> 00:06:06,970
+So it runs, runs three
+instructions, and then stops.
+
+108
+00:06:08,150 --> 00:06:11,530
+So at this point, you
+might say to yourself,
+
+109
+00:06:11,530 --> 00:06:14,630
+oh, wait a second,
+this seems familiar.
+
+110
+00:06:15,170 --> 00:06:18,870
+Clearing a register
+and incrementing
+
+111
+00:06:18,870 --> 00:06:21,910
+a register and then stopping,
+
+112
+00:06:22,170 --> 00:06:25,350
+that's something we've
+done before. Literally, in
+
+113
+00:06:25,350 --> 00:06:28,570
+previous lectures, you have
+built a two-instruction
+
+114
+00:06:28,570 --> 00:06:32,390
+computer with a latch
+and an adder and a clock.
+
+115
+00:06:32,470 --> 00:06:36,230
+And so you can say,
+oh well, what is this?
+
+116
+00:06:36,230 --> 00:06:38,630
+Well, the register
+is like the latch.
+
+117
+00:06:39,330 --> 00:06:42,830
+The adder is the thing that
+does the increment for us
+
+118
+00:06:42,830 --> 00:06:45,510
+because the latch's output
+goes into the adder and
+
+119
+00:06:45,510 --> 00:06:49,630
+we've hard-coded a 1 to the
+other input of the adder.
+
+120
+00:06:49,710 --> 00:06:53,170
+And then we have a clock
+that decides when things are
+
+121
+00:06:53,170 --> 00:06:56,570
+going to run. And then we
+have an instruction which
+
+122
+00:06:56,570 --> 00:07:00,930
+is either 0 or 1. This is
+a 1-bit computer, right?
+
+123
+00:07:01,120 --> 00:07:02,950
+And the thing that
+I complained about
+
+124
+00:07:02,950 --> 00:07:04,890
+several times in
+previous lectures is that
+
+125
+00:07:04,890 --> 00:07:06,710
+it's not reading
+instructions from memory.
+
+126
+00:07:07,070 --> 00:07:08,630
+What we just got done doing is
+
+127
+00:07:08,630 --> 00:07:10,010
+reading instructions
+from memory.
+
+128
+00:07:10,150 --> 00:07:12,210
+And then there's the decode
+logic, which is always
+
+129
+00:07:12,210 --> 00:07:14,370
+a difficult thing for
+students to understand,
+
+130
+00:07:14,370 --> 00:07:16,850
+where it is looking at
+literally the bits of the
+
+131
+00:07:16,850 --> 00:07:19,890
+instruction and using
+AND gates and OR gates,
+
+132
+00:07:21,030 --> 00:07:23,050
+actually enabling or disabling
+
+133
+00:07:23,050 --> 00:07:25,010
+parts of the processor.
+
+134
+00:07:25,110 --> 00:07:29,450
+So the increment instruction,
+or the loading into
+
+135
+00:07:29,450 --> 00:07:32,440
+the latch based on the
+clock, is turned off based
+
+136
+00:07:32,440 --> 00:07:35,550
+on the instruction. So
+the decoding, and if you
+
+137
+00:07:35,550 --> 00:07:39,140
+look at the decoding of
+a typical microprocessor,
+
+138
+00:07:40,030 --> 00:07:45,110
+it's like a whole city
+block, right? And so the
+
+139
+00:07:45,110 --> 00:07:48,830
+instructions in a real
+computer sitting in memory, the
+
+140
+00:07:48,830 --> 00:07:51,430
+decoding has to look at
+all eight of those bits
+
+141
+00:07:51,430 --> 00:07:55,910
+in R6502. And it has to
+send all those bits to
+
+142
+00:07:55,910 --> 00:07:59,430
+various places to turn on
+and off elements of the
+
+143
+00:07:59,430 --> 00:08:03,150
+registers and elements of
+the arithmetic logic unit.
+
+144
+00:08:03,250 --> 00:08:05,970
+And so we had it, this
+is 8-bit instructions,
+
+145
+00:08:05,970 --> 00:08:07,510
+which means we
+have a whole bunch
+
+146
+00:08:07,510 --> 00:08:10,610
+of things that we
+can do and control.
+
+147
+00:08:10,610 --> 00:08:17,550
+Now, if you think about it,
+at this point, if you had
+
+148
+00:08:17,550 --> 00:08:25,340
+enough time, you could build
+a CDC6504 and manufacturing
+
+149
+00:08:25,340 --> 00:08:28,090
+capability. because if
+you go to that simple
+
+150
+00:08:28,090 --> 00:08:33,390
+CPU, and that simple CPU,
+the latch, the adder, and
+
+151
+00:08:33,390 --> 00:08:38,690
+the clock can be mapped to
+transistors because underneath
+
+152
+00:08:38,690 --> 00:08:41,230
+them, they're transistors,
+and we covered that.
+
+153
+00:08:41,490 --> 00:08:44,890
+And then we showed you how
+to make VLSI logic design
+
+154
+00:08:44,890 --> 00:08:47,490
+where you can lay out in
+a two-dimensional grid
+
+155
+00:08:47,490 --> 00:08:51,810
+different materials that
+cause transistors, right?
+
+156
+00:08:52,370 --> 00:08:55,450
+And then all you would
+need is a billion
+
+157
+00:08:55,630 --> 00:08:58,450
+-dollar personal
+manufacturing facility to
+
+158
+00:08:58,450 --> 00:09:03,410
+turn those transistor
+layouts into chips.
+
+159
+00:09:03,550 --> 00:09:07,930
+And then you could cut
+those chips up, and then you
+
+160
+00:09:07,930 --> 00:09:12,590
+could manufacture a 6502.
+Now, the goal of this
+
+161
+00:09:12,590 --> 00:09:15,450
+course is not for you to
+go and build a $2 billion
+
+162
+00:09:15,450 --> 00:09:19,530
+microprocessor fabrication
+facility, But to understand
+
+163
+00:09:19,530 --> 00:09:23,430
+that really you know the
+essence of the entire
+
+164
+00:09:23,430 --> 00:09:28,390
+process to build a complex
+CPU and produce it,
+
+165
+00:09:28,390 --> 00:09:33,090
+it's possible. And you
+understand the basics of it.
+
+166
+00:09:33,090 --> 00:09:35,150
+So up next we're just
+going to start going into
+
+167
+00:09:35,150 --> 00:09:38,010
+more detail of the
+entire machine language.

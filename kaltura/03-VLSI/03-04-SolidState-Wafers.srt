@@ -1,0 +1,761 @@
+1
+00:00:00,060 --> 00:00:02,420
+So now I want to
+talk to you about how
+
+2
+00:00:02,420 --> 00:00:05,380
+manufacturing transistors
+evolved, go from sort
+
+3
+00:00:05,380 --> 00:00:08,160
+of the earliest
+manufactured transistors
+
+4
+00:00:08,220 --> 00:00:09,960
+to sort of the modern day in
+
+5
+00:00:09,960 --> 00:00:11,720
+how we manufacture transistors.
+
+6
+00:00:11,720 --> 00:00:14,240
+So the key thing that
+has made the difference
+
+7
+00:00:14,240 --> 00:00:17,320
+is transistors started
+with a certain size,
+
+8
+00:00:17,440 --> 00:00:20,360
+and the goal was to make
+them smaller and smaller
+
+9
+00:00:20,360 --> 00:00:23,740
+and package them in
+different ways over time.
+
+10
+00:00:23,760 --> 00:00:26,120
+So originally there
+were individual
+
+11
+00:00:26,120 --> 00:00:29,840
+transistors connected
+on a circuit board to
+
+12
+00:00:29,840 --> 00:00:31,980
+other transistors
+and resistors, etc.
+
+13
+00:00:32,420 --> 00:00:35,440
+Then, after a while, we
+would buy these things called
+
+14
+00:00:35,440 --> 00:00:38,020
+integrated circuits, ICs,
+little black things with the
+
+15
+00:00:38,020 --> 00:00:41,980
+legs on them, and they
+would have some gates inside
+
+16
+00:00:41,980 --> 00:00:45,980
+of them, maybe a couple of
+AND gates or a couple of NOT
+
+17
+00:00:45,980 --> 00:00:50,840
+gates or a NOR gate or
+something, and we could connect
+
+18
+00:00:50,840 --> 00:00:54,480
+up and make use of these
+gates by connecting to the
+
+19
+00:00:54,480 --> 00:00:57,360
+little legs. And then we'd
+have traces on the underlying
+
+20
+00:00:57,360 --> 00:01:00,400
+medium to make sure that
+we connected the right
+
+21
+00:01:00,400 --> 00:01:03,120
+signals to the right gates,
+much like we've been doing.
+
+22
+00:01:04,300 --> 00:01:09,000
+Now, at some point, things
+changed. So prior to the
+
+23
+00:01:09,000 --> 00:01:13,660
+1960s, the transistors were
+assembled sort of, I'll
+
+24
+00:01:13,660 --> 00:01:16,200
+show you in a sec, kind
+of like Lego blocks. And
+
+25
+00:01:16,200 --> 00:01:18,060
+they were three-dimensional
+objects. You would
+
+26
+00:01:18,060 --> 00:01:21,640
+manufacture different materials,
+and then you would kind
+
+27
+00:01:21,640 --> 00:01:25,100
+of put those materials
+together like Lego blocks.
+
+28
+00:01:25,540 --> 00:01:31,580
+In 1960, Fairchild introduced
+the 2N1613 transistor,
+
+29
+00:01:31,580 --> 00:01:34,860
+and this was manufactured
+by a two-dimensional
+
+30
+00:01:34,860 --> 00:01:38,580
+process, meaning that there
+was a substrate underneath
+
+31
+00:01:38,580 --> 00:01:41,420
+of it, and then they did
+stuff on that substrate
+
+32
+00:01:41,420 --> 00:01:44,720
+with manufacturing, and
+out came a transistor.
+
+33
+00:01:44,720 --> 00:01:48,320
+Instead of assembling
+transistors, they would lay
+
+34
+00:01:48,320 --> 00:01:51,640
+down transistors, almost
+like painting transistors
+
+35
+00:01:51,640 --> 00:01:56,040
+versus building transistors.
+And this led eventually
+
+36
+00:01:56,040 --> 00:01:58,100
+to very large-scale
+integration, where you
+
+37
+00:01:58,100 --> 00:02:01,560
+could, in a 3 millimeter
+by 4 millimeter chunk, put
+
+38
+00:02:01,560 --> 00:02:05,920
+2,300 transistors plus
+associated resistors, etc.
+
+39
+00:02:05,920 --> 00:02:11,120
+And so that's what led to
+the Intel 4004, which was
+
+40
+00:02:11,120 --> 00:02:14,040
+the first commercially
+available single-chip
+
+41
+00:02:14,040 --> 00:02:16,880
+microprocessor. The thing
+that eventually made this all
+
+42
+00:02:16,880 --> 00:02:20,580
+possible was a thing
+called photolithography. I
+
+43
+00:02:20,580 --> 00:02:23,120
+mentioned that planar
+transistors are, in effect,
+
+44
+00:02:23,120 --> 00:02:25,620
+manufactured almost like
+with a paint roller on them.
+
+45
+00:02:25,620 --> 00:02:27,660
+But they weren't exactly
+a paint roller. They had
+
+46
+00:02:27,660 --> 00:02:30,700
+these masks, so the paint
+didn't roll on everywhere.
+
+47
+00:02:30,700 --> 00:02:34,320
+So the paint rolled on where
+there were no lines. And
+
+48
+00:02:34,320 --> 00:02:38,180
+so we would produce these
+VLSI layouts, and then we
+
+49
+00:02:38,180 --> 00:02:42,440
+would make, in a sense,
+transparencies with clear areas
+
+50
+00:02:42,440 --> 00:02:45,280
+and then dark areas. and
+then we would project light
+
+51
+00:02:45,280 --> 00:02:48,420
+through and then with lenses
+make it small and then
+
+52
+00:02:48,660 --> 00:02:53,560
+project this onto a substrate
+and then expose that
+
+53
+00:02:53,560 --> 00:02:56,540
+substrate to various chemicals
+with various processes.
+
+54
+00:02:56,540 --> 00:03:01,400
+And the net result was
+flat transistors. And
+
+55
+00:03:01,400 --> 00:03:04,240
+that really made it a
+lot easier than sort
+
+56
+00:03:04,240 --> 00:03:08,980
+of assembling tiny
+little precise pieces.
+
+57
+00:03:08,980 --> 00:03:13,680
+And that led us to ultimately
+VLSI design. So let
+
+58
+00:03:13,680 --> 00:03:17,560
+me show you a few artifacts
+and explain them to you.
+
+59
+00:03:17,720 --> 00:03:20,320
+So, let's start here.
+
+60
+00:03:20,680 --> 00:03:26,140
+This is the Fairchild
+2N1613. Let's see if you
+
+61
+00:03:26,140 --> 00:03:28,630
+can see it. It looks kind
+of like a spacecraft.
+
+62
+00:03:28,860 --> 00:03:31,500
+It also looks like War
+of the Worlds. They
+
+63
+00:03:31,500 --> 00:03:33,680
+used to come through
+and scare us. So that is
+
+64
+00:03:33,680 --> 00:03:37,780
+an actual transistor
+from 1960, which was
+
+65
+00:03:37,780 --> 00:03:41,340
+the first widely available
+planar transistor.
+
+66
+00:03:41,840 --> 00:03:45,620
+Before that, I've shown
+you things like, so
+
+67
+00:03:45,620 --> 00:03:48,120
+this Sony radio that
+I showed you earlier,
+
+68
+00:03:48,120 --> 00:03:51,120
+this has BJT transistors.
+Now they don't look
+
+69
+00:03:51,120 --> 00:03:52,940
+all that different
+on the outside, but
+
+70
+00:03:52,940 --> 00:03:55,780
+inside they are constructed
+very differently.
+
+71
+00:03:55,920 --> 00:03:59,720
+And so let me grab these
+Legos here and show you
+
+72
+00:03:59,720 --> 00:04:04,260
+how the BJTs were constructed.
+You would get various
+
+73
+00:04:04,260 --> 00:04:07,720
+materials, right? And then
+you would basically have
+
+74
+00:04:07,720 --> 00:04:10,460
+to kind of construct them
+together and make like
+
+75
+00:04:10,460 --> 00:04:14,120
+a sandwich. and then you
+would contact wires to make
+
+76
+00:04:14,120 --> 00:04:15,960
+this little sandwich and
+you would connect a wire
+
+77
+00:04:15,960 --> 00:04:17,740
+to the middle part, the
+top part, and the bottom
+
+78
+00:04:17,740 --> 00:04:22,920
+part and that's how you
+would make a BJT transistor.
+
+79
+00:04:23,160 --> 00:04:25,880
+So it's like a Lego
+block, it's like a stack
+
+80
+00:04:25,880 --> 00:04:28,560
+with different
+materials that are in a
+
+81
+00:04:28,560 --> 00:04:31,640
+sense combined together
+to make a transistor.
+
+82
+00:04:32,100 --> 00:04:35,440
+Now what they did instead,
+and I don't really
+
+83
+00:04:35,440 --> 00:04:37,860
+have anything to show
+you though, So the planar
+
+84
+00:04:37,860 --> 00:04:42,320
+transistor started with
+a flat substrate, okay?
+
+85
+00:04:43,740 --> 00:04:46,880
+And so the flat substrate
+would look somewhat like
+
+86
+00:04:46,880 --> 00:04:50,160
+this. This is a piece of
+silicon, and then what they
+
+87
+00:04:50,160 --> 00:04:52,440
+would do is they would sort
+of paint the lines on it,
+
+88
+00:04:52,440 --> 00:04:55,600
+and then they would expose
+it through photolithography,
+
+89
+00:04:55,720 --> 00:04:58,220
+and then they would get
+circuits, and they would
+
+90
+00:04:58,220 --> 00:05:01,550
+cut them up, and they would
+put each little one inside
+
+91
+00:05:01,900 --> 00:05:05,300
+one of these
+transistors. Again,
+
+92
+00:05:05,440 --> 00:05:07,800
+the manufacturing is
+not Lego-like. It's more
+
+93
+00:05:07,800 --> 00:05:09,960
+painting, like spray
+painting with masking.
+
+94
+00:05:10,560 --> 00:05:15,060
+And then what that did
+was that led to making
+
+95
+00:05:15,060 --> 00:05:18,440
+the chips or the transistors
+smaller and smaller
+
+96
+00:05:18,440 --> 00:05:21,880
+and smaller and more
+VLSI design, again,
+
+97
+00:05:21,920 --> 00:05:23,960
+that you're going to
+play with in this course.
+
+98
+00:05:24,100 --> 00:05:28,900
+This is a 1986
+Rockwell silicon wafer.
+
+99
+00:05:29,000 --> 00:05:31,400
+And on this, you can see
+
+100
+00:05:31,400 --> 00:05:33,720
+there's just about 120 chips.
+
+101
+00:05:33,840 --> 00:05:35,540
+They're about a
+quarter inch on each
+
+102
+00:05:35,540 --> 00:05:37,980
+side. Let's zoom in
+as much as we can.
+
+103
+00:06:01,610 --> 00:06:04,620
+Transistors are very
+small, but this is 100
+
+104
+00:06:04,620 --> 00:06:06,590
+chips. And then what
+they would do is they
+
+105
+00:06:06,590 --> 00:06:08,830
+would come through and
+they would cut along
+
+106
+00:06:08,830 --> 00:06:10,830
+these lines and they
+would solder little tiny
+
+107
+00:06:10,830 --> 00:06:12,650
+wires at the edge of
+each of these chips.
+
+108
+00:06:12,650 --> 00:06:16,070
+And then they would put the
+chips inside of the package
+
+109
+00:06:16,070 --> 00:06:21,250
+with the little legs. So
+I'm mixing my technologies
+
+110
+00:06:21,250 --> 00:06:28,830
+here, but here is a Intel
+404 and inside this little
+
+111
+00:06:28,830 --> 00:06:33,350
+tiny package come on little
+tiny package so you can see
+
+112
+00:06:33,350 --> 00:06:36,310
+this little tiny package
+and you can see the little
+
+113
+00:06:36,310 --> 00:06:40,250
+legs on the tiny package so
+there were tiny little wires
+
+114
+00:06:40,420 --> 00:06:44,200
+it's all very small the
+little chip is inside here
+
+115
+00:06:44,200 --> 00:06:46,150
+and then the wires would
+go from the outside and be
+
+116
+00:06:46,150 --> 00:06:48,790
+soldered onto the chip and
+then the chip would be covered
+
+117
+00:06:48,790 --> 00:06:52,030
+and that's kind of what this
+looks like. So I can show
+
+118
+00:06:52,030 --> 00:06:54,610
+you a much more modern
+chip and so you can kind of
+
+119
+00:06:54,610 --> 00:06:57,690
+see it so that the piece that
+gets cut out of the silicon
+
+120
+00:06:57,690 --> 00:07:02,390
+wafer on this AMD processor
+is here and then all
+
+121
+00:07:02,390 --> 00:07:06,950
+these wires and pins eventually
+find their way to the
+
+122
+00:07:06,950 --> 00:07:10,330
+inputs and outputs of the
+actual chip but these trans
+
+123
+00:07:10,330 --> 00:07:13,790
+each one of these little
+quarter inch chips. Now that
+
+124
+00:07:13,790 --> 00:07:20,210
+was a 2008 processor, but
+this is a 1986 processor. So
+
+125
+00:07:20,210 --> 00:07:24,330
+that is an example of how
+photolithography can build a
+
+126
+00:07:24,330 --> 00:07:27,430
+lot of chips quickly with
+a two-dimensional process
+
+127
+00:07:27,430 --> 00:07:30,790
+sort of painting with masks,
+painting with chemicals and
+
+128
+00:07:30,790 --> 00:07:34,990
+masks that create these
+chips that we then cut out
+
+129
+00:07:34,990 --> 00:07:40,590
+and put into little tiny
+packages or medium-sized packages
+
+130
+00:07:40,590 --> 00:07:44,150
+so that we can install them
+into motherboards, into
+
+131
+00:07:44,150 --> 00:07:47,130
+computers, and connect them
+up to the outside world.
+
+132
+00:07:47,130 --> 00:07:49,150
+With all of these technologies,
+
+133
+00:07:49,150 --> 00:07:52,290
+transistor count went crazy.
+
+134
+00:07:52,290 --> 00:07:54,570
+So if you think about 1971, the
+
+135
+00:07:54,570 --> 00:07:58,090
+Intel 4004 had
+2300 transistors.
+
+136
+00:07:58,090 --> 00:08:00,610
+The first billion transistor
+chip was the Intel
+
+137
+00:08:00,610 --> 00:08:03,450
+Itanium, And there's some
+of these deep learning are
+
+138
+00:08:03,450 --> 00:08:06,870
+basically wafer-style
+integration. So you build
+
+139
+00:08:06,870 --> 00:08:09,270
+a wafer like this and you
+have these wafers not just
+
+140
+00:08:09,270 --> 00:08:11,990
+connected. This wafer was
+designed to be cut into
+
+141
+00:08:11,990 --> 00:08:14,510
+pieces. But imagine
+building a chip that's the
+
+142
+00:08:14,510 --> 00:08:19,090
+size of a wafer. A deep
+learning wafer scale engine
+
+143
+00:08:19,090 --> 00:08:24,290
+by Cerebus has 2.6 trillion
+transistors in 2020.
+
+144
+00:08:24,710 --> 00:08:28,670
+The 2 terabyte flash
+memory with 5.3 trillion
+
+145
+00:08:28,670 --> 00:08:36,190
+gates. and the Blackwell
+B100 CPU with 208 billion
+
+146
+00:08:36,190 --> 00:08:40,550
+transistors in 2024.
+So we've got a lot, and
+
+147
+00:08:40,550 --> 00:08:42,650
+we're starting to create
+things that make use
+
+148
+00:08:42,650 --> 00:08:46,160
+of the entire wafer.
+There's a lot of complexity
+
+149
+00:08:46,160 --> 00:08:48,130
+and a lot of reliability,
+because a lot of
+
+150
+00:08:48,130 --> 00:08:51,490
+these chips turn out
+wrong in the wafer scale.
+
+151
+00:08:51,530 --> 00:08:55,350
+And so up next, you're
+going to learn about VLSI
+
+152
+00:08:55,350 --> 00:09:00,430
+design and how you draw
+the pictures that become
+
+153
+00:09:00,430 --> 00:09:03,550
+the patterns that
+create the gates and the
+
+154
+00:09:03,550 --> 00:09:07,490
+traces in a chip on one
+of these silicon wafers.

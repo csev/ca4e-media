@@ -79,6 +79,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 9383b8f6a014631ad74a222abe335830c9e996f4fe2b826a24ff0f2cc72ccb03
     kaltura_id: 1_fow2em5j
+    kaltura_caption_sha256: f74bf8c92ecd0b53513f5a1ad23b52addb829e104f548ddb25270024cb1e56b3
+    kaltura_caption_by: edited
     qt_creation: null
     description_ai: |
       This lecture explores the history of computing, starting with early methods of measuring the sun and the natural world. It covers analog computing devices like slide rules and sundials, early mechanical computers, and the transition to electronic computing. The discussion highlights how human fascination with measuring the world led to the development of computing technologies.
@@ -108,6 +110,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: bb566ff23789fc1fdbb1db8cfbdd3ebc790c00ce4ae7a9bd924aafa71db2edaa
     kaltura_id: 1_610claom
+    kaltura_caption_sha256: 2d764f2e4d2f7c3a1fb11bf67572647bc63be09226099ec98d53e62c227eab0f
+    kaltura_caption_by: edited
     qt_creation: null
     description_ai: |
       This lecture explores the principles of continuous analog computing, highlighting historical devices like the Antikythera mechanism and modern analog tools such as slide rules and wind calculators. It discusses how these devices use physical scales and gears to perform calculations, and how they are still relevant in fields like aviation and engineering.
@@ -141,6 +145,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 69d62bc06b42352c65b5e9de3cb79cf5ca2268444c82ffadd0e320c558d6cc4f
     kaltura_id: 1_bznlkgqc
+    kaltura_caption_sha256: 860d0832b7923c3fa3e74b64d2627c54b9f8f9620c2fbf7a2bef2ada53b25a59
+    kaltura_caption_by: edited
     qt_creation: null
     description_ai: |
       This video explains the concept of digital systems as analog systems with two stable states, using examples like pens, clocks, and counters to illustrate state transitions and latching. It also covers historical computing methods, including slide rules, logarithmic tables, and early mechanical computers like Babbage's Difference Engine.
@@ -168,6 +174,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 06d3dc54a7d430b397f468db5a88b9dd1ed0711c2a832afd23b851ef915fdaa3
     kaltura_id: 1_kdbma5ga
+    kaltura_caption_sha256: 069ff96222250a9e2594de0b15b26ac4c85ea42784991207be5f55193f273f5d
+    kaltura_caption_by: edited
     qt_creation: null
     description_ai: |
       This video explores the history of computing from mechanical devices like the Babbage Difference Engine and Bombe to electronic computers using tubes and transistors. It highlights the transition from physical iteration to faster electronic switching, the challenges of heat and speed in early computers, and the impact of military technology on modern computing.
@@ -195,6 +203,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: b4826e4d5c29b063ab7faf767a52c5124ce77b528457cf952c9bf1ec661f07a9
     kaltura_id: 1_1inn4m1p
+    kaltura_caption_sha256: a7b0874d93027c6a77dad6b4d7206235e21fdbe457d893e932d7fe6e4f4bfadb
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This lecture explores the transition from vacuum tubes to transistors in digital computing, discussing their advantages such as speed, heat efficiency, and reliability. It covers the history of tubes, their limitations, and how transistors improved upon them, leading to the development of digital logic gates and VLSI technology.
@@ -222,6 +232,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: cb5b67e2bd567192228f38d4da91fbefb2f83db2829a289d70ebfcf533921e33
     kaltura_id: 1_wx51l1xo
+    kaltura_caption_sha256: 125d5c9581ddb03cf347e53bfd52d2ca77e4f942804d637a6c72fabdec8b8e78
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This lecture explores the evolution from vacuum tubes to transistors, focusing on the properties of semiconductors, the process of doping, and the development of transistor-based devices. It also covers the historical context of transistor radios, the advantages and disadvantages of transistors versus tubes, and the transition to CMOS technology in modern electronics.
@@ -253,6 +265,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 16920505ab026cedd4bcf18b47e1f50d17d6b696a43770756e83c58265224101
     kaltura_id: 1_4bltz2at
+    kaltura_caption_sha256: 9a598c7047a6f76c4860f5a47b1f84f99041d40efd0c6f4d7b191dfd5b002db1
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores the concept of logic gates, explaining how they abstract complex hardware operations into simple digital logic. It discusses the evolution from PMOS to CMOS, the role of transistors in gate construction, and the practical implementation of NOT, AND, OR, and NAND gates in digital circuits.
@@ -283,6 +297,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 8665143094676d43c272b7889de138c4fff2d893b6a15d14275422bd6cc368de
     kaltura_id: 1_fexo85bi
+    kaltura_caption_sha256: 52233b4a7022f65261a9ca9f2a7adb0525c40e0e68b4ab6b95a33c7efaa98da9
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video demonstrates how to design a CMOS NOR gate circuit using a hardware layout tool, covering the process of adding switches, probes, transistors, and connecting components to create and test the circuit. It also explains the functionality of the tool and how to save and load circuits for further work.
@@ -332,6 +348,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 2de9d3f0149f2b7ceeb8c71d728e2589ad645783a03d25f97d52f16a21e15455
     kaltura_id: 1_kwcvdjq0
+    kaltura_caption_sha256: 11faa8d9fcb6e81ed62ee639344f4391a52ba0a459e79ba16ba6c5a251c53214
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores the historical development of transistor manufacturing, from early individual transistors to modern integrated circuits. It discusses the transition from three-dimensional assembly methods to two-dimensional processes, the role of photolithography, and the impact of these advancements on computer architecture and chip design.
@@ -359,6 +377,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 793d2faad850db9ad1de497152a1a08059d430027a1830b8ff9fafcb2571caa4
     kaltura_id: 1_leysuek6
+    kaltura_caption_sha256: a1f40a099bbe9a2e30e64bd12a9d40c97b743c36177f98058cedfd360b0e969e
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This lecture introduces the fundamentals of VLSI layout, focusing on CMOS circuit design. It explains how to create transistors using polysilicon and doped silicon, the role of metal and vias in connecting layers, and the operation of CMOS NOT and NAND gates. The discussion also covers the differences between VLSI layout and actual manufacturing processes.
@@ -388,6 +408,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: eab9872bad913f3d1de2bdff41d72a3f35eb97483c3f577bcad556cf59f9e3ed
     kaltura_id: 1_ksiszsir
+    kaltura_caption_sha256: 418f642cc00c3200f8f7004fd303011ee0f7cd07b7ef88f95a014fb343429e7a
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video walks through the VLSI design layout tool used in Computer Architecture for Everybody, explaining how to create and test a NOT gate by drawing circuit layers, connecting metal, and using vias to link components.
@@ -443,6 +465,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: a321aa1cb92119f68851fd1aa2105778e5f786a75d2364c00cf6481206e31f89
     kaltura_id: 1_pkn1ymlh
+    kaltura_caption_sha256: 65744266bcbe4c0b01a4751d5266b998ef8f2d8a942be2c522813b90348f0b22
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video demonstrates the process of constructing a NAND gate using CMOS circuitry, explaining the logic behind the transistors and how they interact to produce the NAND function.
@@ -494,6 +518,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: b481bc2386b1ac4d06a3812cba637833d03139c8344990de93e415967d123ae2
     kaltura_id: 1_4jrcs6pw
+    kaltura_caption_sha256: 0bc4c27313c30b11eb920469f6968b59bdcb2c98b14871c27d2ac845e4e45863
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This lecture introduces the fundamentals of computer architecture by starting with logical gates and their role in constructing digital circuits. It covers topics such as addition, number representation, data storage, and the overall structure of a computer, including the CPU, memory, and input/output devices.
@@ -521,6 +547,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: d890c1c6c2ce35a5ee2cb6378e04beedf19fb1f6ca01e9714642c0fa16afd45a
     kaltura_id: 1_gzb9v2hm
+    kaltura_caption_sha256: fcde062d9519ec914617126083a6d76ae5e64c767602ce8cbbbc1be4ed5c493c
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explains how to use logic gates to perform binary addition, focusing on half adders and full adders. It covers the basics of binary numbers, carries, and how to represent numbers in base two. The video also discusses the structure of a full adder, its components, and how it is used in digital logic circuits to perform arithmetic operations.
@@ -548,6 +576,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 8a8cbfa467c473ae487c1bc28ac5c3cfac9273466fa43a42422ec935ff20adb2
     kaltura_id: 1_s7o4ivrz
+    kaltura_caption_sha256: 55cdaa5c59a7a5d874da9f5762ffd1bb1942fa5e0585bba6120997f23c553e27
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explains how to use logic gates to create memory systems, focusing on the SR latch and gated D latch. It covers the concept of feedback loops, how to store binary data over time, and the role of clock signals in data storage. The discussion includes the limitations of simple latches and the importance of clocking in digital circuits.
@@ -575,6 +605,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: d0d281ac7ca962dc3de24f2e5f65a522db03e650f41ad59c3ad9ef9ee901a73a
     kaltura_id: 1_e7a22wyt
+    kaltura_caption_sha256: 4458e0e309285cd8f78dd6b6166c2e889b69d6d52e4967f2003dcab4e5de0440
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video provides an overview of the Gates Layout Tool used in the Computer Architecture for Everybody course, covering components like AND gates, Nixie displays, and circuit simulation. It demonstrates how to connect inputs, create waypoints, and save/load circuits for experimentation.
@@ -606,6 +638,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: d693296c8909eb4676d0eb3615209f67ce4437088fd170e2b51597f10d2df6c2
     kaltura_id: 1_0k5c2ot8
+    kaltura_caption_sha256: fdc134c31d3ee4449b682c5f6ed99a25b7b4b5ce28abc3226ec44734ecf3ef79
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video demonstrates how to create a simple AND gate circuit with two inputs and one output, including connecting the components and labeling them for auto-grading.
@@ -641,6 +675,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: f1a959b7329a75020a7fc6304d00b7e9a0b0dae533c3145bef9e7932085bb389
     kaltura_id: 1_rdpvasr0
+    kaltura_caption_sha256: 577c86d2efbdd28a4ceedf2d2a75057178695540a8958316562e1597a941597c
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video walks through the process of constructing a half adder using logic gates, explaining the functionality of XOR and AND gates, and how they produce sum and carry outputs based on input values.
@@ -676,6 +712,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 6402be499423cbdd02cb4cd870ec79e2c0c578791de3da0828f8973c88223d71
     kaltura_id: 1_axapkz7p
+    kaltura_caption_sha256: 6a13b77aaffc1188195b9867e5568c37b3040d7af260698d3cd1863339a3c965
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video introduces the concept of clocks in computer architecture, explaining how timing is essential for ensuring circuit stability and correct output in complex digital systems. It covers the role of clocks in measuring propagation delays and synchronizing operations within the fetch-execute cycle.
@@ -703,6 +741,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: f306e07c52dd0dd55eb131a9b422a69f7db4d2cbf28c60369e50c51230a55a33
     kaltura_id: 1_is6b1sa2
+    kaltura_caption_sha256: 21885dcea43cbe5e9d4d587ec20784bf6e778528e64b65c92b6f8d822d7f9612
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This lecture explains how clock speed affects circuit performance, focusing on delay in combinatory circuits like adders. It discusses how the clock controls data transfer in circuits, the role of propagation delays in arithmetic logic units, and how clock rates are determined by the slowest path in a chip's design.
@@ -730,6 +770,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: a89f3b3bf3db3c901c1c36cb2849ff9b151c5b9372ad5faa12ffd173de310ab7
     kaltura_id: 1_9f9253pr
+    kaltura_caption_sha256: 653db67e5cd00bb6750085d0bd3e97d7483f3b968012959f699ed9dec6841e88
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explains the process of building a simple programmable central processor using basic digital logic components. It covers the components of a CPU, including registers, arithmetic logic units, and memory, and demonstrates how instructions are fetched, decoded, and executed. The video also introduces the concept of machine language and the role of a program counter in controlling the flow of instructions.
@@ -757,6 +799,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: e3151afb29bd4442dedfa1ea19594a1a2947066e43601e5a797eb5418e6b4236
     kaltura_id: 1_m8wwvl1l
+    kaltura_caption_sha256: 34edf8582c94703f2f057e1249add641e6b5b7bf2a154c9c0302609650b0a6f6
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores how machine language instructions are fetched from memory rather than a fictional switch, delving into computer architecture components like the ALU, registers, and program counter. It explains the role of decoders in interpreting instruction patterns and the transition from machine language to higher-level programming languages.
@@ -784,6 +828,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: d7e5a48b6b6f91168aac92b2c31f6d0fedeaa9caee2c8d0e8a2d59e596da4fea
     kaltura_id: 1_4diegzj0
+    kaltura_caption_sha256: 9d47ccb4aa3c676849a8e2be3ec900a00dc4cdac6f413357eb919743ead92c45
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video demonstrates how to construct a 3-bit counter using an adder, a latch, and a clock circuit. The process involves connecting the sum output of the adder to the input of the latch, and using the clock to synchronize data transfer between the latch and the adder, allowing the counter to increment sequentially.
@@ -833,6 +879,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: ad87d10459edac664162a7161053521dd86d7b3f058ae24567e141ca68133e77
     kaltura_id: 1_ucrrf6kh
+    kaltura_caption_sha256: 26308548ed2fd0eab28426c7fcd898cb96e063157525248b99520539893773e3
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explains the design of a simple CPU that executes a single instruction, focusing on counter circuits, clock synchronization, and basic decode logic. It demonstrates how a CPU can increment a register value or reset it based on input instructions.
@@ -880,6 +928,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 34fd37e2a9de3bce34a6469ad10ee972ee3a85f83dbb7281e198fdea64b62387
     kaltura_id: 1_c97w0emk
+    kaltura_caption_sha256: 2bc0c300e79118dc2fbf1a99033b46734d6c16e8d74855c9037d5cf093a0db23
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video introduces the fundamental concept of the fetch-execute cycle in computer architecture, explaining how instructions are processed by a computer. It covers the basics of computer architecture and prepares students for more complex topics in digital logic and VLSI.
@@ -907,6 +957,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 03ee46c579dc56ac688672a02f774cf3479e10c0ec151ff6b5d9fb38362eef23
     kaltura_id: 1_lmfnj5gf
+    kaltura_caption_sha256: f36592263881978484701fdf65ac1bc13e3204d64771190a9a70804c6b2c6a6c
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This lecture introduces the basics of microprocessors, focusing on machine language, assembly language, and the architecture of CPUs. It covers hexadecimal notation, CPU components like the ALU and registers, the role of the program counter, and the process of decoding machine language instructions. The discussion also includes the history of CPUs and the importance of emulators in understanding computer architecture.
@@ -934,6 +986,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 49d8d59f0a9043fe3dcd1de3ce3de940a9075abe1497ddfcdfa00b7010b27b09
     kaltura_id: 1_96zx5a22
+    kaltura_caption_sha256: 73aa231ce5d95b1f2ad5e623db373422c876334381605022e808245e8e60231c
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video introduces hexadecimal numbering system, explaining why it's used in computer architecture and how to convert between hexadecimal and binary. It covers the history of hexadecimal, its relation to ASCII and Unicode, and practical examples of hexadecimal representation.
@@ -961,6 +1015,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: da5f3512d616c6a50e474c4bd0ab4291e1563aa4469d79e3fec6cfa9c36e014e
     kaltura_id: 1_380jkpmz
+    kaltura_caption_sha256: b4255fbbe52d751499c6f4f3c4e8294e1f6d043658df662e1bcc89566d5e22d4
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores the fundamentals of programming, machine language, and computer architecture. It explains how high-level languages like Python and C are translated into machine language, the role of the central processing unit, memory, and the motherboard in a computer system, and how these components work together to execute programs.
@@ -990,6 +1046,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 4b545dbbd76896eec31c9f493fecd1f68e2ac49a683079d78ba1868d1af4b80e
     kaltura_id: 1_grjvgjbb
+    kaltura_caption_sha256: 42707118ff65436783723108c1781bdd55474a0b59de3b03eb1da8d3bae1f2f9
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This lecture explores the CDC 6504 architecture, focusing on its historical significance, components like registers and the program counter, and how it relates to the 6502 processor. It also covers the process of simulating and understanding computer architecture through machine language and historical computing artifacts.
@@ -1017,6 +1075,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 7f5789d2f5adbd5e7812ceb178fdf93f652064d3d973e3d26dc0ae48ce1ce19b
     kaltura_id: 1_1vc735bs
+    kaltura_caption_sha256: aae7717550681a5ffde9d1852d8541671886ae735a6b9e739abb81857ae66527
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores the machine language of the CDC 6504 emulator, focusing on registers, flags, and instructions. It explains how the accumulator, index registers, and program counter function in a basic computer architecture, and how conditional jumps and loops are implemented using simple machine language instructions.
@@ -1044,6 +1104,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 2f681608c7bb56cba873c85059ab57d6f925138461c6ade3baa46b85c3fee234
     kaltura_id: 1_ibllrehz
+    kaltura_caption_sha256: fb07ebecf7f89a66d4252ba816e50714c797d20c8f64bd9b12c5c2afef0e971d
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video introduces the basics of assembly language, including registers, flags, and data directives. It demonstrates how to write simple programs that perform arithmetic operations and print text using an emulator. The video also compares assembly language to high-level languages like Python and C, showing how to uppercase a string in both contexts.
@@ -1071,6 +1133,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 1460bf7be439477540e7ee5b731692f10ea68b077fa913dfca84e9f42d6a0948
     kaltura_id: 1_as6u5h0y
+    kaltura_caption_sha256: 1786b10cb3091b0280b57afaab2fcbd66a5a68dee8511ab7509c634cd3d1c08e
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores the features of a CDC6504 machine language emulator, including instruction memory, data memory, registers, flags, and execution narration. It demonstrates how to load and run simple programs, interpret machine code, and understand the role of assembly language in computer architecture.
@@ -1113,6 +1177,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: abb0327989d6aae8d48f8fc01cc31c7797878ad2d3638faa57590b9981396633
     kaltura_id: 1_2kas3f8j
+    kaltura_caption_sha256: 33c41a87c5ea1d046b82b16fd1c8e182d5cfa80ddf5f6ccdddb12fc1fe161487
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video walkthrough demonstrates basic CPU operations using an emulator, focusing on loading constants, adding values, storing data in memory, and using assembly language instructions. It also covers memory dumping, ASCII chart interpretation, and data pseudo-operations for preloading data.
@@ -1156,6 +1222,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 4d28ed9e03f63b8b1e7881dd61820f74615e8c268fced38ab345b9e40e4c1061
     kaltura_id: 1_r73zcpm9
+    kaltura_caption_sha256: 3a713222ca0ab09e2a5c92db0627b9a014a4ab984c4f1e753b8b61fb901c7926
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video demonstrates how to create a loop using the CDC6504 emulator, focusing on label syntax, jump instructions, and conditional branching. The loop runs from 0 to 4, then exits when the register reaches 5.
@@ -1197,6 +1265,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 3f4823674c3174fe08f2a774e7160342548523a2683e482ad8bb0a979dec0f9b
     kaltura_id: 1_24v2g9kt
+    kaltura_caption_sha256: ca155d78f3a054bfe7d9fef61633d7df9ff65b890f729d81a98a04ea9384360f
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video demonstrates how to convert a character to uppercase using a simple if-else structure in the 6504 emulator. The example checks if a character is already uppercase and skips the conversion if it is, otherwise it subtracts 0x20 to transform it to uppercase.
@@ -1242,6 +1312,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 21db44c144b6589779a09fc39f37d4deec3877c4fde90c98148f6115f389d8c0
     kaltura_id: 1_6067g0zy
+    kaltura_caption_sha256: 7a3e565e8e93d56fbaaaa177e9762e8aae4a7192a41e56b086900834ca1c0dcf
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video demonstrates how to convert a string of characters to uppercase using assembly language. The code loops through each character, checks if it's already uppercase, and if not, subtracts 20 to convert it. The process ends when a zero byte is encountered, indicating the end of the string.
@@ -1287,6 +1359,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: 1894e0c0dbec12496942b21ebfc65e2a5375624fd66fc7c5190cd0fe3385b96a
     kaltura_id: 1_gb7rsoul
+    kaltura_caption_sha256: 0183655efe8ff4a90033aaa29db2c70dc8e6313147c43c3f6e5d72bb97ad2032
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores the process of creating a 6502 CPU emulator in JavaScript, focusing on the core execution cycle, instruction decoding, and memory management. It also introduces WebAssembly as a faster alternative for running machine code in modern browsers.
@@ -1314,6 +1388,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: e32a44eca873014999acea15166772c92d67692473d3ae41661db1ceb0df995a
     kaltura_id: 1_ysw5gqeq
+    kaltura_caption_sha256: 4e09f2e012881cd732d22d4aaba45f03fb08889ea476dc6a76cd23f525576fa5
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explores the evolution of computer processors from the 6502 in the 1970s to modern ARM-based processors, highlighting key developments in CPU architecture, power efficiency, and industry transitions. It covers the history of major CPU families, the shift from complex instruction sets to simpler ones, and the role of companies like Apple and Acorn in shaping modern processor technology.
@@ -1359,6 +1435,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: ed569a22066415351435f43c2b2217989dc718c460b261a523c8588a6fcc5918
     kaltura_id: 1_ppb4itzw
+    kaltura_caption_sha256: 21bcc7b576548810ad1854742c1b6e9a3d80ccf810f4754f7c35e6be2b1d85d4
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explains the basics of WebAssembly (WASM) and demonstrates a simple 'Hello World' example that uses JavaScript to run WASM code. It covers the structure of WASM, memory management, and how to integrate WASM with JavaScript for sandboxed execution.
@@ -1390,6 +1468,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: c1acccf22b81669b4552fa5282cfd89ef372cbccfdf8a3a051d8024642138bd1
     kaltura_id: 1_olfxzim0
+    kaltura_caption_sha256: f62a67d6b39c792467b83bb881a4d3f863aad159a73cf4c23bd4bc20ac9ea905
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video explains how C code is compiled into WebAssembly (WASM) using Emscripten, demonstrating the process of converting C programs into a format that can run in web browsers. It covers the compilation steps, the role of the WAT (WebAssembly Text) format, and how the resulting WASM is executed in a JavaScript environment.
@@ -1421,6 +1501,8 @@ entries:
     caption_by: whisper
     ai_caption_sha256: bd5df22425b8f1bec785caa58b337b6be4958762ed85515b67252275541dc9bd
     kaltura_id: 1_4m12wntv
+    kaltura_caption_sha256: da55164e3978c24b5d958402973528e6b1a217712d73f3cb6923cbc405905aaa
+    kaltura_caption_by: automatic
     qt_creation: null
     description_ai: |
       This video walks through the process of converting a string to uppercase using WebAssembly (WASM) in a JavaScript environment. The walkthrough explains the structure of WASM code, how loops and conditional statements work, and how to modify the code to perform a lowercase conversion instead.

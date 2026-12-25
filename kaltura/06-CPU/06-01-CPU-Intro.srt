@@ -1,0 +1,511 @@
+1
+00:00:00,030 --> 00:00:02,550
+Hello and welcome to
+the lecture where we
+
+2
+00:00:02,550 --> 00:00:05,390
+explore microprocessors
+by learning machine
+
+3
+00:00:05,390 --> 00:00:08,830
+language and assembly
+language and re-implementing
+
+4
+00:00:08,830 --> 00:00:11,850
+software in the lowest
+possible language.
+
+5
+00:00:11,910 --> 00:00:14,530
+So we're going to start
+with our two instruction
+
+6
+00:00:14,530 --> 00:00:16,410
+CPU from the previous
+section and look
+
+7
+00:00:16,410 --> 00:00:19,050
+kind of what it did
+and what it didn't do.
+
+8
+00:00:19,370 --> 00:00:23,110
+Because our next CPU is going
+to have more data, we're
+
+9
+00:00:23,110 --> 00:00:25,310
+going to have to learn
+hexadecimal notation instead
+
+10
+00:00:25,310 --> 00:00:28,550
+of base 2. And then we're
+going to take a look at the
+
+11
+00:00:28,550 --> 00:00:31,670
+foundations of programming
+from Python for Everybody,
+
+12
+00:00:31,830 --> 00:00:35,290
+sequential, conditional,
+and iteration-based
+
+13
+00:00:35,290 --> 00:00:36,430
+programming. And then
+we're going to reimplement
+
+14
+00:00:36,430 --> 00:00:38,320
+all those things in
+machine language and
+
+15
+00:00:38,320 --> 00:00:41,470
+assembly language. We'll
+take a look at real CPUs
+
+16
+00:00:41,470 --> 00:00:44,110
+that are in the market
+now, like Intel x86
+
+17
+00:00:44,110 --> 00:00:48,900
+and ARM, and then a
+historical CPU, the 6502.
+
+18
+00:00:49,610 --> 00:00:52,730
+The CPU that we're going
+to simulate and build,
+
+19
+00:00:52,730 --> 00:00:57,290
+I called it the CDC6504.
+It really is mostly
+
+20
+00:00:57,290 --> 00:01:00,990
+a 6502 with some homage
+to the first machine
+
+21
+00:01:00,990 --> 00:01:03,290
+language that I ever knew,
+which was the CDC6500.
+
+22
+00:01:04,630 --> 00:01:07,010
+So we're going to learn
+about the architecture,
+
+23
+00:01:07,010 --> 00:01:09,250
+registers, those kinds
+of things, and then
+
+24
+00:01:09,250 --> 00:01:12,310
+machine language, the
+actual zeros and ones that
+
+25
+00:01:12,310 --> 00:01:16,490
+the 6502 executes, And
+then assembly language
+
+26
+00:01:16,490 --> 00:01:20,290
+is a very low-level
+language which has a one
+
+27
+00:01:20,290 --> 00:01:22,350
+-to-one correspondence
+with machine language.
+
+28
+00:01:23,010 --> 00:01:25,670
+And after we've played with
+an emulator long enough,
+
+29
+00:01:25,670 --> 00:01:28,370
+we'll realize that emulators
+can be a pretty cool
+
+30
+00:01:28,370 --> 00:01:30,700
+thing. And they're actually
+not that hard to write.
+
+31
+00:01:31,230 --> 00:01:34,350
+And we'll look at some of
+the emulators like WASM
+
+32
+00:01:36,280 --> 00:01:38,230
+emulators in JavaScript.
+We're going to take a look at
+
+33
+00:01:38,230 --> 00:01:42,550
+how Internet Archive keeps
+old games alive using a
+
+34
+00:01:42,550 --> 00:01:45,590
+series of emulators that
+run all inside your browser.
+
+35
+00:01:45,590 --> 00:01:48,490
+And then we're going to
+finish up talking about CPU
+
+36
+00:01:48,490 --> 00:01:52,710
+evolution over the decades.
+So if we take a look
+
+37
+00:01:52,710 --> 00:01:55,790
+at the end of the lecture
+in the previous section, we
+
+38
+00:01:55,790 --> 00:02:00,250
+had built a CPU that
+had, in effect, one 4-bit
+
+39
+00:02:00,250 --> 00:02:05,170
+register, one 4-bit adder, a
+clock, and then one instruction
+
+40
+00:02:05,170 --> 00:02:08,890
+that chose between whether
+or not we reset the
+
+41
+00:02:08,890 --> 00:02:12,810
+register, the latch, or we
+incremented the latch. And
+
+42
+00:02:12,810 --> 00:02:14,950
+interestingly, that's
+where we're going to start.
+
+43
+00:02:15,050 --> 00:02:18,630
+But like, what is
+missing? And the answer
+
+44
+00:02:18,630 --> 00:02:21,250
+is, if we go all the
+way back to chapter
+
+45
+00:02:21,250 --> 00:02:24,850
+one, slide 19, Python
+for Everybody, a class
+
+46
+00:02:24,850 --> 00:02:28,490
+that I started teaching
+in the mid-2000s,
+
+47
+00:02:29,070 --> 00:02:32,990
+Basically what we're
+missing is instructions
+
+48
+00:02:32,990 --> 00:02:35,270
+that are coming
+from the main memory
+
+49
+00:02:35,270 --> 00:02:37,190
+to program the central
+processing unit.
+
+50
+00:02:37,350 --> 00:02:40,070
+And those instructions
+guide the central
+
+51
+00:02:40,070 --> 00:02:42,930
+processing unit as to
+how to use the hardware
+
+52
+00:02:43,050 --> 00:02:45,390
+inside that central
+processing unit. And
+
+53
+00:02:45,390 --> 00:02:48,610
+those instructions are
+zeros and ones that
+
+54
+00:02:48,610 --> 00:02:50,350
+are represented by
+electrical impulses
+
+55
+00:02:50,350 --> 00:02:52,810
+that are coming into
+the central processor.
+
+56
+00:02:53,650 --> 00:02:56,090
+If we look in a little
+more detail in the central
+
+57
+00:02:56,090 --> 00:02:58,490
+processor, there's a number
+of different resources
+
+58
+00:02:58,490 --> 00:03:02,270
+in the central processor.
+There is the ALU,
+
+59
+00:03:02,270 --> 00:03:05,430
+the arithmetic and logic
+unit, which has adders,
+
+60
+00:03:05,850 --> 00:03:06,850
+comparison,
+
+61
+00:03:07,070 --> 00:03:10,090
+multipliers sometimes,
+and then there is
+
+62
+00:03:10,090 --> 00:03:13,250
+a place we stored
+super fast data to
+
+63
+00:03:13,250 --> 00:03:15,830
+feed to and from the
+ALU, the registers.
+
+64
+00:03:15,950 --> 00:03:18,910
+So usually the ALU doesn't
+operate on things that
+
+65
+00:03:18,910 --> 00:03:21,280
+are in the memory.
+We load data into the
+
+66
+00:03:21,280 --> 00:03:24,420
+registers and then we do
+computations with the ALU.
+
+67
+00:03:24,420 --> 00:03:28,190
+The PC, or program counter
+is the most important
+
+68
+00:03:28,190 --> 00:03:31,890
+register of all because
+it tells the CPU where
+
+69
+00:03:31,890 --> 00:03:34,940
+in the memory to retrieve
+the next instruction.
+
+70
+00:03:35,150 --> 00:03:39,430
+So based on where the PC is
+pointing, the CPU retrieves
+
+71
+00:03:39,430 --> 00:03:43,270
+an instruction from the
+memory and the register,
+
+72
+00:03:43,270 --> 00:03:46,870
+CIR, current instruction
+register, which is not shown
+
+73
+00:03:46,870 --> 00:03:49,400
+on a lot of architecture
+diagrams, but in a sense the
+
+74
+00:03:49,400 --> 00:03:54,070
+machine code, the 8, 16, or
+more bits, is loaded into
+
+75
+00:03:54,070 --> 00:03:57,400
+the CPU in a register and
+then it does what's called
+
+76
+00:03:57,400 --> 00:04:00,430
+decoding and that is it looks
+at the bits says is this
+
+77
+00:04:00,430 --> 00:04:03,890
+an add is this a subtract
+is this an increment is
+
+78
+00:04:03,890 --> 00:04:06,770
+this a clear what is the
+instruction and then what the
+
+79
+00:04:06,770 --> 00:04:11,930
+decoder does is it in
+effect sends signals to the
+
+80
+00:04:11,930 --> 00:04:15,630
+rest of the parts of the
+central processing unit to say
+
+81
+00:04:15,630 --> 00:04:18,650
+oh okay we're going to add
+so take this register feed
+
+82
+00:04:18,650 --> 00:04:21,630
+it to the ALU add this
+other register and then take
+
+83
+00:04:21,630 --> 00:04:24,730
+the result from that addition
+and put it into a different
+
+84
+00:04:24,730 --> 00:04:28,150
+register. And of course
+there's a clock, and the
+
+85
+00:04:28,150 --> 00:04:31,210
+clock causes the logic to
+happen. Our emulator is
+
+86
+00:04:31,210 --> 00:04:34,100
+going to run on a one hertz
+clock, which is one instruction
+
+87
+00:04:34,100 --> 00:04:38,570
+per second, and the real
+6502 is one megahertz,
+
+88
+00:04:38,570 --> 00:04:41,370
+which is a million instructions
+per second, which of
+
+89
+00:04:41,370 --> 00:04:44,670
+course compared to modern
+processors is not very many.
+
+90
+00:04:44,850 --> 00:04:47,690
+So the machine language
+instructions that we're
+
+91
+00:04:47,690 --> 00:04:51,750
+going to do are going to
+be eight bits, and there is
+
+92
+00:04:51,750 --> 00:04:54,550
+an assembly language, which
+is a symbolic representation,
+
+93
+00:04:54,550 --> 00:04:57,090
+like if we want to
+clear the X register,
+
+94
+00:04:57,090 --> 00:05:00,650
+set it to zero, then we
+have an opcode of 11100010.
+
+95
+00:05:03,410 --> 00:05:05,170
+And so you can just see these
+
+96
+00:05:05,170 --> 00:05:06,970
+opcodes for various things.
+
+97
+00:05:07,010 --> 00:05:09,590
+There's a clear we're
+showing, an increment, a
+
+98
+00:05:09,590 --> 00:05:11,990
+load constant, a load
+from memory, and then a
+
+99
+00:05:11,990 --> 00:05:13,670
+store back to memory. And
+we're going to see lots
+
+100
+00:05:13,670 --> 00:05:17,210
+of these, so don't slow
+down and learn this.
+
+101
+00:05:17,910 --> 00:05:20,460
+Up next, we're going to
+learn hexadecimal because
+
+102
+00:05:20,460 --> 00:05:24,470
+the more data we have, we
+can't just use base 2 for
+
+103
+00:05:24,470 --> 00:05:26,830
+everything because it's
+not a very dense format.

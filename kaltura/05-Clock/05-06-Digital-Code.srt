@@ -1,0 +1,389 @@
+1
+00:00:00,000 --> 00:00:01,770
+So we're gonna wrap
+up this section
+
+2
+00:00:02,070 --> 00:00:04,890
+talking a little bit
+more about what we
+
+3
+00:00:04,890 --> 00:00:07,430
+would do in order to
+get the instructions,
+
+4
+00:00:07,430 --> 00:00:09,010
+the machine language
+instructions,
+
+5
+00:00:09,090 --> 00:00:11,450
+instead of coming from a
+little switch, which is
+
+6
+00:00:11,450 --> 00:00:14,710
+completely fake, but instead
+coming from the memory. And
+
+7
+00:00:14,710 --> 00:00:18,580
+so to do that, we look a
+little bit more into computer
+
+8
+00:00:18,750 --> 00:00:22,730
+architecture. We talked
+before about the ALU, the
+
+9
+00:00:22,730 --> 00:00:25,990
+arithmetic and logic unit,
+as well as the registers.
+
+10
+00:00:25,990 --> 00:00:28,510
+So the ALU has like
+an adder in it, maybe
+
+11
+00:00:28,510 --> 00:00:30,870
+a multiplier or a
+comparison module,
+
+12
+00:00:31,010 --> 00:00:32,230
+all in hardware.
+
+13
+00:00:32,250 --> 00:00:35,230
+Then we have registers
+which have, you know, bits
+
+14
+00:00:35,230 --> 00:00:38,330
+in them like numbers, and
+they're temporary storage.
+
+15
+00:00:38,430 --> 00:00:41,110
+And in addition, we're
+gonna talk a little more now
+
+16
+00:00:41,110 --> 00:00:44,490
+about the logic. Now the
+load and store, the way we're
+
+17
+00:00:44,490 --> 00:00:47,590
+gonna do it, goes to and
+from registers for like data
+
+18
+00:00:47,590 --> 00:00:50,990
+memory. But for program
+memory, there's a couple of
+
+19
+00:00:50,990 --> 00:00:55,070
+things that the CPU uses
+to control program memory.
+
+20
+00:00:55,090 --> 00:00:59,210
+So one is the PC, or
+program counter register.
+
+21
+00:00:59,210 --> 00:01:03,150
+So this is a register
+that points to the
+
+22
+00:01:03,150 --> 00:01:05,470
+next instruction we're
+supposed to execute.
+
+23
+00:01:05,470 --> 00:01:09,620
+So the CPU, when it's
+ready to execute an
+
+24
+00:01:09,620 --> 00:01:11,950
+instruction, it says, oh,
+the PC tells me where to
+
+25
+00:01:11,950 --> 00:01:13,950
+load it. So I'm going to
+load that instruction from
+
+26
+00:01:13,950 --> 00:01:17,410
+the memory into CIR,
+current instruction
+
+27
+00:01:17,410 --> 00:01:20,530
+register. And that's just
+some bits, zeros and one.
+
+28
+00:01:20,530 --> 00:01:23,410
+And then I mentioned
+the idea of a decoder.
+
+29
+00:01:23,470 --> 00:01:26,050
+And in the previous example,
+we had some AND gates
+
+30
+00:01:26,050 --> 00:01:30,110
+that were, in a sense, our
+decoder. So when you have a
+
+31
+00:01:30,110 --> 00:01:33,090
+real CPU, it has a lot more
+than two instructions. And
+
+32
+00:01:33,090 --> 00:01:36,230
+the decoder is looking at
+the pattern of bits in the
+
+33
+00:01:36,230 --> 00:01:41,110
+instruction, decoding it,
+and then sending logic to
+
+34
+00:01:41,110 --> 00:01:44,370
+the ALU in the registers
+to activate the right thing
+
+35
+00:01:44,370 --> 00:01:46,990
+to get the right thing to
+happen. So maybe we're going
+
+36
+00:01:46,990 --> 00:01:49,430
+to add two registers
+together and store the result
+
+37
+00:01:49,430 --> 00:01:53,590
+in a different register.
+okay and the decoder sees
+
+38
+00:01:53,590 --> 00:01:57,670
+that instruction that's that
+that is the add two registers
+
+39
+00:01:57,670 --> 00:02:00,130
+and store in another
+register instruction and then
+
+40
+00:02:00,130 --> 00:02:03,370
+the decoder sees the
+pattern of that and then it
+
+41
+00:02:03,370 --> 00:02:06,430
+activates the right registers
+the right arithmetic logic
+
+42
+00:02:06,430 --> 00:02:10,490
+unit and then causes the
+instruction to happen in one
+
+43
+00:02:10,490 --> 00:02:13,570
+or a couple of clock cycles
+depending on how difficult
+
+44
+00:02:13,570 --> 00:02:16,670
+it is in the previous
+example we had like a zero
+
+45
+00:02:16,670 --> 00:02:20,390
+to reset and a one to add
+one every clock cycle. So it
+
+46
+00:02:20,390 --> 00:02:24,190
+incremented or it went back
+to zero. But in reality,
+
+47
+00:02:24,190 --> 00:02:27,410
+you need a series of machine
+language instructions,
+
+48
+00:02:27,410 --> 00:02:31,130
+like set register four to zero,
+
+49
+00:02:31,270 --> 00:02:34,550
+compare register four to zero,
+
+50
+00:02:34,910 --> 00:02:36,590
+increment register four,
+
+51
+00:02:36,710 --> 00:02:38,270
+decrement register four.
+
+52
+00:02:38,270 --> 00:02:40,770
+And so there are binary
+patterns which are
+
+53
+00:02:40,770 --> 00:02:43,450
+part of the documentation
+of a microprocessor.
+
+54
+00:02:43,490 --> 00:02:48,840
+So if the decode unit
+looks at 0, 1, 0, 0 for the
+
+55
+00:02:48,840 --> 00:02:50,930
+instruction, it says, oh,
+that's a zero instruction. And
+
+56
+00:02:50,930 --> 00:02:54,390
+then RRR is three bits
+for a register from zero
+
+57
+00:02:54,390 --> 00:02:57,850
+through seven. So you're
+setting register three to zero.
+
+58
+00:02:58,490 --> 00:03:02,790
+And so these are just simple
+patterns. And they might
+
+59
+00:03:02,790 --> 00:03:05,450
+seem really complex to
+you, but in some ways
+
+60
+00:03:05,450 --> 00:03:08,150
+they're actually really easy.
+The number of things you
+
+61
+00:03:08,150 --> 00:03:12,130
+can do in this machine
+language is really limited.
+
+62
+00:03:12,170 --> 00:03:15,950
+Now, it makes programs
+a lot more verbose,
+
+63
+00:03:16,270 --> 00:03:19,530
+and usually we don't even
+write the zeros and ones.
+
+64
+00:03:19,530 --> 00:03:21,510
+We write this stuff called
+assembly, which we'll talk
+
+65
+00:03:21,510 --> 00:03:24,510
+about coming up, or we
+write C, which is a higher
+
+66
+00:03:24,510 --> 00:03:26,810
+-level language that then
+generates assembly, which
+
+67
+00:03:26,810 --> 00:03:29,550
+generates machine language,
+or we take a language like
+
+68
+00:03:29,550 --> 00:03:32,610
+Python, which sort of almost
+completely separates us
+
+69
+00:03:32,610 --> 00:03:35,170
+from the machine language,
+but then Python itself is
+
+70
+00:03:35,170 --> 00:03:37,850
+written in machine language
+so that it's really fast.
+
+71
+00:03:37,850 --> 00:03:40,710
+So, coming up next,
+we're going to design a
+
+72
+00:03:40,710 --> 00:03:43,590
+very simple central
+processing unit. I call it
+
+73
+00:03:43,590 --> 00:03:48,150
+the CDC 8512, inspired
+by my first computer,
+
+74
+00:03:48,150 --> 00:03:51,190
+the Controlled Data
+Corporation CDC 6500.
+
+75
+00:03:51,190 --> 00:03:53,750
+It'll have a complete
+architecture. It'll be
+
+76
+00:03:53,750 --> 00:03:56,210
+completely defined. It'll
+have a program counter.
+
+77
+00:03:56,210 --> 00:03:58,370
+It'll have an instruction
+register. And we
+
+78
+00:03:58,370 --> 00:04:03,510
+will write real, very
+small programs in CDC 8512
+
+79
+00:04:03,510 --> 00:04:07,310
+machine code and then
+run them on an emulator.

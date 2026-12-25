@@ -1,0 +1,259 @@
+1
+00:00:00,000 --> 00:00:02,360
+Welcome to another
+walkthrough for
+
+2
+00:00:02,360 --> 00:00:04,860
+computer architecture
+for everybody.
+
+3
+00:00:04,980 --> 00:00:07,520
+In this, I want to
+do an assignment.
+
+4
+00:00:07,860 --> 00:00:10,020
+And so sometimes
+when you launch
+
+5
+00:00:10,020 --> 00:00:11,800
+this, you will
+have an assignment.
+
+6
+00:00:11,800 --> 00:00:14,220
+And that assignment
+will be auto graded.
+
+7
+00:00:14,220 --> 00:00:16,300
+So we're going to
+build a simple AND gate
+
+8
+00:00:16,300 --> 00:00:19,080
+circuit with two
+inputs and one output.
+
+9
+00:00:19,220 --> 00:00:20,340
+So let's go ahead and do
+
+10
+00:00:20,340 --> 00:00:22,020
+that. Let's place an AND gate.
+
+11
+00:00:23,500 --> 00:00:25,800
+No, let's turn on
+the command and
+
+12
+00:00:25,800 --> 00:00:27,520
+let's use, let's
+say, place AND.
+
+13
+00:00:28,980 --> 00:00:39,020
+and then say place input
+place input so we got some
+
+14
+00:00:39,020 --> 00:00:42,920
+inputs I don't remember
+the syntax to connect them
+
+15
+00:00:42,920 --> 00:00:45,000
+so we got I'm going to
+move them around and make
+
+16
+00:00:45,000 --> 00:00:47,500
+them line up a little bit
+I'm going to connect the
+
+17
+00:00:47,500 --> 00:00:50,880
+inputs to the two inputs
+to the AND gate, and then
+
+18
+00:00:50,880 --> 00:00:56,480
+I'm going to place an
+output, put the output here,
+
+19
+00:00:56,960 --> 00:00:59,240
+and then we'll test to see,
+
+20
+00:01:02,390 --> 00:01:05,270
+oh, come on, connect, there
+
+21
+00:01:06,860 --> 00:01:08,320
+we go, now it's connected.
+
+22
+00:01:09,860 --> 00:01:12,280
+Okay, so we've got
+our AND gate working,
+
+23
+00:01:12,280 --> 00:01:16,260
+01, 10, 11, and
+it's a one, okay?
+
+24
+00:01:16,420 --> 00:01:19,560
+So let's go ahead and
+do the autograder.
+
+25
+00:01:19,580 --> 00:01:22,500
+So we haven't done
+everything yet. It gives
+
+26
+00:01:22,500 --> 00:01:24,780
+you a truth table. So we
+can say start grading.
+
+27
+00:01:24,860 --> 00:01:27,280
+And it's going to say,
+ooh, it's looking for
+
+28
+00:01:27,280 --> 00:01:29,980
+input labeled A. I found
+inputs 1 and input 2.
+
+29
+00:01:29,980 --> 00:01:32,980
+Please use the tag tool
+to label your inputs.
+
+30
+00:01:32,980 --> 00:01:33,760
+OK.
+
+31
+00:01:34,020 --> 00:01:36,200
+And so we are going to do that.
+
+32
+00:01:36,340 --> 00:01:37,460
+We're going to use the tag
+
+33
+00:01:37,460 --> 00:01:40,020
+tool to call this one input A.
+
+34
+00:01:40,160 --> 00:01:41,000
+OK.
+
+35
+00:01:41,610 --> 00:01:42,640
+And we're going to use the tag
+
+36
+00:01:42,640 --> 00:01:44,560
+tool to mention this one is B.
+
+37
+00:01:44,720 --> 00:01:46,620
+This is a pretty
+simple assignment.
+
+38
+00:01:46,720 --> 00:01:48,920
+And let's still make a
+mistake. We've got to connect
+
+39
+00:01:48,920 --> 00:01:51,880
+the output to Q, but
+let's start the grading.
+
+40
+00:01:52,640 --> 00:01:54,460
+Missing output label Q.
+
+41
+00:01:54,540 --> 00:01:57,160
+Fix it with the tag tool. So
+
+42
+00:01:57,160 --> 00:02:00,000
+we'll go ahead and call this Q.
+
+43
+00:02:00,500 --> 00:02:03,380
+And then you can see it's
+going to autograde, and
+
+44
+00:02:03,380 --> 00:02:06,060
+this time it's going to
+hopefully work. So it
+
+45
+00:02:06,060 --> 00:02:08,780
+says, okay, we found all
+the required components.
+
+46
+00:02:08,780 --> 00:02:10,980
+All the required components
+are properly labeled
+
+47
+00:02:10,980 --> 00:02:14,460
+A, B, and Q. then it says
+it's got it we got an and
+
+48
+00:02:14,460 --> 00:02:18,900
+gate that's cool so let's
+just see if 0 a of 0 b
+
+49
+00:02:18,900 --> 00:02:22,650
+of 0 results in an output
+of 0 and it does let's
+
+50
+00:02:22,650 --> 00:02:26,100
+try an a of 0 and b of 1
+does it and output it does
+
+51
+00:02:26,100 --> 00:02:29,780
+it cruise an output of 0
+yes it does and does it
+
+52
+00:02:29,780 --> 00:02:32,960
+an a of 1 and b of 0 produce
+a 0 yes it does and the
+
+53
+00:02:32,960 --> 00:02:37,520
+last test is the 1 and
+the 1 and it gives us an
+
+54
+00:02:37,520 --> 00:02:40,080
+and and sends great back
+to the learning management
+
+55
+00:02:40,080 --> 00:02:43,660
+system. So I hope you
+found this useful. Cheers.

@@ -1,0 +1,431 @@
+1
+00:00:00,000 --> 00:00:02,120
+Hello and welcome
+to another computer
+
+2
+00:00:02,120 --> 00:00:04,760
+architecture CPU
+emulator walkthrough.
+
+3
+00:00:04,760 --> 00:00:06,340
+And so in this one,
+we are going to
+
+4
+00:00:06,340 --> 00:00:08,740
+go through a number
+of simple samples.
+
+5
+00:00:08,800 --> 00:00:11,880
+And I will turn on the viewing
+of the assembly language
+
+6
+00:00:11,880 --> 00:00:14,360
+down here so we can see
+that. This one here is
+
+7
+00:00:14,360 --> 00:00:17,160
+really simple. It is going
+to load a constant into the
+
+8
+00:00:17,160 --> 00:00:20,720
+A register, 27, that's a
+decimal 27. And then we're
+
+9
+00:00:20,720 --> 00:00:23,360
+going to add 15, so this
+is going to be 27 plus 15.
+
+10
+00:00:23,420 --> 00:00:25,700
+And then we're going to
+store it into memory location
+
+11
+00:00:25,700 --> 00:00:28,660
+00. And then we're going
+to stop. So this is going
+
+12
+00:00:28,660 --> 00:00:31,160
+to cause a little bit of
+output. So let's go ahead
+
+13
+00:00:31,160 --> 00:00:35,160
+and narrate the execution
+and then start it running.
+
+14
+00:00:36,180 --> 00:00:38,280
+I'll put this in a
+place where we don't
+
+15
+00:00:38,280 --> 00:00:39,760
+want to hide the memory
+because the action
+
+16
+00:00:39,760 --> 00:00:41,360
+is going to happen
+here in the memory.
+
+17
+00:00:56,120 --> 00:00:56,920
+So
+
+18
+00:01:04,100 --> 00:01:06,920
+So this time we stored
+something in the memory, so
+
+19
+00:01:06,920 --> 00:01:10,820
+the program will dump the
+memory up to a zero byte,
+
+20
+00:01:10,820 --> 00:01:13,160
+kind of like C, right? It'll
+dump the memory up to a
+
+21
+00:01:13,160 --> 00:01:16,940
+zero byte, and 0x2a, let's
+go look at our ASCII chart.
+
+22
+00:01:20,120 --> 00:01:24,600
+0x2a, 0x2a, 0x2a, there
+we go, is a 42 decimal.
+
+23
+00:01:24,600 --> 00:01:27,600
+interesting choice of
+number and it's an asterisk
+
+24
+00:01:27,600 --> 00:01:30,280
+and so it's a 0x2a you
+can see it in the memory
+
+25
+00:01:30,280 --> 00:01:33,900
+and when the program
+stops it prints it out.
+
+26
+00:01:34,480 --> 00:01:38,640
+Okay so then let's take a
+look at another simple example
+
+27
+00:01:38,640 --> 00:01:41,020
+let's take a look at the
+assembly language for it.
+
+28
+00:01:41,420 --> 00:01:45,300
+So this is going to
+basically stick that letter
+
+29
+00:01:45,300 --> 00:01:48,180
+h into the accumulator
+and store it in memory
+
+30
+00:01:48,180 --> 00:01:50,600
+location zero and then
+put a i in the the
+
+31
+00:01:50,600 --> 00:01:52,980
+accumulator and store that
+in memory location one.
+
+32
+00:01:53,040 --> 00:01:56,100
+So let's go ahead
+and step that.
+
+33
+00:01:57,060 --> 00:01:58,020
+PC0X00,
+
+34
+00:01:58,340 --> 00:02:01,940
+load accumulator
+immediate 0x48.
+
+35
+00:02:04,010 --> 00:02:05,750
+I'll go to the
+next instruction,
+
+36
+00:02:05,900 --> 00:02:07,500
+which is going to
+store that one.
+
+37
+00:02:08,140 --> 00:02:09,100
+PC0X02,
+
+38
+00:02:09,480 --> 00:02:12,720
+store accumulator
+to address zero. So
+
+39
+00:02:12,720 --> 00:02:14,000
+we took what was
+in the accumulator
+
+40
+00:02:14,000 --> 00:02:16,260
+and stored it into
+memory address zero.
+
+41
+00:02:16,480 --> 00:02:20,930
+And now we're going to
+load the i. PC 0x04,
+
+42
+00:02:21,380 --> 00:02:25,320
+load accumulator
+immediate 0x69.
+
+43
+00:02:25,840 --> 00:02:28,500
+So 0x69 is the
+letter I, and now
+
+44
+00:02:28,500 --> 00:02:30,260
+we're going to
+store it. PC 0x06,
+
+45
+00:02:31,880 --> 00:02:35,320
+store accumulator to
+address 1. We just put some
+
+46
+00:02:35,320 --> 00:02:38,140
+data into memory location
+1. We're going to step
+
+47
+00:02:38,140 --> 00:02:39,780
+one more, and it's
+going to stop, and it's
+
+48
+00:02:39,780 --> 00:02:44,560
+going to print out what
+is here in ASCII. PC 0x08,
+
+49
+00:02:45,400 --> 00:02:47,900
+break printed output I.
+
+50
+00:02:48,140 --> 00:02:49,560
+So, it said hi.
+
+51
+00:02:50,120 --> 00:02:50,920
+Okay,
+
+52
+00:02:51,280 --> 00:02:53,500
+and so let's do one more simple
+
+53
+00:02:53,500 --> 00:02:55,300
+one, and this one's
+kind of weird.
+
+54
+00:02:55,840 --> 00:02:59,400
+So, I have a single instruction,
+which is break, which
+
+55
+00:02:59,400 --> 00:03:01,540
+is stop, and you'll notice
+it says zero, zero, zero,
+
+56
+00:03:01,540 --> 00:03:04,660
+right away, but I use the
+assembly language data
+
+57
+00:03:04,660 --> 00:03:08,000
+pseudo-op, we call these
+pseudo-ops, and it preloads
+
+58
+00:03:08,000 --> 00:03:10,600
+the data, and it says, and
+this is hello world, so
+
+59
+00:03:10,600 --> 00:03:13,920
+you can see it's hello world
+in ASCII, zero exit two
+
+60
+00:03:13,920 --> 00:03:17,080
+zero is the space, so we're
+just gonna run this, but,
+
+61
+00:03:17,500 --> 00:03:19,300
+It's going to immediately
+stop, but it's going
+
+62
+00:03:19,300 --> 00:03:21,580
+to dump the memory
+because we preloaded data
+
+63
+00:03:21,580 --> 00:03:23,560
+into memory. And so this
+is really showing you
+
+64
+00:03:23,560 --> 00:03:26,360
+more about how this data
+pseudo-operation works.
+
+65
+00:03:28,280 --> 00:03:30,660
+PC0X00, great printed output,
+
+66
+00:03:30,820 --> 00:03:32,080
+hello world.
+
+67
+00:03:32,520 --> 00:03:34,480
+Okay, and so let me then show
+
+68
+00:03:34,480 --> 00:03:37,020
+you one more thing in this.
+
+69
+00:03:37,440 --> 00:03:40,980
+You can write code in
+the assembler, okay?
+
+70
+00:03:42,340 --> 00:03:45,580
+This is a little text
+editor. You read the assembly
+
+71
+00:03:45,580 --> 00:03:47,200
+language, you go into
+the documentation, read
+
+72
+00:03:47,200 --> 00:03:49,140
+the assembly language,
+and then you can say, take
+
+73
+00:03:49,140 --> 00:03:52,800
+this code and assemble
+it. So it assembled it,
+
+74
+00:03:52,800 --> 00:03:58,600
+and so now it says, hello
+CA for E. So there's the,
+
+75
+00:03:58,600 --> 00:04:02,360
+so location 5 is the
+space, and then C is the
+
+76
+00:04:02,360 --> 00:04:06,580
+43. Let's go ahead and
+bring up a ASCII chart so
+
+77
+00:04:06,580 --> 00:04:10,040
+we can figure out what
+this memory location 6 is.
+
+78
+00:04:10,040 --> 00:04:16,260
+It's a 0x43, and that's
+C. and then 41 is the A,
+
+79
+00:04:16,500 --> 00:04:18,220
+right? So you can
+kind of see this.
+
+80
+00:04:18,220 --> 00:04:19,440
+And now we're going to run it.
+
+81
+00:04:19,440 --> 00:04:21,520
+It's only got one
+instruction, which is a stop
+
+82
+00:04:21,520 --> 00:04:24,190
+instruction, but then it's
+going to print out its...
+
+83
+00:04:25,680 --> 00:04:28,020
+PC0X00, great printed output,
+
+84
+00:04:28,200 --> 00:04:32,100
+hello CA4E. That's just
+really showing you the
+
+85
+00:04:32,100 --> 00:04:34,620
+data thing. So later
+we will use this to
+
+86
+00:04:34,620 --> 00:04:37,280
+preload data and then
+write code that reads from
+
+87
+00:04:37,280 --> 00:04:40,060
+memory and does something
+to that memory. But
+
+88
+00:04:40,060 --> 00:04:42,920
+for now, I hope you found
+this walkthrough with
+
+89
+00:04:42,920 --> 00:04:45,040
+a couple of simple
+examples useful. Cheers!

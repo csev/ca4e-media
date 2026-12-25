@@ -1,0 +1,753 @@
+1
+00:00:00,060 --> 00:00:02,800
+Hello, and welcome to another
+walkthrough of computer
+
+2
+00:00:02,800 --> 00:00:05,680
+architecture for everybody.
+This is a walkthrough
+
+3
+00:00:05,680 --> 00:00:08,320
+of our VLSI design layout
+tool, very large scale
+
+4
+00:00:08,320 --> 00:00:11,890
+integration. The tool where
+we sort of build circuits
+
+5
+00:00:12,100 --> 00:00:15,600
+by painting layers that
+turn into photolithography,
+
+6
+00:00:15,600 --> 00:00:17,510
+although it's probably these
+days laser lithography,
+
+7
+00:00:17,510 --> 00:00:20,160
+but you get the idea. The
+basic idea is you can draw
+
+8
+00:00:20,160 --> 00:00:23,500
+these pure areas that are
+going to have metal placed
+
+9
+00:00:23,500 --> 00:00:26,260
+on them. You can also erase
+them. And it doesn't really
+
+10
+00:00:26,260 --> 00:00:29,140
+matter how you place
+them, as long as you erase
+
+11
+00:00:29,140 --> 00:00:31,200
+them and put them together,
+you can end up with quite
+
+12
+00:00:31,200 --> 00:00:33,740
+weird shapes. I'll put some
+positive voltage in one
+
+13
+00:00:33,740 --> 00:00:35,820
+area, and you see the
+positive voltage goes wherever
+
+14
+00:00:35,820 --> 00:00:38,820
+the metal is, even though
+the way I drew it was I drew
+
+15
+00:00:38,820 --> 00:00:41,220
+a piece, then I chopped a
+piece out of it, et cetera,
+
+16
+00:00:41,220 --> 00:00:44,000
+et cetera. So let me clear
+this all out, and let
+
+17
+00:00:44,000 --> 00:00:47,800
+me work on a knot gate,
+because a knot gate is a pretty
+
+18
+00:00:47,800 --> 00:00:51,320
+good and simple way to
+understand how this works.
+
+19
+00:00:51,320 --> 00:00:54,780
+So you could take a look at
+the image from the lecture
+
+20
+00:00:54,780 --> 00:00:57,480
+and paint exactly the thing
+it does, and that's a good
+
+21
+00:00:57,480 --> 00:01:00,020
+thing to do. But I'm going to
+do it a little differently.
+
+22
+00:01:00,020 --> 00:01:02,880
+I'm going to start from
+the transistors outward.
+
+23
+00:01:02,980 --> 00:01:05,840
+And so I'm going to start
+with the PMOS transistor at
+
+24
+00:01:05,840 --> 00:01:08,680
+the top. So I'm going to have
+a vertical bit of P-doped
+
+25
+00:01:08,680 --> 00:01:11,080
+silicon. And then I'm going
+to make a vertical piece
+
+26
+00:01:11,080 --> 00:01:13,880
+of N-doped silicon. And
+then I'm going to take some
+
+27
+00:01:13,880 --> 00:01:17,390
+polysilicon and run across.
+Because where the intersection
+
+28
+00:01:17,390 --> 00:01:20,700
+happens between a P
+-silicon and N-doped and a P
+
+29
+00:01:20,700 --> 00:01:23,260
+-silicon and a P-doped, that's
+where transistors happen.
+
+30
+00:01:23,260 --> 00:01:26,100
+So at these two intersections,
+there are transistors.
+
+31
+00:01:26,520 --> 00:01:27,320
+Okay,
+
+32
+00:01:27,440 --> 00:01:30,640
+and so if we take a look
+at the layers, we can
+
+33
+00:01:30,640 --> 00:01:32,560
+see, because there's
+always this layer viewer,
+
+34
+00:01:32,740 --> 00:01:34,780
+then there is an
+NMOS transistor
+
+35
+00:01:34,780 --> 00:01:38,240
+that is created.
+So we now have, oh,
+
+36
+00:01:39,140 --> 00:01:40,520
+I gotta erase that.
+
+37
+00:01:41,480 --> 00:01:44,140
+You can just erase stuff
+if you mess it up. So now
+
+38
+00:01:44,140 --> 00:01:46,620
+what we gotta do is we gotta
+get some electricity to
+
+39
+00:01:46,620 --> 00:01:49,280
+these. So we gotta draw the
+rest of the circuit, okay?
+
+40
+00:01:49,280 --> 00:01:50,940
+So the first thing I'm gonna
+do is I'm gonna draw the
+
+41
+00:01:50,940 --> 00:01:54,080
+output and that's gonna be a
+bit of metal, bit of metal.
+
+42
+00:01:54,080 --> 00:01:57,740
+So I overlap the metal with
+the P-diffusion and the
+
+43
+00:01:57,740 --> 00:02:01,180
+N-diffusion. Now if I take
+a look at the layers, you
+
+44
+00:02:01,180 --> 00:02:03,920
+see that where I overlap the
+metal and the P-diffusion,
+
+45
+00:02:03,920 --> 00:02:07,020
+there's still a gap. And
+where I met the N-diffusion
+
+46
+00:02:07,020 --> 00:02:09,440
+and the metal, there's
+still a gap. If I want to
+
+47
+00:02:09,440 --> 00:02:11,840
+actually connect them
+together, I have to explicitly
+
+48
+00:02:11,840 --> 00:02:14,920
+connect them together. So I am
+going to do that by punching
+
+49
+00:02:14,920 --> 00:02:18,740
+a via. It's like drilling
+a little hole and then
+
+50
+00:02:19,800 --> 00:02:23,580
+pouring, I don't know, metal
+into it. So now what we
+
+51
+00:02:23,580 --> 00:02:26,160
+have is we have the P
+diffusion overlapping the
+
+52
+00:02:26,160 --> 00:02:28,340
+metal and the N diffusion
+overlapping the metal, but
+
+53
+00:02:28,340 --> 00:02:30,360
+now there's a little connector
+that goes down through
+
+54
+00:02:30,360 --> 00:02:32,640
+the center. So we are
+working in three dimensions
+
+55
+00:02:32,640 --> 00:02:34,700
+here. They're all kind of
+layered on top of one another,
+
+56
+00:02:34,700 --> 00:02:36,760
+but then we want to
+connect the layers. Away we
+
+57
+00:02:36,760 --> 00:02:40,560
+go. Okay, so now I want to
+actually make some input.
+
+58
+00:02:40,920 --> 00:02:43,340
+So I'm going to take
+the input, these two
+
+59
+00:02:43,440 --> 00:02:46,060
+polysilicons, and then and
+I'll just drop a little input
+
+60
+00:02:46,060 --> 00:02:48,520
+out here a little bit.
+And so the polysilicon
+
+61
+00:02:48,520 --> 00:02:52,400
+and the metal do not
+touch until I punch a via
+
+62
+00:02:52,400 --> 00:02:54,600
+there. So I punch a little
+hole, punch a little hole,
+
+63
+00:02:54,600 --> 00:02:56,460
+and away we go. And then
+the next thing I want
+
+64
+00:02:56,460 --> 00:02:58,650
+to do is I want to have a
+place to get the output.
+
+65
+00:02:58,650 --> 00:03:00,660
+So I'll pull a little
+bit of metal out here.
+
+66
+00:03:00,660 --> 00:03:03,220
+Metal touching metal
+doesn't need a via. So
+
+67
+00:03:03,220 --> 00:03:05,720
+we're pretty much almost
+done at this point.
+
+68
+00:03:05,720 --> 00:03:09,020
+If we put some voltage
+up here in the orange
+
+69
+00:03:13,020 --> 00:03:14,680
+the p-dope silicon, and we
+
+70
+00:03:14,680 --> 00:03:16,100
+put some ground at the bottom
+
+71
+00:03:16,420 --> 00:03:18,980
+in the n-dope silicon,
+what you see is the
+
+72
+00:03:18,980 --> 00:03:21,100
+voltage is flowing,
+but because there's no
+
+73
+00:03:21,100 --> 00:03:23,220
+voltage on the transistor,
+the transistor ends
+
+74
+00:03:23,220 --> 00:03:26,480
+up being a block to
+the whole thing, okay?
+
+75
+00:03:27,120 --> 00:03:33,080
+So if you recall, the PMOS
+is open on ground and closed
+
+76
+00:03:33,080 --> 00:03:36,040
+on positive, and the nMOS
+is the opposite, where it
+
+77
+00:03:36,040 --> 00:03:38,560
+is closed on ground and
+opened on positive. So let's
+
+78
+00:03:38,560 --> 00:03:40,420
+just go ahead and put some
+voltage in. I probably should
+
+79
+00:03:40,420 --> 00:03:42,780
+have done that. So now
+you see the transistor in
+
+80
+00:03:42,780 --> 00:03:46,780
+operation. So I've got voltage
+on the input, and that is
+
+81
+00:03:46,780 --> 00:03:51,100
+causing the upper PMOS
+transition to block voltage from
+
+82
+00:03:51,100 --> 00:03:53,420
+flowing. So voltage would
+come into the PMOS transistor,
+
+83
+00:03:53,420 --> 00:03:55,940
+but not leave the transistor.
+If we then look at the
+
+84
+00:03:55,940 --> 00:03:58,720
+NMOS transistor in the
+bottom, you see the ground is
+
+85
+00:03:58,720 --> 00:04:01,860
+flowing up, but in this case,
+it's flowing through the
+
+86
+00:04:01,860 --> 00:04:04,700
+NMOS transistor to the
+output, and so the output is
+
+87
+00:04:04,700 --> 00:04:07,680
+negative. Now if we switch
+and put ground as the input,
+
+88
+00:04:08,000 --> 00:04:11,840
+which we do like that, then
+you see that the PMOS at
+
+89
+00:04:11,840 --> 00:04:14,460
+the top is conducting and
+the plus is going all the
+
+90
+00:04:14,460 --> 00:04:16,800
+way out to the output.
+Oops, I just put a ground
+
+91
+00:04:16,800 --> 00:04:19,580
+there, that messes that
+thing up, but I can fix that.
+
+92
+00:04:19,580 --> 00:04:22,380
+Watch, I can just say
+erase, come back, come back.
+
+93
+00:04:22,380 --> 00:04:25,900
+I just hovered and hit
+it, so I erased that guy.
+
+94
+00:04:25,900 --> 00:04:29,060
+So now it's back to being
+a happy little not gate.
+
+95
+00:04:29,180 --> 00:04:33,760
+Okay, so that's a
+happy little not gate.
+
+96
+00:04:34,560 --> 00:04:38,380
+Let's go ahead and turn this
+in for our assignment. it
+
+97
+00:04:38,380 --> 00:04:41,160
+tells you to place a probe
+with a label A on the input
+
+98
+00:04:41,160 --> 00:04:43,400
+to your NOT gate. So there's
+a thing called a probe,
+
+99
+00:04:43,400 --> 00:04:46,320
+and we're going to replace
+this ground with input A.
+
+100
+00:04:46,820 --> 00:04:48,500
+And it says, place a probe
+
+101
+00:04:48,500 --> 00:04:51,080
+with a label Q on the output.
+
+102
+00:04:51,560 --> 00:04:54,200
+So we got A and Q. So
+now I think we're in good
+
+103
+00:04:54,200 --> 00:04:56,680
+shape. We already built
+the NOT gate and we tested
+
+104
+00:04:56,680 --> 00:04:58,620
+it. So let's just go ahead
+and start the grading.
+
+105
+00:04:58,900 --> 00:05:00,820
+So it checks to see
+if there's an A and
+
+106
+00:05:00,820 --> 00:05:03,000
+a Q probe, and we
+named them correctly.
+
+107
+00:05:03,000 --> 00:05:05,880
+Doesn't know, we may have
+them in the wrong place.
+
+108
+00:05:05,880 --> 00:05:08,840
+we're set A to ground
+and check to see if the
+
+109
+00:05:08,840 --> 00:05:11,580
+output is VCC, which is
+right. That's the first half
+
+110
+00:05:11,580 --> 00:05:14,940
+of the knot. Now it checks
+sets A to VCC and then
+
+111
+00:05:14,940 --> 00:05:16,980
+checks to see if the Q
+is ground, and that's
+
+112
+00:05:16,980 --> 00:05:19,860
+correct. And so we are
+done, and we have earned our
+
+113
+00:05:19,860 --> 00:05:22,380
+grade in that. So before I
+stop here, a couple other
+
+114
+00:05:22,380 --> 00:05:25,020
+things to show you.
+There is this really cool
+
+115
+00:05:25,020 --> 00:05:28,140
+feature called Read Circuit,
+and I'm going to press
+
+116
+00:05:28,140 --> 00:05:33,100
+it and then just stay
+quiet. Draw VCC at A. One.
+
+117
+00:05:33,420 --> 00:05:39,200
+Draw Pro Bay. At 4,
+6, with voltage Vcc,
+
+118
+00:05:39,520 --> 00:05:44,540
+draw P plus diffusion
+from 8, 1, 2, 8,
+
+119
+00:05:44,540 --> 00:05:51,220
+5, draw polysilicon
+from 6, 3, 2, 10, 3,
+
+120
+00:05:51,220 --> 00:05:57,260
+draw polysilicon
+from 6, 9, 2, 10, 9,
+
+121
+00:05:57,440 --> 00:06:06,300
+draw metal from 6, 3, 2,
+6, 9, draw metal from 8 5 2
+
+122
+00:06:06,300 --> 00:06:17,660
+8 7 draw metal from 4 6 2 6
+6 draw metal from 8 6 2 11
+
+123
+00:06:17,660 --> 00:06:27,520
+6 draw Draw V1, 6, 3, draw
+V1, 8, 5, draw V1, 8, 7,
+
+124
+00:06:27,640 --> 00:06:32,520
+draw V1, 6, 9, draw probe A,
+
+125
+00:06:32,620 --> 00:06:36,760
+at, 4, 6, with voltage Vcc,
+
+126
+00:06:37,140 --> 00:06:38,700
+draw probe Q,
+
+127
+00:06:39,000 --> 00:06:42,800
+at, 11, 6, with voltage 0,
+
+128
+00:06:43,120 --> 00:06:48,780
+draw N plus diffusion
+from, 8, 7, 2, 8, 12.
+
+129
+00:06:49,380 --> 00:06:52,160
+Draw GND 8, 12.
+
+130
+00:06:52,840 --> 00:06:54,540
+So, that's pretty cool.
+
+131
+00:06:54,540 --> 00:06:57,080
+There's also a way for
+you to load and save.
+
+132
+00:06:57,080 --> 00:07:01,780
+This is going to use
+space on your browser.
+
+133
+00:07:01,780 --> 00:07:03,340
+This is using what's
+called browser local
+
+134
+00:07:03,340 --> 00:07:06,230
+storage. So I'll just
+call this one not2.
+
+135
+00:07:11,200 --> 00:07:14,340
+So if you look and do load,
+you could reload to not2.
+
+136
+00:07:14,340 --> 00:07:16,400
+So I'll just leave that
+for a bit. The one last
+
+137
+00:07:16,400 --> 00:07:19,380
+thing I will show you is
+there is this command line.
+
+138
+00:07:19,380 --> 00:07:22,600
+And so you can type, you
+can type commands here. I'm
+
+139
+00:07:22,600 --> 00:07:31,240
+gonna say draw metal from
+2 comma 2 to 10 comma 10.
+
+140
+00:07:31,880 --> 00:07:33,520
+This is gonna ruin my circuit,
+
+141
+00:07:33,520 --> 00:07:34,480
+but you'll get the idea.
+
+142
+00:07:34,580 --> 00:07:37,800
+So that just drew the
+metal. And so I messed up my
+
+143
+00:07:37,800 --> 00:07:40,000
+whole circuit, but you can
+see that you could place
+
+144
+00:07:40,000 --> 00:07:42,680
+these things. So if I
+started over from scratch,
+
+145
+00:07:42,880 --> 00:07:46,570
+I could type draw polysilicon
+
+146
+00:07:51,610 --> 00:07:58,460
+from 3 comma 6 to 10 comma 6.
+
+147
+00:07:59,200 --> 00:08:01,920
+See? So you could draw
+all those things. That's
+
+148
+00:08:01,920 --> 00:08:04,620
+actually what the save and
+the restore actually knows
+
+149
+00:08:04,620 --> 00:08:07,740
+all of those items. So
+there's some help for this
+
+150
+00:08:07,740 --> 00:08:10,680
+that you might find useful.
+Talks a lot about how
+
+151
+00:08:10,680 --> 00:08:13,340
+to do stuff. It gives you
+hints as to how to complete
+
+152
+00:08:13,340 --> 00:08:16,360
+your homework, et cetera.
+So I hope you found
+
+153
+00:08:16,360 --> 00:08:19,220
+this interesting, this
+walkthrough on the VLSI design
+
+154
+00:08:19,220 --> 00:08:22,080
+system for computer
+architecture for everybody.

@@ -1,0 +1,558 @@
+1
+00:00:00,000 --> 00:00:02,370
+And welcome to another
+walkthrough for computer
+
+2
+00:00:02,370 --> 00:00:05,590
+architecture for everybody.
+In this walkthrough, we're
+
+3
+00:00:05,590 --> 00:00:08,670
+going to cover the gates,
+the gate layout system and
+
+4
+00:00:08,670 --> 00:00:11,770
+the gate simulation system.
+It has an extensive help,
+
+5
+00:00:11,770 --> 00:00:14,470
+probably more than you need
+if you get stuck or you
+
+6
+00:00:14,470 --> 00:00:16,690
+wanna paste some of this
+stuff into AI and figure out
+
+7
+00:00:16,690 --> 00:00:18,270
+how to use it. So I'm just
+gonna walk through the
+
+8
+00:00:18,270 --> 00:00:21,650
+basic features. So we have
+a wide range of components,
+
+9
+00:00:21,650 --> 00:00:24,150
+all the way from something
+as simple as a single-AND
+
+10
+00:00:24,150 --> 00:00:28,330
+gate or an input or an
+output that we can put in,
+
+11
+00:00:28,330 --> 00:00:30,430
+or we can put something much
+more simpler, like a Nixie
+
+12
+00:00:30,430 --> 00:00:33,210
+display, right? So if we
+take this Nixie display,
+
+13
+00:00:33,210 --> 00:00:35,530
+and you can drag things
+around and you can connect
+
+14
+00:00:35,530 --> 00:00:38,530
+them to the input. And so
+this is the Nixie display
+
+15
+00:00:38,530 --> 00:00:40,810
+that's got a one, two, and
+four input. So let's play
+
+16
+00:00:40,810 --> 00:00:43,090
+with that a little bit. Give
+ourselves another input.
+
+17
+00:00:43,590 --> 00:00:45,410
+Click to connect them.
+
+18
+00:00:45,410 --> 00:00:48,470
+And then, so I've got
+this Nixie input. It's a
+
+19
+00:00:48,470 --> 00:00:51,190
+three because it's a one
+and a one. So it's the two
+
+20
+00:00:51,190 --> 00:00:54,150
+input is one, and the one
+input is one. Let's go
+
+21
+00:00:54,150 --> 00:00:56,730
+ahead and bring another
+input in and connect it.
+
+22
+00:00:56,730 --> 00:01:00,230
+Oops, connect, connect.
+Connect, there we go, so now
+
+23
+00:01:00,230 --> 00:01:04,870
+it is a seven, right?
+You can do some practice.
+
+24
+00:01:04,870 --> 00:01:10,890
+So that's a four, and
+a two, and a zero,
+
+25
+00:01:10,890 --> 00:01:13,090
+which is a six. And
+you can rename these
+
+26
+00:01:13,090 --> 00:01:15,640
+things. So I'm gonna
+call this one ones,
+
+27
+00:01:17,270 --> 00:01:19,670
+and I'm gonna call
+this one twos.
+
+28
+00:01:20,810 --> 00:01:23,710
+So this little tag,
+you can tag and
+
+29
+00:01:23,710 --> 00:01:26,030
+then click on something,
+and then fours.
+
+30
+00:01:27,070 --> 00:01:30,350
+so we can have the bits
+for the ones twos and fours
+
+31
+00:01:30,350 --> 00:01:32,210
+and if we turn it off then
+that's going to be a two
+
+32
+00:01:32,210 --> 00:01:35,570
+so that's a two if I add one
+to that then that's three
+
+33
+00:01:35,570 --> 00:01:38,070
+and you can just build
+these little circuits so
+
+34
+00:01:38,070 --> 00:01:41,010
+one of the things that I'll
+just show you that is really
+
+35
+00:01:41,010 --> 00:01:44,490
+weird is there's an
+automatic layout so like so
+
+36
+00:01:44,490 --> 00:01:47,810
+like if I had to put this
+input over here it's trying
+
+37
+00:01:47,810 --> 00:01:50,830
+its hardest laying out
+circuits is a hard thing and
+
+38
+00:01:50,830 --> 00:01:53,210
+I've got it using spline
+curves but if you come over
+
+39
+00:01:53,210 --> 00:01:55,290
+and you highlight and double
+click, you will create
+
+40
+00:01:55,290 --> 00:01:59,310
+what's called a waypoint.
+And then I can sort of
+
+41
+00:01:59,310 --> 00:02:02,330
+route these wires creatively
+and then drag these
+
+42
+00:02:02,330 --> 00:02:04,990
+waypoints. It doesn't change
+the circuits at all. And so
+
+43
+00:02:04,990 --> 00:02:08,510
+I can make this look a little
+bit better using waypoints.
+
+44
+00:02:08,610 --> 00:02:11,510
+Okay. And so a couple
+other things. Let's see.
+
+45
+00:02:12,290 --> 00:02:15,510
+We can get a component,
+a full ladder component.
+
+46
+00:02:16,410 --> 00:02:20,310
+So it's carry in an A and
+a B and then a sum and
+
+47
+00:02:20,310 --> 00:02:23,410
+a carry out, and that
+is, you know, inside of
+
+48
+00:02:23,410 --> 00:02:25,370
+that, inside of every one
+of these are transistors.
+
+49
+00:02:25,810 --> 00:02:28,340
+A Nixie tube has got
+some glowing stuff. It's
+
+50
+00:02:28,340 --> 00:02:30,690
+actually a tube. I just put
+it in because it's pretty.
+
+51
+00:02:30,830 --> 00:02:34,630
+We got a JK flip-flop, and
+so a JK flip-flop, I'll
+
+52
+00:02:34,630 --> 00:02:36,910
+go through this in a little
+bit more. We've got even
+
+53
+00:02:36,910 --> 00:02:39,410
+a thing called a 3-bit
+latch, which we'll use later
+
+54
+00:02:39,410 --> 00:02:42,430
+as a register. It has some
+inputs and outputs, and
+
+55
+00:02:42,430 --> 00:02:44,730
+it has an internal state,
+and the pulsing on the
+
+56
+00:02:44,730 --> 00:02:47,450
+clock copies the input into
+the internal state, then
+
+57
+00:02:47,450 --> 00:02:50,630
+letting go of the clock
+will copy the internal state
+
+58
+00:02:50,630 --> 00:02:54,850
+to the output, and we have
+a 3-bit adder that takes
+
+59
+00:02:54,850 --> 00:02:58,830
+A and B in the 1s, 2s, and
+4s column, and then the
+
+60
+00:02:58,830 --> 00:03:02,790
+sum comes out. And so that
+is basically the kinds of
+
+61
+00:03:02,790 --> 00:03:05,510
+things that you can do,
+and remember that every one
+
+62
+00:03:05,510 --> 00:03:08,730
+of these things eventually
+turns into transistors,
+
+63
+00:03:08,870 --> 00:03:12,590
+okay? So I showed you
+the tag, the tag you just
+
+64
+00:03:12,590 --> 00:03:16,670
+grab something and then
+fun and you just give it a
+
+65
+00:03:16,670 --> 00:03:19,530
+name and so that gives
+these things names you can
+
+66
+00:03:19,530 --> 00:03:22,170
+delete something by clicking
+the trash can icon and
+
+67
+00:03:22,170 --> 00:03:24,770
+then highlighting an item
+and it deletes it and if
+
+68
+00:03:24,770 --> 00:03:27,210
+you click and delete
+something that has a wire
+
+69
+00:03:27,210 --> 00:03:31,670
+associated with it it deletes
+the wire as well you can
+
+70
+00:03:31,670 --> 00:03:36,550
+save a circuit stuff
+and it saves the circuit
+
+71
+00:03:36,550 --> 00:03:38,910
+inside your browser and
+what's called local storage
+
+72
+00:03:38,910 --> 00:03:41,190
+in your browser and then
+you can load it So if you're
+
+73
+00:03:41,190 --> 00:03:43,310
+in the middle of working
+on something, and you
+
+74
+00:03:43,310 --> 00:03:45,790
+want to save it and load
+it, well, let me do this.
+
+75
+00:03:45,790 --> 00:03:48,190
+I'm going to clear all of
+them, clear everything,
+
+76
+00:03:48,390 --> 00:03:50,430
+get rid of everything,
+and now I can
+
+77
+00:03:50,430 --> 00:03:52,910
+reload that circuit
+from the storage.
+
+78
+00:03:52,910 --> 00:03:55,570
+That was called stuff.
+It was a crazy circuit.
+
+79
+00:03:55,630 --> 00:03:58,570
+So I just loaded stuff back
+up, and so that was that
+
+80
+00:03:58,570 --> 00:04:00,970
+circuit. I saved it. I
+loaded it. You could load it.
+
+81
+00:04:00,970 --> 00:04:04,350
+You could add a thing.
+Let's add another input, and
+
+82
+00:04:04,350 --> 00:04:08,310
+then connect it up, and
+then save it as stuff again.
+
+83
+00:04:10,390 --> 00:04:11,230
+save.
+
+84
+00:04:11,950 --> 00:04:14,850
+Okay, now let's clear
+everything again
+
+85
+00:04:17,630 --> 00:04:19,810
+and then load stuff back up.
+
+86
+00:04:20,570 --> 00:04:22,250
+And you should see
+
+87
+00:04:25,470 --> 00:04:28,990
+and it's edited. See, I
+can load it, I can edit it,
+
+88
+00:04:28,990 --> 00:04:31,870
+and then save it, and
+then load it again. If you
+
+89
+00:04:31,870 --> 00:04:34,310
+are to go and relaunch
+this, I'll just refresh the
+
+90
+00:04:34,310 --> 00:04:36,870
+page and you'll see what
+happens here. It's gone.
+
+91
+00:04:36,970 --> 00:04:39,030
+That's all just in
+the browser storage.
+
+92
+00:04:39,030 --> 00:04:41,390
+But if you were clever
+enough to save it,
+
+93
+00:04:42,090 --> 00:04:43,950
+you can load it back up.
+
+94
+00:04:44,290 --> 00:04:47,090
+So again, depending on
+how complex the work that
+
+95
+00:04:47,090 --> 00:04:50,130
+you're going to do, you can
+use load and save. So let's
+
+96
+00:04:50,130 --> 00:04:52,810
+go through a couple of other
+things. Like I mentioned,
+
+97
+00:04:52,810 --> 00:04:55,070
+if you're trying to make
+the wires route nicely,
+
+98
+00:04:55,070 --> 00:04:56,790
+you can double-click on
+the line and create a
+
+99
+00:04:56,790 --> 00:04:59,250
+waypoint. And I don't know
+why, but I have a thing to
+
+100
+00:04:59,250 --> 00:05:01,330
+hide the waypoints if you
+don't want to see them and
+
+101
+00:05:01,330 --> 00:05:04,230
+then show them back.
+There's also a command down
+
+102
+00:05:04,230 --> 00:05:06,850
+here, and that's described
+in the help documentation.
+
+103
+00:05:06,970 --> 00:05:09,370
+So you can say place NAND.
+
+104
+00:05:09,710 --> 00:05:12,550
+And so it'll put a
+NAND in there. If you
+
+105
+00:05:12,550 --> 00:05:14,510
+really want to read
+the instructions,
+
+106
+00:05:14,510 --> 00:05:18,390
+and I did this to some degree
+for accessibility where
+
+107
+00:05:18,390 --> 00:05:21,270
+you can place a NAND and
+give it a name and then
+
+108
+00:05:21,270 --> 00:05:23,630
+you can connect the output
+of the NAND to the input of
+
+109
+00:05:23,630 --> 00:05:26,030
+something. We'll see how
+well people find that to
+
+110
+00:05:26,030 --> 00:05:28,630
+use. I put it in there. I
+may have to work on it and
+
+111
+00:05:28,630 --> 00:05:30,950
+improve it over time. You
+can show and hide the command
+
+112
+00:05:30,950 --> 00:05:34,050
+line interface. I hope
+that this basic walkthrough
+
+113
+00:05:34,050 --> 00:05:37,590
+of the Gates layout tool
+has been helpful to you.

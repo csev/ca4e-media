@@ -1,0 +1,877 @@
+1
+00:00:00,090 --> 00:00:02,910
+So now we're going to
+bring this all together.
+
+2
+00:00:02,910 --> 00:00:06,300
+And we're going to build
+a simple, programmable,
+
+3
+00:00:06,470 --> 00:00:09,690
+flexible programmable
+central processor,
+
+4
+00:00:10,090 --> 00:00:12,090
+building it all with gates.
+
+5
+00:00:12,100 --> 00:00:14,000
+Okay, it's not going to
+be very sophisticated,
+
+6
+00:00:14,070 --> 00:00:17,690
+but it's going to be a
+programmable processor.
+
+7
+00:00:18,130 --> 00:00:22,710
+So let's go back to
+the beginning of my
+
+8
+00:00:22,710 --> 00:00:25,830
+Python class and look
+at this picture again,
+
+9
+00:00:25,830 --> 00:00:27,810
+where we have a
+central processing unit
+
+10
+00:00:27,810 --> 00:00:30,150
+that has registers
+and arithmetic logic
+
+11
+00:00:30,150 --> 00:00:33,750
+units and it processes
+instructions and in
+
+12
+00:00:33,750 --> 00:00:37,090
+the main memory we
+have the code and data.
+
+13
+00:00:37,090 --> 00:00:40,410
+So when we write a program
+we kind of are putting
+
+14
+00:00:40,410 --> 00:00:43,770
+ourselves into that main
+memory. The central processor
+
+15
+00:00:43,810 --> 00:00:47,670
+asks what next and that
+says give me the next
+
+16
+00:00:47,670 --> 00:00:51,090
+instruction and that next
+instruction is a series of
+
+17
+00:00:51,090 --> 00:00:54,250
+binary numbers, zeros and
+ones, coming out of the memory
+
+18
+00:00:54,250 --> 00:00:57,470
+of the computer, then it
+decodes that instruction
+
+19
+00:00:57,470 --> 00:01:00,270
+and it says, what am I
+going to do? Maybe load some
+
+20
+00:01:00,270 --> 00:01:02,750
+load of value from memory,
+store a value from memory,
+
+21
+00:01:02,750 --> 00:01:05,550
+perform a calculation inside
+the central processing
+
+22
+00:01:05,550 --> 00:01:08,130
+unit. And then when
+that's done, the central
+
+23
+00:01:08,130 --> 00:01:10,890
+processing unit says, give
+me the next instruction. And
+
+24
+00:01:10,890 --> 00:01:13,030
+then the main memory gives
+the next instruction.
+
+25
+00:01:13,030 --> 00:01:17,950
+And since this is a
+oversimplified generic computer,
+
+26
+00:01:18,150 --> 00:01:21,550
+suitable for a very
+beginning Python programming
+
+27
+00:01:21,550 --> 00:01:25,210
+class. but let's use
+a little more advanced
+
+28
+00:01:25,210 --> 00:01:28,310
+terminology that you
+will eventually hear.
+
+29
+00:01:28,510 --> 00:01:32,330
+So inside the CPU, there's a
+thing called the arithmetic
+
+30
+00:01:32,330 --> 00:01:35,570
+logic unit. We call it
+the ALU. It's like the
+
+31
+00:01:35,570 --> 00:01:38,190
+adder code. We've already
+built a 3-bit adder. That
+
+32
+00:01:38,190 --> 00:01:41,130
+would be in the arithmetic
+logic unit. When they mean
+
+33
+00:01:41,130 --> 00:01:43,690
+logic, they mean comparison,
+like if tests. If tests
+
+34
+00:01:43,690 --> 00:01:46,930
+are checked, like is X less
+than zero? That's part of
+
+35
+00:01:46,930 --> 00:01:49,970
+the logic, part of the
+arithmetic logic. Registers
+
+36
+00:01:49,970 --> 00:01:54,450
+are temporary places to store
+data in the CPU that does
+
+37
+00:01:54,450 --> 00:01:57,530
+not require going to and
+from memory all the time.
+
+38
+00:01:57,960 --> 00:02:00,550
+We've already built a
+register. We built a 3-bit
+
+39
+00:02:00,550 --> 00:02:04,170
+latch which I also told
+you was a 3-bit register.
+
+40
+00:02:04,390 --> 00:02:10,430
+And then what we have is
+programs and they come from
+
+41
+00:02:10,430 --> 00:02:16,050
+the memory. And so the memory
+has a series of program
+
+42
+00:02:16,050 --> 00:02:20,370
+instructions, the CPU has
+what's called a program
+
+43
+00:02:20,370 --> 00:02:23,950
+counter, and it retrieves
+the next instruction,
+
+44
+00:02:23,950 --> 00:02:28,600
+decides what kind of instruction
+it is, and then sends
+
+45
+00:02:28,950 --> 00:02:32,590
+signals to the registers
+and the ALU, whether it's
+
+46
+00:02:32,590 --> 00:02:35,290
+loading data or storing
+data or making computations.
+
+47
+00:02:35,590 --> 00:02:38,790
+Coming up very soon, we're
+going to actually design a
+
+48
+00:02:38,790 --> 00:02:41,990
+simple CPU that has machine
+language. It's going to
+
+49
+00:02:41,990 --> 00:02:44,030
+be a complete architecture.
+It will have a machine
+
+50
+00:02:44,030 --> 00:02:47,090
+language and an assembly
+language completely defined.
+
+51
+00:02:47,090 --> 00:02:49,730
+And we will write programs
+in this little machine
+
+52
+00:02:49,730 --> 00:02:54,490
+language. Now, it's called the
+CDC 8512 because when I was
+
+53
+00:02:54,490 --> 00:02:57,890
+young and just starting out,
+I programmed on a computer
+
+54
+00:02:57,890 --> 00:03:01,370
+called the Controlled
+Data Corporation CDC 6500.
+
+55
+00:03:01,610 --> 00:03:04,930
+And back when the Computer
+Museum in Seattle was
+
+56
+00:03:04,930 --> 00:03:07,330
+open, they had a running
+one of these things.
+
+57
+00:03:07,330 --> 00:03:09,690
+And I have a video which
+I will share with you.
+
+58
+00:03:11,470 --> 00:03:13,950
+Unfortunately, with the
+passing of Paul L and that
+
+59
+00:03:13,950 --> 00:03:18,310
+museum closed But that's
+unfortunate So I've seen one
+
+60
+00:03:18,310 --> 00:03:21,370
+running recently I've got
+some video and I will share
+
+61
+00:03:21,370 --> 00:03:23,370
+that with you But that's
+not what we're doing right
+
+62
+00:03:23,370 --> 00:03:25,770
+now I'm just telling you
+that what we're doing right
+
+63
+00:03:25,770 --> 00:03:30,270
+now Is a step toward
+building a real live full
+
+64
+00:03:30,270 --> 00:03:37,070
+function CPU With machine
+language and data, etc But now,
+
+65
+00:03:37,070 --> 00:03:39,810
+we're going to build a
+really, really simple CPU.
+
+66
+00:03:40,290 --> 00:03:41,890
+It's going to
+have one register,
+
+67
+00:03:41,890 --> 00:03:43,370
+it's a three bit latch.
+
+68
+00:03:43,370 --> 00:03:46,110
+It's going to have two
+machine instructions
+
+69
+00:03:46,110 --> 00:03:50,070
+that we can inform the
+CPU what we want done.
+
+70
+00:03:50,070 --> 00:03:53,210
+And it has a clock that
+happens every second,
+
+71
+00:03:53,210 --> 00:03:56,910
+so it runs one of two
+instructions every second.
+
+72
+00:03:56,910 --> 00:03:59,850
+The zero instruction,
+again it's machine
+
+73
+00:03:59,850 --> 00:04:02,490
+language, clears the latch,
+and the one instruction
+
+74
+00:04:02,490 --> 00:04:04,870
+tells the latch to
+add one to itself.
+
+75
+00:04:04,990 --> 00:04:07,050
+And like I said, this
+is going to happen once
+
+76
+00:04:07,050 --> 00:04:09,530
+per second, and we
+can submit a zero
+
+77
+00:04:09,530 --> 00:04:13,250
+instruction or a one
+instruction once per second.
+
+78
+00:04:13,290 --> 00:04:16,310
+So we're going to
+have this built,
+
+79
+00:04:16,310 --> 00:04:19,910
+and it's going to
+run on our emulator.
+
+80
+00:04:19,910 --> 00:04:21,530
+This is the CPU.
+
+81
+00:04:21,530 --> 00:04:23,130
+The emulator has a clock.
+
+82
+00:04:23,130 --> 00:04:25,790
+It has a 3-bit latch,
+which is our register.
+
+83
+00:04:25,790 --> 00:04:27,350
+Then it has an adder.
+
+84
+00:04:27,730 --> 00:04:30,150
+One of the operands to
+the adder is the output
+
+85
+00:04:30,150 --> 00:04:32,970
+of the latch. the other
+operand to the adder is a
+
+86
+00:04:32,970 --> 00:04:36,390
+one, hard-coded one, and
+then you take the output
+
+87
+00:04:36,390 --> 00:04:40,330
+of the adder. Now before,
+we had run this straight
+
+88
+00:04:40,330 --> 00:04:42,810
+into the latch so that
+it would just add one
+
+89
+00:04:42,810 --> 00:04:46,670
+every time, but now what
+we have is some decoding
+
+90
+00:04:46,670 --> 00:04:50,530
+logic. So if the
+instruction is zero, recall,
+
+91
+00:04:50,530 --> 00:04:53,510
+the latch is supposed to
+be set to zero. If the
+
+92
+00:04:53,510 --> 00:04:57,430
+instruction is one, we're
+adding one to the latch, every
+
+93
+00:04:57,430 --> 00:05:00,290
+clock pulse, and that clock
+is going up and down once
+
+94
+00:05:00,290 --> 00:05:03,050
+per second. The part that
+we've added here from the
+
+95
+00:05:03,050 --> 00:05:07,190
+previous example is this logic.
+When you look at real CPUs,
+
+96
+00:05:07,190 --> 00:05:08,690
+you're going to see that
+they have a series of
+
+97
+00:05:08,690 --> 00:05:12,150
+control logic, and what does
+the control logic do? It reads
+
+98
+00:05:12,150 --> 00:05:15,110
+the next instruction from
+memory, and it does what's
+
+99
+00:05:15,110 --> 00:05:18,370
+called decoding it, and
+then it distributes signals
+
+100
+00:05:18,370 --> 00:05:22,010
+to give orders to the rest
+of it. And so in this case,
+
+101
+00:05:22,010 --> 00:05:27,230
+what's going to happen is
+this AND gate is going to
+
+102
+00:05:27,290 --> 00:05:29,970
+block the output. Because
+we just put ANDs, we are
+
+103
+00:05:29,970 --> 00:05:34,690
+running the 1, 2, and 4 column
+of the sum through the AND
+
+104
+00:05:34,690 --> 00:05:38,050
+gate. And then we're hard
+coding 0, the instruction 0,
+
+105
+00:05:38,050 --> 00:05:40,710
+to the other inputs of the
+three AND gates. And so
+
+106
+00:05:40,710 --> 00:05:43,290
+the output of those AND gates,
+if the instruction is 0,
+
+107
+00:05:43,290 --> 00:05:46,930
+is 0, no matter what the other
+inputs are from the adder
+
+108
+00:05:46,930 --> 00:05:52,030
+okay so we'll start this
+with instruction zero so
+
+109
+00:05:52,030 --> 00:05:55,950
+every time the clock goes
+the inputs to the latch are
+
+110
+00:05:55,950 --> 00:06:00,370
+all zeros because the
+instruction input is a zero and
+
+111
+00:06:00,370 --> 00:06:05,750
+zero in anything is a zero
+so clock tick tick tick every
+
+112
+00:06:05,750 --> 00:06:08,650
+time this clock is ticking
+that latch is resetting
+
+113
+00:06:08,650 --> 00:06:11,950
+meaning copying zero from its
+inputs so the adder is like
+
+114
+00:06:11,950 --> 00:06:15,430
+happily adding one to the
+zero, but that's it, because
+
+115
+00:06:15,430 --> 00:06:18,730
+the adder inputs are being
+blocked from coming back
+
+116
+00:06:18,890 --> 00:06:22,870
+into the latch by the AND
+gates. So you see when the
+
+117
+00:06:22,870 --> 00:06:26,150
+instruction is zero, the AND
+gates function as a block,
+
+118
+00:06:26,150 --> 00:06:31,990
+in effect turning off the
+data going into the latch.
+
+119
+00:06:32,670 --> 00:06:35,890
+Now we're going to
+switch the instruction
+
+120
+00:06:35,890 --> 00:06:39,690
+to one, and we wait
+one clock pulse.
+
+121
+00:06:40,010 --> 00:06:44,010
+So then what happens is
+the one instruction going
+
+122
+00:06:44,010 --> 00:06:46,530
+to the three AND gates
+is no longer blocking
+
+123
+00:06:46,530 --> 00:06:49,830
+data. So whatever the
+outputs are coming from the
+
+124
+00:06:49,830 --> 00:06:53,210
+adder are passing right
+through the gate. Okay,
+
+125
+00:06:53,210 --> 00:06:55,330
+in this particular case,
+the adder has a four.
+
+126
+00:06:55,350 --> 00:06:58,630
+That is presenting
+a four at the input.
+
+127
+00:06:58,630 --> 00:07:00,730
+Four's column is a one,
+and the two's column
+
+128
+00:07:00,730 --> 00:07:03,230
+is a zero, and the
+one's column is a zero.
+
+129
+00:07:03,230 --> 00:07:06,750
+While the clock is
+low, that four is at
+
+130
+00:07:06,750 --> 00:07:09,090
+the input to the
+register slash latch.
+
+131
+00:07:09,290 --> 00:07:12,290
+And then when the
+clock goes high,
+
+132
+00:07:12,290 --> 00:07:14,750
+then we'll copy the
+4 into the latch.
+
+133
+00:07:14,750 --> 00:07:17,070
+In the beginning, you
+start with the instruction
+
+134
+00:07:17,070 --> 00:07:20,470
+0, the latch is 0, the
+adder is 1, but the 0
+
+135
+00:07:20,470 --> 00:07:23,690
+instruction is blocking
+data to go back into the
+
+136
+00:07:23,690 --> 00:07:26,630
+latch. It's blocked because
+it's a 0 instruction.
+
+137
+00:07:26,810 --> 00:07:30,630
+On the other hand, if
+there is a 1 instruction,
+
+138
+00:07:30,990 --> 00:07:33,830
+then this functions
+like a counter.
+
+139
+00:07:33,830 --> 00:07:36,170
+That means every
+second it goes up by 1.
+
+140
+00:07:36,230 --> 00:07:39,290
+So when the clock is
+high, it copies the
+
+141
+00:07:39,290 --> 00:07:42,030
+input. Then the clock
+goes low, then the latch
+
+142
+00:07:42,030 --> 00:07:44,210
+value goes to output,
+the adder adds 1.
+
+143
+00:07:44,210 --> 00:07:46,110
+Then as long as the instruction
+
+144
+00:07:46,110 --> 00:07:49,170
+stays 1 and the
+clock goes high,
+
+145
+00:07:49,390 --> 00:07:52,410
+the output of the
+adder is once again
+
+146
+00:07:52,410 --> 00:07:54,410
+copied into the
+latch. So it's a
+
+147
+00:07:54,410 --> 00:07:56,790
+very simple two
+-instruction computer.
+
+148
+00:07:56,790 --> 00:07:59,850
+We simply touch the
+instruction. We program
+
+149
+00:07:59,850 --> 00:08:02,590
+this by touching the
+instruction value
+
+150
+00:08:02,590 --> 00:08:05,530
+switch and setting it
+to 0 or 1. So this is a
+
+151
+00:08:05,530 --> 00:08:08,210
+two-instruction
+computer. What's missing?
+
+152
+00:08:09,470 --> 00:08:12,950
+Well, really, it's really
+hard to build a CPU where
+
+153
+00:08:12,950 --> 00:08:17,110
+you can reach in and touch
+a button and have the
+
+154
+00:08:17,110 --> 00:08:19,070
+instruction be the button
+that you touched. The
+
+155
+00:08:19,070 --> 00:08:21,790
+clock rate is, you know,
+megahertz, not one hertz,
+
+156
+00:08:21,790 --> 00:08:24,610
+and so you can't send the
+instruction. So really
+
+157
+00:08:24,610 --> 00:08:28,870
+what you want is a flexible
+way to store and retrieve
+
+158
+00:08:28,870 --> 00:08:32,410
+instructions so that
+the instructions can be
+
+159
+00:08:32,410 --> 00:08:36,370
+presented to the CPU fast
+enough to keep up with the
+
+160
+00:08:36,370 --> 00:08:39,830
+clock rate. So we really
+want a flexible, long
+
+161
+00:08:39,830 --> 00:08:43,170
+sequence of many instructions
+executed one after
+
+162
+00:08:43,170 --> 00:08:46,870
+another, which we would
+call software or a program.
+
+163
+00:08:47,190 --> 00:08:50,390
+So up next, we're going
+to think about how we
+
+164
+00:08:50,390 --> 00:08:52,850
+might store sequences
+of instruction in the
+
+165
+00:08:52,850 --> 00:08:55,630
+memory and then retrieve
+those instructions from
+
+166
+00:08:55,630 --> 00:08:58,310
+the memory and then
+execute them in the CPU.
+
+167
+00:09:00,710 --> 00:09:03,750
+Wait just a second.
+There were a lot of
+
+168
+00:09:03,750 --> 00:09:05,850
+switches on the front
+of a Colossus computer
+
+169
+00:09:05,850 --> 00:09:08,510
+in a video from an
+earlier lecture.
+
+170
+00:09:19,300 --> 00:09:21,580
+Yes, the earliest
+computers did have switches
+
+171
+00:09:21,580 --> 00:09:24,520
+on the front to control
+program behavior.
+
+172
+00:09:24,520 --> 00:09:26,900
+These switches often
+controlled conditional
+
+173
+00:09:26,900 --> 00:09:30,300
+variables, so program
+behavior could be changed by
+
+174
+00:09:30,300 --> 00:09:32,760
+flipping a switch while
+the program was running.
+
+175
+00:09:32,780 --> 00:09:35,760
+Actually, those switches
+were more like the
+
+176
+00:09:35,760 --> 00:09:38,720
+variables that could be
+changed on the front panel.
+
+177
+00:09:40,420 --> 00:09:40,980
+You

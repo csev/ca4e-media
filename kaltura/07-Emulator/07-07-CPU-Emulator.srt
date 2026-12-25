@@ -1,0 +1,1000 @@
+1
+00:00:00,120 --> 00:00:02,460
+So you just finished some in
+
+2
+00:00:02,460 --> 00:00:06,620
+-depth work on a
+6502 CPU emulator.
+
+3
+00:00:06,620 --> 00:00:09,480
+Now you might think that
+the only reason we ever use
+
+4
+00:00:09,480 --> 00:00:13,400
+CPU emulators are for
+learning and they're great for
+
+5
+00:00:13,400 --> 00:00:17,100
+learning, right? So I can
+give you a screen and it
+
+6
+00:00:17,100 --> 00:00:20,450
+has a program counter and
+a Z flag and an N flag and
+
+7
+00:00:20,450 --> 00:00:22,540
+instruction memory and you
+can go change the instruction
+
+8
+00:00:22,540 --> 00:00:25,140
+memory. You can start
+it, you can stop it. It
+
+9
+00:00:25,140 --> 00:00:27,360
+prints a lot of stuff
+out. You can hover over an
+
+10
+00:00:27,360 --> 00:00:29,840
+instruction and it shows you
+what the instruction is and
+
+11
+00:00:29,840 --> 00:00:32,060
+and what the ASCII character
+might be stored there,
+
+12
+00:00:32,060 --> 00:00:34,800
+et cetera, et cetera, et
+cetera. It keeps it really
+
+13
+00:00:34,800 --> 00:00:37,520
+simple so we can write
+pretty small programs. We
+
+14
+00:00:37,520 --> 00:00:39,480
+can also look at the
+emulator code itself, and
+
+15
+00:00:39,480 --> 00:00:43,540
+I've got in the upper corner
+a URL that is the actual
+
+16
+00:00:43,540 --> 00:00:47,240
+machine code emulator
+that's running when you're
+
+17
+00:00:47,240 --> 00:00:49,740
+doing your assignments
+or just playing with it.
+
+18
+00:00:49,740 --> 00:00:52,280
+So if you go look at
+that, it's JavaScript,
+
+19
+00:00:52,280 --> 00:00:54,480
+and you've learned
+JavaScript, and it has to
+
+20
+00:00:54,480 --> 00:00:58,580
+run in the browser. So I
+have implemented a 6502
+
+21
+00:00:58,580 --> 00:01:02,500
+instruction set in
+JavaScript in a browser.
+
+22
+00:01:02,500 --> 00:01:04,360
+The core of this is
+a function called
+
+23
+00:01:04,360 --> 00:01:07,060
+execute step, which should
+be called like fetch
+
+24
+00:01:07,060 --> 00:01:08,640
+execute cycle,
+because what it really
+
+25
+00:01:08,640 --> 00:01:11,260
+does is it's going to
+run one instruction.
+
+26
+00:01:11,260 --> 00:01:13,280
+So which instruction is
+it going to run? Well,
+
+27
+00:01:13,280 --> 00:01:16,000
+you can see in that
+first line, it's going to
+
+28
+00:01:16,000 --> 00:01:19,400
+look at this.cpu.pc, the
+program counter. Where
+
+29
+00:01:19,400 --> 00:01:21,260
+are the instructions?
+Well, they're in an array.
+
+30
+00:01:21,260 --> 00:01:23,660
+So we're going to use
+the PC to look up the
+
+31
+00:01:23,660 --> 00:01:26,080
+instruction in the array.
+what's the instruction?
+
+32
+00:01:26,240 --> 00:01:29,720
+It's an integer from zero
+through 255. It's a single
+
+33
+00:01:29,720 --> 00:01:32,700
+eight-bit number. And so
+the next thing it's going
+
+34
+00:01:32,700 --> 00:01:36,460
+to do is have a big long
+if then else with like 40
+
+35
+00:01:36,460 --> 00:01:39,160
+or 50 different instructions.
+The first instruction
+
+36
+00:01:39,160 --> 00:01:42,140
+it checks to see is if we
+got all zeros. Well the zero
+
+37
+00:01:42,140 --> 00:01:46,480
+zero zero instruction is
+the break, the halt. And
+
+38
+00:01:46,480 --> 00:01:49,960
+so what happens is the
+emulator prints the output
+
+39
+00:01:49,960 --> 00:01:53,420
+from from the data memory,
+and then it sets itself to
+
+40
+00:01:53,420 --> 00:01:56,800
+not running. And then the
+fact execute cycle stops.
+
+41
+00:01:56,800 --> 00:02:00,400
+And there's a bunch more
+else, else, else, else's. If
+
+42
+00:02:00,400 --> 00:02:02,660
+it doesn't find an instruction
+that it understands, it
+
+43
+00:02:02,660 --> 00:02:06,060
+has one last else that blows
+up and sets it to running
+
+44
+00:02:06,060 --> 00:02:08,680
+equals false. You might
+just go have some fun and
+
+45
+00:02:08,680 --> 00:02:11,960
+see if you can figure out a
+bit pattern that will cause
+
+46
+00:02:11,960 --> 00:02:15,100
+the emulator to blow up
+with an unknown instruction.
+
+47
+00:02:15,660 --> 00:02:17,980
+And after we processed
+one instruction,
+
+48
+00:02:17,980 --> 00:02:20,520
+well, we advanced the
+program counter. It's
+
+49
+00:02:20,520 --> 00:02:22,470
+what we do at the
+fetch execute cycle.
+
+50
+00:02:22,820 --> 00:02:24,900
+Now, if there was a
+jump, if one of those
+
+51
+00:02:24,900 --> 00:02:26,480
+instructions was a
+jump instruction,
+
+52
+00:02:26,480 --> 00:02:28,780
+it already changed the
+PC. Do you remember
+
+53
+00:02:28,780 --> 00:02:31,120
+how I told you that
+a jump instruction
+
+54
+00:02:31,120 --> 00:02:32,960
+is kind of like a
+load into the PC?
+
+55
+00:02:32,960 --> 00:02:36,080
+It's almost like a load
+immediate into the PC. So
+
+56
+00:02:36,080 --> 00:02:39,400
+that code up in the
+instruction processing sets the
+
+57
+00:02:39,400 --> 00:02:42,280
+PC increment to zero to
+indicate that it's already
+
+58
+00:02:42,280 --> 00:02:46,280
+been changed to a completely
+new location by a jump.
+
+59
+00:02:46,800 --> 00:02:50,800
+So, if the PC increment
+is greater than zero, we
+
+60
+00:02:50,800 --> 00:02:55,120
+simply say, add the PC
+increment. That little mask is
+
+61
+00:02:55,120 --> 00:02:57,700
+there to make sure it
+doesn't get bigger than 256,
+
+62
+00:02:57,700 --> 00:02:59,590
+because there's only
+256 instructions
+
+63
+00:02:59,590 --> 00:03:01,400
+in the instruction memory.
+
+64
+00:03:01,640 --> 00:03:03,680
+And the PC increment
+is going to either
+
+65
+00:03:03,680 --> 00:03:06,000
+be one, if it's an
+8-bit instruction,
+
+66
+00:03:06,000 --> 00:03:09,440
+or two, if it's a
+16-bit instruction.
+
+67
+00:03:09,440 --> 00:03:11,770
+Digging a little more
+deeply into some of those
+
+68
+00:03:11,770 --> 00:03:15,420
+else if, else if, else if,
+else ifs, you can see the
+
+69
+00:03:15,420 --> 00:03:18,700
+load accumulator immediate
+instruction it's a zero
+
+70
+00:03:18,700 --> 00:03:22,540
+x a nine and what we do
+is we say oh let's get
+
+71
+00:03:22,540 --> 00:03:25,900
+that immediate value take
+that cpu instructions and
+
+72
+00:03:25,900 --> 00:03:29,460
+go one beyond the pc and
+grab it so that's the
+
+73
+00:03:29,460 --> 00:03:32,800
+number that we're loading
+and what do we do well we
+
+74
+00:03:32,800 --> 00:03:34,380
+take the immediate value
+and we put it in the
+
+75
+00:03:34,380 --> 00:03:36,640
+accumulator and every time
+we change the accumulator
+
+76
+00:03:36,640 --> 00:03:38,640
+you've got to update the
+z and the n flag so we've
+
+77
+00:03:38,640 --> 00:03:40,980
+got a function to do that
+and then we say hey this
+
+78
+00:03:40,980 --> 00:03:44,740
+was a 16-bit instruction,
+increment the PC by 2.
+
+79
+00:03:45,260 --> 00:03:48,620
+Subtract immediate. Again,
+we grab the immediate
+
+80
+00:03:48,620 --> 00:03:50,400
+which is the immediately
+following after
+
+81
+00:03:50,400 --> 00:03:53,020
+the program counter. We
+compute the difference,
+
+82
+00:03:53,360 --> 00:03:57,720
+and then we set the accumulator
+to be the difference.
+
+83
+00:03:57,840 --> 00:04:00,200
+Update the status flex
+because we changed the
+
+84
+00:04:00,200 --> 00:04:03,620
+accumulator and set the PC
+increment to 2. We do like
+
+85
+00:04:03,620 --> 00:04:06,400
+something a little more
+complex, which is a load
+
+86
+00:04:06,400 --> 00:04:09,500
+with an address and an
+offset by the X register.
+
+87
+00:04:10,460 --> 00:04:14,120
+Again, the base address is
+an immediate, so we go one
+
+88
+00:04:14,120 --> 00:04:18,180
+beyond the program counter
+and grab that. Then we
+
+89
+00:04:18,180 --> 00:04:21,140
+grab the X register. Make
+sure it's a number, not a
+
+90
+00:04:21,140 --> 00:04:23,980
+string. That's probably just
+conservative programming.
+
+91
+00:04:23,980 --> 00:04:27,360
+Then we take the base
+address plus the X value.
+
+92
+00:04:27,360 --> 00:04:33,000
+That's our offsetting to our
+index by x, and then we go
+
+93
+00:04:33,000 --> 00:04:36,180
+grab the real memory, cpu
+.memory of the effective
+
+94
+00:04:36,180 --> 00:04:41,800
+address. What is memory?
+It's a 256-byte array, and
+
+95
+00:04:41,800 --> 00:04:44,180
+then we set the accumulator
+to whatever came out of
+
+96
+00:04:44,180 --> 00:04:47,160
+that memory, and we update
+the status flags, and we
+
+97
+00:04:47,160 --> 00:04:52,480
+set the p increment to 2. So
+again, this is about 1,300
+
+98
+00:04:52,480 --> 00:04:55,140
+lines of code. I would
+not claim it's a perfect
+
+99
+00:04:55,140 --> 00:04:58,820
+emulator. I just did it well
+enough to make it so that
+
+100
+00:04:58,820 --> 00:05:01,440
+you can learn what you need
+to learn in this class.
+
+101
+00:05:02,020 --> 00:05:05,520
+I would say probably I
+could make it a lot more
+
+102
+00:05:05,520 --> 00:05:09,900
+accurate if I made it 2,500
+lines of code. If I did things
+
+103
+00:05:09,900 --> 00:05:12,040
+like made all the memory
+mapping for sound and
+
+104
+00:05:12,040 --> 00:05:14,900
+stuff work, it'd probably be
+three or four times larger,
+
+105
+00:05:14,900 --> 00:05:17,860
+maybe 5,000 lines of
+code. That's not a lot of
+
+106
+00:05:17,860 --> 00:05:21,260
+code. The interesting thing
+is that most modern processors
+
+107
+00:05:21,260 --> 00:05:24,620
+on phones and computers
+are so fast that even if
+
+108
+00:05:24,620 --> 00:05:27,360
+we're writing something in
+JavaScript that's emulating
+
+109
+00:05:27,360 --> 00:05:31,060
+historical machine code,
+it can do that far faster
+
+110
+00:05:31,060 --> 00:05:32,700
+than the original hardware.
+So if you build an
+
+111
+00:05:32,700 --> 00:05:36,650
+emulator for a 6502 and you
+want to do one megahertz,
+
+112
+00:05:36,680 --> 00:05:39,980
+well, you probably will
+have to slow it down.
+
+113
+00:05:40,060 --> 00:05:44,120
+And things like graphics
+are way better in modern
+
+114
+00:05:44,120 --> 00:05:47,040
+environments, and they don't
+take a lot of resources.
+
+115
+00:05:47,040 --> 00:05:51,500
+So if we go back to the 70s
+and the 80s, people would
+
+116
+00:05:51,500 --> 00:05:54,860
+buy things like Atari 2600s
+and play them on their
+
+117
+00:05:54,860 --> 00:05:58,760
+televisions. They would have
+these plug-in ROM modules
+
+118
+00:05:58,760 --> 00:06:01,700
+that had the code in it.
+That's the machine code. And
+
+119
+00:06:01,700 --> 00:06:04,910
+so there's an effort to
+capture these. And you can
+
+120
+00:06:04,910 --> 00:06:09,060
+actually disassemble these.
+The ROMs are things you can
+
+121
+00:06:09,060 --> 00:06:11,860
+read with ROM readers. And
+then you can extract the
+
+122
+00:06:11,860 --> 00:06:15,580
+machine code. And then you
+can build an emulator. And
+
+123
+00:06:15,580 --> 00:06:21,540
+it turns out that the Atari
+2600 has a 6502 in it. So
+
+124
+00:06:21,540 --> 00:06:24,610
+the console that you
+plugged into the Atari 2600,
+
+125
+00:06:25,530 --> 00:06:29,400
+that machine code is 6502
+machine code. So you build an
+
+126
+00:06:29,400 --> 00:06:32,320
+emulator, including all the
+graphics capabilities of
+
+127
+00:06:32,320 --> 00:06:36,380
+the 2600. And so you can
+emulate a game like Space
+
+128
+00:06:36,380 --> 00:06:41,440
+Invaders on the Atari 2600 in
+your browsers and completely
+
+129
+00:06:41,440 --> 00:06:44,480
+play it. I encourage you
+to go ahead and play it.
+
+130
+00:06:45,480 --> 00:06:49,180
+If you slow down the startup,
+now once things get cached
+
+131
+00:06:49,180 --> 00:06:51,540
+in your browsers, this
+screen goes by so fast you
+
+132
+00:06:51,540 --> 00:06:54,360
+won't even see it. I had to
+record it to catch it. You
+
+133
+00:06:54,360 --> 00:06:57,160
+can see what's going on as
+the game is being loaded.
+
+134
+00:06:57,180 --> 00:07:01,840
+It's looking at the files,
+it's the machine code for
+
+135
+00:07:01,840 --> 00:07:06,560
+the game, and it's running
+it in the browser using a
+
+136
+00:07:06,560 --> 00:07:09,740
+piece of software written in
+Wasm. Now it's not written
+
+137
+00:07:09,740 --> 00:07:13,040
+in JavaScript, it's written
+in Wasm. What is Wasm?
+
+138
+00:07:13,320 --> 00:07:15,300
+WASM is WebAssembly.
+
+139
+00:07:15,420 --> 00:07:19,460
+So I built a machine language
+emulator in JavaScript
+
+140
+00:07:19,460 --> 00:07:22,540
+that you are using, but
+there is a low-level, high
+
+141
+00:07:22,540 --> 00:07:25,200
+-performance machine language
+emulator built into web
+
+142
+00:07:25,200 --> 00:07:29,700
+browsers, recent web browsers,
+called WebAssembly. So
+
+143
+00:07:29,700 --> 00:07:33,040
+WebAssembly is a machine
+code that is not intended to
+
+144
+00:07:33,040 --> 00:07:35,500
+be built in hardware but
+intended to be emulated
+
+145
+00:07:35,500 --> 00:07:40,040
+very, very rapidly by hardware.
+So, for a wide range of
+
+146
+00:07:40,040 --> 00:07:44,220
+software, you can do
+surprisingly complex things,
+
+147
+00:07:44,240 --> 00:07:47,180
+and then compile them to
+WASM, download them into a
+
+148
+00:07:47,180 --> 00:07:51,840
+browser, and run them in a
+browser with a little JavaScript
+
+149
+00:07:51,840 --> 00:07:54,640
+library that provides
+things like file opening,
+
+150
+00:07:54,780 --> 00:07:55,820
+etc, etc.
+
+151
+00:07:56,210 --> 00:07:58,100
+Now, I want to show you
+a bit of WASM. It's got a
+
+152
+00:07:58,100 --> 00:08:00,980
+little bit different syntax
+than most assembly languages,
+
+153
+00:08:00,980 --> 00:08:04,860
+but it still is a very
+succinct one-to-one
+
+154
+00:08:04,860 --> 00:08:07,980
+correspondence to binary
+machine code. I will also show
+
+155
+00:08:07,980 --> 00:08:10,260
+you in the C Programming
+for Everybody course that I
+
+156
+00:08:10,260 --> 00:08:14,560
+teach at www.ccfree.com,
+the C Playground actually
+
+157
+00:08:14,560 --> 00:08:17,160
+doesn't run the code in the
+server. It compiles C to
+
+158
+00:08:17,160 --> 00:08:20,360
+WASM in the server and then
+runs WASM in the user's
+
+159
+00:08:20,360 --> 00:08:23,900
+browser. So you can't run
+an infinite loop in my C
+
+160
+00:08:23,900 --> 00:08:26,840
+Programming for Everybody
+course and break my server.
+
+161
+00:08:26,840 --> 00:08:29,940
+You can write an infinite
+loop and break your browser,
+
+162
+00:08:29,940 --> 00:08:33,260
+but that is your browser.
+So let's take a little
+
+163
+00:08:33,260 --> 00:08:36,340
+bit of a look at WebAssembly.
+WASM is a little bit
+
+164
+00:08:36,340 --> 00:08:38,710
+different. So you don't see,
+for example, an accumulator.
+
+165
+00:08:38,710 --> 00:08:41,060
+It actually has a stack,
+and it has operands on
+
+166
+00:08:41,060 --> 00:08:44,180
+the stack. And you put
+operands on the stack, and
+
+167
+00:08:44,180 --> 00:08:46,040
+then you operate on the
+operands of the stack, and they
+
+168
+00:08:46,040 --> 00:08:48,440
+replace things on the
+stack. It's a very simple
+
+169
+00:08:48,440 --> 00:08:51,920
+execution model, but it's
+still very, very low level.
+
+170
+00:08:52,100 --> 00:08:54,560
+And what this is, is
+this is printing hello
+
+171
+00:08:54,560 --> 00:08:57,140
+world. You see this
+sort of indentation.
+
+172
+00:08:57,740 --> 00:09:00,240
+It still is machine code.
+If you look below, there's
+
+173
+00:09:00,240 --> 00:09:03,760
+about 90 bytes of machine
+code that I dumped from
+
+174
+00:09:03,760 --> 00:09:07,440
+this particular bit of
+code compiled into WASM. It
+
+175
+00:09:07,440 --> 00:09:09,960
+uses a little different
+syntax because it really
+
+176
+00:09:09,960 --> 00:09:13,820
+doesn't want to expose labels
+in WASM. It really wants
+
+177
+00:09:13,820 --> 00:09:17,220
+there to be a stack. It
+wants to be a set of nested
+
+178
+00:09:17,220 --> 00:09:20,380
+modules and variable scopes
+and things like that.
+
+179
+00:09:20,640 --> 00:09:24,620
+But still, it's an assembly
+language, and it is got
+
+180
+00:09:24,620 --> 00:09:28,280
+nesting. So you tend not to
+use labels in the same way
+
+181
+00:09:28,280 --> 00:09:31,360
+that we use labels in more
+traditional assembly language
+
+182
+00:09:31,360 --> 00:09:34,910
+and machine language. And
+here is a simple example
+
+183
+00:09:34,910 --> 00:09:37,820
+of a thing you can just go
+to this website and play with
+
+184
+00:09:37,820 --> 00:09:42,060
+it. You can write C code,
+you hit the run code button,
+
+185
+00:09:42,060 --> 00:09:45,520
+it uploads the C code to a
+server, which then compiles
+
+186
+00:09:45,520 --> 00:09:48,340
+it to WASM, that takes
+very little time, and it
+
+187
+00:09:48,340 --> 00:09:52,840
+downloads that WASM, and then
+it runs that WASM as output
+
+188
+00:09:52,840 --> 00:09:56,120
+and shows the output of
+it. That also means that in
+
+189
+00:09:56,120 --> 00:10:00,020
+that WASM compiler for C,
+there's a whole standard
+
+190
+00:10:00,020 --> 00:10:03,380
+library, includes sddio.h
+and the printf. That's been
+
+191
+00:10:03,380 --> 00:10:06,320
+compiled to WASM as well. So
+the WASM you get back from
+
+192
+00:10:06,320 --> 00:10:10,940
+Inscriptum is much larger
+than just a pure WASM bit of
+
+193
+00:10:10,940 --> 00:10:14,360
+code because it's compiled
+the C library as well so
+
+194
+00:10:14,360 --> 00:10:17,540
+that you can do things like
+printf and scanf and other
+
+195
+00:10:17,540 --> 00:10:21,420
+kinds of things that you
+would do in a C application.
+
+196
+00:10:22,300 --> 00:10:28,540
+So emulators going forward
+are so fast and becoming
+
+197
+00:10:28,540 --> 00:10:32,180
+ubiquitous that it's kind
+of foolish to write native
+
+198
+00:10:32,180 --> 00:10:35,840
+code for certain things
+like video games and other
+
+199
+00:10:35,840 --> 00:10:39,020
+things. And so the fact
+that you're playing with an
+
+200
+00:10:39,020 --> 00:10:42,260
+emulator going forward
+in the future, you may be
+
+201
+00:10:42,260 --> 00:10:45,740
+writing code for production
+that runs in an emulator.

@@ -1,0 +1,349 @@
+1
+00:00:00,000 --> 00:00:02,150
+Hello, and welcome to
+another walkthrough for
+
+2
+00:00:02,150 --> 00:00:04,970
+computer architecture for
+everybody. In this walkthrough,
+
+3
+00:00:04,970 --> 00:00:07,590
+we are going to talk about
+WASM, and we're going
+
+4
+00:00:07,590 --> 00:00:10,390
+to talk a little bit about
+the Hello World code.
+
+5
+00:00:10,390 --> 00:00:14,210
+Now, the first thing to say
+is that WASM, now Watt is
+
+6
+00:00:14,210 --> 00:00:17,550
+just a sort of syntax. It's
+the assembly language for
+
+7
+00:00:17,550 --> 00:00:20,290
+the machine language. And
+the first thing to say is
+
+8
+00:00:20,290 --> 00:00:23,490
+that unlike microprocessors
+in assembly language and
+
+9
+00:00:23,490 --> 00:00:26,270
+machine language, it was never
+intended to be handwritten.
+
+10
+00:00:26,270 --> 00:00:30,330
+And so this is a lot less
+convenient than even assembly
+
+11
+00:00:30,330 --> 00:00:33,890
+language. Its goal is to
+be sort of verifiable and
+
+12
+00:00:33,890 --> 00:00:39,450
+safe because JavaScript and
+WASM are intended to run
+
+13
+00:00:39,450 --> 00:00:43,410
+with code from many different
+sources that doesn't
+
+14
+00:00:43,410 --> 00:00:46,610
+necessarily want to trust each
+other or have one piece of
+
+15
+00:00:46,610 --> 00:00:49,270
+code affect the other piece
+of code. And so it has this
+
+16
+00:00:49,270 --> 00:00:52,830
+concept of sandboxed execution
+so that no matter what
+
+17
+00:00:52,830 --> 00:00:55,570
+you do in your little
+sandbox, you can take stuff in
+
+18
+00:00:55,570 --> 00:00:57,930
+and give stuff back, but
+in your sandbox, you can't
+
+19
+00:00:57,930 --> 00:01:00,550
+sort of mess with anybody
+else's sandbox. So there's a
+
+20
+00:01:00,550 --> 00:01:03,830
+goal of isolation. So this
+language is designed for like
+
+21
+00:01:03,830 --> 00:01:08,390
+isolation first. It's
+designed to not allow you to
+
+22
+00:01:08,390 --> 00:01:11,970
+write code that could touch
+memory that doesn't belong
+
+23
+00:01:11,970 --> 00:01:15,190
+to you or anything like
+that. And so it's about this
+
+24
+00:01:15,190 --> 00:01:18,810
+isolation. The actual code
+model, first off, you can see
+
+25
+00:01:18,810 --> 00:01:20,810
+that it's very parenthesis
+based. And the parentheses
+
+26
+00:01:20,810 --> 00:01:22,970
+are kind of like curly
+braces. They're beginnings and
+
+27
+00:01:22,970 --> 00:01:26,210
+ends. So what we're looking
+at is Hello World Wasm.
+
+28
+00:01:26,210 --> 00:01:30,190
+It's not C. AI gave me just
+some simple Hello World Wasm.
+
+29
+00:01:30,190 --> 00:01:33,190
+Now, in this case, we are
+using things like console
+
+30
+00:01:33,190 --> 00:01:36,970
+.log from JavaScript and
+passing into that console the
+
+31
+00:01:36,970 --> 00:01:39,830
+log message and the length
+of the log message. So this
+
+32
+00:01:39,830 --> 00:01:43,950
+is code that is expecting
+to run in a JavaScript
+
+33
+00:01:43,950 --> 00:01:47,350
+environment and that console
+.log will be available to it.
+
+34
+00:01:47,350 --> 00:01:50,210
+And so there's an import
+statement that basically says
+
+35
+00:01:50,210 --> 00:01:54,350
+pull in some code from
+JavaScript or give me access to
+
+36
+00:01:54,350 --> 00:01:59,100
+a log function from console
+.log function from JavaScript
+
+37
+00:01:59,100 --> 00:02:00,990
+itself. We're going to
+declare that we need some
+
+38
+00:02:00,990 --> 00:02:03,330
+memory. We're going to fill
+that memory up starting at
+
+39
+00:02:03,330 --> 00:02:06,170
+zero with the string hello
+world. These are actually
+
+40
+00:02:06,170 --> 00:02:10,310
+not zero terminated. This
+is really a string that's 13
+
+41
+00:02:10,310 --> 00:02:13,570
+long and you'll see this
+13 come in in a second. And
+
+42
+00:02:13,570 --> 00:02:16,930
+then we're going to make it so
+that the memory is available
+
+43
+00:02:16,930 --> 00:02:19,230
+to the JavaScript that's
+going to call us. And then
+
+44
+00:02:19,230 --> 00:02:22,570
+we have a main function
+that's going to be called by
+
+45
+00:02:22,570 --> 00:02:25,990
+the JavaScript. And we're
+going to call our log function
+
+46
+00:02:25,990 --> 00:02:28,670
+and pass the string and
+the length of the string.
+
+47
+00:02:28,670 --> 00:02:31,130
+And then we're going to
+return 42 even main functions
+
+48
+00:02:31,130 --> 00:02:33,510
+like in C return values. And
+then we're going to export
+
+49
+00:02:33,510 --> 00:02:36,030
+the function main. And then
+there's JavaScript that's
+
+50
+00:02:36,030 --> 00:02:39,210
+going to call this function
+main. So let's go ahead
+
+51
+00:02:39,210 --> 00:02:42,530
+and compile and run this.
+In this browser, there is a
+
+52
+00:02:42,530 --> 00:02:46,830
+full Watt to Wasm compiler,
+and then Wasm to machine
+
+53
+00:02:46,830 --> 00:02:50,990
+code, and then JavaScript to
+execute the resulting machine
+
+54
+00:02:50,990 --> 00:02:54,990
+code. And here is the
+actual Wasm. So Watt is sort
+
+55
+00:02:54,990 --> 00:02:57,970
+of the assembly language, but
+the ultimate thing is this
+
+56
+00:02:57,970 --> 00:03:03,990
+is just a few bytes, looks
+like about six times 16,
+
+57
+00:03:04,110 --> 00:03:06,850
+about 100 bytes of
+character. And these are kind
+
+58
+00:03:06,850 --> 00:03:09,890
+of like machine code, but
+it is interpreted. So this
+
+59
+00:03:09,890 --> 00:03:12,370
+is kind of like a byte
+code in Java, but it's
+
+60
+00:03:12,370 --> 00:03:15,170
+also intended that it can
+be just-in-time compiled
+
+61
+00:03:15,170 --> 00:03:18,110
+into the real machine
+code after validating the
+
+62
+00:03:18,110 --> 00:03:22,510
+safety of it, okay? And
+so we go from the Watt to
+
+63
+00:03:22,910 --> 00:03:27,590
+the WASM, and then we execute
+this WASM in JavaScript.
+
+64
+00:03:27,590 --> 00:03:30,330
+And JavaScript has a WASM
+execution environment
+
+65
+00:03:30,330 --> 00:03:33,230
+for it, and then the output
+comes back to JavaScript,
+
+66
+00:03:33,230 --> 00:03:37,770
+and away we go. So that
+is the hello world,
+
+67
+00:03:38,050 --> 00:03:40,620
+simple hello world,
+not a see hello
+
+68
+00:03:40,620 --> 00:03:42,770
+world, I'll show
+you that in a bit,
+
+69
+00:03:42,770 --> 00:03:46,350
+but a WASM and JavaScript
+hello world that
+
+70
+00:03:46,350 --> 00:03:50,310
+does its printing using
+console.log. Cheers.

@@ -1,0 +1,1543 @@
+1
+00:00:00,380 --> 00:00:02,600
+So now I wanna talk
+about the concept of
+
+2
+00:00:02,600 --> 00:00:05,420
+logic gates. So what
+are logic gates?
+
+3
+00:00:05,420 --> 00:00:08,000
+Well, logic gates
+are not a real thing.
+
+4
+00:00:08,780 --> 00:00:11,360
+Transistors are a real
+thing. A logic gate is an
+
+5
+00:00:11,360 --> 00:00:15,180
+abstraction that we use as
+hardware designers to greatly
+
+6
+00:00:15,180 --> 00:00:18,620
+simplify our lives. This
+is no different than when I
+
+7
+00:00:18,620 --> 00:00:20,780
+was teaching you software
+and I'm like, look at this
+
+8
+00:00:20,780 --> 00:00:22,900
+cool low-level way of doing
+this, that, and the other
+
+9
+00:00:22,900 --> 00:00:24,400
+thing. And you're like,
+oh, that's really pretty
+
+10
+00:00:24,400 --> 00:00:28,060
+complex. And then in the next
+breath, I say, well, if we
+
+11
+00:00:28,060 --> 00:00:30,180
+extend this object, we get
+all this work for free.
+
+12
+00:00:30,180 --> 00:00:34,160
+And now our code goes from
+75 lines down to two lines.
+
+13
+00:00:34,160 --> 00:00:37,760
+And that's kind of how
+abstractions work. And
+
+14
+00:00:37,760 --> 00:00:40,740
+that's how gates work.
+So gates, we don't need
+
+15
+00:00:40,740 --> 00:00:42,860
+to think about sort
+of response graphs of
+
+16
+00:00:42,860 --> 00:00:44,780
+input voltages and output
+voltages. We don't have
+
+17
+00:00:44,780 --> 00:00:46,600
+to think about that.
+That still is a thing.
+
+18
+00:00:47,140 --> 00:00:51,300
+Gates don't make the whole
+analog problem go away.
+
+19
+00:00:51,300 --> 00:00:54,320
+They just make it so we
+don't think about it anymore.
+
+20
+00:00:54,320 --> 00:00:57,140
+and that's a problem that
+the folks who manufacture
+
+21
+00:00:57,140 --> 00:01:01,060
+these chips have solved in
+the manufacturing process. We
+
+22
+00:01:01,060 --> 00:01:03,840
+pretty much say, let's make
+a gate, and then somehow
+
+23
+00:01:03,840 --> 00:01:06,740
+the gates are manufactured
+out of analog components.
+
+24
+00:01:06,980 --> 00:01:09,640
+The way we think about
+gates is beautiful.
+
+25
+00:01:09,760 --> 00:01:13,160
+We think about zeros and
+ones, which is very much
+
+26
+00:01:13,160 --> 00:01:15,980
+digital logic, and the concept
+of digital logic predates
+
+27
+00:01:15,980 --> 00:01:19,680
+computers, absolutely.
+And so we just say, oh,
+
+28
+00:01:19,680 --> 00:01:22,660
+this gate, this NOT gate,
+if presented with an input
+
+29
+00:01:22,660 --> 00:01:25,580
+of zero, gives an output of
+one. And if it's presented
+
+30
+00:01:25,580 --> 00:01:28,020
+with an input of one, it
+gives an output of zero.
+
+31
+00:01:28,020 --> 00:01:31,080
+And that's a NOT gate. And
+I like starting with a NOT
+
+32
+00:01:31,080 --> 00:01:33,340
+gate. First, it's the
+simplest thing. We can see how
+
+33
+00:01:33,340 --> 00:01:36,100
+it's built from transistors.
+But it also is like
+
+34
+00:01:36,100 --> 00:01:39,780
+it's active. It's doing
+something. It's not just copying
+
+35
+00:01:39,780 --> 00:01:43,120
+something. So we'll build
+much more complex logic
+
+36
+00:01:43,120 --> 00:01:45,920
+circuits. We're going to
+see much more complex gates.
+
+37
+00:01:46,500 --> 00:01:50,740
+But I can't really run away
+from history quite yet.
+
+38
+00:01:52,560 --> 00:01:56,120
+Over time, as manufacturing
+capabilities changed
+
+39
+00:01:56,120 --> 00:02:00,500
+from PMOS to NMOS to CMOS,
+the way we built a logic
+
+40
+00:02:00,500 --> 00:02:03,100
+gate underneath the
+abstraction, all these logic
+
+41
+00:02:03,100 --> 00:02:05,800
+gates have an input of
+A and an output of out.
+
+42
+00:02:05,800 --> 00:02:09,340
+If you put a zero at A,
+you get a one at out.
+
+43
+00:02:09,340 --> 00:02:11,560
+If you could put a one
+at A, you get a zero at
+
+44
+00:02:11,560 --> 00:02:15,520
+out. And so there are
+three symbols, like the
+
+45
+00:02:15,520 --> 00:02:18,560
+VDD, there's like a 9
+-volt battery that has its
+
+46
+00:02:18,560 --> 00:02:21,480
+positive terminal at VDD,
+and its negative terminal
+
+47
+00:02:21,480 --> 00:02:23,200
+at the little ground
+symbol at the bottom.
+
+48
+00:02:23,590 --> 00:02:26,760
+The other thing we see is
+a PMOS transistor. At the
+
+49
+00:02:26,760 --> 00:02:29,700
+top there, it's a transistor.
+It's kind of implying
+
+50
+00:02:29,700 --> 00:02:33,900
+that there's a switch
+going on, or a valve if you
+
+51
+00:02:33,900 --> 00:02:36,840
+want. The little circle
+says PMOS, and the lack of
+
+52
+00:02:36,840 --> 00:02:39,440
+little circle says NMOS.
+And then the bottom thing
+
+53
+00:02:39,440 --> 00:02:41,920
+is a resistor. And it's
+probably easiest to talk about
+
+54
+00:02:41,920 --> 00:02:45,480
+these in the concept of
+how they work. So if you
+
+55
+00:02:45,480 --> 00:02:49,220
+present a zero, let's start
+with the PMOS in 1972.
+
+56
+00:02:49,240 --> 00:02:53,340
+You present a zero
+at the input. That
+
+57
+00:02:53,340 --> 00:02:57,500
+means that the PMOS
+transistor conducts.
+
+58
+00:02:57,620 --> 00:03:01,040
+And so that means
+that the positive
+
+59
+00:03:01,040 --> 00:03:03,080
+voltage is copied to output.
+
+60
+00:03:03,400 --> 00:03:06,460
+So when you press a
+zero, it conducts and it
+
+61
+00:03:06,460 --> 00:03:09,720
+goes to output. The PMOS
+transistor is now conducting
+
+62
+00:03:09,720 --> 00:03:12,920
+both to get the voltage
+to the output to
+
+63
+00:03:12,920 --> 00:03:15,400
+produce a 1 at the output,
+but also connecting
+
+64
+00:03:15,400 --> 00:03:17,340
+through the resistor to
+ground. Now, every time
+
+65
+00:03:17,340 --> 00:03:20,120
+you see a resistor, it's
+kind of like a hack.
+
+66
+00:03:20,520 --> 00:03:23,160
+And the problem is,
+is resistors heat up.
+
+67
+00:03:23,550 --> 00:03:25,360
+But if you didn't have
+the resistor there, all
+
+68
+00:03:25,360 --> 00:03:27,840
+the little lines, the
+wires, the tiny wires,
+
+69
+00:03:27,840 --> 00:03:29,700
+and perhaps even the
+transistor, they would melt.
+
+70
+00:03:29,700 --> 00:03:32,320
+So the resistors are
+there to protect the
+
+71
+00:03:32,320 --> 00:03:36,640
+transistors, okay, and
+protect the wires, frankly.
+
+72
+00:03:36,840 --> 00:03:40,260
+When NMOS is
+presented with a zero,
+
+73
+00:03:40,260 --> 00:03:42,060
+that means it's
+an open circuit.
+
+74
+00:03:42,100 --> 00:03:45,920
+And so the nice thing there
+is when you're presented
+
+75
+00:03:45,920 --> 00:03:49,480
+with a zero, it just copies
+through a resistor the voltage
+
+76
+00:03:49,480 --> 00:03:51,640
+to the output. And the cool
+thing there is it's not
+
+77
+00:03:51,640 --> 00:03:53,580
+really sending as much
+current to the output because
+
+78
+00:03:53,580 --> 00:03:55,900
+all that output is being
+connected to the input of
+
+79
+00:03:55,900 --> 00:03:58,960
+another transistor later in the
+circuit. And so that doesn't
+
+80
+00:03:58,960 --> 00:04:02,220
+really heat up so badly.
+Now if you look at CMOS,
+
+81
+00:04:02,220 --> 00:04:07,160
+what you have is a PMOS
+transistor at the top. and an
+
+82
+00:04:07,160 --> 00:04:11,040
+NMOS transistor at the bottom,
+and they work in pairs.
+
+83
+00:04:11,040 --> 00:04:13,400
+And so in the case of the zero,
+
+84
+00:04:13,540 --> 00:04:16,620
+the PMOS transistor
+conducts and the NMOS
+
+85
+00:04:16,620 --> 00:04:19,480
+transistor doesn't
+conduct, and so there is no
+
+86
+00:04:19,480 --> 00:04:23,360
+resistor, and the voltage
+is copied to the output.
+
+87
+00:04:23,950 --> 00:04:26,760
+Now, let's look at
+the case of the one.
+
+88
+00:04:27,180 --> 00:04:30,160
+In PMOS, when you
+present a one,
+
+89
+00:04:30,160 --> 00:04:31,920
+the PMOS is an open circuit.
+
+90
+00:04:32,520 --> 00:04:36,340
+And so that means that
+we need the output to be
+
+91
+00:04:36,340 --> 00:04:38,660
+zero, which means we have
+to connect the ground
+
+92
+00:04:38,660 --> 00:04:41,940
+to the output. That
+is connected through a
+
+93
+00:04:41,940 --> 00:04:44,800
+resistor, but it's low
+current because the output is
+
+94
+00:04:44,800 --> 00:04:46,880
+just going to the input
+of another transistor.
+
+95
+00:04:46,880 --> 00:04:50,540
+And so if you look then
+at the NMOS, we have the
+
+96
+00:04:50,540 --> 00:04:53,100
+opposite problem when we are
+presented with a 1 because
+
+97
+00:04:53,100 --> 00:04:57,300
+the NMOS then conducts, it
+both conducts the ground
+
+98
+00:04:57,300 --> 00:05:02,020
+to the output and it
+conducts the positive to the
+
+99
+00:05:02,020 --> 00:05:04,420
+ground, but that would
+be a short circuit unless
+
+100
+00:05:04,420 --> 00:05:07,160
+we put a resistor there.
+So there you got a thing
+
+101
+00:05:07,160 --> 00:05:11,800
+heating up. So the problem
+is with PMOS and NMOS is one
+
+102
+00:05:11,800 --> 00:05:14,800
+of the two states for both
+of them is going to be
+
+103
+00:05:15,100 --> 00:05:16,320
+causing heat.
+
+104
+00:05:16,940 --> 00:05:19,320
+One is causing heat on a
+zero, the other is causing
+
+105
+00:05:19,320 --> 00:05:22,360
+heat on a one. But then
+we look at the CMOS, okay?
+
+106
+00:05:23,200 --> 00:05:25,100
+And what we see when we present
+
+107
+00:05:25,100 --> 00:05:26,860
+a one and we an output of zero,
+
+108
+00:05:27,040 --> 00:05:30,800
+well, the NMOS transistor
+at the bottom is conducting,
+
+109
+00:05:30,800 --> 00:05:32,960
+and so ground is connected
+to the output, which is
+
+110
+00:05:32,960 --> 00:05:36,400
+exactly what we want. And
+the PMOS transistor is an
+
+111
+00:05:36,400 --> 00:05:40,240
+open circuit, so the voltage,
+VDD, is not being connected,
+
+112
+00:05:40,240 --> 00:05:44,140
+and we don't need a
+resistor. And so what you see
+
+113
+00:05:44,140 --> 00:05:47,380
+is there are no resistors,
+and there is just, you have
+
+114
+00:05:47,380 --> 00:05:51,680
+to be able to build at a
+low level both PMOS and NMOS
+
+115
+00:05:51,680 --> 00:05:55,500
+transistors in the same
+circuit, like really tiny.
+
+116
+00:05:55,600 --> 00:06:00,720
+And so what happened was
+is NMOS and PMOS were hot.
+
+117
+00:06:00,740 --> 00:06:03,440
+And the hotter they were, the
+
+118
+00:06:03,440 --> 00:06:05,140
+less dense the chips could be.
+
+119
+00:06:05,140 --> 00:06:07,260
+So once we went to
+CMOS, and again, that
+
+120
+00:06:07,260 --> 00:06:10,200
+was really not a
+question of wanting it.
+
+121
+00:06:10,200 --> 00:06:13,060
+It's a question of
+practical manufacturing,
+
+122
+00:06:13,100 --> 00:06:17,520
+okay? And so at some
+point, mid-1980s,
+
+123
+00:06:17,700 --> 00:06:19,280
+Intel 486,
+
+124
+00:06:19,420 --> 00:06:22,860
+CMOS became practical all
+of a sudden you didn't
+
+125
+00:06:22,860 --> 00:06:25,400
+have to have a central
+processor the size of a large
+
+126
+00:06:25,400 --> 00:06:27,760
+cabinet and that part of
+that large cabinet had
+
+127
+00:06:27,760 --> 00:06:29,540
+to do with how much power
+it was taking and how much
+
+128
+00:06:29,540 --> 00:06:31,760
+heat it was generating if
+you put it all together
+
+129
+00:06:31,760 --> 00:06:33,860
+it would just like instantly
+melt and so you had
+
+130
+00:06:33,860 --> 00:06:36,780
+to kind of take these
+transistors and keep them and
+
+131
+00:06:36,780 --> 00:06:40,100
+resistors in MS and PMOS
+computers and keep them
+
+132
+00:06:40,100 --> 00:06:42,400
+away from each other
+because they would overheat
+
+133
+00:06:42,400 --> 00:06:46,660
+because of the resistors,
+but the moment that you can
+
+134
+00:06:46,660 --> 00:06:52,360
+take the size of a computer
+from 10 feet end to
+
+135
+00:06:52,360 --> 00:06:57,440
+end to one inch end to
+end, everything got faster.
+
+136
+00:06:57,880 --> 00:07:02,100
+So in 1983 is a long time
+ago. There hasn't been a
+
+137
+00:07:02,100 --> 00:07:06,040
+major like upheaval in,
+they talk about like quantum
+
+138
+00:07:06,040 --> 00:07:08,900
+computing and stuff, but,
+and that would be a major
+
+139
+00:07:08,900 --> 00:07:12,120
+upheaval at this level,
+but really from 1983 to
+
+140
+00:07:12,120 --> 00:07:15,620
+present we just pretty
+much make CMOS because once
+
+141
+00:07:15,620 --> 00:07:20,180
+we could manufacture it
+reliably we'll do CMOS. Okay
+
+142
+00:07:20,180 --> 00:07:24,560
+so now what I want to show
+you is a tool that that
+
+143
+00:07:24,560 --> 00:07:28,000
+I've built called a CMOS
+layout tool and so this way
+
+144
+00:07:28,000 --> 00:07:31,080
+you can connect them and
+put them together and
+
+145
+00:07:31,080 --> 00:07:35,000
+simulate circuits. So let's
+take a look at this tool.
+
+146
+00:07:36,190 --> 00:07:38,880
+Okay Okay, across the top,
+we have a number of things
+
+147
+00:07:38,880 --> 00:07:41,260
+that you can place in this
+circuit, and then we'll draw
+
+148
+00:07:41,260 --> 00:07:44,640
+wires in between them. So
+let's start with a probe.
+
+149
+00:07:44,820 --> 00:07:46,120
+Here's a probe.
+
+150
+00:07:46,140 --> 00:07:49,400
+And if we connect
+the probe to the
+
+151
+00:07:49,400 --> 00:07:53,040
+positive, you see
+that the probe is
+
+152
+00:07:53,040 --> 00:07:54,980
+reading that now
+it's got five volts.
+
+153
+00:07:54,980 --> 00:07:59,260
+Now if we delete that,
+and we place a probe
+
+154
+00:07:59,260 --> 00:08:02,010
+and connect it to
+the negative, it's
+
+155
+00:08:02,010 --> 00:08:04,080
+zero. So, part of what
+we're going to do in
+
+156
+00:08:04,080 --> 00:08:08,800
+the NOT gate is have
+a switch as input.
+
+157
+00:08:09,260 --> 00:08:13,260
+A switch is, in effect, a
+switch that either goes to
+
+158
+00:08:13,310 --> 00:08:16,700
+the positive or the ground.
+And you can imagine there's
+
+159
+00:08:16,700 --> 00:08:19,380
+a wire running up here
+and a wire running down
+
+160
+00:08:19,380 --> 00:08:21,880
+there, but I didn't show
+that. It's just sort of like
+
+161
+00:08:21,880 --> 00:08:24,980
+another little... It's
+connected either to the top or
+
+162
+00:08:24,980 --> 00:08:28,020
+the bottom so that we can
+test our circuits. So what
+
+163
+00:08:28,020 --> 00:08:32,210
+we're going to do is build
+a circuit that can create
+
+164
+00:08:32,760 --> 00:08:36,980
+the logic so that whatever
+we have here as input we're
+
+165
+00:08:36,980 --> 00:08:40,080
+going to have output that
+is the opposite of that.
+
+166
+00:08:40,400 --> 00:08:43,940
+So these after a while
+you get used to these
+
+167
+00:08:43,940 --> 00:08:46,460
+so let's first put a
+PMOS transistor at the
+
+168
+00:08:46,460 --> 00:08:51,020
+top and then put a NMOS
+transistor below it.
+
+169
+00:08:52,020 --> 00:08:57,700
+So we're going to connect
+the voltage to the top
+
+170
+00:08:57,860 --> 00:09:02,360
+connector of the PMOS
+transistor, and then we are going
+
+171
+00:09:02,360 --> 00:09:06,260
+to connect the bottom
+connection of the NMOS
+
+172
+00:09:06,260 --> 00:09:08,760
+transistor to ground, and
+then we're going to take the
+
+173
+00:09:08,760 --> 00:09:12,340
+output of the NMOS transistor
+and connect it to the
+
+174
+00:09:12,340 --> 00:09:15,400
+PMOS transistor. Now I say
+PMOS, the little circle
+
+175
+00:09:15,400 --> 00:09:17,820
+is PMOS, and the lack of
+the little circle is NMOS.
+
+176
+00:09:18,320 --> 00:09:21,500
+And And so the
+output is going to be
+
+177
+00:09:21,500 --> 00:09:24,140
+connected, it can be
+connected to either place,
+
+178
+00:09:24,140 --> 00:09:28,360
+but the output is
+basically connected to
+
+179
+00:09:28,360 --> 00:09:30,780
+the connection between
+the two transistors.
+
+180
+00:09:31,240 --> 00:09:34,140
+And then the last thing
+we have to do is connect
+
+181
+00:09:34,140 --> 00:09:38,650
+the switch to the grid of
+each of these transistors.
+
+182
+00:09:39,780 --> 00:09:41,300
+And now we have it.
+
+183
+00:09:41,300 --> 00:09:43,200
+So you can see that it's been
+
+184
+00:09:43,200 --> 00:09:44,980
+sort of adapting and changing.
+
+185
+00:09:45,280 --> 00:09:49,200
+And the key thing is
+that the PMOS and NMOS
+
+186
+00:09:49,200 --> 00:09:51,400
+transistors have kind
+of opposite logic.
+
+187
+00:09:51,400 --> 00:09:56,200
+So the PMOS here is presented
+with a 5 volts, which
+
+188
+00:09:56,200 --> 00:09:58,980
+means it's an open
+circuit, and the NMOS is
+
+189
+00:09:59,030 --> 00:10:01,760
+presented with 5 volts, which
+means it's a closed circuit.
+
+190
+00:10:01,760 --> 00:10:03,680
+And that's what this little
+green line is saying,
+
+191
+00:10:03,680 --> 00:10:06,680
+that it's a closed
+circuit. So if I flip this,
+
+192
+00:10:06,800 --> 00:10:12,200
+it means that the PMOS
+transistor conducts and the
+
+193
+00:10:12,200 --> 00:10:15,660
+NMOS transistor no longer
+conducts. Okay, and so now
+
+194
+00:10:15,660 --> 00:10:19,560
+the output is 5 volts because
+the 5 volts is flowing
+
+195
+00:10:19,560 --> 00:10:23,020
+through the PMOS transistor
+to the output. If I
+
+196
+00:10:23,020 --> 00:10:27,240
+flip it, the PMOS transistor
+opens up and the ground
+
+197
+00:10:27,240 --> 00:10:31,860
+flows through the NMOS
+transistor to the output.
+
+198
+00:10:32,060 --> 00:10:34,020
+And so that's it.
+
+199
+00:10:34,500 --> 00:10:36,920
+That's the picture that
+I've been showing you that
+
+200
+00:10:36,920 --> 00:10:39,800
+shows the PMOS and NMOS.
+And there are no resistors
+
+201
+00:10:39,800 --> 00:10:42,900
+in here, so there's no
+dangerous heat. So I can flip
+
+202
+00:10:42,900 --> 00:10:46,500
+this as fast as I like and
+you can see it flipping
+
+203
+00:10:46,500 --> 00:10:49,520
+back and forth and it's
+really activating or causing
+
+204
+00:10:49,520 --> 00:10:53,100
+a closed circuit, a circuit
+to close on either the
+
+205
+00:10:53,100 --> 00:10:55,660
+NMOS or the PMOS but we've
+constructed it in a way that
+
+206
+00:10:55,660 --> 00:10:59,140
+it's like an if then else
+for circuit transmission
+
+207
+00:10:59,380 --> 00:11:02,260
+and that's why I kind of
+call this NOT gate, you
+
+208
+00:11:02,260 --> 00:11:05,660
+know, an electrical if
+statement. So basically that was
+
+209
+00:11:05,660 --> 00:11:08,580
+a NOT gate, and we're going
+to build much more complex
+
+210
+00:11:08,580 --> 00:11:10,280
+digital gates, but then
+we're going to build
+
+211
+00:11:10,280 --> 00:11:12,340
+circuits out of those gates.
+We're not really going to
+
+212
+00:11:12,340 --> 00:11:16,400
+build very complex circuits
+out of transistors, although
+
+213
+00:11:16,400 --> 00:11:18,840
+ultimately they're
+manufactured as transistors.
+
+214
+00:11:18,840 --> 00:11:22,420
+And so there is mathematical
+logic that predates
+
+215
+00:11:22,420 --> 00:11:26,540
+computers for like AND and
+OR, exclusive OR and NOT.
+
+216
+00:11:26,540 --> 00:11:31,220
+And then there's other logic
+that we kind of learned
+
+217
+00:11:31,220 --> 00:11:34,210
+to use because we could build
+them with fewer transistors,
+
+218
+00:11:34,210 --> 00:11:37,960
+NAND and NOR. And NAND is
+not AND, and NOR is NOR.
+
+219
+00:11:37,960 --> 00:11:41,520
+So our classic logic gates
+come from digital logic,
+
+220
+00:11:41,860 --> 00:11:43,740
+something that
+was a theoretical
+
+221
+00:11:43,740 --> 00:11:45,680
+thing that was a pen and paper
+
+222
+00:11:46,240 --> 00:11:50,220
+well before computers came
+on the scene. So the first
+
+223
+00:11:50,220 --> 00:11:53,120
+digital logic gate is
+a NOT gate that simply
+
+224
+00:11:53,120 --> 00:11:56,060
+inverts its input. Zero
+becomes one, one becomes zero.
+
+225
+00:11:56,240 --> 00:11:58,460
+An AND gate is simple.
+
+226
+00:11:58,820 --> 00:12:01,360
+If both of its inputs
+are one, then the
+
+227
+00:12:01,360 --> 00:12:03,620
+output is one. otherwise
+the output is zero.
+
+228
+00:12:03,960 --> 00:12:07,440
+The OR gate is if either
+of its inputs is one the
+
+229
+00:12:07,440 --> 00:12:11,220
+output is one and if
+both inputs are zero the
+
+230
+00:12:11,220 --> 00:12:13,340
+output is zero. And then
+there's the exclusive OR
+
+231
+00:12:13,340 --> 00:12:14,980
+gate which we're going
+to find really useful.
+
+232
+00:12:14,980 --> 00:12:17,640
+It's kind of a it almost
+like counts its inputs.
+
+233
+00:12:18,240 --> 00:12:20,820
+It's not a counter in
+any way but it counts its
+
+234
+00:12:20,820 --> 00:12:23,920
+inputs. If one of the inputs
+is one its output is one.
+
+235
+00:12:23,920 --> 00:12:26,400
+If both the inputs are
+zero or both the inputs
+
+236
+00:12:26,400 --> 00:12:30,140
+are one the output of an
+exclusive OR gate is zero.
+
+237
+00:12:30,340 --> 00:12:36,260
+Now it It turns out that
+we tended to use those
+
+238
+00:12:36,260 --> 00:12:40,840
+AND, OR, and NOT in
+classic digital logic math,
+
+239
+00:12:40,920 --> 00:12:44,800
+but it turns out that it's
+easier to build NAND and
+
+240
+00:12:44,800 --> 00:12:47,960
+NOR, which is really an
+inversion of the AND and an
+
+241
+00:12:47,960 --> 00:12:50,340
+inversion of the NOR. Now
+you could throw a NOT gate
+
+242
+00:12:50,340 --> 00:12:52,720
+on the end of these things
+to make them be ANDs and
+
+243
+00:12:52,720 --> 00:12:56,700
+NORs, but it turned out that
+early times we just could
+
+244
+00:12:56,700 --> 00:13:00,220
+build NANDs and NORs with
+a lot fewer transistors.
+
+245
+00:13:00,320 --> 00:13:04,320
+And so the NAND gate is
+the opposite of AND, which
+
+246
+00:13:04,320 --> 00:13:08,440
+means that if any of the
+inputs of a NAND is 0, the
+
+247
+00:13:08,440 --> 00:13:11,780
+output is a 1, and if both
+the inputs of a NAND are 1,
+
+248
+00:13:11,780 --> 00:13:14,860
+the output is a 0. And
+similarly for the OR, if both
+
+249
+00:13:14,860 --> 00:13:17,700
+the inputs are 0, the output's
+a 1, and if any of the
+
+250
+00:13:17,700 --> 00:13:22,340
+inputs of the NOR are 1,
+the output is a 0. It is
+
+251
+00:13:22,340 --> 00:13:27,200
+literally NOT AND and NOT
+OR, and can be turned into
+
+252
+00:13:27,200 --> 00:13:29,860
+AND and OR with one more NOT
+gate, which means that you
+
+253
+00:13:29,860 --> 00:13:33,740
+would put two more transistors
+at the end of each of
+
+254
+00:13:33,740 --> 00:13:37,640
+these things. I want to
+show you how we can lay out
+
+255
+00:13:37,640 --> 00:13:41,360
+a NOR gate. And the basic
+idea of these things is
+
+256
+00:13:41,360 --> 00:13:43,760
+that it's kind of like a
+NOT gate, and that's what's
+
+257
+00:13:43,760 --> 00:13:48,280
+cool about it, except there
+are two PMOS transistors at
+
+258
+00:13:48,280 --> 00:13:51,320
+the top and two NMOS
+transistors at the bottom. The
+
+259
+00:13:51,320 --> 00:13:55,820
+bottom set of transistors
+decide when it's connected
+
+260
+00:13:55,820 --> 00:13:58,220
+to ground, and the top set
+of transistors decide when
+
+261
+00:13:58,220 --> 00:14:02,300
+it's connected to 5 volts.
+And there they work in
+
+262
+00:14:02,300 --> 00:14:05,460
+kind of parallel and opposite
+to make sure that there's
+
+263
+00:14:05,460 --> 00:14:09,620
+never a connection from
+the voltage to the ground.
+
+264
+00:14:09,820 --> 00:14:12,100
+It's either the ground
+to the output or
+
+265
+00:14:12,100 --> 00:14:14,240
+the voltage to the
+output. So let's do
+
+266
+00:14:14,240 --> 00:14:17,380
+a real quick walkthrough
+of a NOR gate.
+
+267
+00:14:17,380 --> 00:14:22,500
+So not OR. So right now
+we have inputs of one,
+
+268
+00:14:23,020 --> 00:14:26,080
+now we've made the input
+zero, so when it's zero,
+
+269
+00:14:26,100 --> 00:14:29,220
+both are zeros, then the
+output is a one, and if any
+
+270
+00:14:29,220 --> 00:14:32,980
+of them are one, either
+of them are one, then the
+
+271
+00:14:32,980 --> 00:14:36,860
+output becomes zero. And
+so it's not that tricky,
+
+272
+00:14:36,860 --> 00:14:40,740
+it sort of looks like an
+extended NOT gate, in that
+
+273
+00:14:40,740 --> 00:14:45,480
+basically we've got two
+PMOS transistors at the top
+
+274
+00:14:45,480 --> 00:14:49,740
+and if either of them are
+one that blocks the flow
+
+275
+00:14:49,740 --> 00:14:54,860
+of electricity from the
+five volts to the output.
+
+276
+00:14:55,720 --> 00:15:00,120
+And the same is true we
+have in parallel NMOS gates
+
+277
+00:15:00,120 --> 00:15:04,060
+where if either of them
+is on that connects ground
+
+278
+00:15:04,060 --> 00:15:07,720
+to the output. So you
+can see that when I have
+
+279
+00:15:07,720 --> 00:15:11,240
+them both with with both
+of them on both a and b
+
+280
+00:15:11,240 --> 00:15:16,760
+on you see that both of
+the nMOS transistors are
+
+281
+00:15:16,760 --> 00:15:20,840
+conducting and so ground
+comes up the but like if i
+
+282
+00:15:20,840 --> 00:15:25,240
+just change one of them
+you see that the the 5
+
+283
+00:15:25,240 --> 00:15:28,660
+volts is flowing through
+the top pMOS but it's being
+
+284
+00:15:28,660 --> 00:15:31,720
+stopped by the second pMOS
+and so that means that
+
+285
+00:15:31,980 --> 00:15:35,180
+the plus 5 does not
+flow to the output.
+
+286
+00:15:36,020 --> 00:15:40,280
+And looking at the NMOS
+transistors, you see that this
+
+287
+00:15:40,280 --> 00:15:44,760
+one is not conducting, but
+the other one, the B input,
+
+288
+00:15:44,760 --> 00:15:47,460
+is conducting, and so
+there's at least one path
+
+289
+00:15:47,650 --> 00:15:52,020
+from the output to ground.
+If I flip these, you'll see
+
+290
+00:15:52,020 --> 00:15:58,820
+that now that A is 1 and B
+is 0, you see that the plus
+
+291
+00:15:58,820 --> 00:16:04,620
+5 is blocked by the non
+-conducting first PMOS transistor,
+
+292
+00:16:04,620 --> 00:16:08,780
+and the ground passes
+through the conducting NMOS
+
+293
+00:16:08,780 --> 00:16:12,280
+transistor, the first NMOS,
+the 8 NMOS transistor.
+
+294
+00:16:13,060 --> 00:16:16,560
+And so just kind of look
+at it, you see that what
+
+295
+00:16:16,560 --> 00:16:20,180
+it is is really just
+kind of more knot gates.
+
+296
+00:16:20,460 --> 00:16:23,080
+It's either going to conduct
+eventually from the top
+
+297
+00:16:23,080 --> 00:16:26,680
+or the bottom, and now we
+can have all the combinations
+
+298
+00:16:26,680 --> 00:16:31,180
+of the inputs that work and
+by creating this structure.
+
+299
+00:16:31,180 --> 00:16:35,160
+And so you could create
+a three-input NOR gate, a
+
+300
+00:16:35,160 --> 00:16:38,160
+four-input NOR gate, et
+cetera, et cetera, et cetera.
+
+301
+00:16:38,280 --> 00:16:41,660
+So this is just a look at
+an upcoming lecture and
+
+302
+00:16:41,660 --> 00:16:43,720
+an upcoming tool that
+you're going to use. Now,
+
+303
+00:16:43,720 --> 00:16:46,320
+once we have the abstraction
+of digital logic,
+
+304
+00:16:46,480 --> 00:16:50,140
+we can start designing
+circuits using digital logic
+
+305
+00:16:50,140 --> 00:16:54,180
+design. and all of a sudden
+it just is a lot simpler and
+
+306
+00:16:54,180 --> 00:16:57,450
+a lot less cluttered so
+here is a NAND gate designed
+
+307
+00:16:57,660 --> 00:17:01,700
+at the level of a gate
+with inputs and outputs and
+
+308
+00:17:01,700 --> 00:17:04,360
+you're going to like it well
+we're not going to build
+
+309
+00:17:04,360 --> 00:17:07,540
+complex circuits using
+transistors all we're trying to do
+
+310
+00:17:07,540 --> 00:17:11,720
+right now is give you the
+mapping from transistors to
+
+311
+00:17:11,720 --> 00:17:14,900
+gates so that later when we
+use gates you just assume
+
+312
+00:17:14,900 --> 00:17:17,480
+that it's okay that there
+are transistors underneath.

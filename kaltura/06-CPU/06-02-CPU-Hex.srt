@@ -1,0 +1,1013 @@
+1
+00:00:00,060 --> 00:00:04,200
+So let's learn base 16,
+otherwise known as hexadecimal.
+
+2
+00:00:04,200 --> 00:00:07,300
+So the key to, it'd be
+nice if we could just
+
+3
+00:00:07,300 --> 00:00:09,860
+use base two for everything,
+but zeros and ones are
+
+4
+00:00:09,860 --> 00:00:12,820
+easy to understand. But
+when numbers get larger,
+
+5
+00:00:13,460 --> 00:00:16,760
+like characters, for
+example, are eight bits, it's
+
+6
+00:00:16,760 --> 00:00:20,260
+really hard to represent
+that all in base two. So we
+
+7
+00:00:20,260 --> 00:00:23,680
+tend to see in the real world
+that most machine language
+
+8
+00:00:23,680 --> 00:00:26,720
+and other things require you
+to understand hexadecimal.
+
+9
+00:00:26,720 --> 00:00:29,960
+So if you take a look at
+base two, it was easy.
+
+10
+00:00:29,960 --> 00:00:32,920
+We had a simple conversion
+table, and I hope by now
+
+11
+00:00:32,920 --> 00:00:35,880
+some of you have memorized
+this little table. I know
+
+12
+00:00:35,880 --> 00:00:38,980
+I've memorized. I just, you
+know, when I see seven, I
+
+13
+00:00:38,980 --> 00:00:41,700
+see three ones. When I see
+six, I see one, one, zero.
+
+14
+00:00:41,720 --> 00:00:44,420
+I know this by heart, okay?
+
+15
+00:00:45,120 --> 00:00:47,560
+Now, that's cool.
+We're seeing all
+
+16
+00:00:47,560 --> 00:00:49,060
+numbers that we're
+familiar with.
+
+17
+00:00:49,700 --> 00:00:53,100
+Base 16 says we are
+going to represent zero
+
+18
+00:00:53,100 --> 00:00:57,760
+through 15 with a single
+digit, right? So 15
+
+19
+00:00:57,760 --> 00:01:00,420
+is 15 but with two
+digits, and so the whole
+
+20
+00:01:00,420 --> 00:01:03,720
+idea of changing bases
+is that we have digits.
+
+21
+00:01:03,720 --> 00:01:06,960
+So we need to come up
+with a single digit
+
+22
+00:01:06,960 --> 00:01:11,340
+that represents 9, 10,
+11, 12, 13, 14, and 15.
+
+23
+00:01:12,300 --> 00:01:16,080
+And so I basically
+said, okay, wouldn't it
+
+24
+00:01:16,080 --> 00:01:18,240
+be cool if we would use
+emojis for that? Because
+
+25
+00:01:18,240 --> 00:01:20,000
+I have trouble
+remembering hexadecimal.
+
+26
+00:01:20,000 --> 00:01:24,560
+So if we imagine that
+10, which is kind of 0,
+
+27
+00:01:24,740 --> 00:01:29,360
+11, 12, 13,
+
+28
+00:01:29,700 --> 00:01:32,260
+they don't have an
+emoji for four fingers,
+
+29
+00:01:32,260 --> 00:01:36,280
+and then 15. So I put
+a shamrock in for 14.
+
+30
+00:01:37,000 --> 00:01:40,500
+And so the point here
+is you need a single
+
+31
+00:01:40,500 --> 00:01:44,540
+character to represent
+it. And so I made this
+
+32
+00:01:44,540 --> 00:01:46,940
+up, and then I'm like,
+hey, AI, what emojis
+
+33
+00:01:46,940 --> 00:01:51,040
+would you use to
+represent 10 through 15?
+
+34
+00:01:51,460 --> 00:01:55,400
+So there is an actual emoji
+that's 10, but there is
+
+35
+00:01:55,400 --> 00:01:58,300
+no emoji for 11, and so
+they use the pause emoji.
+
+36
+00:01:58,340 --> 00:02:02,820
+And then they used a clock,
+12 o'clock, 1 o'clock,
+
+37
+00:02:02,820 --> 00:02:06,520
+2 o'clock, and 3 o'clock.
+And it's not too bad.
+
+38
+00:02:06,540 --> 00:02:10,900
+And American Sign Languages
+uses one hand. I think
+
+39
+00:02:10,900 --> 00:02:14,300
+this is 11, or maybe,
+yeah, I think this is 11.
+
+40
+00:02:15,060 --> 00:02:18,420
+And so British Sign
+Language is different. The
+
+41
+00:02:18,420 --> 00:02:23,660
+problem is we don't get
+motion when we make emojis, so
+
+42
+00:02:23,660 --> 00:02:25,480
+we can't really use
+American Sign Language, even
+
+43
+00:02:25,480 --> 00:02:27,710
+though American Sign Language
+has a way to represent
+
+44
+00:02:27,710 --> 00:02:32,540
+11, 12, 13, and 14, and
+15 with kind of a gesture.
+
+45
+00:02:33,540 --> 00:02:37,470
+So the problem was, is
+basically whatever, 1930,
+
+46
+00:02:37,470 --> 00:02:40,060
+1940, when we started using
+hexadecimal, a decimal,
+
+47
+00:02:40,060 --> 00:02:42,680
+we didn't have emojis,
+it was just too early.
+
+48
+00:02:42,820 --> 00:02:45,820
+And so all we had was
+ASCII characters, and so
+
+49
+00:02:45,820 --> 00:02:49,220
+we have repurposed A
+through F to represent
+
+50
+00:02:49,220 --> 00:02:53,840
+10 through 15 for base
+16 numbers. So A is 10,
+
+51
+00:02:54,020 --> 00:02:56,840
+the first number that
+is not a single digit,
+
+52
+00:02:56,840 --> 00:03:00,500
+right? And F is 15,
+and F is all ones,
+
+53
+00:03:00,500 --> 00:03:04,340
+four ones is 1, one,
+one, one, one is F,
+
+54
+00:03:04,580 --> 00:03:07,720
+okay? So we just used A
+through F. It's a little
+
+55
+00:03:07,720 --> 00:03:10,740
+weird because there's the
+letter A and then there
+
+56
+00:03:10,740 --> 00:03:13,780
+is the hexadecimal digit
+A, but you have to kind of
+
+57
+00:03:13,780 --> 00:03:15,460
+get used to it and say,
+oh, we're in the context
+
+58
+00:03:15,460 --> 00:03:19,520
+of a number here. So that
+means 10. A means 10. So
+
+59
+00:03:19,520 --> 00:03:23,340
+if we look at the conversion
+between base 16 and
+
+60
+00:03:23,340 --> 00:03:26,120
+base 10, and I've got my
+little cheat sheet here of
+
+61
+00:03:26,120 --> 00:03:28,680
+10 through 15 because 0
+through 9 is pretty easy.
+
+62
+00:03:29,000 --> 00:03:32,260
+Again, base 10 says
+that each column is
+
+63
+00:03:32,260 --> 00:03:34,600
+a power of 10. So
+the far right column
+
+64
+00:03:34,600 --> 00:03:36,740
+is 10 to the 0, which
+is the 1's column.
+
+65
+00:03:37,120 --> 00:03:40,160
+The middle column is 10
+to the 1, which is the
+
+66
+00:03:40,160 --> 00:03:42,520
+10's column. And then
+the third column is 10
+
+67
+00:03:42,520 --> 00:03:44,660
+squared, which is the
+100's column. And so
+
+68
+00:03:44,660 --> 00:03:50,220
+123 is 1 times 100, 2
+times 10, plus 3 times 1,
+
+69
+00:03:50,220 --> 00:03:53,580
+which is 123 base 10,
+which of course it is.
+
+70
+00:03:53,830 --> 00:03:57,460
+In base 16 now we have
+more digits to work with.
+
+71
+00:03:57,460 --> 00:04:03,780
+So we have 7B base 16,
+well the far right is 16
+
+72
+00:04:03,780 --> 00:04:09,260
+to the 0 or 1 and then
+the second digit is 16 to
+
+73
+00:04:09,260 --> 00:04:13,100
+the first power. So the
+result is 7 times 16 plus
+
+74
+00:04:13,100 --> 00:04:17,740
+11 times 1 which is 112
+plus 11 which is 123.
+
+75
+00:04:19,120 --> 00:04:22,460
+Now one thing we like about
+base 16 is it's easily
+
+76
+00:04:22,460 --> 00:04:27,660
+converted to and from
+base 2 and so if you
+
+77
+00:04:27,660 --> 00:04:31,080
+have 8-bit numbers you
+can represent them with
+
+78
+00:04:31,080 --> 00:04:33,400
+two base 16 digits and
+that's what we're going to
+
+79
+00:04:33,400 --> 00:04:35,860
+work with a lot going
+forward is 8-bit numbers.
+
+80
+00:04:35,860 --> 00:04:40,160
+So you can take and
+convert like 7B base 16
+
+81
+00:04:40,160 --> 00:04:44,500
+which is a byte and you
+can convert the seven and
+
+82
+00:04:44,500 --> 00:04:46,900
+then you convert the B
+and that's the base two.
+
+83
+00:04:47,020 --> 00:04:50,940
+And so to some degree
+hexadecimal is just a more
+
+84
+00:04:50,940 --> 00:04:55,580
+succinct base two where four
+digits of base two become
+
+85
+00:04:55,580 --> 00:04:59,340
+one digit of base sixteen.
+If we did this on base
+
+86
+00:04:59,340 --> 00:05:01,200
+ten there wouldn't be this
+nice lineup because you
+
+87
+00:05:01,200 --> 00:05:04,880
+can make really long
+hexadecimal numbers and they
+
+88
+00:05:04,880 --> 00:05:08,440
+still line up on every four
+bit boundary with base 2.
+
+89
+00:05:09,020 --> 00:05:12,460
+So for now, keep it simple.
+
+90
+00:05:12,760 --> 00:05:15,420
+I tend to have to
+go through base 10.
+
+91
+00:05:16,420 --> 00:05:19,500
+You know, we have the
+8th column now, so
+
+92
+00:05:19,500 --> 00:05:23,000
+the top line is 1 8
+plus 1 2, which is
+
+93
+00:05:23,000 --> 00:05:26,400
+10. 8 plus 2 is 10,
+and that is A base 16.
+
+94
+00:05:27,360 --> 00:05:33,100
+8, which is 1 0 0 0, is 8
+base 10 and 8 base 16, so
+
+95
+00:05:33,100 --> 00:05:36,780
+all the numbers 0 through 9
+are easy. And then all ones,
+
+96
+00:05:36,780 --> 00:05:41,140
+1, 1, 1, 1 is 8 plus 4
+plus 2 plus 1, which is 15.
+
+97
+00:05:41,140 --> 00:05:43,040
+And that's F in base 16.
+
+98
+00:05:43,140 --> 00:05:45,160
+So I've told you
+that I'm pretty much
+
+99
+00:05:45,160 --> 00:05:49,340
+a whiz at base 8,
+which is 3 base 2
+
+100
+00:05:49,340 --> 00:05:51,740
+digits. I can kind of
+do that in my sleep.
+
+101
+00:05:51,740 --> 00:05:54,860
+I am not very good at base 16.
+
+102
+00:05:54,860 --> 00:05:56,960
+Hopefully you'll
+be better at it, or
+
+103
+00:05:56,960 --> 00:06:01,040
+maybe not. So this
+is how I do base
+
+104
+00:06:01,040 --> 00:06:03,160
+16 in my head, and
+it's not pretty.
+
+105
+00:06:03,620 --> 00:06:07,780
+So F is easy, because
+that's 15. That's the
+
+106
+00:06:07,780 --> 00:06:11,120
+largest base 16 digit,
+and it's all 1s, right?
+
+107
+00:06:11,120 --> 00:06:14,280
+That's cool. It's base
+16. F is 1 less. It's
+
+108
+00:06:14,280 --> 00:06:18,180
+all 1s. If you add 1 to
+it, it turns into the
+
+109
+00:06:18,180 --> 00:06:21,540
+16 column. So an E, I
+can do E, because I just
+
+110
+00:06:21,540 --> 00:06:24,780
+take all the digits,
+and I take off the 1
+
+111
+00:06:24,780 --> 00:06:28,660
+bit, right? So that's
+like 14. I can get that.
+
+112
+00:06:28,740 --> 00:06:31,840
+A is easy, because it's like 9.
+
+113
+00:06:31,960 --> 00:06:35,020
+What's after 9? Oh,
+it's A. And so I can
+
+114
+00:06:35,020 --> 00:06:37,380
+do that. So I understand
+that's 10. And B
+
+115
+00:06:37,380 --> 00:06:39,540
+is 11, and I was like,
+eh, it's kind of like
+
+116
+00:06:39,540 --> 00:06:44,820
+1 beyond A, and so
+I can see what B is.
+
+117
+00:06:44,920 --> 00:06:48,280
+I have problems with C
+and D, right? I mean, I
+
+118
+00:06:48,280 --> 00:06:51,300
+eventually have to slow
+down and use my brain
+
+119
+00:06:51,300 --> 00:06:54,820
+and go A, 10, B, 11, C,
+12, and then I have to
+
+120
+00:06:54,820 --> 00:06:57,660
+convert to base 2, which
+is 1, 1, 0, and then I'm
+
+121
+00:06:57,660 --> 00:07:00,180
+like, oh, that's A plus
+4. Oh yeah, 12. Yeah,
+
+122
+00:07:00,180 --> 00:07:03,380
+there you go. And D just
+makes me crazy, right?
+
+123
+00:07:04,600 --> 00:07:08,750
+Sooner or later, sometimes
+with D, I'm like, what is
+
+124
+00:07:08,750 --> 00:07:12,220
+it? And then I have to
+write it down. So for a good
+
+125
+00:07:12,220 --> 00:07:17,440
+time, you can go ahead and
+ask AI, what is a good way
+
+126
+00:07:17,440 --> 00:07:21,180
+to do hex to base two
+conversions in your head? I
+
+127
+00:07:21,180 --> 00:07:25,360
+did that and it was really
+complex. So maybe I'm okay
+
+128
+00:07:25,360 --> 00:07:28,180
+by being confused about
+this. So just make yourself
+
+129
+00:07:28,180 --> 00:07:30,600
+a little cheat sheet
+whenever you have to do hex,
+
+130
+00:07:30,600 --> 00:07:34,240
+or just get used to it, or
+look at a table. A lot of
+
+131
+00:07:34,240 --> 00:07:37,240
+what we're going to do is
+represent characters, and
+
+132
+00:07:37,240 --> 00:07:41,980
+ASCII characters are 8 bits
+and can really nicely and
+
+133
+00:07:41,980 --> 00:07:45,180
+densely be represented by
+two hex digits. We call
+
+134
+00:07:45,180 --> 00:07:49,160
+these half bytes, nibbles,
+not that it matters much,
+
+135
+00:07:49,160 --> 00:07:54,460
+but this ASCII chart shows
+the decimal, the hex, octal,
+
+136
+00:07:54,900 --> 00:07:57,260
+which we tend not to use,
+and then the binary. So
+
+137
+00:07:57,260 --> 00:08:00,480
+if you look at 42, it's kind
+of small on this screen,
+
+138
+00:08:00,480 --> 00:08:06,620
+but you see that it's 42
+decimal and 0x2a hexadecimal,
+
+139
+00:08:06,640 --> 00:08:09,780
+which is asterisk. And
+so I tend to just look
+
+140
+00:08:09,780 --> 00:08:12,860
+these things up and I don't
+really convert them and
+
+141
+00:08:12,960 --> 00:08:16,560
+just use hex as a way to
+look things up in things like
+
+142
+00:08:16,560 --> 00:08:20,900
+ASCII tables. Now while
+we're speaking about ASCII,
+
+143
+00:08:21,080 --> 00:08:26,640
+so ASCII is a historical
+code set basically
+
+144
+00:08:26,640 --> 00:08:31,000
+that is very Western
+and really goes back to
+
+145
+00:08:31,000 --> 00:08:35,060
+Latin really. And because
+we have 8-bit bytes
+
+146
+00:08:36,660 --> 00:08:40,420
+and the West built computers
+early on, we tended to
+
+147
+00:08:40,420 --> 00:08:43,340
+have ASCII character sets were
+universal across computers
+
+148
+00:08:43,340 --> 00:08:47,680
+but that's not real there's
+Asian character sets
+
+149
+00:08:47,680 --> 00:08:50,480
+and Indian character sets
+and Arabic and Persian
+
+150
+00:08:50,480 --> 00:08:54,260
+character sets there they're
+all kind of different and
+
+151
+00:08:54,260 --> 00:08:59,640
+so what happened was in in
+the time where computing
+
+152
+00:08:59,640 --> 00:09:02,520
+became a worldwide activity
+we needed to come up with
+
+153
+00:09:02,520 --> 00:09:06,160
+a way to interchange
+characters that are way bigger
+
+154
+00:09:06,160 --> 00:09:10,380
+than eight bits and somebody
+came up with the idea of
+
+155
+00:09:10,380 --> 00:09:15,680
+Unicode and Unicode has all
+kinds of character sets,
+
+156
+00:09:15,860 --> 00:09:18,600
+you know, Latin and ASCII
+start and then they just
+
+157
+00:09:18,600 --> 00:09:21,080
+have all kinds of character
+sets. Some of these
+
+158
+00:09:21,080 --> 00:09:23,680
+are Latin characters
+with like umlauts and all
+
+159
+00:09:23,680 --> 00:09:26,320
+things like that and some
+of them are like Asian
+
+160
+00:09:26,320 --> 00:09:30,040
+characters that are pictograms.
+Now, recently emojis
+
+161
+00:09:30,040 --> 00:09:32,440
+are in Unicode as well
+and so some of the emojis
+
+162
+00:09:32,440 --> 00:09:35,900
+that I've showed you
+actually have a Unicode code.
+
+163
+00:09:36,020 --> 00:09:40,920
+Unicode represents things
+by 32 bits. That's pretty
+
+164
+00:09:40,920 --> 00:09:44,680
+large, given that 8 bits is
+how ASCII is represented,
+
+165
+00:09:44,680 --> 00:09:46,800
+and Unicode is 32
+bits. But the idea is
+
+166
+00:09:46,800 --> 00:09:51,180
+there's a lot of character
+sets around this universe.
+
+167
+00:09:51,180 --> 00:09:54,560
+Now, we're not inventing
+too many more, and they did
+
+168
+00:09:54,560 --> 00:09:57,640
+things like added emojis
+to Unicode. But basically,
+
+169
+00:09:57,640 --> 00:10:01,680
+32 bits is like in the billions
+of possible characters.
+
+170
+00:10:01,680 --> 00:10:04,380
+So I think we're probably
+okay. The problem is,
+
+171
+00:10:04,520 --> 00:10:08,240
+as we move between
+computers or store data
+
+172
+00:10:08,240 --> 00:10:11,280
+on hard drives, we
+don't really want every
+
+173
+00:10:11,280 --> 00:10:13,940
+character to take up 32
+bits. So, for example,
+
+174
+00:10:14,020 --> 00:10:17,460
+Python 3 internally
+represents strings as
+
+175
+00:10:17,460 --> 00:10:20,060
+unicode, which means
+they're pretty large.
+
+176
+00:10:20,060 --> 00:10:23,600
+But then, before we stick
+them on a hard drive or
+
+177
+00:10:23,600 --> 00:10:27,740
+send them across a network,
+we condense them. and there
+
+178
+00:10:27,740 --> 00:10:33,580
+are ways to compress
+these 32-bit unicodes into
+
+179
+00:10:33,580 --> 00:10:37,900
+shorter. So one is UTF
+-32, which is 4-byte stuff.
+
+180
+00:10:37,900 --> 00:10:40,580
+That's the long one. It's
+fixed length, and it just
+
+181
+00:10:40,580 --> 00:10:43,300
+says we'll take that whole
+unicode and send it along.
+
+182
+00:10:43,560 --> 00:10:46,920
+UTF-16 is fixed
+length. It's 2 bytes.
+
+183
+00:10:46,920 --> 00:10:51,040
+It's a lot denser,
+and there's a mapping.
+
+184
+00:10:52,240 --> 00:10:55,560
+But the most successful one
+of these is a thing called
+
+185
+00:10:55,560 --> 00:10:59,740
+UTF-8. which might not be
+intuitive, but basically UTF
+
+186
+00:10:59,740 --> 00:11:06,540
+-8 is one to four bytes and
+it is for most ASCII, UTF
+
+187
+00:11:06,540 --> 00:11:09,500
+-8 and ASCII are the same
+things and then there's these
+
+188
+00:11:09,500 --> 00:11:13,640
+little extension codes, I
+mean this is a 16-bit code
+
+189
+00:11:13,640 --> 00:11:17,760
+or a 32-bit code and so you
+can represent all of Unicode
+
+190
+00:11:17,760 --> 00:11:21,580
+with UTF-8, sometimes
+you're sending one byte if
+
+191
+00:11:21,580 --> 00:11:25,080
+it's ASCII, sometimes two,
+three and even four bytes are
+
+192
+00:11:25,080 --> 00:11:29,180
+being sent across. And so
+UTF-8 is pretty much the
+
+193
+00:11:29,180 --> 00:11:32,720
+practice for encoding data to
+be exchanged across systems.
+
+194
+00:11:32,720 --> 00:11:34,960
+So I've got to have a graph
+here that sort of shows
+
+195
+00:11:34,960 --> 00:11:39,460
+that, you know, in 2008
+there was choices to be made.
+
+196
+00:11:39,480 --> 00:11:44,540
+But since then, everything
+is pretty much UTF-8. And
+
+197
+00:11:44,540 --> 00:11:47,820
+so we're at the point now
+where systems that are reading
+
+198
+00:11:47,820 --> 00:11:50,960
+and writing data to disk
+or the network only pretty
+
+199
+00:11:50,960 --> 00:11:54,200
+much use UTF-8. And it
+happens to be ASCII, that
+
+200
+00:11:54,200 --> 00:11:56,720
+works okay. But what we're
+doing is we're working on a
+
+201
+00:11:56,720 --> 00:12:01,060
+computer from the 1970s,
+which is the 6502 computer.
+
+202
+00:12:01,060 --> 00:12:04,260
+And so we're going to just
+accept that it's ASCII for
+
+203
+00:12:04,260 --> 00:12:08,920
+now, but real computers tend
+to work in UTF-8 and can
+
+204
+00:12:08,920 --> 00:12:13,140
+convert from ASCII or Unicode
+to UTF-8 quite nicely.

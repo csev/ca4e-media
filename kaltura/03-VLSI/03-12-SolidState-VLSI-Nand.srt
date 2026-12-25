@@ -1,0 +1,757 @@
+1
+00:00:00,000 --> 00:00:02,960
+Hello, and welcome through
+another walkthrough
+
+2
+00:00:02,960 --> 00:00:05,840
+for computer architecture
+for everybody. In this
+
+3
+00:00:05,840 --> 00:00:08,380
+walkthrough, I am going
+to walk through the
+
+4
+00:00:08,380 --> 00:00:10,980
+building of a slightly
+more complex circuit. In
+
+5
+00:00:10,980 --> 00:00:13,960
+this case, we are going
+to build a NAND gate.
+
+6
+00:00:13,960 --> 00:00:16,800
+So NAND, of course, is
+the opposite of AND.
+
+7
+00:00:16,800 --> 00:00:20,380
+So if both inputs are one,
+the output is zero, and if
+
+8
+00:00:20,380 --> 00:00:22,900
+any of the outputs are zero,
+the output is one. It's
+
+9
+00:00:22,900 --> 00:00:25,320
+the opposite of AND. And
+so let's take a look at the
+
+10
+00:00:25,320 --> 00:00:28,280
+picture. So the way this
+works is there are two
+
+11
+00:00:28,280 --> 00:00:31,780
+inputs, and there is a set
+of PMOS transistors at the
+
+12
+00:00:31,780 --> 00:00:34,560
+top, kind of in parallel,
+going from the positive voltage
+
+13
+00:00:34,560 --> 00:00:37,320
+to a common wire in the
+middle to out, and then
+
+14
+00:00:37,320 --> 00:00:40,680
+there is a set of NMOS
+transistors in series between
+
+15
+00:00:40,680 --> 00:00:43,520
+the out and the ground.
+Because this is CMOS circuitry,
+
+16
+00:00:43,520 --> 00:00:46,860
+the goal is to either have
+VDD come out or ground
+
+17
+00:00:46,860 --> 00:00:49,480
+come out, depending on A
+and B in the combination,
+
+18
+00:00:49,480 --> 00:00:51,780
+based on the truth table.
+So let's go ahead and draw
+
+19
+00:00:51,780 --> 00:00:54,420
+this. So I'm going to draw this
+in a little more traditional
+
+20
+00:00:54,420 --> 00:00:56,320
+way than I did in my
+previous demonstration.
+
+21
+00:00:56,360 --> 00:01:00,020
+It's pretty common to just
+draw a line across the top
+
+22
+00:01:00,020 --> 00:01:03,680
+and put the VCC across the
+top. So you see that we're
+
+23
+00:01:03,680 --> 00:01:06,780
+sort of emulating a lot of
+what these diagrams look
+
+24
+00:01:06,780 --> 00:01:08,940
+like. And then what I want
+to do is I want to create
+
+25
+00:01:08,940 --> 00:01:13,180
+some two P transistors, so
+the A and the B. And so I'm
+
+26
+00:01:13,180 --> 00:01:15,740
+going to drop a little bit
+of P-dope silicon down.
+
+27
+00:01:15,740 --> 00:01:17,640
+I'm going to give
+myself plenty of
+
+28
+00:01:17,640 --> 00:01:20,160
+space and make
+these plenty long.
+
+29
+00:01:21,170 --> 00:01:23,970
+okay and then I'm gonna
+make some transistors there
+
+30
+00:01:23,970 --> 00:01:27,120
+by putting some poly across
+I'm gonna put it like
+
+31
+00:01:27,120 --> 00:01:29,740
+I'm gonna keep this really
+tiny for now okay so
+
+32
+00:01:29,740 --> 00:01:32,380
+there's some poly so there's
+two transistors so we just
+
+33
+00:01:32,380 --> 00:01:35,360
+made by crossing the p
+-dope silicon and a poly
+
+34
+00:01:35,360 --> 00:01:39,100
+silicon twice we now have
+transistors that we can hook
+
+35
+00:01:39,100 --> 00:01:42,360
+a and b up to we'll wire
+them up later and then what
+
+36
+00:01:42,360 --> 00:01:44,000
+we're going to do is we're
+going to make the output
+
+37
+00:01:44,000 --> 00:01:46,900
+I'll just make the output
+be a horizontal piece
+
+38
+00:01:46,900 --> 00:01:49,840
+of metal wire. Now I've got
+to put some vias in here
+
+39
+00:01:49,840 --> 00:01:52,760
+so I can connect the p
+-dope silicon to the metal
+
+40
+00:01:52,760 --> 00:01:55,240
+where I need to. So let's
+punch a couple of vias in.
+
+41
+00:01:55,460 --> 00:01:59,820
+Via, via, via, via. So
+now the orange p-dope
+
+42
+00:01:59,820 --> 00:02:03,440
+silicon and the metals are
+connected. Okay, so the
+
+43
+00:02:03,440 --> 00:02:06,680
+next thing we need to do
+is we need to make some
+
+44
+00:02:06,820 --> 00:02:09,300
+NMOS transistors down
+at the bottom. So let's
+
+45
+00:02:09,300 --> 00:02:14,220
+grab some end dope silicon
+and hook this up here.
+
+46
+00:02:16,020 --> 00:02:17,120
+And then,
+
+47
+00:02:18,080 --> 00:02:21,440
+oops, I need to fix that.
+I need to erase that.
+
+48
+00:02:22,260 --> 00:02:24,600
+I need to give myself
+a little space here.
+
+49
+00:02:25,560 --> 00:02:28,100
+So I want to make some
+end dope silicon that kind
+
+50
+00:02:28,100 --> 00:02:30,480
+of comes down from the
+center wire a little bit. And
+
+51
+00:02:30,480 --> 00:02:34,200
+then I am going to make
+some more end dope silicon.
+
+52
+00:02:34,200 --> 00:02:36,500
+Actually, I don't know if
+I need to do that. Let's
+
+53
+00:02:36,500 --> 00:02:38,960
+try to make it in one big
+piece of endope silicon.
+
+54
+00:02:39,140 --> 00:02:42,980
+Let me make my endope
+silicon longer and now let's
+
+55
+00:02:42,980 --> 00:02:45,220
+put some polysilicon
+in to make two more
+
+56
+00:02:45,220 --> 00:02:49,220
+transistors. So we're gonna
+put a transistor here and
+
+57
+00:02:49,220 --> 00:02:52,320
+then another transistor here.
+So that's two transistors,
+
+58
+00:02:52,320 --> 00:02:54,840
+two NMOS transistors
+that are right there.
+
+59
+00:02:55,200 --> 00:02:58,920
+And I think I might as well
+put my ground in now, the
+
+60
+00:02:58,920 --> 00:03:01,780
+ground down here. Traditionally
+you sort of draw that
+
+61
+00:03:01,780 --> 00:03:05,980
+as a long horizontal line.
+I will place some zero or
+
+62
+00:03:05,980 --> 00:03:08,780
+ground voltage, and then
+I'll place a couple of vias
+
+63
+00:03:08,780 --> 00:03:12,300
+to make sure to connect the
+green and dope silicon to
+
+64
+00:03:12,300 --> 00:03:15,700
+the metal in both of the
+places. So I think we mostly
+
+65
+00:03:15,700 --> 00:03:19,540
+have this, except now we've
+got to take our inputs and
+
+66
+00:03:19,540 --> 00:03:22,660
+connect them to those
+transistors. So let's make an
+
+67
+00:03:22,660 --> 00:03:25,480
+A input for now. Let's make
+a little bit of metal. This
+
+68
+00:03:25,480 --> 00:03:27,560
+shouldn't be too hard. So
+let's just say this is our
+
+69
+00:03:27,560 --> 00:03:31,780
+A input, and then we're
+going to hook that to here.
+
+70
+00:03:32,550 --> 00:03:34,620
+I want to make that a
+little longer. So I'm going
+
+71
+00:03:34,620 --> 00:03:36,800
+to make my pink a little
+bit longer. I'm going to
+
+72
+00:03:36,800 --> 00:03:39,580
+put A on this one, which
+is a little bit different.
+
+73
+00:03:39,840 --> 00:03:42,140
+Yeah. So here's the
+thing. I can paint this
+
+74
+00:03:42,140 --> 00:03:44,320
+pink. So now I have
+an overlap. See how I
+
+75
+00:03:44,320 --> 00:03:46,720
+painted that pink so it
+overlaps with a metal now?
+
+76
+00:03:46,720 --> 00:03:50,000
+So I can pop a via in
+there. Punch, punch.
+
+77
+00:03:50,140 --> 00:03:53,260
+So that is my A.
+
+78
+00:03:53,660 --> 00:03:55,400
+Let's go ahead
+and mark that with
+
+79
+00:03:55,400 --> 00:03:57,140
+a probe. Let's mark that as A.
+
+80
+00:03:58,480 --> 00:04:00,240
+okay, and now we've got to have
+
+81
+00:04:00,240 --> 00:04:02,820
+B. B is a little bit trickier.
+
+82
+00:04:03,300 --> 00:04:04,580
+Where am I going
+to, well, let's
+
+83
+00:04:04,580 --> 00:04:06,860
+start with BE.
+Let's put B in easy.
+
+84
+00:04:07,580 --> 00:04:10,320
+Let's make B,
+let's make BB here.
+
+85
+00:04:11,080 --> 00:04:14,100
+Okay, so then let's
+put the contact of B,
+
+86
+00:04:14,420 --> 00:04:16,800
+the probe B right there.
+
+87
+00:04:17,070 --> 00:04:18,540
+So now I have B.
+
+88
+00:04:18,680 --> 00:04:21,180
+Now the key thing
+is I've got to get
+
+89
+00:04:21,180 --> 00:04:25,840
+this be up to this
+second PMOS gate.
+
+90
+00:04:26,060 --> 00:04:29,120
+So I could do a lot of
+things here. I could route
+
+91
+00:04:29,120 --> 00:04:31,640
+it up here and I'll route
+it over there or I could
+
+92
+00:04:31,640 --> 00:04:34,320
+route it over here and
+then route it down to
+
+93
+00:04:34,320 --> 00:04:36,480
+here. So I think I'm going
+to come through here. So
+
+94
+00:04:36,480 --> 00:04:38,020
+you're going to see
+something. I'm going to take
+
+95
+00:04:38,020 --> 00:04:40,560
+this polysilicon and in
+a real circuit you might
+
+96
+00:04:40,560 --> 00:04:42,780
+find that this is kind
+of oh look what I can do
+
+97
+00:04:42,880 --> 00:04:45,040
+because when I make
+this polysilicon come
+
+98
+00:04:45,040 --> 00:04:47,540
+across the metal right
+there it's not actually
+
+99
+00:04:47,540 --> 00:04:50,140
+connected and then look.
+Oh, no. Oh, yikes. I
+
+100
+00:04:50,140 --> 00:04:52,100
+got to erase it because
+I made a kind of a blob.
+
+101
+00:04:52,100 --> 00:04:55,280
+I spilled some, I
+spilled some polysilicon.
+
+102
+00:04:55,360 --> 00:04:57,800
+So now I can actually
+connect this together.
+
+103
+00:04:58,680 --> 00:05:01,780
+Wow. I think that looks
+pretty easy at this point.
+
+104
+00:05:01,780 --> 00:05:06,120
+Did it work? So I have my
+A connected to one of the
+
+105
+00:05:06,120 --> 00:05:09,960
+PMOS transistors and one of
+the NMOS transistors. And
+
+106
+00:05:09,960 --> 00:05:12,320
+then I have my B connected
+to one of the NMOS
+
+107
+00:05:12,320 --> 00:05:15,180
+transistors and one of the
+PMOS transistors. I have a
+
+108
+00:05:15,180 --> 00:05:19,220
+feeling that it is right.
+And I think if we look at our
+
+109
+00:05:19,220 --> 00:05:22,400
+assignment, we're supposed
+to make a Q as the output.
+
+110
+00:05:22,400 --> 00:05:25,760
+So let's put another probe
+here on the output Q.
+
+111
+00:05:26,500 --> 00:05:29,560
+So I could run the autograder.
+I think I got it. I
+
+112
+00:05:29,560 --> 00:05:31,660
+think I made one. It's
+pretty good here. But one of
+
+113
+00:05:31,660 --> 00:05:34,680
+the things I do to test
+these things is, oh, I didn't
+
+114
+00:05:34,680 --> 00:05:37,720
+mean to put that via there,
+put a VCC there. So now
+
+115
+00:05:37,720 --> 00:05:40,880
+I can see that I've put a
+plus in the A area and it
+
+116
+00:05:40,880 --> 00:05:44,120
+stops the PMOS, but it
+does transmit, but then I
+
+117
+00:05:44,120 --> 00:05:48,620
+have to put like, let's put
+a VCC where the B is now.
+
+118
+00:05:48,920 --> 00:05:51,400
+Oh, I'm missing a V. See
+how the voltage comes
+
+119
+00:05:51,400 --> 00:05:54,560
+here from the one and it
+hits this overlap? I got
+
+120
+00:05:54,560 --> 00:05:57,120
+to put a V there because
+it doesn't really touch.
+
+121
+00:05:58,120 --> 00:06:03,570
+So now I think we got
+it. A is one and B is one
+
+122
+00:06:03,570 --> 00:06:07,600
+and the output is zero,
+which is good. So we can
+
+123
+00:06:07,600 --> 00:06:09,580
+keep testing it. I just
+test it by popping a
+
+124
+00:06:09,580 --> 00:06:13,760
+ground in here. So now we
+have A is zero and B is
+
+125
+00:06:13,760 --> 00:06:16,600
+one and the output is
+one, which is what it's
+
+126
+00:06:16,600 --> 00:06:18,780
+supposed to be because it's
+a NAND gate. So I'm going
+
+127
+00:06:18,780 --> 00:06:21,480
+to go back to putting
+the probes in. So you
+
+128
+00:06:21,480 --> 00:06:23,660
+notice how I can just kind
+of overwrite this stuff.
+
+129
+00:06:23,980 --> 00:06:28,180
+So there's A and I got
+the probe B now. Now
+
+130
+00:06:28,180 --> 00:06:29,960
+I can actually start
+the grader. I think
+
+131
+00:06:29,960 --> 00:06:31,980
+it'll go through all
+the combinations in the
+
+132
+00:06:31,980 --> 00:06:35,100
+truth table and it will
+tell us if it likes
+
+133
+00:06:35,100 --> 00:06:37,400
+the circuit that we
+built. So let's go ahead.
+
+134
+00:06:37,480 --> 00:06:40,240
+Check for the A, B,
+and Q probes. They
+
+135
+00:06:40,240 --> 00:06:42,980
+seem to be there. Test.
+Let's set A to zero
+
+136
+00:06:42,980 --> 00:06:45,020
+and B to zero. And
+is the output one?
+
+137
+00:06:45,260 --> 00:06:47,920
+A is zero. B is zero.
+Output's one. Yes, it
+
+138
+00:06:47,920 --> 00:06:51,750
+is. Set A to zero and
+B to one. Is the output
+
+139
+00:06:51,750 --> 00:06:53,960
+zero? Oh, no. The output's
+supposed to be one in
+
+140
+00:06:53,960 --> 00:06:56,520
+that case. Yep. So this
+is A. And then if we
+
+141
+00:06:56,520 --> 00:07:00,140
+do A to one and B to
+zero, the output is one.
+
+142
+00:07:00,280 --> 00:07:03,940
+And then if we set them
+both to 1, the output is 0,
+
+143
+00:07:03,940 --> 00:07:07,680
+which is a NAND gate. And
+so we finished, and away we
+
+144
+00:07:07,680 --> 00:07:11,720
+go. So there we did. We
+took and viewed this image
+
+145
+00:07:11,720 --> 00:07:15,100
+and made ourselves the gate
+by laying it out. And again,
+
+146
+00:07:15,100 --> 00:07:17,400
+I tend to start by laying
+transistors out, but you
+
+147
+00:07:17,400 --> 00:07:20,540
+got to give yourself a
+little space as you lay these
+
+148
+00:07:20,540 --> 00:07:22,940
+things out and put them
+together. Now, I've built
+
+149
+00:07:22,940 --> 00:07:25,000
+them a few times. The first
+few that you're going to
+
+150
+00:07:25,000 --> 00:07:27,360
+build are going to be a
+little tricky, but it's very
+
+151
+00:07:27,360 --> 00:07:30,400
+satisfying when you get
+them finished. So I I hope
+
+152
+00:07:30,400 --> 00:07:33,240
+you enjoyed this walkthrough
+for computer architecture
+
+153
+00:07:33,240 --> 00:07:36,220
+on the building of a gate
+using a VLSI design tool.

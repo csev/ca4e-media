@@ -1,0 +1,1011 @@
+1
+00:00:00,000 --> 00:00:02,880
+So in this section, we're
+going to talk about what is
+
+2
+00:00:02,890 --> 00:00:05,790
+programming. And we're
+going to do so by reviewing
+
+3
+00:00:06,280 --> 00:00:09,550
+things like Python and C.
+And the reason we take a
+
+4
+00:00:09,550 --> 00:00:14,550
+look at this is that when
+we write Python or C, that
+
+5
+00:00:14,550 --> 00:00:18,430
+code has to execute eventually
+in machine language. So
+
+6
+00:00:18,430 --> 00:00:21,710
+in the end, any program
+that we can write must also
+
+7
+00:00:21,710 --> 00:00:25,010
+be representable in machine
+language. So if we look
+
+8
+00:00:25,010 --> 00:00:27,730
+at patterns in high level
+programming, we need to be
+
+9
+00:00:27,730 --> 00:00:31,030
+able to replicate those
+patterns in machine language.
+
+10
+00:00:31,350 --> 00:00:35,810
+So I'm going to take you
+back in time to 2008 when I
+
+11
+00:00:35,810 --> 00:00:38,630
+first was teaching the course
+that would become Python
+
+12
+00:00:38,630 --> 00:00:41,410
+for Everybody on campus at
+the University of Michigan.
+
+13
+00:00:41,490 --> 00:00:44,850
+This was Chapter 1, Slide 19.
+
+14
+00:00:44,930 --> 00:00:48,230
+So this is for people
+who had never seen
+
+15
+00:00:48,230 --> 00:00:50,830
+a computer, never
+programmed a computer,
+
+16
+00:00:50,830 --> 00:00:52,330
+didn't know what
+programming was.
+
+17
+00:00:52,330 --> 00:00:56,630
+And I introduced computer
+architecture in Slide 19.
+
+18
+00:00:56,630 --> 00:01:01,610
+And why was that? Well my goal
+at that point was to teach
+
+19
+00:01:01,610 --> 00:01:05,710
+people that to become a
+programmer you kind of move
+
+20
+00:01:05,710 --> 00:01:08,350
+into the machine. Your
+code moves into the machine
+
+21
+00:01:08,350 --> 00:01:11,930
+and it provides the instructions
+to the central processing
+
+22
+00:01:11,930 --> 00:01:15,790
+unit. And so your goal to
+becoming a programmer is
+
+23
+00:01:15,790 --> 00:01:18,910
+to be able to provide those
+instructions so you can
+
+24
+00:01:18,910 --> 00:01:23,130
+have the overall machine do
+the thing that you want to
+
+25
+00:01:23,130 --> 00:01:27,310
+do. Now the key is, those
+instructions, and I said
+
+26
+00:01:27,310 --> 00:01:32,190
+this in chapter 1, slide 19,
+those instructions are 0s
+
+27
+00:01:32,190 --> 00:01:36,230
+and 1s, and they are what
+is called machine language.
+
+28
+00:01:36,230 --> 00:01:39,310
+And those instructions
+are moved from the main
+
+29
+00:01:39,310 --> 00:01:43,790
+memory to the central
+processing unit using wires.
+
+30
+00:01:44,310 --> 00:01:48,470
+And that was like the
+first half hour of the
+
+31
+00:01:48,470 --> 00:01:52,750
+first day of programming.
+And now some of you
+
+32
+00:01:52,750 --> 00:01:54,670
+have been with me for
+some time, and now we're
+
+33
+00:01:54,670 --> 00:01:57,330
+at the point where we're
+going to understand
+
+34
+00:01:57,930 --> 00:02:01,130
+what exactly a central
+processing unit is.
+
+35
+00:02:01,430 --> 00:02:05,730
+Okay, so let me show you
+some of the artifacts that
+
+36
+00:02:05,730 --> 00:02:10,570
+I used when teaching that
+class. So let's start with
+
+37
+00:02:10,570 --> 00:02:12,930
+a central processor. I've
+shown you this AMD central
+
+38
+00:02:12,930 --> 00:02:16,130
+processor before. We now
+know how to build this chip.
+
+39
+00:02:16,130 --> 00:02:18,530
+We understand that
+instructions will come into
+
+40
+00:02:18,530 --> 00:02:23,170
+these wires, right? So like
+if there is eight of them,
+
+41
+00:02:23,170 --> 00:02:25,350
+we can represent those
+eight wires as a hexadecimal
+
+42
+00:02:25,350 --> 00:02:27,230
+digit because we just learned
+how to do hexadecimal.
+
+43
+00:02:27,670 --> 00:02:30,730
+Now, the place that
+these instructions come
+
+44
+00:02:30,730 --> 00:02:34,090
+from in that same
+picture is the memory.
+
+45
+00:02:34,150 --> 00:02:36,110
+And so again, you've got wires.
+
+46
+00:02:36,110 --> 00:02:40,090
+And four of these wires
+equals one hexadecimal digit,
+
+47
+00:02:40,250 --> 00:02:40,870
+right?
+
+48
+00:02:40,930 --> 00:02:44,110
+Lots of wires. We've got
+chips that store, but
+
+49
+00:02:44,110 --> 00:02:48,430
+we've also learned how
+to build latches that are
+
+50
+00:02:48,430 --> 00:02:50,850
+ways to store memory
+electronically and then
+
+51
+00:02:50,850 --> 00:02:53,010
+retrieve that memory.
+But then we have to come
+
+52
+00:02:53,010 --> 00:02:56,470
+up with a way to connect
+these things together.
+
+53
+00:02:57,280 --> 00:03:00,510
+And that's what's called
+a motherboard, right?
+
+54
+00:03:00,510 --> 00:03:06,210
+And so the CPU plugs into
+the, oops, there we go, CPU
+
+55
+00:03:06,210 --> 00:03:11,050
+plugs into the CPU slot, the
+memory plugs into a memory
+
+56
+00:03:11,050 --> 00:03:16,010
+slot. and there are wires
+on this motherboard that
+
+57
+00:03:16,010 --> 00:03:19,690
+are laid out to pull so that
+the CPU can ask the memory
+
+58
+00:03:19,690 --> 00:03:23,810
+for some data instructions
+and it comes here and we
+
+59
+00:03:23,810 --> 00:03:27,510
+also load and store the you
+know the things we're going
+
+60
+00:03:27,510 --> 00:03:30,630
+to compute from the memory
+as well and so if you look
+
+61
+00:03:30,630 --> 00:03:34,430
+at this it's got like big
+and small wires it's mostly
+
+62
+00:03:34,430 --> 00:03:36,590
+wires with these little
+through holes that are soldered
+
+63
+00:03:36,590 --> 00:03:40,450
+into the wires you can
+see kind of big things
+
+64
+00:03:40,450 --> 00:03:44,670
+they're like roads and lakes
+but these wires go and so
+
+65
+00:03:44,670 --> 00:03:47,810
+again I'm gonna sorry I'm
+gonna get all stuck on this
+
+66
+00:03:48,180 --> 00:03:52,290
+four of these little pins I
+mean eight of these little
+
+67
+00:03:52,290 --> 00:03:55,330
+pins are two hex digits so
+we can represent all these
+
+68
+00:03:55,330 --> 00:03:58,830
+pins perhaps with a big long
+hex string and that's kind
+
+69
+00:03:58,830 --> 00:04:02,290
+of why we're so obsessed
+with hexadecimal I'm clearly
+
+70
+00:04:02,290 --> 00:04:05,850
+obsessed with hexadecimal
+and the other thing that I
+
+71
+00:04:05,850 --> 00:04:09,190
+showed students in the very
+beginning was this disk
+
+72
+00:04:09,190 --> 00:04:13,010
+drive now modern computers
+don't have disk drives that
+
+73
+00:04:13,010 --> 00:04:15,710
+actually have any physical
+spinning but basically this
+
+74
+00:04:15,710 --> 00:04:18,970
+was magnetic material and
+this head would go in and
+
+75
+00:04:18,970 --> 00:04:21,850
+out I think this is now
+broken but the head would go
+
+76
+00:04:21,850 --> 00:04:25,000
+in and out and the data would
+be stored on cylinders up
+
+77
+00:04:25,000 --> 00:04:27,310
+and down and so this head
+would move in and out and
+
+78
+00:04:27,310 --> 00:04:30,190
+if you're old enough you
+would remember your computer
+
+79
+00:04:30,190 --> 00:04:33,030
+while you're reading disk,
+it would go grunt, grunt,
+
+80
+00:04:33,030 --> 00:04:35,430
+grunt, grunt. Well that grunt
+is this stuff moving back
+
+81
+00:04:35,430 --> 00:04:39,160
+and forth and it seems as
+though I have had this over
+
+82
+00:04:39,160 --> 00:04:42,510
+10 years and I've scratched
+it and I've broken it, but
+
+83
+00:04:42,510 --> 00:04:45,330
+you get the idea that this
+was long-term storage and
+
+84
+00:04:45,330 --> 00:04:48,510
+you could store a lot more
+data than you can in RAM.
+
+85
+00:04:48,630 --> 00:04:52,310
+The memory is fast and
+efficient but limited
+
+86
+00:04:52,310 --> 00:04:55,110
+and disk drives are
+much larger in terms of
+
+87
+00:04:55,110 --> 00:04:57,210
+the amount of data they
+can store and once stored
+
+88
+00:04:57,210 --> 00:04:59,280
+it stays there and
+doesn't require power.
+
+89
+00:05:00,390 --> 00:05:04,730
+Now, the other thing
+that I showed my students
+
+90
+00:05:08,000 --> 00:05:10,630
+is something a little
+bit more modern,
+
+91
+00:05:10,630 --> 00:05:13,030
+which is a little more
+like what's in your
+
+92
+00:05:13,030 --> 00:05:16,150
+cell phone, etc. And
+this is a Raspberry Pi.
+
+93
+00:05:16,290 --> 00:05:18,730
+And what's happened is
+as they can manufacture
+
+94
+00:05:18,730 --> 00:05:20,790
+more and more stuff
+on a single chip,
+
+95
+00:05:20,790 --> 00:05:23,030
+you can get to what's
+called a single chip
+
+96
+00:05:23,030 --> 00:05:25,790
+computer. So in this,
+it's got the CPU,
+
+97
+00:05:25,910 --> 00:05:29,230
+it's got some long-term
+storage, it's got the RAM,
+
+98
+00:05:29,540 --> 00:05:33,770
+etc, etc. And so this has
+got everything in it because
+
+99
+00:05:33,770 --> 00:05:36,550
+it's really just electronic
+stuff. And as the manufacturing
+
+100
+00:05:36,550 --> 00:05:39,110
+capability got better
+and better, this is an
+
+101
+00:05:39,110 --> 00:05:42,190
+ARM processor, which we'll
+talk about later, and some
+
+102
+00:05:42,190 --> 00:05:45,230
+RAM, etc. And this is one
+of the early Raspberry Pis.
+
+103
+00:05:46,490 --> 00:05:49,930
+So 15 years ago, it was
+a little easier to show
+
+104
+00:05:49,930 --> 00:05:53,270
+computer architecture by
+showing the components that made
+
+105
+00:05:53,270 --> 00:05:55,650
+up computer architecture.
+It's not just a picture.
+
+106
+00:05:55,650 --> 00:05:58,130
+It was physical devices that
+
+107
+00:05:58,130 --> 00:06:00,050
+implemented the
+computer architecture.
+
+108
+00:06:00,110 --> 00:06:02,590
+The instructions were stored
+in the memory. The whole
+
+109
+00:06:02,590 --> 00:06:04,610
+program, when the computer
+was off, was stored
+
+110
+00:06:04,610 --> 00:06:07,330
+on the hard drive, loaded
+into memory, etc. And the
+
+111
+00:06:07,330 --> 00:06:10,210
+motherboard connected all
+of these pieces together.
+
+112
+00:06:10,770 --> 00:06:13,070
+So the next thing
+that I describe to my
+
+113
+00:06:13,070 --> 00:06:16,290
+students in SI502,
+Python for Everybody,
+
+114
+00:06:16,850 --> 00:06:20,330
+is how we construct programs.
+
+115
+00:06:20,350 --> 00:06:22,770
+And these are the
+essential things.
+
+116
+00:06:22,890 --> 00:06:25,630
+Like a recipe or an
+installation instructions, a
+
+117
+00:06:25,630 --> 00:06:28,310
+program is a sequence of
+steps to be done in order.
+
+118
+00:06:28,310 --> 00:06:29,690
+Like the Macarena.
+
+119
+00:06:29,770 --> 00:06:31,610
+Some steps are conditional.
+
+120
+00:06:31,610 --> 00:06:32,690
+They may be skipped.
+
+121
+00:06:32,910 --> 00:06:36,150
+And another way, you have
+a group of steps that may
+
+122
+00:06:36,150 --> 00:06:39,110
+want to be repeated. And the
+fourth way is like functions.
+
+123
+00:06:39,110 --> 00:06:42,530
+We store and retrieve a
+set of steps. We are going
+
+124
+00:06:42,530 --> 00:06:45,930
+to cover the first three of
+these in machine language
+
+125
+00:06:45,930 --> 00:06:49,290
+to sort of prove to you
+that machine language can do
+
+126
+00:06:49,290 --> 00:06:52,030
+exactly what high-level
+languages do, just with a
+
+127
+00:06:52,030 --> 00:06:55,210
+different syntax and a
+different level of detail, that
+
+128
+00:06:55,210 --> 00:06:58,190
+you're limited with what you
+can do in machine language.
+
+129
+00:06:58,190 --> 00:07:00,610
+Some people feel like machine
+language's limitations
+
+130
+00:07:00,610 --> 00:07:03,650
+is kind of wonderful until
+you start writing really
+
+131
+00:07:03,650 --> 00:07:06,790
+complex programs, okay? But
+the first view of machine
+
+132
+00:07:06,790 --> 00:07:09,230
+language, you're going to think,
+wow, this is kind of nice.
+
+133
+00:07:09,230 --> 00:07:11,090
+Maybe I should have learned
+this at the beginning.
+
+134
+00:07:11,270 --> 00:07:13,770
+So now into some Python.
+
+135
+00:07:14,030 --> 00:07:16,950
+We have first sequential
+steps. You just
+
+136
+00:07:16,950 --> 00:07:19,850
+write lines of code
+one after the other.
+
+137
+00:07:20,010 --> 00:07:23,230
+And like x equals 2, print
+x, that prints out the
+
+138
+00:07:23,230 --> 00:07:26,790
+2, x equals x plus 2, we
+just added to 2 to x, and
+
+139
+00:07:26,790 --> 00:07:30,430
+then print x. So what
+next? What next? The CPU,
+
+140
+00:07:30,430 --> 00:07:33,930
+through its program counter,
+is advancing through the
+
+141
+00:07:33,930 --> 00:07:37,010
+instructions and doing whatever
+it is until it executes
+
+142
+00:07:37,010 --> 00:07:39,570
+a halt instruction,
+which means, okay, we're
+
+143
+00:07:39,570 --> 00:07:42,150
+now done. You, the programmer,
+have said we're done.
+
+144
+00:07:42,490 --> 00:07:46,530
+There's also conditional
+steps, like, you know, x
+
+145
+00:07:46,530 --> 00:07:49,650
+equals 5. If x is less
+than 10, print smaller. If
+
+146
+00:07:49,650 --> 00:07:52,510
+x is greater than 20, print
+bigger or print finie.
+
+147
+00:07:52,690 --> 00:07:57,170
+And so this is things like
+the print smaller is going
+
+148
+00:07:57,170 --> 00:08:00,170
+to run, but the print bigger
+is not going to run. And
+
+149
+00:08:00,170 --> 00:08:03,890
+we represent these on
+the left-hand side with a
+
+150
+00:08:03,960 --> 00:08:08,110
+flowchart. And so I have been
+teaching with flowcharts. A
+
+151
+00:08:08,110 --> 00:08:10,510
+lot of people think flowcharts
+are uncool. But in the
+
+152
+00:08:10,510 --> 00:08:12,750
+next couple of lectures,
+you're going to appreciate
+
+153
+00:08:12,750 --> 00:08:17,090
+flowcharts. Because in a
+sense, we are guiding the what
+
+154
+00:08:17,090 --> 00:08:20,850
+next bit to either do
+something or skip something.
+
+155
+00:08:20,910 --> 00:08:25,150
+And so logically,
+they're beautiful.
+
+156
+00:08:25,150 --> 00:08:27,710
+The code in Python is
+beautiful. There are these
+
+157
+00:08:27,710 --> 00:08:30,210
+blocks that either run or
+don't run. But really what
+
+158
+00:08:30,210 --> 00:08:33,630
+we're doing at a lower level
+is we're manipulating where
+
+159
+00:08:33,630 --> 00:08:36,690
+the computer is picking
+its next instruction from.
+
+160
+00:08:37,050 --> 00:08:39,130
+And this all will
+come together.
+
+161
+00:08:39,150 --> 00:08:40,430
+in a little bit.
+
+162
+00:08:40,750 --> 00:08:43,630
+And it gets even more
+complex when we do repeated
+
+163
+00:08:43,630 --> 00:08:46,890
+steps, right? Where we
+have an iteration variable,
+
+164
+00:08:47,110 --> 00:08:50,810
+we have a loop, so n
+equals 5, well n greater
+
+165
+00:08:50,810 --> 00:08:53,350
+than 0, that's a top
+-tested loop with a question
+
+166
+00:08:53,350 --> 00:08:56,170
+mark. And if n is still
+greater than 0, we run
+
+167
+00:08:56,170 --> 00:08:58,310
+the body of the loop,
+print it, and then subtract
+
+168
+00:08:58,310 --> 00:09:01,670
+1 from it, and now then
+we know that we go back
+
+169
+00:09:01,670 --> 00:09:04,430
+up to the top of the
+loop. And the first thing
+
+170
+00:09:05,030 --> 00:09:10,010
+tested again is n as
+changed is n still greater
+
+171
+00:09:10,010 --> 00:09:11,890
+than zero. I mean if it's
+not greater than zero
+
+172
+00:09:11,890 --> 00:09:14,230
+we skip and finish and
+print blast off and if
+
+173
+00:09:14,230 --> 00:09:16,190
+it is still greater
+than zero we run the
+
+174
+00:09:16,190 --> 00:09:18,190
+iteration again and again.
+You course can create
+
+175
+00:09:18,190 --> 00:09:20,910
+infinite loops with this
+if you don't change the
+
+176
+00:09:20,910 --> 00:09:23,930
+iteration variable each
+time through the loop.
+
+177
+00:09:24,470 --> 00:09:26,390
+And that brings
+us to variables.
+
+178
+00:09:27,470 --> 00:09:30,210
+So a variable is a
+place in memory where a
+
+179
+00:09:30,210 --> 00:09:32,330
+programmer can store data
+and then later retrieve
+
+180
+00:09:32,330 --> 00:09:35,470
+it using a variable
+name like x equals 12.2
+
+181
+00:09:35,470 --> 00:09:39,410
+y equals 14 and then x
+equals 100 replaces it.
+
+182
+00:09:40,310 --> 00:09:43,970
+Now for some of you
+who took my Django
+
+183
+00:09:43,970 --> 00:09:46,850
+course, I finally
+admit that x is not
+
+184
+00:09:46,850 --> 00:09:49,730
+just a drawer that's
+got a label on it.
+
+185
+00:09:49,730 --> 00:09:55,830
+x is a pointer to an object.
+So x equals 12.2 means
+
+186
+00:09:55,830 --> 00:09:59,770
+12.2 is an object and x
+refers to that object. When we
+
+187
+00:09:59,770 --> 00:10:02,470
+say x equals 100 there's
+another object called 100
+
+188
+00:10:02,470 --> 00:10:05,430
+and x has changed a point
+to that. So if you've taken
+
+189
+00:10:05,430 --> 00:10:09,550
+my C class then you realize
+that with pointers that
+
+190
+00:10:09,550 --> 00:10:13,770
+this is exactly true. A
+variable is a place where you
+
+191
+00:10:13,770 --> 00:10:16,770
+can put one in exactly one
+value and when you reassign
+
+192
+00:10:16,770 --> 00:10:20,110
+it that value is replaced
+just like this picture.
+
+193
+00:10:20,890 --> 00:10:24,050
+Up next we're going to
+learn about how variables
+
+194
+00:10:24,050 --> 00:10:26,430
+work in machine language
+and it will probably
+
+195
+00:10:26,430 --> 00:10:29,560
+come as no surprise to
+you that they work exactly
+
+196
+00:10:29,560 --> 00:10:32,110
+like how C thinks
+about them because C is
+
+197
+00:10:32,110 --> 00:10:33,910
+one of the lowest level
+programming languages
+
+198
+00:10:33,910 --> 00:10:38,430
+which is just a tiny step
+above machine language.
+
+199
+00:10:38,810 --> 00:10:41,530
+And so instead of being
+Python with all its object
+
+200
+00:10:41,530 --> 00:10:43,870
+orientation, eventually
+that whole Python object
+
+201
+00:10:43,870 --> 00:10:47,030
+orientation turns into
+machine language, but
+
+202
+00:10:47,030 --> 00:10:51,870
+variables don't exactly work
+like this slide tells us.
+
+203
+00:10:52,130 --> 00:10:55,630
+But in machine language this
+
+204
+00:10:55,630 --> 00:10:58,010
+slide is exactly correct.
+
+205
+00:10:58,130 --> 00:10:59,470
+So let's get to that now.
