@@ -1,272 +1,534 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:14.000
- so you just finished some in-depth work on a 6502 CPU emulator. Now you might think that the only reason we ever use CPU emulators are for learning, and they're great for learning, right?
+so you just finished some in-depth
+work on a 6502 CPU emulator.
+Now you might think that the only
+reason we ever use CPU emulators are
+for learning,
+and they're great for learning,
+right?
 
 00:00:14.000 --> 00:00:26.000
- So I can give you a screen, and it has a program counter, and a Z flag, and an N flag, and instruction memory, and you can go change the instruction memory, you can start it, you can stop it, it prints a lot of stuff out.
+So I can give you a screen,
+and it has a program counter,
+and a Z flag, and an N flag,
+and instruction memory,
+and you can go change the
+instruction memory,
+you can start it,
+you can stop it,
+it prints a lot of stuff out.
 
 00:00:26.000 --> 00:00:34.000
- You can hover over an instruction, and it shows you what the instruction is, and what the ASCII character might be stored there, etc., etc., etc.
+You can hover over an instruction,
+and it shows you what the
+instruction is,
+and what the ASCII character might
+be stored there, etc., etc., etc.
 
 00:00:34.000 --> 00:00:50.000
- It keeps it really simple, so we can write pretty small programs. We can also look at the emulator code itself, and I've got in the upper corner a URL that is the actual machine code emulator that's running when you're doing your assignments, or just playing with it.
+It keeps it really simple,
+so we can write pretty small
+programs. We can also look at the
+emulator code itself,
+and I've got in the upper corner a
+URL that is the actual machine code
+emulator that's running when you're
+doing your assignments,
+or just playing with it.
 
 00:00:50.000 --> 00:01:02.000
- So if you go look at that, it's JavaScript, and you've learned JavaScript, and it has to run in the browser. So I have implemented a 6502 instruction set in JavaScript in a browser.
+So if you go look at that,
+it's JavaScript,
+and you've learned JavaScript,
+and it has to run in the browser.
+So I have implemented a 6502
+instruction set in JavaScript in a
+browser.
 
 00:01:02.000 --> 00:01:11.000
- The core of this is a function called execute_step, which should be called like fetch_execute_cycle, because what it really does is it's going to run one instruction.
+The core of this is a function
+called execute_step,
+which should be called like
+fetch_execute_cycle,
+because what it really does is it's
+going to run one instruction.
 
 00:01:11.000 --> 00:01:21.000
- So which instruction is it going to run? Well, you can see in that first line, it's going to look at this.cpu.pc, the program counter. Where are the instructions? Well, they're in an array.
+So which instruction is it going to
+run? Well, you can see in that first
+line, it's going to look at
+this.cpu.pc,
+the program counter.
+Where are the instructions?
+Well, they're in an array.
 
 00:01:21.000 --> 00:01:31.000
- So we're going to use the PC to look up the instruction in the array. What's the instruction? It's an integer from 0 through 255. It's a single 8-bit number.
+So we're going to use the PC to look
+up the instruction in the array.
+What's the instruction?
+It's an integer from 0 through 255.
+It's a single 8-bit number.
 
 00:01:31.000 --> 00:01:41.000
- And so the next thing it's going to do is have a big, long if-then-else with like 40 or 50 different instructions. The first instruction it checks to see is if we got all zeros.
+And so the next thing it's going to
+do is have a big,
+long if-then-else with like 40 or 50
+different instructions.
+The first instruction it checks to
+see is if we got all zeros.
 
 00:01:41.000 --> 00:01:57.000
- Well, the 000 instruction is the break, the halt. And so what happens is the emulator prints the output from the data memory, and then it sets itself to not running, and then the fetch_execute_cycle stops.
+Well, the 000 instruction is the
+break, the halt.
+And so what happens is the emulator
+prints the output from the data
+memory, and then it sets itself to
+not running,
+and then the fetch_execute_cycle
+stops.
 
 00:01:57.000 --> 00:02:07.000
- And there's a bunch more else, else, else, else. If it doesn't find an instruction that it understands, it has one last else that blows up and sets it to running equals false.
+And there's a bunch more else,
+else, else, else.
+If it doesn't find an instruction
+that it understands,
+it has one last else that blows up
+and sets it to running equals false.
 
 00:02:07.000 --> 00:02:16.000
- You might just go have some fun and see if you can figure out a bit pattern that will cause the emulator to blow up with an unknown instruction.
+You might just go have some fun and
+see if you can figure out a bit
+pattern that will cause the emulator
+to blow up with an unknown
+instruction.
 
 00:02:16.000 --> 00:02:23.000
- And after we processed one instruction, well, we advanced the program counter. It's what we do with the fetch_execute_cycle.
+And after we processed one
+instruction, well,
+we advanced the program counter.
+It's what we do with the
+fetch_execute_cycle.
 
 00:02:23.000 --> 00:02:28.000
- Now, if there was a jump, if one of those instructions was a jump instruction, it already changed the PC.
+Now, if there was a jump,
+if one of those instructions was a
+jump instruction,
+it already changed the PC.
 
 00:02:28.000 --> 00:02:36.000
- Do you remember how I told you that a jump instruction is kind of like a load into the PC? It's almost like a load immediate into the PC.
+Do you remember how I told you that
+a jump instruction is kind of like a
+load into the PC?
+It's almost like a load immediate
+into the PC.
 
 00:02:36.000 --> 00:02:47.000
- So that code up in the instruction processing sets the PC increment to 0 to indicate that it's already been changed to a completely new location by a jump.
+So that code up in the instruction
+processing sets the PC increment to
+0 to indicate that it's already been
+changed to a completely new location
+by a jump.
 
 00:02:47.000 --> 00:02:54.000
- So if the PC increment is greater than 0, we simply say add the PC increment.
+So if the PC increment is greater
+than 0, we simply say add the PC
+increment.
 
 00:02:54.000 --> 00:03:02.000
- That little mask is there to make sure it doesn't get bigger than 256 because there's only 256 instructions in the instruction memory.
+That little mask is there to make
+sure it doesn't get bigger than 256
+because there's only 256
+instructions in the instruction
+memory.
 
 00:03:02.000 --> 00:03:10.000
- And the PC increment is going to either be 1 if it's an 8-bit instruction or 2 if it's a 16-bit instruction.
+And the PC increment is going to
+either be 1 if it's an 8-bit
+instruction or 2 if it's a 16-bit
+instruction.
 
 00:03:10.000 --> 00:03:18.000
- But digging a little more deeply into some of those else-if, else-if, else-if, else-ifs, you can see the load accumulator immediate instruction.
+But digging a little more deeply
+into some of those else-if,
+else-if, else-if, else-ifs,
+you can see the load accumulator
+immediate instruction.
 
 00:03:18.000 --> 00:03:24.000
- It's a 0x89. And what we do is we say, oh, let's get that immediate value.
+It's a 0x89.
+And what we do is we say, oh,
+let's get that immediate value.
 
 00:03:24.000 --> 00:03:29.000
- Take that CPU instructions and go one beyond the PC and grab it.
+Take that CPU instructions and
+go one beyond the PC and grab it.
 
 00:03:29.000 --> 00:03:32.000
- So that's the number that we're loading. And what do we do?
+So that's the number that we're
+loading. And what do we do?
 
 00:03:32.000 --> 00:03:35.000
- Well, we take the immediate value and we put it in the accumulator.
+Well, we take the immediate value
+and we put it in the accumulator.
 
 00:03:35.000 --> 00:03:38.000
- And every time you change the accumulator, you've got to update the Z and the N flags.
+And every time you change the
+accumulator,
+you've got to update the Z and the N
+flags.
 
 00:03:38.000 --> 00:03:45.000
- We've got a function to do that. And then we say, hey, this was a 16-bit instruction, increment the PC by 2.
+We've got a function to do that.
+And then we say, hey,
+this was a 16-bit instruction,
+increment the PC by 2.
 
 00:03:45.000 --> 00:03:51.000
- Subtract immediate. Again, we grab the immediate, which is the immediately following after the program counter.
+Subtract immediate. Again,
+we grab the immediate,
+which is the immediately following
+after the program counter.
 
 00:03:51.000 --> 00:03:58.000
- We compute the difference and then we set the accumulator to be the difference.
+We compute the difference and then
+we set the accumulator to be the
+difference.
 
 00:03:58.000 --> 00:04:03.000
- Update the status flex because we changed the accumulator and set the PC increment to 2.
+Update the status flex because we
+changed the accumulator and set the
+PC increment to 2.
 
 00:04:03.000 --> 00:04:11.000
- We do like something a little more complex, which is a load with an address and offset by the X register.
+We do like something a little more
+complex, which is a load with an
+address and offset by the X
+register.
 
 00:04:11.000 --> 00:04:18.000
- Again, the base address is an immediate. So we go one beyond the program counter and grab that.
+Again, the base address is an
+immediate. So we go one beyond the
+program counter and grab that.
 
 00:04:18.000 --> 00:04:22.000
- Then we grab the X register. Make sure it's a number, not a string.
+Then we grab the X register. Make
+sure it's a number, not a string.
 
 00:04:22.000 --> 00:04:24.000
- That's probably just conservative programming.
+That's probably just
+conservative programming.
 
 00:04:24.000 --> 00:04:32.000
- Then we take the base address plus the X value. That's our offsetting to our index by X.
+Then we take the base address plus
+the X value.
+That's our offsetting to our index
+by X.
 
 00:04:32.000 --> 00:04:37.000
- And then we go grab the real memory, CPU.memory of the effective address.
+And then we go grab the real memory,
+CPU.memory of the effective address.
 
 00:04:37.000 --> 00:04:41.000
- What is memory? It's a 256 byte array.
+What is memory?
+It's a 256 byte array.
 
 00:04:41.000 --> 00:04:49.000
- And then we set the accumulator to whatever came out of that memory and we update the status flags and we set the P increment to 2.
+And then we set the accumulator to
+whatever came out of that memory and
+we update the status flags and we
+set the P increment to 2.
 
 00:04:49.000 --> 00:04:56.000
- So, again, this is about 1300 lines of code. I would not claim it's a perfect emulator.
+So, again, this is about 1300 lines
+of code. I would not claim it's a
+perfect emulator.
 
 00:04:56.000 --> 00:05:01.000
- I just did it well enough to make it so that you can learn what you need to learn in this class.
+I just did it well enough to make it
+so that you can learn what you need
+to learn in this class.
 
 00:05:01.000 --> 00:05:09.000
- I would say probably I could make it a lot more accurate if I made it 2500 lines of code.
+I would say probably I could make it
+a lot more accurate if I made it
+2500 lines of code.
 
 00:05:09.000 --> 00:05:16.000
- If I did things like made all the memory mapping for sound and stuff work, it'd probably be three or four times larger, maybe 5000 lines of code.
+If I did things like made all the
+memory mapping for sound and stuff
+work, it'd probably be three or four
+times larger,
+maybe 5000 lines of code.
 
 00:05:16.000 --> 00:05:18.000
- That's not a lot of code.
+That's not a lot of code.
 
 00:05:18.000 --> 00:05:28.000
- The interesting thing is that most modern processors on phones and computers are so fast that even if we're writing something in JavaScript that's emulating historical machine code,
+The interesting thing is that most
+modern processors on phones and
+computers are so fast that even if
+we're writing something in
+JavaScript that's emulating
+historical machine code,
 
 00:05:28.000 --> 00:05:32.000
- it can do that far faster than the original hardware.
+it can do that far faster
+than the original hardware.
 
 00:05:32.000 --> 00:05:40.000
- So if you build an emulator for a 6502 and you want to do one megahertz, well, you probably will have to slow it down.
+So if you build an emulator for a
+6502 and you want to do one
+megahertz, well,
+you probably will have to slow it
+down.
 
 00:05:40.000 --> 00:05:47.000
- And things like graphics are way better in modern environments and they don't take a lot of resources.
+And things like graphics are way
+better in modern environments and
+they don't take a lot of resources.
 
 00:05:47.000 --> 00:05:55.000
- So if we go back to the 70s and the 80s, people would buy things like Atari 2600s and play them on their televisions.
+So if we go back to the 70s and the
+80s, people would buy things like
+Atari 2600s and play them on their
+televisions.
 
 00:05:55.000 --> 00:06:01.000
- They would have these plug-in ROM modules that had the code in it, that's the machine code.
+They would have these plug-in ROM
+modules that had the code in it,
+that's the machine code.
 
 00:06:01.000 --> 00:06:07.000
- And so there's an effort to capture these and you can actually disassemble these.
+And so there's an effort to capture
+these and you can actually
+disassemble these.
 
 00:06:07.000 --> 00:06:15.000
- The ROMs are things you can read with ROM readers and then you can extract the machine code and then you can build an emulator.
+The ROMs are things you can read
+with ROM readers and then you can
+extract the machine code and then
+you can build an emulator.
 
 00:06:15.000 --> 00:06:28.000
- And it turns out that the Atari 2600 has a 6502 in it, so the console that you plugged into the Atari 2600, that machine code is 6502 machine code.
+And it turns out that the Atari 2600
+has a 6502 in it,
+so the console that you plugged into
+the Atari 2600,
+that machine code is 6502 machine
+code.
 
 00:06:28.000 --> 00:06:33.000
- So you build an emulator, including all the graphics capabilities of the 2600.
+So you build an emulator,
+including all the graphics
+capabilities of the 2600.
 
 00:06:33.000 --> 00:06:42.000
- And so you can emulate a game like Space Invaders on the Atari 2600 in your browsers and completely play it.
+And so you can emulate a game like
+Space Invaders on the Atari 2600 in
+your browsers and completely play
+it.
 
 00:06:42.000 --> 00:06:45.000
- I encourage you to go ahead and play it.
+I encourage you to
+go ahead and play it.
 
 00:06:45.000 --> 00:06:52.000
- If you slow down the startup, now once things get cached in your browsers, this screen goes by so fast you won't even see it.
+If you slow down the startup,
+now once things get cached in your
+browsers, this screen goes by so
+fast you won't even see it.
 
 00:06:52.000 --> 00:06:54.000
- I had to record it to catch it.
+I had to record it to catch it.
 
 00:06:54.000 --> 00:06:57.000
- You can see what's going on as the game is being loaded.
+You can see what's going on
+as the game is being loaded.
 
 00:06:57.000 --> 00:07:09.000
- It's looking at the files, it's the machine code for the game, and it's running it in the browser using a piece of software written in WASM.
+It's looking at the files,
+it's the machine code for the game,
+and it's running it in the browser
+using a piece of software written in
+WASM.
 
 00:07:09.000 --> 00:07:12.000
- It's not written in JavaScript, it's written in WASM.
+It's not written in JavaScript,
+it's written in WASM.
 
 00:07:12.000 --> 00:07:13.000
- What is WASM?
+What is WASM?
 
 00:07:13.000 --> 00:07:16.000
- WASM is WebAssembly.
+WASM is WebAssembly.
 
 00:07:16.000 --> 00:07:29.000
- So I built a machine language emulator in JavaScript that you were using, but there is a low-level, high-performance machine language emulator built into web browsers, recent web browsers, called WebAssembly.
+So I built a machine language
+emulator in JavaScript that you were
+using, but there is a low-level,
+high-performance machine language
+emulator built into web browsers,
+recent web browsers,
+called WebAssembly.
 
 00:07:29.000 --> 00:07:38.000
- So WebAssembly is a machine code that is not intended to be built in hardware, but intended to be emulated very, very rapidly by hardware.
+So WebAssembly is a machine code
+that is not intended to be built in
+hardware, but intended to be
+emulated very,
+very rapidly by hardware.
 
 00:07:38.000 --> 00:07:56.000
- So for a wide range of software, you can do surprisingly complex things and then compile them to WASM, download them into a browser, and run them in a browser with a little JavaScript library that provides things like file opening, etc., etc.
+So for a wide range of software,
+you can do surprisingly complex
+things and then compile them to
+WASM, download them into a browser,
+and run them in a browser with a
+little JavaScript library that
+provides things like file opening,
+etc., etc.
 
 00:07:56.000 --> 00:07:58.000
- Now I want to show you a bit of WASM.
+Now I want to show
+you a bit of WASM.
 
 00:07:58.000 --> 00:08:07.000
- It's got a little bit different syntax than most assembly languages, but it still is a very succinct one-to-one correspondence to binary machine code.
+It's got a little bit different
+syntax than most assembly languages,
+but it still is a very succinct
+one-to-one correspondence to binary
+machine code.
 
 00:08:07.000 --> 00:08:16.000
- I will also show you in the C Programming for Everybody course that I teach at www.ccfree.com, the C playground actually doesn't run the code in the server.
+I will also show you in the C
+Programming for Everybody course
+that I teach at www.ccfree.com,
+the C playground actually doesn't
+run the code in the server.
 
 00:08:16.000 --> 00:08:21.000
- It compiles C to WASM in the server and then runs WASM in the user's browser.
+It compiles C to WASM in the server
+and then runs WASM in the user's
+browser.
 
 00:08:21.000 --> 00:08:27.000
- So you can't run an infinite loop in my C Programming for Everybody course and break my server.
+So you can't run an infinite loop in
+my C Programming for Everybody
+course and break my server.
 
 00:08:27.000 --> 00:08:32.000
- You can write an infinite loop and break your browser, but that is your browser.
+You can write an infinite loop and
+break your browser,
+but that is your browser.
 
 00:08:32.000 --> 00:08:35.000
- So let's take a little bit of a look at WebAssembly.
+So let's take a little bit
+of a look at WebAssembly.
 
 00:08:35.000 --> 00:08:38.000
- WebAssembly is a little bit different, so you don't see, for example, an accumulator.
+WebAssembly is a little bit
+different, so you don't see,
+for example, an accumulator.
 
 00:08:38.000 --> 00:08:47.000
- It actually has a stack and it has operands on the stack, and you put operands on the stack and then you operate on the operands of the stack and then replace things on the stack.
+It actually has a stack and it has
+operands on the stack,
+and you put operands on the stack
+and then you operate on the operands
+of the stack and then replace things
+on the stack.
 
 00:08:47.000 --> 00:08:52.000
- It's a very simple execution model, but it's still very, very low level.
+It's a very simple execution model,
+but it's still very, very low level.
 
 00:08:52.000 --> 00:08:55.000
- And what this is, is this is printing Hello World.
+And what this is,
+is this is printing Hello World.
 
 00:08:55.000 --> 00:09:07.000
- You see this sort of indentation. It still is machine code. If you look below, there's about 90 bytes of machine code that I dumped from this particular bit of code compiled into WASM.
+You see this sort of indentation.
+It still is machine code.
+If you look below,
+there's about 90 bytes of machine
+code that I dumped from this
+particular bit of code compiled into
+WASM.
 
 00:09:07.000 --> 00:09:13.000
- It uses a little different syntax because it really doesn't want to expose labels in WASM.
+It uses a little different syntax
+because it really doesn't want to
+expose labels in WASM.
 
 00:09:13.000 --> 00:09:21.000
- It really wants there to be a stack. It wants to be a set of nested modules and variable scopes and things like that.
+It really wants there to be a stack.
+It wants to be a set of nested
+modules and variable scopes and
+things like that.
 
 00:09:21.000 --> 00:09:25.000
- But still, it's an assembly language and it is got nesting.
+But still, it's an assembly
+language and it is got nesting.
 
 00:09:25.000 --> 00:09:33.000
- So you tend not to use labels in the same way that we use labels in more traditional assembly language and machine language.
+So you tend not to use labels in the
+same way that we use labels in more
+traditional assembly language and
+machine language.
 
 00:09:33.000 --> 00:09:38.000
- And here is a simple example of a thing. You can just go to this website and play with it.
+And here is a simple example of a
+thing. You can just go to this
+website and play with it.
 
 00:09:38.000 --> 00:09:42.000
- You can write C code. You hit the run code button.
+You can write C code.
+You hit the run code button.
 
 00:09:42.000 --> 00:09:46.000
- It uploads the C code to a server, which then compiles it to WASM.
+It uploads the C code to a server,
+which then compiles it to WASM.
 
 00:09:46.000 --> 00:09:54.000
- That takes very little time. And it downloads that WASM and then it runs that WASM as output and shows the output of it.
+That takes very little time.
+And it downloads that WASM and then
+it runs that WASM as output and
+shows the output of it.
 
 00:09:54.000 --> 00:10:03.000
- That also means that in that WASM compiler for C, there's a whole standard library, includes stdio.h and the printf.
+That also means that in that WASM
+compiler for C,
+there's a whole standard library,
+includes stdio.h and the printf.
 
 00:10:03.000 --> 00:10:05.000
- That's been compiled to WASM as well.
+That's been compiled
+to WASM as well.
 
 00:10:05.000 --> 00:10:14.000
- So the WASM you get back from Inscriptum is much larger than just a pure WASM bit of code because it's compiled the C library as well.
+So the WASM you get back from
+Emscripten is much larger than just
+a pure WASM bit of code because it's
+compiled the C library as well.
 
 00:10:14.000 --> 00:10:22.000
- So that you can do things like printf and scanf and other kinds of things that you would do in a C application.
+So that you can do things like
+printf and scanf and other kinds of
+things that you would do in a C
+application.
 
 00:10:22.000 --> 00:10:36.000
- So, emulators going forward are so fast and becoming ubiquitous that it's kind of foolish to write native code for certain things like video games and other things.
+So, emulators going forward are so
+fast and becoming ubiquitous that
+it's kind of foolish to write native
+code for certain things like video
+games and other things.
 
 00:10:36.000 --> 00:10:46.000
- And so the fact that you're playing with an emulator going forward in the future, you may be writing code for production that runs in an emulator.
-
+And so the fact that you're playing
+with an emulator going forward in
+the future, you may be writing code
+for production that runs in an
+emulator.
