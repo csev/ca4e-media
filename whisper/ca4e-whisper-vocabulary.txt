@@ -1,10 +1,132 @@
-# Course / branding
+# High-priority Whisper terms; remaining terms also serve as Ollama references.
+WAT
+WASM
+WebAssembly
+Emscripten
+CDC6504
+CDC 6504
+CDC 8512
+CDC 6500
+MOS Technology 6502
+PMOS
+NMOS
+CMOS
+MOSFET
+VDD
+polysilicon
+Antikythera
+Colossus
+Bombe
+Bletchley Park
+Tommy Flowers
+Dollis Hill
+Lorenz cipher machine
+Niklaus Wirth
+Heinz Nixdorf
+Field Marshal Kesselring
+
+# Extended course vocabulary
+Acorn RISC Machine
+stdio.h
+LDA
+BEQ
+BNE
+Babbage Difference Engine
+Control Data Corporation
+Antikythera mechanism
+Enigma
+The National Museum of Computing
+Tony Sale
+Lorenz
+Heinz Nixdorf MuseumsForum
+Paderborn
+Fortran
+Pascal
+IBM 7090
+Hidden Figures
+commutehenge
+MOS Technology
+Intel 4004
+2N1613
+6CG8A
+Fairchild
+Moore's law
+bipolar junction transistor
+N-doped silicon
+P-doped silicon
+N-type silicon
+P-type silicon
+N-diffusion
+P-diffusion
+GND
+via
+metal layer
+carry-in
+carry-out
+SR latch
+SR flip-flop
+Q bar
+CDC-6500
+CDC8512
+ACC
+PC
+Z flag
+N flag
+LDX
+LDY
+STA
+STX
+STY
+ADC
+SBC
+CMP
+CPX
+CPY
+JMP
+BCC
+BCS
+BMI
+BPL
+INX
+INY
+DEX
+DEY
+BRK
+NOP
+HLT
+fetch_execute_cycle
+immediate addressing
+indexed addressing
+MOS 6502
+ARM
+ARM1
+Acorn RISC Microprocessor
+BBC Micro
+Sophie Wilson
+PowerPC
+Rosetta
+Raspberry Pi
+a.out.wasm
+.wasm
+.wat
+WABT
+console.log
+printf
+scanf
+local.get
+local.set
+local.tee
+i32.const
+i32.add
+i32.sub
+i32.eq
+i32.eqz
+br_if
+WebAssembly Text Format
 Computer Architecture for Everybody
 CA4E
 Dr. Chuck
 Chuck Severance
-
-# General computing
 computer architecture
 hardware
 software
@@ -33,8 +155,6 @@ data bus
 control bus
 clock cycle
 fetch decode execute cycle
-
-# History / origins
 Stonehenge
 slide rule
 abacus
@@ -43,8 +163,6 @@ Babbage
 Ada Lovelace
 Boolean algebra
 George Boole
-
-# Electronics / solid state
 vacuum tube
 vacuum tubes
 thermionic
@@ -59,10 +177,6 @@ wafers
 integrated circuit
 integrated circuits
 solid state
-CMOS
-MOSFET
-PMOS
-NMOS
 gate oxide
 dopant
 diffusion
@@ -75,8 +189,6 @@ fab
 fabrication
 VLSI
 very large scale integration
-
-# Logic
 logic gate
 logic gates
 AND gate
@@ -96,8 +208,6 @@ half adder
 full adder
 counter
 register file
-
-# CPU / assembly
 CPU
 ALU
 arithmetic logic unit
@@ -112,8 +222,6 @@ conditional branch
 memory map
 load store
 immediate value
-
-# Number systems / coding
 base two
 base ten
 base sixteen
@@ -121,30 +229,19 @@ two's complement
 ASCII
 Unicode
 character encoding
-
-# Course-specific processor / emulator terms
 6504
 6502
-CDC 6504
 emulator
 simulator
 UI walkthrough
 for loop
 if test
 uppercase
-
-# Web / modern tools
-WASM
-WAT
-WebAssembly
 JavaScript
 C language
 hello world
-
-# Teaching vocabulary
 office hours
 lecture
 quiz
 assignment
 autograder
-
