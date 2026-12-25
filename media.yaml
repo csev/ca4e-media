@@ -1,5 +1,5 @@
 course_hint: Computer Architecture for Everybody, CA4E, computer architecture, hardware, digital logic, VLSI, Dr. Chuck, Chuck Severance
-caption_cleanup: caption-cleanup.txt
+caption_cleanup: ca4e-caption-prompt.txt
 collection: CA4E
 course_root: /Users/csev/htdocs/ca4e
 media_root: /Users/csev/Desktop/teach/ca4e-media
