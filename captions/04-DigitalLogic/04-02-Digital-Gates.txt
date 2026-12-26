@@ -1,125 +1,249 @@
- so now we're going to start building things with gates. Gates are our new low-level building blocks.
- So the first thing we're going to do is add some numbers with gates and we're going to basically
- use a pattern much like this except that this little adding hand calculator does numbers from
- zero through nine. We're going to do the same thing with just zero and one so they're going to do base
- two addition but we're still going to do things like carry. So when we click over to the next one
- it carries and goes on to the next number and so we're going to solve the carry problem. At this
- point you should know the truth tables for NOT and AND and OR and exclusive OR. Now NOT and AND and OR
- are kind of like what you've done in programming for a long time now. Exclusive OR is just kind
- of weird meaning that it's more of a counter than a simple OR which means if one of them is true
- the output is true and if both are zero or both are one the output is zero and of course NAND and
- NOR are just kind of inverted versions of AND and OR. So at this point I think you should be able to
- fill these in and I probably won't need to explain these to you much more.
- But we do want to represent numbers larger than zero and one. That would that be kind of a limited
- range. So what we use is we use base two numbers and we take different wires and give them different
- values and so in base two there's a one's position a two's position a four's and an eight's position
- and so you can think of three wires can represent a number from zero through seven. So in base ten
- 123 is one times a hundred two times ten and three times one which adds up to 123 which is kind of
- redundant. But if you look at base two 110 that's one times four which is four plus one times two
- which is two plus zero times one which is zero four plus two equals six. So to convert 110 base
- two into base ten it's six base tenth. We're going to make things simple for now. We're not going to
- make you generally be able to convert any base ten number. As a matter of fact for most of the rest
- of this section of the class we will never encounter a number higher than zero through eight. Mostly
- it'll be zero through seven and then once in a while we'll carry and into the eight's position.
- So we represent the four's position the two's position and the one's position. So 110 equals
- six but you can quickly say oh that's a four that's a two and no one which is four plus two
- equals six. So you can quickly convert from that. So the idea of having one wire represent
- the ones of a number another wire representing the two's of the number and another wire representing
- the four's of the number is how we can represent a number from zero through seven. So in this example
- that I've given you the two's wire is a one and the four's wire is a one and we hook that to a
- nixie tube. Remember nixie tubes? The nixie tube shows decodes the ones two's and four's and converts
- it to base ten. So if we're putting in two zero ones one two's and one four's well that's two
- plus four equals six and the nixie tube has the logic to simply display that. So if we can send
- it a set of wires three wires it will show us the base ten. And in order to help you have a
- good understanding of quick conversion from base two to base ten at least for numbers between zero
- and seven I've got a little game called the Nixie Challenge that both converts base two to base ten
- base ten to base two and adding of base two numbers. Now speaking of adding base two numbers
- let's start at the very beginning one plus one equals two. That's true in base ten but it's not
- true in base two because you don't have the digit two in base two so one plus one is zero carry the
- one just be like five plus five is in base ten is zero carry the one or ten. So one zero base two
- is two because that's a one in the two's position and a zero in the one's position. So remember one
- plus one equals zero carry the one. You see the same pattern when you do two plus two equals four.
- Zero plus zero equals zero one plus one equals zero carry the one. And again the same thing happens
- when you do four plus four equals eight. And so now we've seen our first number greater than seven
- four plus four equals eight. Now you've got to carry you got a ripple carry in the three plus
- one equals four example one plus one equals zero carry the one. Now in the second column you've got
- to add that carry the carry one plus the top one equals zero carry the one. So now we end up with
- one zero zero or four and so these carries can cruise along. Three plus two equals five you can
- see there's a one plus zero equals one one plus one equals zero carry the one which gives us one
- zero one which is a four and a one which is five. And then the last one which is seven all ones
- which is a four plus a two plus a one which is seven. Seven plus one you start with one plus one
- equals zero carry the one but then the carry plus the other one is zero again carry the one again
- and then the carry plus the one is a zero carry the one again and then you end up with the one.
- So seven plus one equals eight. So the logic that we do here to do one of these columns so just the
- columns is a thing we call the half adder and half adder is a logic circuit that takes as its inputs
- the a and the b and as output comes up with the sum and the carry. Now for now we're only thinking
- about one column of addition zero plus zero is zero carry those zero zero plus one is one carry
- the zero one plus zero equals one carry the zero one plus one equals zero carry the one. So if we
- look at the circuit the circuit is a combination of the and and an exclusive or and if you look at
- the two columns you look at the sum column the sum column zero one one zero is just the same as
- occlusive or and the carry column is just the same as the and so we simply take the a and the b both
- to an exclusive or gate and both to an and gate and out comes a sum and a carry so two gates gives us
- a half adder. So if we look at the different values zero plus zero equals zero carry the zero
- one plus zero equals one carry the zero and one plus one equals zero carry the one. So this solves one column of addition
- but if you think about one column of addition other than the first column there's also a carry in and
- that's how we solve it with the full adder. So the full adder its truth table has a carry in a sum a
- sum b and then a sum total and a carry out so operands a and b a carry in sum and carry out.
- So the if you get a carry in that's a one if you get a of one and a b of one well that is three
- which is the sum is one carry the one so that's a little different right so now we have up to three
- numbers it's kind of like a counter of three bits right and it's showing us that but we have a carry
- in a and b and then a sum and a carry out okay and so it's pretty much what you would expect
- you can think of the sum and the carry out is like the carry out is kind of like a two
- when you're carrying to the next column okay so let's take a look at the circuit that needs to
- solve this problem a full adder compensates for a carry in so we call a full adder a full adder
- because it really is two half adders plus a little bit so if you look at the section that's the a and
- the b that's just a half adder it's got an exclusive or and an and and then what we have is a another
- half adder at the top exclusive or two and and two and the input to that half adder is the carry in
- plus the output of exclusive or one exclusive or two produces the overall sum of the three numbers
- and then we have to add an or gate that takes the output of the a and b and as well as the and and
- we or it all together and get a carry out and you can look at that or as did we generate a carry out
- by a and b or did we generate a carry out because a or b was one and the carry in was one and that's
- what that or is doing so it's probably best to take a quick look at how this works with a working
- circuit so here is a full adder circuit and so we're going to start and work through carry in
- a and b and then the sum and the carry out so we're set them all to zero so the sum is zero
- so let's just exercise this as a half adder for example so if we make a b 1 then we get a sum of
- one and a carry out of zero and if we make b b 1 then we get a sum of zero and a carry out of one
- and so the carry in is not participating in any way this is just a half adder that's working so
- now if we add the carry in so now we have carry in of one a of one b of one and sum is one and
- carry out is one and now you can pretty much put any combination of ones and zeros and this is kind
- of a counter where the carry out plus the sum is like how many carry in is one and a is zero and b
- is one we kind of have two ones and so we get a carry out of one and a sum of zero that's kind of
- one zero which is a two okay so that's a full adder it's basically two half adders plus an
- or gate now that we built this full adder and we won't go into too much detail here but this carry
- out was designed to become the carry in for the next digit so if we look at two plus five equals
- seven we can see that the full adder has the a a for the ones column and the b for the ones column
- a for the twos column and b for the twos column and a for the fours column and b for the fours
- column and so because a is two a one is zero a two is one and a four is zero so zero one zero b is
- five and so it's one zero one so b one is one b two the twos column of b is zero and the fours
- column of b is one and so they just go into these full adders and when we say full one in here that
- is those gates that we just got done describing and they have a sum out and that goes to our
- ultimate sum but the carry out of each column goes to the carry in of the next column that's
- what's clever about the full adder so this is a ripple carry the carry is rippling from one
- column to the next on the screen it's the top to the bottom so you just copy you connect the carry
- outs to the carry into the next full adder and then that full adder has a carry out and away it
- goes now if you look at the third one you have the carry out that indicates an overflow indicator
- and that is this can only handle numbers from zero through seven but if you add five plus five
- that's bigger than seven and the overflow indicator we're like oh now we just figured out how to take
- three full adders and make a three bit adder so this is a three bit adder with the
- a's on the left hand side zero one zero or two and the b's on the right hand side one zero one or five
- and you can see the adder has a seven we put a little little display in there so you can see the
- number seven and it has sums coming out the bottom and it has overflows coming out the top and so this
- is part of how digital logic works is that we build something cool like a three bit adder that's
- made up of three full adders which each full adder is made up of two half adders plus an or gate
- but we don't have to draw that we just say give me a three bit adder and away you go and so we can
- quickly build abstractions that are all really cool reusable componentry and so we only build
- a full adder long enough to build a three bit adder to build then a three bit adder component
- and so we can build these things pretty rapidly and now you can start to see how we might eventually
- build a microprocessor at least now we have a three bit adder and if you listen carefully maybe
- go back and watch this again if you look at it carefully you'll see you know if you go all the
- way back you know how many transistors that you could make a three bit adder but it would be a
- bunch of them it would be a bunch of them because remember an and an and gate is
- four transistors plus the knot which is two transistors so an and gate is six transistors
- and that's just an end gate so you you figure out after a while that building gates and then
- building reusable components you know how to build them but you don't have to know how to build them
- to use a component like a three bit adder in a circuit and that's the fun of it all and we're
- going to keep doing this as we go forward
+so now we're going to start building things with gates. Gates are our new
+low-level building blocks.
+So the first thing we're going to do is add some numbers with gates and
+we're going to basically
+use a pattern much like this except that this little adding hand
+calculator does numbers from
+zero through nine. We're going to do the same thing with just zero and
+one so they're going to do base
+two addition but we're still going to do things like carry. So when we
+click over to the next one
+it carries and goes on to the next number and so we're going to solve
+the carry problem. At this
+point you should know the truth tables for NOT and AND and OR and
+exclusive OR. Now NOT and AND and OR
+are kind of like what you've done in programming for a long time now.
+Exclusive OR is just kind
+of weird meaning that it's more of a counter than a simple OR which means
+if one of them is true
+the output is true and if both are zero or both are one the output is
+zero and of course NAND and
+NOR are just kind of inverted versions of AND and OR. So at this point I
+think you should be able to
+fill these in and I probably won't need to explain these to you much
+more.
+But we do want to represent numbers larger than zero and one. That would
+that be kind of a limited
+range. So what we use is we use base two numbers and we take different
+wires and give them different
+values and so in base two there's a one's position a two's position a
+four's and an eight's position
+and so you can think of three wires can represent a number from zero
+through seven. So in base ten
+123 is one times a hundred two times ten and three times one which adds
+up to 123 which is kind of
+redundant. But if you look at base two 110 that's one times four which
+is four plus one times two
+which is two plus zero times one which is zero four plus two equals six.
+So to convert 110 base
+two into base ten it's six base tenth. We're going to make things simple
+for now. We're not going to
+make you generally be able to convert any base ten number. As a matter
+of fact for most of the rest
+of this section of the class we will never encounter a number higher than
+zero through eight. Mostly
+it'll be zero through seven and then once in a while we'll carry and into
+the eight's position.
+So we represent the four's position the two's position and the one's
+position. So 110 equals
+six but you can quickly say oh that's a four that's a two and no one
+which is four plus two
+equals six. So you can quickly convert from that. So the idea of having
+one wire represent
+the ones of a number another wire representing the two's of the number
+and another wire representing
+the four's of the number is how we can represent a number from zero
+through seven. So in this example
+that I've given you the two's wire is a one and the four's wire is a one
+and we hook that to a
+nixie tube. Remember nixie tubes? The nixie tube shows decodes the ones
+two's and four's and converts
+it to base ten. So if we're putting in two zero ones one two's and one
+four's well that's two
+plus four equals six and the nixie tube has the logic to simply display
+that. So if we can send
+it a set of wires three wires it will show us the base ten. And in order
+to help you have a
+good understanding of quick conversion from base two to base ten at
+least for numbers between zero
+and seven I've got a little game called the Nixie Challenge that both
+converts base two to base ten
+base ten to base two and adding of base two numbers. Now speaking of
+adding base two numbers
+let's start at the very beginning one plus one equals two. That's true
+in base ten but it's not
+true in base two because you don't have the digit two in base two so one
+plus one is zero carry the
+one just be like five plus five is in base ten is zero carry the one or
+ten. So one zero base two
+is two because that's a one in the two's position and a zero in the
+one's position. So remember one
+plus one equals zero carry the one. You see the same pattern when you do
+two plus two equals four.
+Zero plus zero equals zero one plus one equals zero carry the one. And
+again the same thing happens
+when you do four plus four equals eight. And so now we've seen our first
+number greater than seven
+four plus four equals eight. Now you've got to carry you got a ripple
+carry in the three plus
+one equals four example one plus one equals zero carry the one. Now in
+the second column you've got
+to add that carry the carry one plus the top one equals zero carry the
+one. So now we end up with
+one zero zero or four and so these carries can cruise along. Three plus
+two equals five you can
+see there's a one plus zero equals one one plus one equals zero carry
+the one which gives us one
+zero one which is a four and a one which is five. And then the last one
+which is seven all ones
+which is a four plus a two plus a one which is seven. Seven plus one you
+start with one plus one
+equals zero carry the one but then the carry plus the other one is zero
+again carry the one again
+and then the carry plus the one is a zero carry the one again and then
+you end up with the one.
+So seven plus one equals eight. So the logic that we do here to do one
+of these columns so just the
+columns is a thing we call the half adder and half adder is a logic
+circuit that takes as its inputs
+the a and the b and as output comes up with the sum and the carry. Now
+for now we're only thinking
+about one column of addition zero plus zero is zero carry those zero
+zero plus one is one carry
+the zero one plus zero equals one carry the zero one plus one equals
+zero carry the one. So if we
+look at the circuit the circuit is a combination of the and and an
+exclusive or and if you look at
+the two columns you look at the sum column the sum column zero one one
+zero is just the same as
+occlusive or and the carry column is just the same as the and so we
+simply take the a and the b both
+to an exclusive or gate and both to an and gate and out comes a sum and
+a carry so two gates gives us
+a half adder. So if we look at the different values zero plus zero
+equals zero carry the zero
+one plus zero equals one carry the zero and one plus one equals zero
+carry the one. So this solves one column of addition
+but if you think about one column of addition other than the first column
+there's also a carry in and
+that's how we solve it with the full adder. So the full adder its truth
+table has a carry in a sum a
+sum b and then a sum total and a carry out so operands a and b a carry
+in sum and carry out.
+So the if you get a carry in that's a one if you get a of one and a b of
+one well that is three
+which is the sum is one carry the one so that's a little different right
+so now we have up to three
+numbers it's kind of like a counter of three bits right and it's showing
+us that but we have a carry
+in a and b and then a sum and a carry out okay and so it's pretty much
+what you would expect
+you can think of the sum and the carry out is like the carry out is kind
+of like a two
+when you're carrying to the next column okay so let's take a look at the
+circuit that needs to
+solve this problem a full adder compensates for a carry in so we call a
+full adder a full adder
+because it really is two half adders plus a little bit so if you look at
+the section that's the a and
+the b that's just a half adder it's got an exclusive or and an and and
+then what we have is a another
+half adder at the top exclusive or two and and two and the input to that
+half adder is the carry in
+plus the output of exclusive or one exclusive or two produces the
+overall sum of the three numbers
+and then we have to add an or gate that takes the output of the a and b
+and as well as the and and
+we or it all together and get a carry out and you can look at that or as
+did we generate a carry out
+by a and b or did we generate a carry out because a or b was one and the
+carry in was one and that's
+what that or is doing so it's probably best to take a quick look at how
+this works with a working
+circuit so here is a full adder circuit and so we're going to start and
+work through carry in
+a and b and then the sum and the carry out so we're set them all to zero
+so the sum is zero
+so let's just exercise this as a half adder for example so if we make a
+b 1 then we get a sum of
+one and a carry out of zero and if we make b b 1 then we get a sum of
+zero and a carry out of one
+and so the carry in is not participating in any way this is just a half
+adder that's working so
+now if we add the carry in so now we have carry in of one a of one b of
+one and sum is one and
+carry out is one and now you can pretty much put any combination of ones
+and zeros and this is kind
+of a counter where the carry out plus the sum is like how many carry in
+is one and a is zero and b
+is one we kind of have two ones and so we get a carry out of one and a
+sum of zero that's kind of
+one zero which is a two okay so that's a full adder it's basically two
+half adders plus an
+or gate now that we built this full adder and we won't go into too much
+detail here but this carry
+out was designed to become the carry in for the next digit so if we look
+at two plus five equals
+seven we can see that the full adder has the a a for the ones column and
+the b for the ones column
+a for the twos column and b for the twos column and a for the fours
+column and b for the fours
+column and so because a is two a one is zero a two is one and a four is
+zero so zero one zero b is
+five and so it's one zero one so b one is one b two the twos column of b
+is zero and the fours
+column of b is one and so they just go into these full adders and when
+we say full one in here that
+is those gates that we just got done describing and they have a sum out
+and that goes to our
+ultimate sum but the carry out of each column goes to the carry in of
+the next column that's
+what's clever about the full adder so this is a ripple carry the carry
+is rippling from one
+column to the next on the screen it's the top to the bottom so you just
+copy you connect the carry
+outs to the carry into the next full adder and then that full adder has a
+carry out and away it
+goes now if you look at the third one you have the carry out that
+indicates an overflow indicator
+and that is this can only handle numbers from zero through seven but if
+you add five plus five
+that's bigger than seven and the overflow indicator we're like oh now we
+just figured out how to take
+three full adders and make a three bit adder so this is a three bit
+adder with the
+a's on the left hand side zero one zero or two and the b's on the right
+hand side one zero one or five
+and you can see the adder has a seven we put a little little display in
+there so you can see the
+number seven and it has sums coming out the bottom and it has overflows
+coming out the top and so this
+is part of how digital logic works is that we build something cool like
+a three bit adder that's
+made up of three full adders which each full adder is made up of two
+half adders plus an or gate
+but we don't have to draw that we just say give me a three bit adder and
+away you go and so we can
+quickly build abstractions that are all really cool reusable componentry
+and so we only build
+a full adder long enough to build a three bit adder to build then a
+three bit adder component
+and so we can build these things pretty rapidly and now you can start to
+see how we might eventually
+build a microprocessor at least now we have a three bit adder and if you
+listen carefully maybe
+go back and watch this again if you look at it carefully you'll see you
+know if you go all the
+way back you know how many transistors that you could make a three bit
+adder but it would be a
+bunch of them it would be a bunch of them because remember an and an and
+gate is
+four transistors plus the knot which is two transistors so an and gate is
+six transistors
+and that's just an end gate so you you figure out after a while that
+building gates and then
+building reusable components you know how to build them but you don't
+have to know how to build them
+to use a component like a three bit adder in a circuit and that's the
+fun of it all and we're
+going to keep doing this as we go forward

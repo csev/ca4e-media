@@ -1,48 +1,103 @@
 1
-00:00:00,000 --> 00:00:09,840
- So, hello everybody. I'm coming to you from Firewell Lake. I just got the boat out of
+00:00:00,000 --> 00:00:08,082
+So, hello everybody. I'm coming to
+you from Firewell Lake. I just got
 
 2
-00:00:09,840 --> 00:00:17,120
- storage. I'm taking it. So, the next section you're working on is about clocks, about circuits
+00:00:08,082 --> 00:00:09,840
+the boat out of
 
 3
-00:00:17,120 --> 00:00:21,120
- that are clocked. It's about timing. When timing is at spring, it's time to get the
+00:00:09,840 --> 00:00:15,397
+storage. I'm taking it. So, the next
+section you're working on is about
 
 4
-00:00:21,120 --> 00:00:26,160
- boat out. The clock stuff may seem a little bit weird to you. It has to do with as circuits
+00:00:15,397 --> 00:00:17,120
+clocks, about circuits
 
 5
-00:00:26,160 --> 00:00:32,320
- get longer and more complex, we, to predict the output, to make sure we don't have tiny
+00:00:17,120 --> 00:00:20,632
+that are clocked. It's about timing.
+When timing is at spring, it's time
 
 6
-00:00:32,320 --> 00:00:37,200
- errors creeping in, we have to wait until the circuit stabilizes. And everything you've
+00:00:20,632 --> 00:00:21,120
+to get the
 
 7
-00:00:37,200 --> 00:00:42,160
- seen so far, everything seems instant, but nothing is really instant. And so clocks has
+00:00:21,120 --> 00:00:25,096
+boat out. The clock stuff may seem
+a little bit weird to you. It has to
 
 8
-00:00:42,160 --> 00:00:47,120
- to do with measuring sort of the worst case propagation delay and setting a clock rate
+00:00:25,096 --> 00:00:26,160
+do with as circuits
 
 9
-00:00:47,120 --> 00:00:52,160
- and using the clock rate for certain values to stabilize to a zero or a one, and then
+00:00:26,160 --> 00:00:31,245
+get longer and more complex, we, to
+predict the output, to make sure we
 
 10
-00:00:52,160 --> 00:00:58,400
- we grab them, okay? So, this section is a little weird, but it's an essential part of
+00:00:31,245 --> 00:00:32,320
+don't have tiny
 
 11
-00:00:58,400 --> 00:01:02,480
- computers, an essential part of the fetch execute cycle, and then we're going to, after
+00:00:32,320 --> 00:00:36,235
+errors creeping in, we have to wait
+until the circuit stabilizes. And
 
 12
-00:01:02,480 --> 00:01:06,000
- this, we're going to work into the fetch execute cycle. Cheers.
+00:00:36,235 --> 00:00:37,200
+everything you've
 
+13
+00:00:37,200 --> 00:00:41,179
+seen so far, everything seems instant,
+but nothing is really instant.
+
+14
+00:00:41,179 --> 00:00:42,160
+And so clocks has
+
+15
+00:00:42,160 --> 00:00:45,952
+to do with measuring sort of the
+worst case propagation delay and
+
+16
+00:00:45,952 --> 00:00:47,120
+setting a clock rate
+
+17
+00:00:47,120 --> 00:00:51,380
+and using the clock rate for certain
+values to stabilize to a zero or a
+
+18
+00:00:51,380 --> 00:00:52,160
+one, and then
+
+19
+00:00:52,160 --> 00:00:57,137
+we grab them, okay? So, this section
+is a little weird, but it's an
+
+20
+00:00:57,137 --> 00:00:58,400
+essential part of
+
+21
+00:00:58,400 --> 00:01:01,768
+computers, an essential part of the
+fetch execute cycle, and then we're
+
+22
+00:01:01,768 --> 00:01:02,480
+going to, after
+
+23
+00:01:02,480 --> 00:01:06,000
+this, we're going to work into
+the fetch execute cycle. Cheers.

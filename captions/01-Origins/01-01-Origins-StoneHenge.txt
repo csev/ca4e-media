@@ -1,100 +1,179 @@
- Hello, and welcome to the first lecture of Computer Architecture for Everybody.
- In this lecture, we're going to talk about the origins of data, computing, lines, straight lines, and curves, and numbers,
- and how our obsession with measuring our real world led to eventually computing.
- So we're going to cover a number of different topics.
- We're going to talk about measuring the solar system and how looking up at the night sky
- and trying to understand how the night sky works, continuous physical analog computing using things like slide rules,
- and how we did multiplication using slide rules back in the day.
- Talk about digital physical devices, such as like even a clicky pen is kind of a digital physical device,
- and that it's not digital, but it has two distinct states and it's stable in both states, and that's digital.
- So pen, clocks, another digital physical device is one of these little clicky things
- that people use to calculate their grocery bill as they were shopping before we had hand calculators.
- The other thing that people did is before we had hand calculators that could conveniently calculate sine and cosine,
- we had these really big books that had tables of numbers so that you could look up sine and cosine in those books.
- And so we'll eventually move from there on to human computers,
- which is iteration by rooms full of people doing calculations or the average difference engine,
- which was steam powered that could calculate polynomials.
- And then we move into electromechanical computers like the Bombe or pinball machines.
- And then eventually we end up on the first electronic computer using tubes called Colossus at Bletchley Park.
- And so that leads us to the beginning of the electronic computer age.
- Now, I really want to tell you that this is not a class about mathematics.
- Numbers are kind of the obsession in the beginning because computation in numbers were a big deal.
- But if you take my C class, C Programming for Everybody, I talk a lot about how everything in computing changed in 1978.
- There's other important moments where things changed in a dramatic way.
- But before 1978, a lot of computing had to do with numbers.
- Numbers were the focus. There was no Internet.
- There was no email. Computers were large, filled a room.
- They were very expensive, millions and millions of dollars.
- And you use them to do numeric calculations that were otherwise impractical.
- But after 1978, computers got smaller and faster and the Internet kind of came along.
- And people stopped doing numbers as the main thing that computers did.
- Of course, computers are still good at numbers, but they're no longer the main thing that we do.
- We do it mostly for communication and data, artificial intelligence and those kinds of things.
- Although numbers are an important part of artificial intelligence.
- But in general, the arc of computers and computing sort of starts.
- And for its early, early phases, it's all about the numbers.
- And so there's a few math examples, but I'll explain all the math where it needs to be.
- So the big problem that we humans are trying to solve with numeric calculations and formulas, et cetera,
- is the notion of the fact that light travels in straight lines.
- And so when we see things with our eyes, we see a world that seems to be straight line.
- But everything else in that world is moving in a curved path.
- So, for example, if I were to throw a softball to you, that softball would follow a parabola.
- And so through millennia of evolution, our eyes have learned to calculate parabolas.
- Otherwise, we would not be able to throw and catch a ball.
- And yes, I'm using a sports analogy right now, meaning that how does one see a ball
- and hit it with a bat in a game of wheelchair softball?
- How does that happen?
- But really, a lot of what we do in sports today is something that used to have to do with survival.
- Gathering food, fighting, other kinds of things that were part of our survival.
- So this notion that we are people with eyes that see things in lines perceiving a world of curves.
- So one of the first fascinations with the world of curves has to do with stargazing.
- Everybody who sits outside at night and looks up into a clear night sky with various patterns of stars slowly moving around.
- It's natural to wonder exactly what's up there.
- And humans throughout all of our history have, you know, come up with explanations for why the stars were doing what they were doing.
- One of the things that we could look at and measure a little more easily than other things in terms of the motion of the skies
- is the sunrise and the sunset of the, well, the rise in the set of the moon and the stars and the sun, because they changed.
- But then after a while, if you watch them and measure them, they change in a very, very specific pattern.
- And so here I'm showing you a picture of a series of sunsets that I constructed underneath the Mackinac Bridge in northern Michigan.
- I took this picture in August and one of those suns is real, the rest of them are sort of made up suns.
- But you could, at this point, use the motion of the sunset against the horizon as something that would tell you about the season of the year.
- And it turns out that tracking these seasons has been important for all of our cultures for 10,000 years.
- And the reason is, is the location of the sunset tells us about the weather.
- When are the rains going to happen? When should we plant crops? When is it dangerous?
- And there's a song that we in the state of Michigan of a certain age called The Wreck of the Edmund Fitzgerald
- that talks about how when you are in Lake Superior, no matter how large of a boat you have, the gales of November will come after you.
- And this was a gigantic boat, modern boat, and there was enough wind in the November storm that sunk the Edmund Fitzgerald.
- And it was quite shocking because in the 1970s we thought technology would solve everything.
- And so this is a good example of how not knowing what time of year you're going to do something, set out on a long journey or whatever, could have some significant consequences.
- And if we look back in history, there are many artifacts across many cultures that are based on tracking the sun.
- Calendars of various kinds, some are tracking the sun, some are the sun and the moon.
- And they are solar calendars of one form or another that look at the sunrise and sunset angles from various places.
- One of the older and most sophisticated ones is Stonehenge.
- Now, these are all over the world, right? Just in all cultures of various sizes and forms, etc.
- And so I've listed on this slide some of the various times that different cultures invented various things having to do with the sun.
- And if you look at some of those dates, you're like, whoa, Stonehenge was pretty far, pretty long time ago compared to some of these other things.
- And so we in the modern world, we have our fun time with modern henges.
- If you go to a certain street in Manhattan on a certain day, at a certain time, you see this beam of light, and I'm sure that's what fascinated early people as they built these things,
- was that, you know, the light seems random and then all of a sudden, like a laser beam, whoosh, the light comes down this long corridor.
- And in the case of Manhattan, it's like a mile or so, and the light just burst through.
- And there's one in Chicago where, again, you stand at a particular location and the sun, these are sunrises, comes right to you in an otherwise dark thing.
- And again, you could imagine that early people would see this burst of the sun into a dark location is somehow a very mystical moment and a very mystical event.
- And Stonehenge, a lot of folks think that Stonehenge was there to decide when to have certain celebrations, right?
- So a spring celebration, a summer solstice celebration, et cetera.
- And so at the bottom, you can see what I'll call a Dr. Chuck's commutehenge, where I just happened to be driving in a while ago.
- And the sun was at a perfect angle that it came up underneath.
- It was just rising and it came up underneath a overpass.
- And I just kind of clicked the button on my cell phone so that I could capture this moment.
- And again, that's a moment that has to be a location, time, day of year, and then you could see that if you stood there.
- And again, I don't really particularly celebrate or I don't go down every fall to try to catch this sunrise underneath this bridge.
- But you get the idea that you're like, whoa, this object in the sky was moving randomly.
- And now all of a sudden today, it's shooting right at me through a little tiny hole.
- And you can you can kind of imagine that the builders of Stonehenge were quite interested in the moment that the sun would appear and burst onto them.
- And if you were standing somewhere, it'd be dark and then you would be like a beam of direct light would be on you.
- And so it's pretty exciting.
- Now, there was a lot of iteration in several kind of concentric structures at Stonehenge that were built between 5100 years ago and 3600 years ago.
- And so to some degree, you could imagine that by the time they were done with this, they had a pretty good sense of where the sun rose and sunset as it moved across the horizon around Stonehenge.
- And you can think of it as like it's a data table that's been tracking the sun, had been tracking the sun for 2500 years.
- So up next, we're going to talk about moving things.
- Everything up to now I've talked about is just like measuring the sun, a sundial.
- But next, we'll talk about analog devices with gears and pulleys, et cetera, that attempt to do some computations.
- And we'll stick with in the beginning, the obsession with the location of the sun.
+Hello, and welcome to the first lecture of Computer Architecture for
+Everybody.
+In this lecture, we're going to talk about the origins of data,
+computing, lines, straight lines, and curves, and numbers,
+and how our obsession with measuring our real world led to eventually
+computing. So we're going to cover a number of different topics.
+We're going to talk about measuring the solar system and how looking up
+at the night sky
+and trying to understand how the night sky works, continuous physical
+analog computing using things like slide rules,
+and how we did multiplication using slide rules back in the day.
+Talk about digital physical devices, such as like even a clicky pen is
+kind of a digital physical device,
+and that it's not digital, but it has two distinct states and it's
+stable in both states, and that's digital.
+So pen, clocks, another digital physical device is one of these little
+clicky things
+that people use to calculate their grocery bill as they were shopping
+before we had hand calculators.
+The other thing that people did is before we had hand calculators that
+could conveniently calculate sine and cosine,
+we had these really big books that had tables of numbers so that you
+could look up sine and cosine in those books.
+And so we'll eventually move from there on to human computers,
+which is iteration by rooms full of people doing calculations or the
+average difference engine,
+which was steam powered that could calculate polynomials.
+And then we move into electromechanical computers like the Bombe or
+pinball machines.
+And then eventually we end up on the first electronic computer using
+tubes called Colossus at Bletchley Park.
+And so that leads us to the beginning of the electronic computer age.
+Now, I really want to tell you that this is not a class about
+mathematics.
+Numbers are kind of the obsession in the beginning because computation in
+numbers were a big deal.
+But if you take my C class, C Programming for Everybody, I talk a lot
+about how everything in computing changed in 1978.
+There's other important moments where things changed in a dramatic way.
+But before 1978, a lot of computing had to do with numbers.
+Numbers were the focus. There was no Internet.
+There was no email. Computers were large, filled a room.
+They were very expensive, millions and millions of dollars.
+And you use them to do numeric calculations that were otherwise
+impractical.
+But after 1978, computers got smaller and faster and the Internet kind
+of came along.
+And people stopped doing numbers as the main thing that computers did.
+Of course, computers are still good at numbers, but they're no longer
+the main thing that we do.
+We do it mostly for communication and data, artificial intelligence and
+those kinds of things.
+Although numbers are an important part of artificial intelligence.
+But in general, the arc of computers and computing sort of starts.
+And for its early, early phases, it's all about the numbers.
+And so there's a few math examples, but I'll explain all the math where
+it needs to be.
+So the big problem that we humans are trying to solve with numeric
+calculations and formulas, et cetera,
+is the notion of the fact that light travels in straight lines.
+And so when we see things with our eyes, we see a world that seems to be
+straight line.
+But everything else in that world is moving in a curved path.
+So, for example, if I were to throw a softball to you, that softball
+would follow a parabola.
+And so through millennia of evolution, our eyes have learned to
+calculate parabolas.
+Otherwise, we would not be able to throw and catch a ball.
+And yes, I'm using a sports analogy right now, meaning that how does one
+see a ball and hit it with a bat in a game of wheelchair softball?
+How does that happen?
+But really, a lot of what we do in sports today is something that used
+to have to do with survival.
+Gathering food, fighting, other kinds of things that were part of our
+survival.
+So this notion that we are people with eyes that see things in lines
+perceiving a world of curves.
+So one of the first fascinations with the world of curves has to do with
+stargazing.
+Everybody who sits outside at night and looks up into a clear night sky
+with various patterns of stars slowly moving around.
+It's natural to wonder exactly what's up there.
+And humans throughout all of our history have, you know, come up with
+explanations for why the stars were doing what they were doing.
+One of the things that we could look at and measure a little more easily
+than other things in terms of the motion of the skies
+is the sunrise and the sunset of the, well, the rise in the set of the
+moon and the stars and the sun, because they changed.
+But then after a while, if you watch them and measure them, they change
+in a very, very specific pattern.
+And so here I'm showing you a picture of a series of sunsets that I
+constructed underneath the Mackinac Bridge in northern Michigan.
+I took this picture in August and one of those suns is real, the rest of
+them are sort of made up suns.
+But you could, at this point, use the motion of the sunset against the
+horizon as something that would tell you about the season of the year.
+And it turns out that tracking these seasons has been important for all
+of our cultures for 10,000 years.
+And the reason is, is the location of the sunset tells us about the
+weather.
+When are the rains going to happen? When should we plant crops? When is
+it dangerous?
+And there's a song that we in the state of Michigan of a certain age
+called The Wreck of the Edmund Fitzgerald
+that talks about how when you are in Lake Superior, no matter how large
+of a boat you have, the gales of November will come after you.
+And this was a gigantic boat, modern boat, and there was enough wind in
+the November storm that sunk the Edmund Fitzgerald.
+And it was quite shocking because in the 1970s we thought technology
+would solve everything.
+And so this is a good example of how not knowing what time of year you're
+going to do something, set out on a long journey or whatever, could have
+some significant consequences.
+And if we look back in history, there are many artifacts across many
+cultures that are based on tracking the sun.
+Calendars of various kinds, some are tracking the sun, some are the sun
+and the moon.
+And they are solar calendars of one form or another that look at the
+sunrise and sunset angles from various places.
+One of the older and most sophisticated ones is Stonehenge.
+Now, these are all over the world, right? Just in all cultures of
+various sizes and forms, etc.
+And so I've listed on this slide some of the various times that
+different cultures invented various things having to do with the sun.
+And if you look at some of those dates, you're like, whoa, Stonehenge
+was pretty far, pretty long time ago compared to some of these other
+things.
+And so we in the modern world, we have our fun time with modern henges.
+If you go to a certain street in Manhattan on a certain day, at a
+certain time, you see this beam of light, and I'm sure that's what
+fascinated early people as they built these things,
+was that, you know, the light seems random and then all of a sudden,
+like a laser beam, whoosh, the light comes down this long corridor.
+And in the case of Manhattan, it's like a mile or so, and the light just
+burst through.
+And there's one in Chicago where, again, you stand at a particular
+location and the sun, these are sunrises, comes right to you in an
+otherwise dark thing.
+And again, you could imagine that early people would see this burst of
+the sun into a dark location is somehow a very mystical moment and a
+very mystical event.
+And Stonehenge, a lot of folks think that Stonehenge was there to decide
+when to have certain celebrations, right?
+So a spring celebration, a summer solstice celebration, et cetera.
+And so at the bottom, you can see what I'll call a Dr. Chuck's
+commutehenge, where I just happened to be driving in a while ago.
+And the sun was at a perfect angle that it came up underneath.
+It was just rising and it came up underneath a overpass.
+And I just kind of clicked the button on my cell phone so that I could
+capture this moment.
+And again, that's a moment that has to be a location, time, day of year,
+and then you could see that if you stood there.
+And again, I don't really particularly celebrate or I don't go down
+every fall to try to catch this sunrise underneath this bridge.
+But you get the idea that you're like, whoa, this object in the sky was
+moving randomly.
+And now all of a sudden today, it's shooting right at me through a
+little tiny hole.
+And you can you can kind of imagine that the builders of Stonehenge were
+quite interested in the moment that the sun would appear and burst onto
+them.
+And if you were standing somewhere, it'd be dark and then you would be
+like a beam of direct light would be on you.
+And so it's pretty exciting.
+Now, there was a lot of iteration in several kind of concentric
+structures at Stonehenge that were built between 5100 years ago and 3600
+years ago.
+And so to some degree, you could imagine that by the time they were done
+with this, they had a pretty good sense of where the sun rose and sunset
+as it moved across the horizon around Stonehenge.
+And you can think of it as like it's a data table that's been tracking
+the sun, had been tracking the sun for 2500 years.
+So up next, we're going to talk about moving things.
+Everything up to now I've talked about is just like measuring the sun, a
+sundial.
+But next, we'll talk about analog devices with gears and pulleys, et
+cetera, that attempt to do some computations.
+And we'll stick with in the beginning, the obsession with the location
+of the sun.

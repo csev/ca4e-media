@@ -1,400 +1,851 @@
 1
-00:00:00,000 --> 00:00:04,480
- Hello, and welcome to the first lecture of Computer Architecture for Everybody.
+00:00:00,000 --> 00:00:03,905
+Hello, and welcome to the first
+lecture of Computer Architecture for
 
 2
-00:00:04,480 --> 00:00:12,820
- In this lecture, we're going to talk about the origins of data, computing, lines, straight lines, and curves, and numbers,
+00:00:03,905 --> 00:00:04,480
+Everybody.
 
 3
-00:00:12,820 --> 00:00:19,620
- and how our obsession with measuring our real world led to eventually computing.
+00:00:04,480 --> 00:00:08,822
+In this lecture, we're going to
+talk about the origins of data,
 
 4
-00:00:19,620 --> 00:00:22,880
- So we're going to cover a number of different topics.
+00:00:08,822 --> 00:00:12,820
+computing, lines, straight lines,
+and curves, and numbers,
 
 5
-00:00:22,880 --> 00:00:27,420
- We're going to talk about measuring the solar system and how looking up at the night sky
+00:00:12,820 --> 00:00:18,759
+and how our obsession with measuring
+our real world led to eventually
 
 6
-00:00:27,420 --> 00:00:37,520
- and trying to understand how the night sky works, continuous physical analog computing using things like slide rules,
+00:00:18,759 --> 00:00:22,880
+computing. So we're going to cover
+a number of different topics.
 
 7
-00:00:37,520 --> 00:00:41,600
- and how we did multiplication using slide rules back in the day.
+00:00:22,880 --> 00:00:26,585
+We're going to talk about measuring
+the solar system and how looking up
 
 8
-00:00:41,600 --> 00:00:48,840
- Talk about digital physical devices, such as like even a clicky pen is kind of a digital physical device,
+00:00:26,585 --> 00:00:27,420
+at the night sky
 
 9
-00:00:48,840 --> 00:00:57,640
- and that it's not digital, but it has two distinct states and it's stable in both states, and that's digital.
+00:00:27,420 --> 00:00:33,427
+and trying to understand how the
+night sky works, continuous physical
 
 10
-00:00:57,640 --> 00:01:04,320
- So pen, clocks, another digital physical device is one of these little clicky things
+00:00:33,427 --> 00:00:37,520
+analog computing using
+things like slide rules,
 
 11
-00:01:04,320 --> 00:01:10,840
- that people use to calculate their grocery bill as they were shopping before we had hand calculators.
+00:00:37,520 --> 00:00:41,600
+and how we did multiplication
+using slide rules back in the day.
 
 12
-00:01:10,840 --> 00:01:16,840
- The other thing that people did is before we had hand calculators that could conveniently calculate sine and cosine,
+00:00:41,600 --> 00:00:46,473
+Talk about digital physical devices,
+such as like even a clicky pen is
 
 13
-00:01:16,840 --> 00:01:25,080
- we had these really big books that had tables of numbers so that you could look up sine and cosine in those books.
+00:00:46,473 --> 00:00:48,840
+kind of a digital physical device,
 
 14
-00:01:25,080 --> 00:01:28,760
- And so we'll eventually move from there on to human computers,
+00:00:48,840 --> 00:00:54,217
+and that it's not digital, but it
+has two distinct states and it's
 
 15
-00:01:28,760 --> 00:01:34,280
- which is iteration by rooms full of people doing calculations or the average difference engine,
+00:00:54,217 --> 00:00:57,640
+stable in both states,
+and that's digital.
 
 16
-00:01:34,280 --> 00:01:38,080
- which was steam powered that could calculate polynomials.
+00:00:57,640 --> 00:01:03,273
+So pen, clocks, another digital
+physical device is one of these little
 
 17
-00:01:38,080 --> 00:01:43,040
- And then we move into electromechanical computers like the Bombe or pinball machines.
+00:01:03,273 --> 00:01:04,320
+clicky things
 
 18
-00:01:43,040 --> 00:01:49,760
- And then eventually we end up on the first electronic computer using tubes called Colossus at Bletchley Park.
+00:01:04,320 --> 00:01:08,818
+that people use to calculate their
+grocery bill as they were shopping
 
 19
-00:01:49,760 --> 00:01:55,240
- And so that leads us to the beginning of the electronic computer age.
+00:01:08,818 --> 00:01:10,840
+before we had hand calculators.
 
 20
-00:01:55,240 --> 00:01:59,000
- Now, I really want to tell you that this is not a class about mathematics.
+00:01:10,840 --> 00:01:14,492
+The other thing that people did is
+before we had hand calculators that
 
 21
-00:01:59,000 --> 00:02:04,560
- Numbers are kind of the obsession in the beginning because computation in numbers were a big deal.
+00:01:14,492 --> 00:01:16,840
+could conveniently
+calculate sine and cosine,
 
 22
-00:02:04,560 --> 00:02:12,080
- But if you take my C class, C Programming for Everybody, I talk a lot about how everything in computing changed in 1978.
+00:01:16,840 --> 00:01:21,798
+we had these really big books that
+had tables of numbers so that you
 
 23
-00:02:12,080 --> 00:02:15,600
- There's other important moments where things changed in a dramatic way.
+00:01:21,798 --> 00:01:25,080
+could look up sine and
+cosine in those books.
 
 24
-00:02:15,600 --> 00:02:20,960
- But before 1978, a lot of computing had to do with numbers.
+00:01:25,080 --> 00:01:28,760
+And so we'll eventually move
+from there on to human computers,
 
 25
-00:02:20,960 --> 00:02:23,480
- Numbers were the focus. There was no Internet.
+00:01:28,760 --> 00:01:32,753
+which is iteration by rooms full
+of people doing calculations or the
 
 26
-00:02:23,480 --> 00:02:26,240
- There was no email. Computers were large, filled a room.
+00:01:32,753 --> 00:01:34,280
+average difference engine,
 
 27
-00:02:26,240 --> 00:02:29,640
- They were very expensive, millions and millions of dollars.
+00:01:34,280 --> 00:01:38,080
+which was steam powered that
+could calculate polynomials.
 
 28
-00:02:29,640 --> 00:02:34,880
- And you use them to do numeric calculations that were otherwise impractical.
+00:01:38,080 --> 00:01:42,036
+And then we move into electromechanical
+computers like the Bombe or
 
 29
-00:02:34,880 --> 00:02:40,360
- But after 1978, computers got smaller and faster and the Internet kind of came along.
+00:01:42,036 --> 00:01:43,040
+pinball machines.
 
 30
-00:02:40,360 --> 00:02:44,840
- And people stopped doing numbers as the main thing that computers did.
+00:01:43,040 --> 00:01:47,271
+And then eventually we end up on
+the first electronic computer using
 
 31
-00:02:44,840 --> 00:02:50,320
- Of course, computers are still good at numbers, but they're no longer the main thing that we do.
+00:01:47,271 --> 00:01:49,760
+tubes called Colossus
+at Bletchley Park.
 
 32
-00:02:50,320 --> 00:02:54,680
- We do it mostly for communication and data, artificial intelligence and those kinds of things.
+00:01:49,760 --> 00:01:55,240
+And so that leads us to the beginning
+of the electronic computer age.
 
 33
-00:02:54,680 --> 00:02:58,760
- Although numbers are an important part of artificial intelligence.
+00:01:55,240 --> 00:01:58,381
+Now, I really want to tell you
+that this is not a class about
 
 34
-00:02:58,760 --> 00:03:02,160
- But in general, the arc of computers and computing sort of starts.
+00:01:58,381 --> 00:01:59,000
+mathematics.
 
 35
-00:03:02,160 --> 00:03:05,440
- And for its early, early phases, it's all about the numbers.
+00:01:59,000 --> 00:02:03,184
+Numbers are kind of the obsession in
+the beginning because computation in
 
 36
-00:03:05,440 --> 00:03:11,640
- And so there's a few math examples, but I'll explain all the math where it needs to be.
+00:02:03,184 --> 00:02:04,560
+numbers were a big deal.
 
 37
-00:03:11,640 --> 00:03:22,000
- So the big problem that we humans are trying to solve with numeric calculations and formulas, et cetera,
+00:02:04,560 --> 00:02:08,920
+But if you take my C class, C
+Programming for Everybody, I talk a lot
 
 38
-00:03:22,000 --> 00:03:25,120
- is the notion of the fact that light travels in straight lines.
+00:02:08,920 --> 00:02:12,080
+about how everything in
+computing changed in 1978.
 
 39
-00:03:25,120 --> 00:03:32,000
- And so when we see things with our eyes, we see a world that seems to be straight line.
+00:02:12,080 --> 00:02:15,600
+There's other important moments where
+things changed in a dramatic way.
 
 40
-00:03:32,000 --> 00:03:36,640
- But everything else in that world is moving in a curved path.
+00:02:15,600 --> 00:02:20,960
+But before 1978, a lot of
+computing had to do with numbers.
 
 41
-00:03:36,640 --> 00:03:44,560
- So, for example, if I were to throw a softball to you, that softball would follow a parabola.
+00:02:20,960 --> 00:02:23,480
+Numbers were the focus.
+There was no Internet.
 
 42
-00:03:44,560 --> 00:03:53,600
- And so through millennia of evolution, our eyes have learned to calculate parabolas.
+00:02:23,480 --> 00:02:26,240
+There was no email.
+Computers were large, filled a room.
 
 43
-00:03:53,600 --> 00:03:57,960
- Otherwise, we would not be able to throw and catch a ball.
+00:02:26,240 --> 00:02:29,640
+They were very expensive,
+millions and millions of dollars.
 
 44
-00:03:57,960 --> 00:04:04,920
- And yes, I'm using a sports analogy right now, meaning that how does one see a ball
+00:02:29,640 --> 00:02:34,041
+And you use them to do numeric
+calculations that were otherwise
 
 45
-00:04:04,920 --> 00:04:08,960
- and hit it with a bat in a game of wheelchair softball?
+00:02:34,041 --> 00:02:34,880
+impractical.
 
 46
-00:04:08,960 --> 00:04:11,640
- How does that happen?
+00:02:34,880 --> 00:02:39,446
+But after 1978, computers got smaller
+and faster and the Internet kind
 
 47
-00:04:11,640 --> 00:04:16,880
- But really, a lot of what we do in sports today is something that used to have to do with survival.
+00:02:39,446 --> 00:02:40,360
+of came along.
 
 48
-00:04:16,880 --> 00:04:23,640
- Gathering food, fighting, other kinds of things that were part of our survival.
+00:02:40,360 --> 00:02:44,840
+And people stopped doing numbers as
+the main thing that computers did.
 
 49
-00:04:23,640 --> 00:04:34,520
- So this notion that we are people with eyes that see things in lines perceiving a world of curves.
+00:02:44,840 --> 00:02:48,820
+Of course, computers are still good
+at numbers, but they're no longer
 
 50
-00:04:34,520 --> 00:04:49,520
- So one of the first fascinations with the world of curves has to do with stargazing.
+00:02:48,820 --> 00:02:50,320
+the main thing that we do.
 
 51
-00:04:49,520 --> 00:05:01,120
- Everybody who sits outside at night and looks up into a clear night sky with various patterns of stars slowly moving around.
+00:02:50,320 --> 00:02:53,648
+We do it mostly for communication
+and data, artificial intelligence and
 
 52
-00:05:01,120 --> 00:05:04,560
- It's natural to wonder exactly what's up there.
+00:02:53,648 --> 00:02:54,680
+those kinds of things.
 
 53
-00:05:04,560 --> 00:05:15,360
- And humans throughout all of our history have, you know, come up with explanations for why the stars were doing what they were doing.
+00:02:54,680 --> 00:02:58,760
+Although numbers are an important
+part of artificial intelligence.
 
 54
-00:05:15,360 --> 00:05:22,880
- One of the things that we could look at and measure a little more easily than other things in terms of the motion of the skies
+00:02:58,760 --> 00:03:02,160
+But in general, the arc of computers
+and computing sort of starts.
 
 55
-00:05:22,880 --> 00:05:33,040
- is the sunrise and the sunset of the, well, the rise in the set of the moon and the stars and the sun, because they changed.
+00:03:02,160 --> 00:03:05,440
+And for its early, early phases,
+it's all about the numbers.
 
 56
-00:05:33,040 --> 00:05:38,920
- But then after a while, if you watch them and measure them, they change in a very, very specific pattern.
+00:03:05,440 --> 00:03:10,558
+And so there's a few math examples,
+but I'll explain all the math where
 
 57
-00:05:38,920 --> 00:05:48,280
- And so here I'm showing you a picture of a series of sunsets that I constructed underneath the Mackinac Bridge in northern Michigan.
+00:03:10,558 --> 00:03:11,640
+it needs to be.
 
 58
-00:05:48,280 --> 00:05:53,840
- I took this picture in August and one of those suns is real, the rest of them are sort of made up suns.
+00:03:11,640 --> 00:03:18,278
+So the big problem that we humans
+are trying to solve with numeric
 
 59
-00:05:53,840 --> 00:06:04,360
- But you could, at this point, use the motion of the sunset against the horizon as something that would tell you about the season of the year.
+00:03:18,278 --> 00:03:22,000
+calculations and
+formulas, et cetera,
 
 60
-00:06:04,360 --> 00:06:12,200
- And it turns out that tracking these seasons has been important for all of our cultures for 10,000 years.
+00:03:22,000 --> 00:03:25,120
+is the notion of the fact that
+light travels in straight lines.
 
 61
-00:06:12,200 --> 00:06:16,960
- And the reason is, is the location of the sunset tells us about the weather.
+00:03:25,120 --> 00:03:30,880
+And so when we see things with our
+eyes, we see a world that seems to be
 
 62
-00:06:16,960 --> 00:06:21,440
- When are the rains going to happen? When should we plant crops? When is it dangerous?
+00:03:30,880 --> 00:03:32,000
+straight line.
 
 63
-00:06:21,440 --> 00:06:29,800
- And there's a song that we in the state of Michigan of a certain age called The Wreck of the Edmund Fitzgerald
+00:03:32,000 --> 00:03:36,640
+But everything else in that
+world is moving in a curved path.
 
 64
-00:06:29,800 --> 00:06:39,680
- that talks about how when you are in Lake Superior, no matter how large of a boat you have, the gales of November will come after you.
+00:03:36,640 --> 00:03:42,493
+So, for example, if I were to throw
+a softball to you, that softball
 
 65
-00:06:39,680 --> 00:06:48,200
- And this was a gigantic boat, modern boat, and there was enough wind in the November storm that sunk the Edmund Fitzgerald.
+00:03:42,493 --> 00:03:44,560
+would follow a parabola.
 
 66
-00:06:48,200 --> 00:06:54,120
- And it was quite shocking because in the 1970s we thought technology would solve everything.
+00:03:44,560 --> 00:03:51,421
+And so through millennia of
+evolution, our eyes have learned to
 
 67
-00:06:54,120 --> 00:07:05,040
- And so this is a good example of how not knowing what time of year you're going to do something, set out on a long journey or whatever, could have some significant consequences.
+00:03:51,421 --> 00:03:53,600
+calculate parabolas.
 
 68
-00:07:05,040 --> 00:07:14,240
- And if we look back in history, there are many artifacts across many cultures that are based on tracking the sun.
+00:03:53,600 --> 00:03:57,960
+Otherwise, we would not be
+able to throw and catch a ball.
 
 69
-00:07:14,240 --> 00:07:18,520
- Calendars of various kinds, some are tracking the sun, some are the sun and the moon.
+00:03:57,960 --> 00:04:04,071
+And yes, I'm using a sports analogy
+right now, meaning that how does one
 
 70
-00:07:18,520 --> 00:07:29,040
- And they are solar calendars of one form or another that look at the sunrise and sunset angles from various places.
+00:04:04,071 --> 00:04:08,960
+see a ball and hit it with a bat
+in a game of wheelchair softball?
 
 71
-00:07:29,040 --> 00:07:33,320
- One of the older and most sophisticated ones is Stonehenge.
+00:04:08,960 --> 00:04:11,640
+How does that happen?
 
 72
-00:07:33,320 --> 00:07:41,320
- Now, these are all over the world, right? Just in all cultures of various sizes and forms, etc.
+00:04:11,640 --> 00:04:15,382
+But really, a lot of what we do in
+sports today is something that used
 
 73
-00:07:41,320 --> 00:07:49,200
- And so I've listed on this slide some of the various times that different cultures invented various things having to do with the sun.
+00:04:15,382 --> 00:04:16,880
+to have to do with survival.
 
 74
-00:07:49,200 --> 00:07:57,400
- And if you look at some of those dates, you're like, whoa, Stonehenge was pretty far, pretty long time ago compared to some of these other things.
+00:04:16,880 --> 00:04:22,860
+Gathering food, fighting, other
+kinds of things that were part of our
 
 75
-00:07:57,400 --> 00:08:03,080
- And so we in the modern world, we have our fun time with modern henges.
+00:04:22,860 --> 00:04:23,640
+survival.
 
 76
-00:08:03,080 --> 00:08:15,160
- If you go to a certain street in Manhattan on a certain day, at a certain time, you see this beam of light, and I'm sure that's what fascinated early people as they built these things,
+00:04:23,640 --> 00:04:31,267
+So this notion that we are people
+with eyes that see things in lines
 
 77
-00:08:15,160 --> 00:08:23,480
- was that, you know, the light seems random and then all of a sudden, like a laser beam, whoosh, the light comes down this long corridor.
+00:04:31,267 --> 00:04:34,520
+perceiving a world of curves.
 
 78
-00:08:23,480 --> 00:08:28,800
- And in the case of Manhattan, it's like a mile or so, and the light just burst through.
+00:04:34,520 --> 00:04:47,532
+So one of the first fascinations with
+the world of curves has to do with
 
 79
-00:08:28,800 --> 00:08:38,680
- And there's one in Chicago where, again, you stand at a particular location and the sun, these are sunrises, comes right to you in an otherwise dark thing.
+00:04:47,532 --> 00:04:49,520
+stargazing.
 
 80
-00:08:38,680 --> 00:08:50,520
- And again, you could imagine that early people would see this burst of the sun into a dark location is somehow a very mystical moment and a very mystical event.
+00:04:49,520 --> 00:04:56,215
+Everybody who sits outside at night
+and looks up into a clear night sky
 
 81
-00:08:50,520 --> 00:08:57,160
- And Stonehenge, a lot of folks think that Stonehenge was there to decide when to have certain celebrations, right?
+00:04:56,215 --> 00:05:01,120
+with various patterns of
+stars slowly moving around.
 
 82
-00:08:57,160 --> 00:09:01,440
- So a spring celebration, a summer solstice celebration, et cetera.
+00:05:01,120 --> 00:05:04,560
+It's natural to wonder
+exactly what's up there.
 
 83
-00:09:01,440 --> 00:09:09,240
- And so at the bottom, you can see what I'll call a Dr. Chuck's commutehenge, where I just happened to be driving in a while ago.
+00:05:04,560 --> 00:05:10,205
+And humans throughout all of our
+history have, you know, come up with
 
 84
-00:09:09,240 --> 00:09:14,280
- And the sun was at a perfect angle that it came up underneath.
+00:05:10,205 --> 00:05:15,360
+explanations for why the stars
+were doing what they were doing.
 
 85
-00:09:14,280 --> 00:09:17,760
- It was just rising and it came up underneath a overpass.
+00:05:15,360 --> 00:05:19,691
+One of the things that we could look
+at and measure a little more easily
 
 86
-00:09:17,760 --> 00:09:22,400
- And I just kind of clicked the button on my cell phone so that I could capture this moment.
+00:05:19,691 --> 00:05:22,880
+than other things in terms
+of the motion of the skies
 
 87
-00:09:22,400 --> 00:09:29,520
- And again, that's a moment that has to be a location, time, day of year, and then you could see that if you stood there.
+00:05:22,880 --> 00:05:28,662
+is the sunrise and the sunset of the,
+well, the rise in the set of the
 
 88
-00:09:29,520 --> 00:09:36,720
- And again, I don't really particularly celebrate or I don't go down every fall to try to catch this sunrise underneath this bridge.
+00:05:28,662 --> 00:05:33,040
+moon and the stars and the sun,
+because they changed.
 
 89
-00:09:36,720 --> 00:09:43,120
- But you get the idea that you're like, whoa, this object in the sky was moving randomly.
+00:05:33,040 --> 00:05:37,054
+But then after a while, if you watch
+them and measure them, they change
 
 90
-00:09:43,120 --> 00:09:47,000
- And now all of a sudden today, it's shooting right at me through a little tiny hole.
+00:05:37,054 --> 00:05:38,920
+in a very, very specific pattern.
 
 91
-00:09:47,000 --> 00:09:56,520
- And you can you can kind of imagine that the builders of Stonehenge were quite interested in the moment that the sun would appear and burst onto them.
+00:05:38,920 --> 00:05:43,707
+And so here I'm showing you a
+picture of a series of sunsets that I
 
 92
-00:09:56,520 --> 00:10:02,320
- And if you were standing somewhere, it'd be dark and then you would be like a beam of direct light would be on you.
+00:05:43,707 --> 00:05:48,280
+constructed underneath the Mackinac
+Bridge in northern Michigan.
 
 93
-00:10:02,320 --> 00:10:04,400
- And so it's pretty exciting.
+00:05:48,280 --> 00:05:52,204
+I took this picture in August and one
+of those suns is real, the rest of
 
 94
-00:10:04,400 --> 00:10:13,920
- Now, there was a lot of iteration in several kind of concentric structures at Stonehenge that were built between 5100 years ago and 3600 years ago.
+00:05:52,204 --> 00:05:53,840
+them are sort of made up suns.
 
 95
-00:10:13,920 --> 00:10:25,120
- And so to some degree, you could imagine that by the time they were done with this, they had a pretty good sense of where the sun rose and sunset as it moved across the horizon around Stonehenge.
+00:05:53,840 --> 00:05:59,100
+But you could, at this point, use
+the motion of the sunset against the
 
 96
-00:10:25,120 --> 00:10:33,760
- And you can think of it as like it's a data table that's been tracking the sun, had been tracking the sun for 2500 years.
+00:05:59,100 --> 00:06:04,360
+horizon as something that would tell
+you about the season of the year.
 
 97
-00:10:33,760 --> 00:10:36,000
- So up next, we're going to talk about moving things.
+00:06:04,360 --> 00:06:09,712
+And it turns out that tracking these
+seasons has been important for all
 
 98
-00:10:36,000 --> 00:10:40,920
- Everything up to now I've talked about is just like measuring the sun, a sundial.
+00:06:09,712 --> 00:06:12,200
+of our cultures for 10,000 years.
 
 99
-00:10:40,920 --> 00:10:47,960
- But next, we'll talk about analog devices with gears and pulleys, et cetera, that attempt to do some computations.
+00:06:12,200 --> 00:06:16,452
+And the reason is, is the location
+of the sunset tells us about the
 
 100
-00:10:47,960 --> 00:10:52,960
- And we'll stick with in the beginning, the obsession with the location of the sun.
+00:06:16,452 --> 00:06:16,960
+weather.
 
+101
+00:06:16,960 --> 00:06:20,746
+When are the rains going to happen?
+When should we plant crops? When is
+
+102
+00:06:20,746 --> 00:06:21,440
+it dangerous?
+
+103
+00:06:21,440 --> 00:06:26,655
+And there's a song that we in the
+state of Michigan of a certain age
+
+104
+00:06:26,655 --> 00:06:29,800
+called The Wreck of
+the Edmund Fitzgerald
+
+105
+00:06:29,800 --> 00:06:35,074
+that talks about how when you are in
+Lake Superior, no matter how large
+
+106
+00:06:35,074 --> 00:06:39,680
+of a boat you have, the gales
+of November will come after you.
+
+107
+00:06:39,680 --> 00:06:44,638
+And this was a gigantic boat, modern
+boat, and there was enough wind in
+
+108
+00:06:44,638 --> 00:06:48,200
+the November storm that
+sunk the Edmund Fitzgerald.
+
+109
+00:06:48,200 --> 00:06:52,623
+And it was quite shocking because
+in the 1970s we thought technology
+
+110
+00:06:52,623 --> 00:06:54,120
+would solve everything.
+
+111
+00:06:54,120 --> 00:06:58,675
+And so this is a good example of how
+not knowing what time of year you're
+
+112
+00:06:58,675 --> 00:07:03,168
+going to do something, set out on a
+long journey or whatever, could have
+
+113
+00:07:03,168 --> 00:07:05,040
+some significant consequences.
+
+114
+00:07:05,040 --> 00:07:10,625
+And if we look back in history,
+there are many artifacts across many
+
+115
+00:07:10,625 --> 00:07:14,240
+cultures that are based
+on tracking the sun.
+
+116
+00:07:14,240 --> 00:07:17,857
+Calendars of various kinds, some are
+tracking the sun, some are the sun
+
+117
+00:07:17,857 --> 00:07:18,520
+and the moon.
+
+118
+00:07:18,520 --> 00:07:24,795
+And they are solar calendars of one
+form or another that look at the
+
+119
+00:07:24,795 --> 00:07:29,040
+sunrise and sunset angles
+from various places.
+
+120
+00:07:29,040 --> 00:07:33,320
+One of the older and most
+sophisticated ones is Stonehenge.
+
+121
+00:07:33,320 --> 00:07:38,851
+Now, these are all over the world,
+right? Just in all cultures of
+
+122
+00:07:38,851 --> 00:07:41,320
+various sizes and forms, etc.
+
+123
+00:07:41,320 --> 00:07:45,080
+And so I've listed on this slide
+some of the various times that
+
+124
+00:07:45,080 --> 00:07:49,200
+different cultures invented various
+things having to do with the sun.
+
+125
+00:07:49,200 --> 00:07:53,129
+And if you look at some of those
+dates, you're like, whoa, Stonehenge
+
+126
+00:07:53,129 --> 00:07:57,001
+was pretty far, pretty long time
+ago compared to some of these other
+
+127
+00:07:57,001 --> 00:07:57,400
+things.
+
+128
+00:07:57,400 --> 00:08:03,080
+And so we in the modern world, we
+have our fun time with modern henges.
+
+129
+00:08:03,080 --> 00:08:07,394
+If you go to a certain street in
+Manhattan on a certain day, at a
+
+130
+00:08:07,394 --> 00:08:11,774
+certain time, you see this beam
+of light, and I'm sure that's what
+
+131
+00:08:11,774 --> 00:08:15,160
+fascinated early people as
+they built these things,
+
+132
+00:08:15,160 --> 00:08:19,350
+was that, you know, the light seems
+random and then all of a sudden,
+
+133
+00:08:19,350 --> 00:08:23,480
+like a laser beam, whoosh, the
+light comes down this long corridor.
+
+134
+00:08:23,480 --> 00:08:27,933
+And in the case of Manhattan, it's
+like a mile or so, and the light just
+
+135
+00:08:27,933 --> 00:08:28,800
+burst through.
+
+136
+00:08:28,800 --> 00:08:33,061
+And there's one in Chicago where,
+again, you stand at a particular
+
+137
+00:08:33,061 --> 00:08:37,323
+location and the sun, these are
+sunrises, comes right to you in an
+
+138
+00:08:37,323 --> 00:08:38,680
+otherwise dark thing.
+
+139
+00:08:38,680 --> 00:08:43,925
+And again, you could imagine that
+early people would see this burst of
+
+140
+00:08:43,925 --> 00:08:49,021
+the sun into a dark location is
+somehow a very mystical moment and a
+
+141
+00:08:49,021 --> 00:08:50,520
+very mystical event.
+
+142
+00:08:50,520 --> 00:08:54,750
+And Stonehenge, a lot of folks think
+that Stonehenge was there to decide
+
+143
+00:08:54,750 --> 00:08:57,160
+when to have certain
+celebrations, right?
+
+144
+00:08:57,160 --> 00:09:01,440
+So a spring celebration, a summer
+solstice celebration, et cetera.
+
+145
+00:09:01,440 --> 00:09:05,247
+And so at the bottom, you can
+see what I'll call a Dr. Chuck's
+
+146
+00:09:05,247 --> 00:09:09,240
+commutehenge, where I just happened
+to be driving in a while ago.
+
+147
+00:09:09,240 --> 00:09:14,280
+And the sun was at a perfect
+angle that it came up underneath.
+
+148
+00:09:14,280 --> 00:09:17,760
+It was just rising and it
+came up underneath a overpass.
+
+149
+00:09:17,760 --> 00:09:21,368
+And I just kind of clicked the button
+on my cell phone so that I could
+
+150
+00:09:21,368 --> 00:09:22,400
+capture this moment.
+
+151
+00:09:22,400 --> 00:09:26,707
+And again, that's a moment that has
+to be a location, time, day of year,
+
+152
+00:09:26,707 --> 00:09:29,520
+and then you could see
+that if you stood there.
+
+153
+00:09:29,520 --> 00:09:33,230
+And again, I don't really particularly
+celebrate or I don't go down
+
+154
+00:09:33,230 --> 00:09:36,720
+every fall to try to catch this
+sunrise underneath this bridge.
+
+155
+00:09:36,720 --> 00:09:41,942
+But you get the idea that you're like,
+whoa, this object in the sky was
+
+156
+00:09:41,942 --> 00:09:43,120
+moving randomly.
+
+157
+00:09:43,120 --> 00:09:46,205
+And now all of a sudden today,
+it's shooting right at me through a
+
+158
+00:09:46,205 --> 00:09:47,000
+little tiny hole.
+
+159
+00:09:47,000 --> 00:09:51,631
+And you can you can kind of imagine
+that the builders of Stonehenge were
+
+160
+00:09:51,631 --> 00:09:56,198
+quite interested in the moment that
+the sun would appear and burst onto
+
+161
+00:09:56,198 --> 00:09:56,520
+them.
+
+162
+00:09:56,520 --> 00:10:00,081
+And if you were standing somewhere,
+it'd be dark and then you would be
+
+163
+00:10:00,081 --> 00:10:02,320
+like a beam of direct
+light would be on you.
+
+164
+00:10:02,320 --> 00:10:04,400
+And so it's pretty exciting.
+
+165
+00:10:04,400 --> 00:10:08,536
+Now, there was a lot of iteration
+in several kind of concentric
+
+166
+00:10:08,536 --> 00:10:13,263
+structures at Stonehenge that were
+built between 5100 years ago and 3600
+
+167
+00:10:13,263 --> 00:10:13,920
+years ago.
+
+168
+00:10:13,920 --> 00:10:18,098
+And so to some degree, you could
+imagine that by the time they were done
+
+169
+00:10:18,098 --> 00:10:22,276
+with this, they had a pretty good
+sense of where the sun rose and sunset
+
+170
+00:10:22,276 --> 00:10:25,120
+as it moved across the
+horizon around Stonehenge.
+
+171
+00:10:25,120 --> 00:10:30,160
+And you can think of it as like it's
+a data table that's been tracking
+
+172
+00:10:30,160 --> 00:10:33,760
+the sun, had been tracking
+the sun for 2500 years.
+
+173
+00:10:33,760 --> 00:10:36,000
+So up next, we're going to
+talk about moving things.
+
+174
+00:10:36,000 --> 00:10:40,428
+Everything up to now I've talked about
+is just like measuring the sun, a
+
+175
+00:10:40,428 --> 00:10:40,920
+sundial.
+
+176
+00:10:40,920 --> 00:10:45,156
+But next, we'll talk about analog
+devices with gears and pulleys, et
+
+177
+00:10:45,156 --> 00:10:47,960
+cetera, that attempt to
+do some computations.
+
+178
+00:10:47,960 --> 00:10:52,280
+And we'll stick with in the beginning,
+the obsession with the location
+
+179
+00:10:52,280 --> 00:10:52,960
+of the sun.

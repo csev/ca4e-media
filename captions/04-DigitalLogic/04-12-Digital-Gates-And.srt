@@ -1,196 +1,229 @@
 1
 00:00:00,000 --> 00:00:05,000
- Welcome to another walkthrough for Computer Architecture for Everybody.
+Welcome to another walkthrough for
+Computer Architecture for Everybody.
 
 2
 00:00:05,000 --> 00:00:08,000
- In this, I want to do an assignment.
+In this, I want to do an assignment.
 
 3
 00:00:08,000 --> 00:00:12,000
- And so, sometimes when you launch this, you will have an assignment.
+And so, sometimes when you launch
+this, you will have an assignment.
 
 4
 00:00:12,000 --> 00:00:14,000
- And that assignment will be auto-graded.
+And that assignment
+will be auto-graded.
 
 5
-00:00:14,000 --> 00:00:19,000
- So we're going to build a simple AND gate circuit with two inputs and one output.
+00:00:14,000 --> 00:00:18,562
+So we're going to build a simple AND
+gate circuit with two inputs and one
 
 6
-00:00:19,000 --> 00:00:23,000
- So let's go ahead and do that. Let's place an AND gate.
+00:00:18,562 --> 00:00:23,000
+output. So let's go ahead and do
+that. Let's place an AND gate.
 
 7
-00:00:23,000 --> 00:00:37,000
- Oh, no. Let's turn on the command and let's use, let's say, place AND and then say, place input.
+00:00:23,000 --> 00:00:33,168
+Oh, no. Let's turn on the command
+and let's use, let's say, place AND
 
 8
-00:00:37,000 --> 00:00:40,000
- Place input. So we've got some inputs.
+00:00:33,168 --> 00:00:37,000
+and then say, place input.
 
 9
-00:00:40,000 --> 00:00:43,000
- I don't remember the syntax to connect them.
+00:00:37,000 --> 00:00:40,000
+Place input.
+So we've got some inputs.
 
 10
-00:00:43,000 --> 00:00:47,000
- So I'm going to move them around and make them line up a little bit.
+00:00:40,000 --> 00:00:43,000
+I don't remember the
+syntax to connect them.
 
 11
-00:00:47,000 --> 00:00:51,000
- I'm going to connect the two inputs to the AND gate.
+00:00:43,000 --> 00:00:47,000
+So I'm going to move them around
+and make them line up a little bit.
 
 12
-00:00:51,000 --> 00:00:55,000
- I'm going to place an output.
+00:00:47,000 --> 00:00:51,000
+I'm going to connect the
+two inputs to the AND gate.
 
 13
-00:00:55,000 --> 00:00:57,000
- Put the output here.
+00:00:51,000 --> 00:00:55,000
+I'm going to place an output.
 
 14
-00:00:57,000 --> 00:01:03,000
- And then we'll test to see.
+00:00:55,000 --> 00:00:57,000
+Put the output here.
 
 15
-00:01:03,000 --> 00:01:07,000
- Oh, come on. Connect.
+00:00:57,000 --> 00:01:03,000
+And then we'll test to see.
 
 16
-00:01:07,000 --> 00:01:10,000
- There we go. Now it's connected.
+00:01:03,000 --> 00:01:07,000
+Oh, come on. Connect.
 
 17
-00:01:10,000 --> 00:01:12,000
- OK. So we've got our AND gate working.
+00:01:07,000 --> 00:01:10,000
+There we go. Now it's connected.
 
 18
-00:01:12,000 --> 00:01:17,000
- 0, 1, 1, 0, 1, 1, and it's a 1. OK?
+00:01:10,000 --> 00:01:12,000
+OK. So we've got our
+AND gate working.
 
 19
-00:01:17,000 --> 00:01:20,000
- So let's go ahead and do the auto-grader.
+00:01:12,000 --> 00:01:17,000
+0, 1, 1, 0, 1, 1, and it's a 1. OK?
 
 20
-00:01:20,000 --> 00:01:22,000
- So we haven't done everything yet.
+00:01:17,000 --> 00:01:20,000
+So let's go ahead and
+do the auto-grader.
 
 21
-00:01:22,000 --> 00:01:25,000
- It gives you a truth table. So we can say, start grading.
+00:01:20,000 --> 00:01:22,000
+So we haven't done everything yet.
 
 22
-00:01:25,000 --> 00:01:28,000
- And it's going to say, oh, it's looking for input labeled A.
+00:01:22,000 --> 00:01:25,000
+It gives you a truth table.
+So we can say, start grading.
 
 23
-00:01:28,000 --> 00:01:30,000
- I found inputs 1 and input 2.
+00:01:25,000 --> 00:01:28,000
+And it's going to say, oh,
+it's looking for input labeled A.
 
 24
-00:01:30,000 --> 00:01:33,000
- Please use the tag tool to label your inputs.
+00:01:28,000 --> 00:01:30,000
+I found inputs 1 and input 2.
 
 25
-00:01:33,000 --> 00:01:36,000
- OK. And so we are going to do that.
+00:01:30,000 --> 00:01:33,000
+Please use the tag tool
+to label your inputs.
 
 26
-00:01:36,000 --> 00:01:41,000
- We're going to use the tag tool to call this one input A. OK.
+00:01:33,000 --> 00:01:36,000
+OK. And so we are going to do that.
 
 27
-00:01:41,000 --> 00:01:45,000
- And we're going to use the tag tool to mention this one is B.
+00:01:36,000 --> 00:01:41,000
+We're going to use the tag tool
+to call this one input A. OK.
 
 28
-00:01:45,000 --> 00:01:47,000
- This is a pretty simple assignment.
+00:01:41,000 --> 00:01:45,000
+And we're going to use the tag
+tool to mention this one is B.
 
 29
-00:01:47,000 --> 00:01:50,000
- And let's still make a mistake. We've got to connect the output to Q.
+00:01:45,000 --> 00:01:47,000
+This is a pretty simple assignment.
 
 30
-00:01:50,000 --> 00:01:53,000
- But let's just let's start the grading.
+00:01:47,000 --> 00:01:50,000
+And let's still make a mistake.
+We've got to connect the output to Q.
 
 31
-00:01:53,000 --> 00:01:55,000
- Missing output label Q.
+00:01:50,000 --> 00:01:53,000
+But let's just let's
+start the grading.
 
 32
-00:01:55,000 --> 00:01:57,000
- Fix that. Fix it with the tag tool.
+00:01:53,000 --> 00:01:55,000
+Missing output label Q.
 
 33
-00:01:57,000 --> 00:02:01,000
- So we'll go ahead and call this Q.
+00:01:55,000 --> 00:01:57,000
+Fix that. Fix it with the tag tool.
 
 34
-00:02:01,000 --> 00:02:03,000
- And then you can see it's going to auto-grade.
+00:01:57,000 --> 00:02:01,000
+So we'll go ahead and call this Q.
 
 35
-00:02:03,000 --> 00:02:06,000
- And this time it's going to hopefully work.
+00:02:01,000 --> 00:02:03,000
+And then you can see
+it's going to auto-grade.
 
 36
-00:02:06,000 --> 00:02:09,000
- So it says, OK, we found all the required components.
+00:02:03,000 --> 00:02:06,000
+And this time it's
+going to hopefully work.
 
 37
-00:02:09,000 --> 00:02:13,000
- All required components are properly labeled A, B, and Q.
+00:02:06,000 --> 00:02:09,000
+So it says, OK, we found
+all the required components.
 
 38
-00:02:13,000 --> 00:02:16,000
- Then it says it's got it. We got an AND gate. That's cool.
+00:02:09,000 --> 00:02:13,000
+All required components are
+properly labeled A, B, and Q.
 
 39
-00:02:16,000 --> 00:02:21,000
- So let's just see if A of 0, B of 0 results in an output of 0.
+00:02:13,000 --> 00:02:16,000
+Then it says it's got it.
+We got an AND gate. That's cool.
 
 40
-00:02:21,000 --> 00:02:22,000
- And it does.
+00:02:16,000 --> 00:02:21,000
+So let's just see if A of 0,
+B of 0 results in an output of 0.
 
 41
-00:02:22,000 --> 00:02:27,000
- Let's try an A of 0 and B of 1. Does it cruise an output of 0?
+00:02:21,000 --> 00:02:22,000
+And it does.
 
 42
-00:02:27,000 --> 00:02:28,000
- Yes, it does.
+00:02:22,000 --> 00:02:27,000
+Let's try an A of 0 and B of 1.
+Does it cruise an output of 0?
 
 43
-00:02:28,000 --> 00:02:32,000
- And does an A of 1 and B of 0 produce a 0?
+00:02:27,000 --> 00:02:28,000
+Yes, it does.
 
 44
-00:02:32,000 --> 00:02:33,000
- Yes, it does.
+00:02:28,000 --> 00:02:32,000
+And does an A of 1 and
+B of 0 produce a 0?
 
 45
-00:02:33,000 --> 00:02:36,000
- And the last test is the 1 and the 1.
+00:02:32,000 --> 00:02:33,000
+Yes, it does.
 
 46
-00:02:36,000 --> 00:02:41,000
- And it gives us an AND and sends grade back to the learning management system.
+00:02:33,000 --> 00:02:36,000
+And the last test
+is the 1 and the 1.
 
 47
-00:02:41,000 --> 00:02:43,000
- So I hope you found this useful.
+00:02:36,000 --> 00:02:40,545
+And it gives us an AND and sends
+grade back to the learning management
 
 48
-00:02:43,000 --> 00:02:44,000
- Cheers.
+00:02:40,545 --> 00:02:43,000
+system. So I hope you
+found this useful.
 
 49
-00:02:46,000 --> 00:02:49,000
- [MUSIC PLAYING]
+00:02:43,000 --> 00:02:44,000
+Cheers.
 
+50
+00:02:46,000 --> 00:02:49,000
+[MUSIC PLAYING]

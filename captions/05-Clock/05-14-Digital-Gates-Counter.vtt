@@ -1,419 +1,676 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.760
- and welcome to yet another gait layout walkthrough for Computer Architecture for Everybody.
+00:00:00.000 --> 00:00:03.332
+and welcome to yet another gait
+layout walkthrough for Computer
 
-00:00:04.760 --> 00:00:09.300
- In this we're going to play with several of the circuits, the counter and the single instruction.
+00:00:03.332 --> 00:00:04.760
+Architecture for Everybody.
 
-00:00:09.300 --> 00:00:13.200
- So if you go back and you take a look at the counter, I'm going to build one and then I'm
+00:00:04.760 --> 00:00:08.023
+In this we're going to play with
+several of the circuits, the counter
 
-00:00:13.200 --> 00:00:14.200
- going to actually load it.
+00:00:08.023 --> 00:00:09.300
+and the single instruction.
 
-00:00:14.200 --> 00:00:18.600
- So we're just going to do a 3-bit adder, put the 3-bit adder in the middle here.
+00:00:09.300 --> 00:00:12.490
+So if you go back and you take a look
+at the counter, I'm going to build
 
-00:00:18.600 --> 00:00:24.880
- And so the adder takes the 1, 2, and 4, 1, 2, and 4 as A and B, and then produces a sum.
+00:00:12.490 --> 00:00:14.200
+one and then I'm going
+to actually load it.
 
-00:00:24.880 --> 00:00:30.960
- So if I just take an input of 1 and another input over here of 1, and I hook the input
+00:00:14.200 --> 00:00:17.931
+So we're just going to do a 3-bit
+adder, put the 3-bit adder in the
 
-00:00:30.960 --> 00:00:38.200
- to the 1 input, and then I hook the other one to the output, and then I change this,
+00:00:17.931 --> 00:00:18.600
+middle here.
 
-00:00:38.200 --> 00:00:42.660
- and so this is going to, if I have 1 plus 1 is 2, so this is kind of a weird layout
+00:00:18.600 --> 00:00:23.797
+And so the adder takes the 1, 2, and
+4, 1, 2, and 4 as A and B, and then
 
-00:00:42.660 --> 00:00:49.040
- here, but this is 0 plus 1 should be 1, okay?
+00:00:23.797 --> 00:00:24.880
+produces a sum.
 
-00:00:49.040 --> 00:00:53.200
- So I had to kind of toggle that a little bit, dragging it around kind of confused it.
+00:00:24.880 --> 00:00:29.958
+So if I just take an input of 1 and
+another input over here of 1, and I
 
-00:00:53.200 --> 00:00:54.200
- So there you go.
+00:00:29.958 --> 00:00:30.960
+hook the input
 
-00:00:54.200 --> 00:00:58.440
- So the idea here is we're going to make a counter, and we're going to make a counter
+00:00:30.960 --> 00:00:37.153
+to the 1 input, and then I hook the
+other one to the output, and then I
 
-00:00:58.440 --> 00:01:00.960
- by creating a clocked circuit.
+00:00:37.153 --> 00:00:38.200
+change this,
+
+00:00:38.200 --> 00:00:42.007
+and so this is going to, if I have
+1 plus 1 is 2, so this is kind of a
+
+00:00:42.007 --> 00:00:49.040
+weird layout here, but this
+is 0 plus 1 should be 1, okay?
+
+00:00:49.040 --> 00:00:52.605
+So I had to kind of toggle that a
+little bit, dragging it around kind of
+
+00:00:52.605 --> 00:00:54.200
+confused it. So there you go.
+
+00:00:54.200 --> 00:00:57.724
+So the idea here is we're going to
+make a counter, and we're going to
+
+00:00:57.724 --> 00:01:00.960
+make a counter by creating
+a clocked circuit.
 
 00:01:00.960 --> 00:01:06.720
- So let me delete this input, delete this input, so this is an adder.
+So let me delete this input, delete
+this input, so this is an adder.
 
-00:01:06.720 --> 00:01:12.600
- Whatever we present as its input, it's going to sum them together, 0 through 7, produce
+00:01:06.720 --> 00:01:11.369
+Whatever we present as its input,
+it's going to sum them together, 0
+
+00:01:11.369 --> 00:01:12.600
+through 7, produce
 
 00:01:12.600 --> 00:01:15.040
- the output, and tell us what the output is.
+the output, and tell
+us what the output is.
 
-00:01:15.040 --> 00:01:20.360
- And then we're going to make a 3-bit latch, and I'll take the output, the latch is like
+00:01:15.040 --> 00:01:19.555
+And then we're going to make a 3-bit
+latch, and I'll take the output, the
 
-00:01:20.360 --> 00:01:26.840
- a little register, so that the register is, it takes its inputs, it ignores its inputs
+00:01:19.555 --> 00:01:20.360
+latch is like
+
+00:01:20.360 --> 00:01:25.467
+a little register, so that the
+register is, it takes its inputs, it
+
+00:01:25.467 --> 00:01:26.840
+ignores its inputs
 
 00:01:26.840 --> 00:01:29.320
- until you put a 1 at the clock.
+until you put a 1 at the clock.
 
 00:01:29.320 --> 00:01:34.240
- Let's go put a clock here.
+Let's go put a clock here.
 
-00:01:34.240 --> 00:01:44.200
- So when the clock is 1, the inputs are being copied to the outputs, okay?
+00:01:34.240 --> 00:01:43.508
+So when the clock is 1, the inputs
+are being copied to the outputs,
 
-00:01:44.200 --> 00:01:55.640
- And so let's do this, let's make an input over here, kind of like a bunch of flip-flops,
+00:01:43.508 --> 00:01:44.200
+okay?
+
+00:01:44.200 --> 00:01:53.010
+And so let's do this, let's make
+an input over here, kind of like a
+
+00:01:53.010 --> 00:01:55.640
+bunch of flip-flops,
 
 00:01:55.640 --> 00:02:01.620
- output over here.
+output over here.
 
-00:02:01.620 --> 00:02:07.240
- So the current, so the current state of the latch, what's stored in the register is a
+00:02:01.620 --> 00:02:06.370
+So the current, so the current state
+of the latch, what's stored in the
+
+00:02:06.370 --> 00:02:07.240
+register is a
 
 00:02:07.240 --> 00:02:12.600
- value of 1, and we can change this all day long, and it's ignoring it.
+value of 1, and we can change this
+all day long, and it's ignoring it.
 
-00:02:12.600 --> 00:02:16.920
- It's just like a flip-flop, it's just like a JK flip-flop, this is a series of JK flip-flops
+00:02:12.600 --> 00:02:15.828
+It's just like a flip-flop, it's
+just like a JK flip-flop, this is a
+
+00:02:15.828 --> 00:02:16.920
+series of JK flip-flops
 
 00:02:16.920 --> 00:02:17.920
- in here.
+in here.
 
-00:02:17.920 --> 00:02:26.680
- Flip on and off, and then if we want to tell this register to latch in its input values,
+00:02:17.920 --> 00:02:24.968
+Flip on and off, and then if we want
+to tell this register to latch in
+
+00:02:24.968 --> 00:02:26.680
+its input values,
 
 00:02:26.680 --> 00:02:30.320
- we can say do that, and then it latches in its input values.
+we can say do that, and then
+it latches in its input values.
 
-00:02:30.320 --> 00:02:34.040
- And then when the clock goes low again, then it copies the output values.
+00:02:30.320 --> 00:02:33.678
+And then when the clock goes low
+again, then it copies the output
 
-00:02:34.040 --> 00:02:37.840
- So now the internal state is 0, the outputs are 0, because the clock is low.
+00:02:33.678 --> 00:02:34.040
+values.
 
-00:02:37.840 --> 00:02:42.000
- So if I, again, now I can change this, and nothing changes, because it's a latch, and
+00:02:34.040 --> 00:02:37.637
+So now the internal state is 0, the
+outputs are 0, because the clock is
 
-00:02:42.000 --> 00:02:47.320
- then I say, oh, let that clock go high, copies it in, then the clock goes low, and it copies
+00:02:37.637 --> 00:02:37.840
+low.
+
+00:02:37.840 --> 00:02:41.405
+So if I, again, now I can change this,
+and nothing changes, because it's
+
+00:02:41.405 --> 00:02:42.000
+a latch, and
+
+00:02:42.000 --> 00:02:45.975
+then I say, oh, let that clock go
+high, copies it in, then the clock
+
+00:02:45.975 --> 00:02:47.320
+goes low, and it copies
 
 00:02:47.320 --> 00:02:50.220
- it out, okay?
+it out, okay?
 
-00:02:50.220 --> 00:02:54.960
- So let's go ahead and build a simple counter, where we're just going to take a value and
+00:02:50.220 --> 00:02:54.088
+So let's go ahead and build a simple
+counter, where we're just going to
 
-00:02:54.960 --> 00:02:57.480
- store it in this register.
+00:02:54.088 --> 00:02:57.480
+take a value and store
+it in this register.
 
 00:02:57.480 --> 00:03:01.000
- Okay, so now we got the register, it's still got a 1 in it.
+Okay, so now we got the register,
+it's still got a 1 in it.
 
-00:03:01.000 --> 00:03:06.680
- So we're going to take this, and we're going to connect the sum values to the input values
+00:03:01.000 --> 00:03:05.467
+So we're going to take this, and
+we're going to connect the sum values
+
+00:03:05.467 --> 00:03:06.680
+to the input values
 
 00:03:06.680 --> 00:03:07.920
- of the latch.
+of the latch.
 
-00:03:07.920 --> 00:03:12.120
- And this is a situation where those little waypoints can be really helpful.
+00:03:07.920 --> 00:03:11.665
+And this is a situation where those
+little waypoints can be really
 
-00:03:12.120 --> 00:03:19.220
- So I'm going to drag that one there, connect this one to this one, connect the two values,
+00:03:11.665 --> 00:03:12.120
+helpful.
+
+00:03:12.120 --> 00:03:17.385
+So I'm going to drag that one there,
+connect this one to this one,
+
+00:03:17.385 --> 00:03:19.220
+connect the two values,
 
 00:03:19.220 --> 00:03:23.320
- this second bit, then make a waypoint.
+this second bit,
+then make a waypoint.
 
-00:03:23.320 --> 00:03:27.920
- You got to double click to make a waypoint, so we can make a waypoint, and then connect
+00:03:23.320 --> 00:03:27.064
+You got to double click to make a
+waypoint, so we can make a waypoint,
 
-00:03:27.920 --> 00:03:33.880
- the four values to the latch, and double click to make a waypoint, and pull this out to make
+00:03:27.064 --> 00:03:27.920
+and then connect
+
+00:03:27.920 --> 00:03:32.504
+the four values to the latch, and
+double click to make a waypoint, and
+
+00:03:32.504 --> 00:03:33.880
+pull this out to make
 
 00:03:33.880 --> 00:03:35.440
- it so that you can sort of see it.
+it so that you can sort of see it.
 
-00:03:35.440 --> 00:03:44.360
- So all I did is I connected the corresponding outputs of the adder to the input of the latch.
+00:03:35.440 --> 00:03:42.130
+So all I did is I connected the
+corresponding outputs of the adder to
 
-00:03:44.360 --> 00:03:48.320
- And then we're going to take the output of the latch, and connect it to the input of
+00:03:42.130 --> 00:03:44.360
+the input of the latch.
 
-00:03:48.320 --> 00:03:49.320
- the adder.
+00:03:44.360 --> 00:03:47.747
+And then we're going to take the
+output of the latch, and connect it to
 
-00:03:49.320 --> 00:03:52.380
- Now the thing that's going to make this work, so it doesn't just kind of explode and start
+00:03:47.747 --> 00:03:49.320
+the input of the adder.
 
-00:03:52.380 --> 00:03:55.920
- on fire, is this clock circuit, okay?
+00:03:49.320 --> 00:03:51.795
+Now the thing that's going to make
+this work, so it doesn't just kind of
 
-00:03:55.920 --> 00:04:03.840
- So I'm going to put an input on the clock circuit, I'm going to set that to zero, okay?
+00:03:51.795 --> 00:03:55.920
+explode and start on fire,
+is this clock circuit, okay?
 
-00:04:03.840 --> 00:04:11.440
- So as long as the clock circuit is zero, the current state of the latch is being copied
+00:03:55.920 --> 00:04:02.550
+So I'm going to put an input on the
+clock circuit, I'm going to set that
 
-00:04:11.440 --> 00:04:15.800
- to the output values, and then what I'm going to do is I'm going to make this add one every
+00:04:02.550 --> 00:04:03.840
+to zero, okay?
 
-00:04:15.800 --> 00:04:16.800
- time.
+00:04:03.840 --> 00:04:10.114
+So as long as the clock circuit is
+zero, the current state of the latch
 
-00:04:16.800 --> 00:04:23.680
- I'll just take an input, and connect it to the one value of the B-op brand of the adder,
+00:04:10.114 --> 00:04:11.440
+is being copied
+
+00:04:11.440 --> 00:04:14.928
+to the output values, and then what
+I'm going to do is I'm going to make
+
+00:04:14.928 --> 00:04:16.800
+this add one every time.
+
+00:04:16.800 --> 00:04:22.177
+I'll just take an input, and connect
+it to the one value of the B-op
+
+00:04:22.177 --> 00:04:23.680
+brand of the adder,
 
 00:04:23.680 --> 00:04:24.680
- okay?
+okay?
 
-00:04:24.680 --> 00:04:28.800
- Okay, let's make this look prettier by putting a waypoint in, okay there, look how pretty
+00:04:24.680 --> 00:04:27.770
+Okay, let's make this look prettier
+by putting a waypoint in, okay
+
+00:04:27.770 --> 00:04:28.800
+there, look how pretty
 
 00:04:28.800 --> 00:04:31.000
- that is, waypoint nice.
+that is, waypoint nice.
 
-00:04:31.000 --> 00:04:34.780
- Let's put a waypoint here while we're at it to make it pretty, okay, look at that, ooh,
+00:04:31.000 --> 00:04:33.988
+Let's put a waypoint here while
+we're at it to make it pretty, okay,
 
-00:04:34.780 --> 00:04:36.040
- it's a pretty little clock.
+00:04:33.988 --> 00:04:36.040
+look at that, ooh,
+it's a pretty little clock.
 
 00:04:36.040 --> 00:04:40.160
- Okay, so now this is a zero, but I want to turn this to a one, okay?
+Okay, so now this is a zero, but I
+want to turn this to a one, okay?
 
-00:04:40.160 --> 00:04:46.640
- And so what happens now is we are being presented with a one on the A inputs, the number one,
+00:04:40.160 --> 00:04:45.020
+And so what happens now is we are
+being presented with a one on the A
 
-00:04:46.640 --> 00:04:51.640
- one zero zero, and a one on the B inputs, so the adder is continuously computing.
+00:04:45.020 --> 00:04:46.640
+inputs, the number one,
 
-00:04:51.640 --> 00:04:56.740
- So think of this as three full adders, okay, it's continuously computing, and it's continuously
+00:04:46.640 --> 00:04:51.015
+one zero zero, and a one on the B
+inputs, so the adder is continuously
 
-00:04:56.740 --> 00:05:03.440
- presenting this two, which is zero one zero, it's presenting two at the inputs of the latch,
+00:04:51.015 --> 00:04:51.640
+computing.
 
-00:05:03.440 --> 00:05:09.240
- but because the latch currently has a clock of zero, we are not copying it.
+00:04:51.640 --> 00:04:55.003
+So think of this as three full
+adders, okay, it's continuously
 
-00:05:09.240 --> 00:05:14.440
- So what will happen here is hit the clock goes to one, we will see that the two is copied
+00:04:55.003 --> 00:04:56.740
+computing, and it's continuously
 
-00:05:14.440 --> 00:05:19.480
- from the adder to the latch, but the two is not copied to the outputs of the latch and
+00:04:56.740 --> 00:05:01.967
+presenting this two, which is zero
+one zero, it's presenting two at the
 
-00:05:19.480 --> 00:05:25.000
- therefore to the inputs of the adder until the clock goes low again, okay?
+00:05:01.967 --> 00:05:03.440
+inputs of the latch,
 
-00:05:25.000 --> 00:05:29.560
- So now the clock went low, so now the two is being presented on the inputs of the adder
+00:05:03.440 --> 00:05:09.004
+but because the latch currently has
+a clock of zero, we are not copying
+
+00:05:09.004 --> 00:05:09.240
+it.
+
+00:05:09.240 --> 00:05:13.435
+So what will happen here is hit the
+clock goes to one, we will see that
+
+00:05:13.435 --> 00:05:14.440
+the two is copied
+
+00:05:14.440 --> 00:05:18.709
+from the adder to the latch, but the
+two is not copied to the outputs of
+
+00:05:18.709 --> 00:05:19.480
+the latch and
+
+00:05:19.480 --> 00:05:24.621
+therefore to the inputs of the adder
+until the clock goes low again,
+
+00:05:24.621 --> 00:05:25.000
+okay?
+
+00:05:25.000 --> 00:05:28.552
+So now the clock went low, so now
+the two is being presented on the
+
+00:05:28.552 --> 00:05:29.560
+inputs of the adder
 
 00:05:29.560 --> 00:05:31.760
- and the plus one, and so we get three.
+and the plus one,
+and so we get three.
 
-00:05:31.760 --> 00:05:36.720
- So if I just start clicking this clock off and on, now remember it, when it goes to one,
+00:05:31.760 --> 00:05:35.864
+So if I just start clicking this clock
+off and on, now remember it, when
 
-00:05:36.720 --> 00:05:40.720
- it copies from the adder to the latch, when it goes to zero, it copies from the latch
+00:05:35.864 --> 00:05:36.720
+it goes to one,
 
-00:05:40.720 --> 00:05:42.440
- back to the adder.
+00:05:36.720 --> 00:05:40.053
+it copies from the adder to the latch,
+when it goes to zero, it copies
 
-00:05:42.440 --> 00:05:48.560
- Otherwise it would just go, and the timing would be very, very weird at that point.
+00:05:40.053 --> 00:05:42.440
+from the latch back to the adder.
 
-00:05:48.560 --> 00:05:53.040
- So this is a clock circuit, and these registers inside CPUs tend to be clocked.
+00:05:42.440 --> 00:05:47.739
+Otherwise it would just go, and the
+timing would be very, very weird at
 
-00:05:53.040 --> 00:05:58.000
- And so we'll do this, but let's just add a clock to it so that we don't have to keep
+00:05:47.739 --> 00:05:48.560
+that point.
 
-00:05:58.000 --> 00:05:59.000
- clicking.
+00:05:48.560 --> 00:05:52.580
+So this is a clock circuit, and these
+registers inside CPUs tend to be
 
-00:05:59.000 --> 00:06:04.100
- So let's take a look at this clock component and hook up an output to it.
+00:05:52.580 --> 00:05:53.040
+clocked.
 
-00:06:04.100 --> 00:06:09.840
- And so the clock, come on, hook up a happy little output, there we go, okay.
+00:05:53.040 --> 00:05:57.282
+And so we'll do this, but let's just
+add a clock to it so that we don't
 
-00:06:09.840 --> 00:06:13.760
- So the clock is currently off, and it's producing a one.
+00:05:57.282 --> 00:05:59.000
+have to keep clicking.
+
+00:05:59.000 --> 00:06:03.887
+So let's take a look at this clock
+component and hook up an output to
+
+00:06:03.887 --> 00:06:04.100
+it.
+
+00:06:04.100 --> 00:06:09.457
+And so the clock, come on, hook up
+a happy little output, there we go,
+
+00:06:09.457 --> 00:06:13.760
+okay. So the clock is currently off,
+and it's producing a one.
 
 00:06:13.760 --> 00:06:15.760
- So I'm going to click on the clock to turn it on.
+So I'm going to click on
+the clock to turn it on.
 
-00:06:15.760 --> 00:06:20.400
- So now it's giving high low, and you'll see that every second the clock is going from
+00:06:15.760 --> 00:06:19.681
+So now it's giving high low, and
+you'll see that every second the clock
 
-00:06:20.400 --> 00:06:23.560
- high to low, to high, to low, to high, to low.
+00:06:19.681 --> 00:06:23.560
+is going from high to low,
+to high, to low, to high, to low.
 
-00:06:23.560 --> 00:06:28.200
- And so what I'm going to do is I'm going to delete this little manual clock that I put in, goodbye,
+00:06:23.560 --> 00:06:26.826
+And so what I'm going to do is I'm
+going to delete this little manual
 
-00:06:28.200 --> 00:06:33.120
- and delete this little output, goodbye, and I'm going to connect the high value to the clock
+00:06:26.826 --> 00:06:28.200
+clock that I put in, goodbye,
+
+00:06:28.200 --> 00:06:31.876
+and delete this little output,
+goodbye, and I'm going to connect the
+
+00:06:31.876 --> 00:06:33.120
+high value to the clock
 
 00:06:33.120 --> 00:06:35.520
- value on the latch.
+value on the latch.
 
-00:06:35.520 --> 00:06:39.720
- And let's go ahead and put a little waypoint in here to make it a little prettier.
+00:06:35.520 --> 00:06:39.253
+And let's go ahead and put a little
+waypoint in here to make it a little
 
-00:06:39.720 --> 00:06:42.000
- You can drag these waypoints quite nicely.
+00:06:39.253 --> 00:06:42.000
+prettier. You can drag these
+waypoints quite nicely.
 
-00:06:42.000 --> 00:06:46.520
- If anybody wants to grab the source to this and give me a better routing algorithm, I
+00:06:42.000 --> 00:06:45.874
+If anybody wants to grab the source
+to this and give me a better routing
 
-00:06:46.520 --> 00:06:47.980
- would greatly appreciate it.
+00:06:45.874 --> 00:06:47.980
+algorithm, I would
+greatly appreciate it.
 
 00:06:47.980 --> 00:06:50.960
- So now what we're seeing here is this clock is going high to low.
+So now what we're seeing here is
+this clock is going high to low.
 
-00:06:50.960 --> 00:06:56.720
- Let's go ahead and put a little output here so we can watch what's going on a little better.
+00:06:50.960 --> 00:06:55.517
+Let's go ahead and put a little output
+here so we can watch what's going
 
-00:06:56.720 --> 00:07:01.680
- Connect the high to the output, so you can see the clock is going from zero to one to
+00:06:55.517 --> 00:06:56.720
+on a little better.
 
-00:07:01.680 --> 00:07:02.680
- zero to one.
+00:06:56.720 --> 00:07:00.853
+Connect the high to the output, so
+you can see the clock is going from
 
-00:07:02.680 --> 00:07:07.480
- And every time it goes to one, it copies into the latch, and then every time it goes to
+00:07:00.853 --> 00:07:02.680
+zero to one to zero to one.
+
+00:07:02.680 --> 00:07:06.642
+And every time it goes to one, it
+copies into the latch, and then every
+
+00:07:06.642 --> 00:07:07.480
+time it goes to
 
 00:07:07.480 --> 00:07:10.800
- zero, it copies from the latch to the adder, and ignores.
+zero, it copies from the latch
+to the adder, and ignores.
 
-00:07:10.800 --> 00:07:16.160
- The thing that makes this work is the six is being ignored until the clock goes high.
+00:07:10.800 --> 00:07:15.139
+The thing that makes this work is
+the six is being ignored until the
 
-00:07:16.160 --> 00:07:20.880
- So we now have a little counter that's counting up to seven and then resetting itself.
+00:07:15.139 --> 00:07:16.160
+clock goes high.
 
-00:07:20.880 --> 00:07:22.840
- You see it kind of says overflow?
+00:07:16.160 --> 00:07:19.936
+So we now have a little counter
+that's counting up to seven and then
+
+00:07:19.936 --> 00:07:22.840
+resetting itself.
+You see it kind of says overflow?
 
 00:07:22.840 --> 00:07:26.840
- That's because when you add seven plus one, it's zero overflow.
+That's because when you add seven
+plus one, it's zero overflow.
 
 00:07:26.840 --> 00:07:31.040
- That's when you carry out of the top full adder.
+That's when you carry out
+of the top full adder.
 
-00:07:31.040 --> 00:07:38.400
- Okay, so we just made a simple counter that goes from zero through seven and counts up
+00:07:31.040 --> 00:07:37.274
+Okay, so we just made a simple counter
+that goes from zero through seven
+
+00:07:37.274 --> 00:07:38.400
+and counts up
 
 00:07:38.400 --> 00:07:40.040
- seconds.
+seconds.
 
 00:07:40.040 --> 00:07:43.200
- And so you could think of this as like a little clock.
+And so you could think of
+this as like a little clock.
 
 00:07:43.200 --> 00:07:45.640
- I think I might be able to put for fun a little Nixie.
+I think I might be able to
+put for fun a little Nixie.
 
 00:07:45.640 --> 00:07:48.400
- Let's see if I can make a Nixie work here.
+Let's see if I can
+make a Nixie work here.
 
 00:07:48.400 --> 00:07:49.720
- So here's a Nixie tube.
+So here's a Nixie tube.
 
 00:07:49.720 --> 00:07:52.240
- And I think that I can copy this.
+And I think that I can copy this.
 
 00:07:52.240 --> 00:07:53.240
- This is going to look ugly.
+This is going to look ugly.
 
 00:07:53.240 --> 00:07:56.560
- I'll just kind of copy them here.
+I'll just kind of copy them here.
 
 00:07:56.560 --> 00:07:58.900
- Copy the Nixie there, copy.
+Copy the Nixie there, copy.
 
 00:07:58.900 --> 00:08:02.720
- It's still running.
+It's still running.
 
-00:08:02.720 --> 00:08:10.480
- I'm just taking the one, two, and the four values and copying them from the sum output.
+00:08:02.720 --> 00:08:09.126
+I'm just taking the one, two, and
+the four values and copying them from
+
+00:08:09.126 --> 00:08:10.480
+the sum output.
 
 00:08:10.480 --> 00:08:11.480
- There we go.
+There we go.
 
 00:08:11.480 --> 00:08:15.880
- Now all we did is, come on, Nixie, move.
+Now all we did is,
+come on, Nixie, move.
 
 00:08:15.880 --> 00:08:19.760
- So the Nixie is just keeping track of what's going here.
+So the Nixie is just keeping
+track of what's going here.
 
 00:08:19.760 --> 00:08:22.000
- We could actually put a Nixie in between here.
+We could actually put a
+Nixie in between here.
 
-00:08:22.000 --> 00:08:25.880
- So you could see if the Nixie outputs seven and seven, the adder tells us what its current
+00:08:22.000 --> 00:08:25.051
+So you could see if the Nixie outputs
+seven and seven, the adder tells
 
-00:08:25.880 --> 00:08:28.220
- output value is and the latch tells us.
+00:08:25.051 --> 00:08:28.220
+us what its current output
+value is and the latch tells us.
 
 00:08:28.220 --> 00:08:31.320
- But you can actually take the Nixie and use it to copy things.
+But you can actually take the
+Nixie and use it to copy things.
 
 00:08:31.320 --> 00:08:34.340
- But it's pretty and it's really pretty darn awesome.
+But it's pretty and it's
+really pretty darn awesome.
 
 00:08:34.340 --> 00:08:36.640
- So that was a counter example.
+So that was a counter example.
 
-00:08:36.640 --> 00:08:41.200
- So I hope you found this walkthrough useful and I hope that you can construct your own
+00:08:36.640 --> 00:08:40.234
+So I hope you found this walkthrough
+useful and I hope that you can
 
-00:08:41.200 --> 00:08:42.200
- counter.
+00:08:40.234 --> 00:08:42.200
+construct your own counter.
 
 00:08:42.200 --> 00:08:46.080
- Now I'll just say I got a cheat code in here, okay?
+Now I'll just say I got a
+cheat code in here, okay?
 
 00:08:46.080 --> 00:08:51.180
- So if you really want to, you can load a counter.
+So if you really want to,
+you can load a counter.
 
 00:08:51.180 --> 00:08:55.600
- I stored a counter inside of it and so there goes a counter.
+I stored a counter inside of
+it and so there goes a counter.
 
 00:08:55.600 --> 00:08:57.000
- The clock's off.
+The clock's off.
 
 00:08:57.000 --> 00:08:58.240
- It's got everything we just said.
+It's got everything we just said.
 
 00:08:58.240 --> 00:08:59.920
- It's got all the stuff connected.
+It's got all the stuff connected.
 
-00:08:59.920 --> 00:09:04.480
- It's a little prettier than the one I just drew, but I'll turn it on and it's starting.
+00:08:59.920 --> 00:09:03.737
+It's a little prettier than the one
+I just drew, but I'll turn it on and
 
-00:09:04.480 --> 00:09:06.520
- It's just counting every second, right?
+00:09:03.737 --> 00:09:06.520
+it's starting. It's just
+counting every second, right?
 
-00:09:06.520 --> 00:09:09.880
- And the actual data here is the data in the latch and that would be the thing that you
+00:09:06.520 --> 00:09:09.326
+And the actual data here is the data
+in the latch and that would be the
 
-00:09:09.880 --> 00:09:14.640
- would be seeing if you were building like a digital wristwatch or something like that,
+00:09:09.326 --> 00:09:09.880
+thing that you
+
+00:09:09.880 --> 00:09:13.520
+would be seeing if you were building
+like a digital wristwatch or
+
+00:09:13.520 --> 00:09:14.640
+something like that,
 
 00:09:14.640 --> 00:09:15.640
- okay?
+okay?
 
 00:09:15.640 --> 00:09:16.640
- So again, thanks for listening.
+So again, thanks for listening.
 
 00:09:16.640 --> 00:09:18.320
- I hope you found this walkthrough useful.
-
+I hope you found this
+walkthrough useful.

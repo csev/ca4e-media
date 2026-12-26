@@ -1,420 +1,940 @@
 1
-00:00:00,000 --> 00:00:06,360
- Hello and welcome to our lecture on solid state computing. We've got a lot to cover.
+00:00:00,000 --> 00:00:05,363
+Hello and welcome to our lecture on
+solid state computing. We've got a
 
 2
-00:00:06,360 --> 00:00:09,920
- At the end of the previous lecture we were talking about the classes and how the tube
+00:00:05,363 --> 00:00:06,360
+lot to cover.
 
 3
-00:00:09,920 --> 00:00:16,600
- was replacing the relay in digital applications and now we're going to talk about the transistor,
+00:00:06,360 --> 00:00:09,411
+At the end of the previous lecture
+we were talking about the classes and
 
 4
-00:00:16,600 --> 00:00:21,360
- its invention and how eventually it replaces tubes in digital applications, because the
+00:00:09,411 --> 00:00:09,920
+how the tube
 
 5
-00:00:21,360 --> 00:00:26,320
- transistor is faster, less heat, reliable, so many things. We're going to talk about
+00:00:09,920 --> 00:00:14,790
+was replacing the relay in digital
+applications and now we're going to
 
 6
-00:00:26,320 --> 00:00:32,120
- amplifiers, tubes and transistors, but it's complicated. Transistor radios were made possible
+00:00:14,790 --> 00:00:16,600
+talk about the transistor,
 
 7
-00:00:32,120 --> 00:00:37,600
- by transistors, but audiophiles still like their tubes. We'll talk about that in a bit.
+00:00:16,600 --> 00:00:19,976
+its invention and how eventually
+it replaces tubes in digital
 
 8
-00:00:37,600 --> 00:00:44,400
- We're going to talk about how over time we got better and better at manufacturing transistors
+00:00:19,976 --> 00:00:21,360
+applications, because the
 
 9
-00:00:44,400 --> 00:00:50,200
- and their underlying transistor technology has changed over time and so the way we think
+00:00:21,360 --> 00:00:25,543
+transistor is faster, less heat,
+reliable, so many things. We're going
 
 10
-00:00:50,200 --> 00:00:54,880
- about this is we create this concept of a digital logic gate, which is an abstraction,
+00:00:25,543 --> 00:00:26,320
+to talk about
 
 11
-00:00:54,880 --> 00:01:00,240
- which is the same and the underlying transistor technology for a digital logic gate can be
+00:00:26,320 --> 00:00:30,543
+amplifiers, tubes and transistors,
+but it's complicated. Transistor
 
 12
-00:01:00,240 --> 00:01:05,120
- very different, but the way we think about digital logic gates is the way we can, it's
+00:00:30,543 --> 00:00:32,120
+radios were made possible
 
 13
-00:01:05,120 --> 00:01:10,880
- irrespective of the underlying technology or manufacturing technology. And then transistors
+00:00:32,120 --> 00:00:36,707
+by transistors, but audiophiles still
+like their tubes. We'll talk about
 
 14
-00:01:10,880 --> 00:01:17,240
- increased in density and scale and eventually we will learn about Very Large Scale Integration,
+00:00:36,707 --> 00:00:37,600
+that in a bit.
 
 15
-00:01:17,240 --> 00:01:22,280
- VLSI and learn how we lay out chips and how to manufacture them and just play with that
+00:00:37,600 --> 00:00:42,552
+We're going to talk about how over
+time we got better and better at
 
 16
-00:01:22,280 --> 00:01:28,640
- just a little bit. But let's start at the beginning with vacuum tubes, right? So the
+00:00:42,552 --> 00:00:44,400
+manufacturing transistors
 
 17
-00:01:28,640 --> 00:01:33,360
- Colossus, we used valves, the more British way to call it is valves and I think that
+00:00:44,400 --> 00:00:49,133
+and their underlying transistor
+technology has changed over time and so
 
 18
-00:01:33,360 --> 00:01:38,280
- to some degree valves is a good way to think about it because it is sort of a remote control
+00:00:49,133 --> 00:00:50,200
+the way we think
 
 19
-00:01:38,280 --> 00:01:45,000
- valve that sort of allows less or more electricity through a particular thing based on an input
+00:00:50,200 --> 00:00:54,219
+about this is we create this concept
+of a digital logic gate, which is an
 
 20
-00:01:45,000 --> 00:01:51,880
- value and its initial design was to design analogs, amplify signals, things like long
+00:00:54,219 --> 00:00:54,880
+abstraction,
 
 21
-00:01:51,880 --> 00:01:57,480
- distance phone calls, you know, you have a microphone and a thousand miles away there's
+00:00:54,880 --> 00:00:59,216
+which is the same and the underlying
+transistor technology for a digital
 
 22
-00:01:57,480 --> 00:02:02,200
- a speaker or a hundred miles away there's a speaker and so the problem is the amount
+00:00:59,216 --> 00:01:00,240
+logic gate can be
 
 23
-00:02:02,200 --> 00:02:07,800
- of voltage that a microphone would generate is just not enough to get through hundreds
+00:01:00,240 --> 00:01:04,201
+very different, but the way we think
+about digital logic gates is the
 
 24
-00:02:07,800 --> 00:02:13,880
- of miles of wires. So about every ten miles you needed a power supply and an amplifier
+00:01:04,201 --> 00:01:05,120
+way we can, it's
 
 25
-00:02:13,880 --> 00:02:18,760
- where the wires would come off, down off of the poles, get amplified, be put back up on
+00:01:05,120 --> 00:01:09,600
+irrespective of the underlying
+technology or manufacturing technology.
 
 26
-00:02:18,760 --> 00:02:25,800
- the poles and the tube is a relatively old concept it was invented in 1912 by Dr. Lee
+00:01:09,600 --> 00:01:10,880
+And then transistors
 
 27
-00:02:25,800 --> 00:02:31,520
- DeForest. So let me show you close up a couple things about tubes and relays because the
+00:01:10,880 --> 00:01:15,616
+increased in density and scale and
+eventually we will learn about Very
 
 28
-00:02:31,520 --> 00:02:38,880
- Colossus really was the transition from tubes to relays. This is a relay and in this device
+00:01:15,616 --> 00:01:17,240
+Large Scale Integration,
 
 29
-00:02:38,880 --> 00:02:44,640
- there's a series of inputs, inputs and outputs and there's a bunch of switches but then there's
+00:01:17,240 --> 00:01:21,459
+VLSI and learn how we lay out chips
+and how to manufacture them and just
 
 30
-00:02:44,640 --> 00:02:48,080
- a control input and output and the control input and output is what I'm going to be playing
+00:01:21,459 --> 00:01:22,280
+play with that
 
 31
-00:02:48,080 --> 00:02:53,520
- with, control input and output. So I'm going to be putting electricity on the control input
+00:01:22,280 --> 00:01:27,643
+just a little bit. But let's start
+at the beginning with vacuum tubes,
 
 32
-00:02:53,520 --> 00:03:00,040
- and what you've got is a spring that keeps contacts one way and then an electromagnet
+00:01:27,643 --> 00:01:28,640
+right? So the
 
 33
-00:03:00,040 --> 00:03:07,360
- that pulls the contacts another way. So I've got a little tiny DC power supply, it's a
+00:01:28,640 --> 00:01:32,677
+Colossus, we used valves, the more
+British way to call it is valves and
 
 34
-00:03:07,360 --> 00:03:14,680
- simple little DC power supply, it's pretty safe and I'm going to activate this and so
+00:01:32,677 --> 00:01:33,360
+I think that
 
 35
-00:03:14,680 --> 00:03:21,520
- right now the contacts, right there, the contacts are one way and when I activate this the contacts
+00:01:33,360 --> 00:01:37,252
+to some degree valves is a good way
+to think about it because it is sort
 
 36
-00:03:21,520 --> 00:03:25,920
- click to the other way and you can kind of see the contacts moving back and forth and
+00:01:37,252 --> 00:01:38,280
+of a remote control
 
 37
-00:03:25,920 --> 00:03:30,680
- you can think of that as a zero and a one and on things like the Bombe we use these
+00:01:38,280 --> 00:01:43,355
+valve that sort of allows less or
+more electricity through a particular
 
 38
-00:03:30,680 --> 00:03:36,760
- kinds of relays to capture zeros and ones and you can even use these eventually to do
+00:01:43,355 --> 00:01:45,000
+thing based on an input
 
 39
-00:03:36,760 --> 00:03:42,120
- addition. The problem with relays and why tubes are better is how fast can you move
+00:01:45,000 --> 00:01:50,569
+value and its initial design was
+to design analogs, amplify signals,
 
 40
-00:03:42,120 --> 00:03:46,120
- this back and forth, right? It's like I'm a video gamer pushing the keys as fast as
+00:01:50,569 --> 00:01:51,880
+things like long
 
 41
-00:03:46,120 --> 00:03:51,680
- I can. The problem is because there is inertia, there's a spring and there's physics, there's
+00:01:51,880 --> 00:01:56,307
+distance phone calls, you know,
+you have a microphone and a thousand
 
 42
-00:03:51,680 --> 00:03:56,760
- only a certain amount of speed that you can get to it and so ultimately tubes don't make
+00:01:56,307 --> 00:01:57,480
+miles away there's
 
 43
-00:03:56,760 --> 00:04:01,200
- a clicking noise. Anything that's physical digital makes a clicking noise. So I'm going
+00:01:57,480 --> 00:02:01,460
+a speaker or a hundred miles away
+there's a speaker and so the problem
 
 44
-00:04:01,200 --> 00:04:08,880
- to connect this and keep this connected and show you one more thing. So now this is energized
+00:02:01,460 --> 00:02:02,200
+is the amount
 
 45
-00:04:08,880 --> 00:04:15,180
- and I'll turn my voltage down to zero. So now it's a zero, now it's a one, now it's
+00:02:02,200 --> 00:02:06,745
+of voltage that a microphone would
+generate is just not enough to get
 
 46
-00:04:15,180 --> 00:04:19,000
- a zero. But I don't know if you're hearing it. I'll try to make it so you can hear it
+00:02:06,745 --> 00:02:07,800
+through hundreds
 
 47
-00:04:19,000 --> 00:04:26,000
- even better. There's a moment where this device, the physics is confused. The amount of voltage
+00:02:07,800 --> 00:02:12,735
+of miles of wires. So about every
+ten miles you needed a power supply
 
 48
-00:04:26,000 --> 00:04:31,880
- going through the electromagnet is not strong enough to override the little spring at the
+00:02:12,735 --> 00:02:13,880
+and an amplifier
 
 49
-00:04:31,880 --> 00:04:38,240
- top. There's a spring right there and so you see that it's fighting, okay? So the electromagnet
+00:02:13,880 --> 00:02:17,965
+where the wires would come off, down
+off of the poles, get amplified, be
 
 50
-00:04:38,240 --> 00:04:42,200
- and the spring are fighting and let me make the electromagnet and the spring fight. And
+00:02:17,965 --> 00:02:18,760
+put back up on
 
 51
-00:04:42,200 --> 00:04:47,200
- what you'll see at the bottom here is you'll see this kind of bouncing back and forth.
+00:02:18,760 --> 00:02:24,542
+the poles and the tube is a relatively
+old concept it was invented in
 
 52
-00:04:47,200 --> 00:04:52,920
- And from a digital perspective, it's bouncing back and forth from zero to one. So here I'm
+00:02:24,542 --> 00:02:25,800
+1912 by Dr. Lee
 
 53
-00:04:52,920 --> 00:05:04,840
- going to start it and as I move it up slowly, you may not be able to see the movement but
+00:02:25,800 --> 00:02:30,336
+DeForest. So let me show you close
+up a couple things about tubes and
 
 54
-00:05:04,840 --> 00:05:11,980
- you probably can hear the movement. It is just fighting and it's going back and forth
+00:02:30,336 --> 00:02:31,520
+relays because the
 
 55
-00:05:11,980 --> 00:05:18,000
- and it's neither zero nor one at this point. If I go up higher, then it switches and it
+00:02:31,520 --> 00:02:37,408
+Colossus really was the transition
+from tubes to relays. This is a relay
 
 56
-00:05:18,000 --> 00:05:25,360
- stops and that transition is an important part of turning analog devices into digital
+00:02:37,408 --> 00:02:38,880
+and in this device
 
 57
-00:05:25,360 --> 00:05:29,560
- devices because we have to compensate for that. We have to make sure that whatever voltage
+00:02:38,880 --> 00:02:43,108
+there's a series of inputs, inputs
+and outputs and there's a bunch of
 
 58
-00:05:29,560 --> 00:05:35,880
- it is that leaves this in an intermediate state halfway between zero and one is something
+00:02:43,108 --> 00:02:44,640
+switches but then there's
 
 59
-00:05:35,880 --> 00:05:45,080
- we compensate for with logic outside of this device. So here I have some consumer packaging.
+00:02:44,640 --> 00:02:47,353
+a control input and output and the
+control input and output is what I'm
 
 60
-00:05:45,080 --> 00:05:51,400
- And in the 1950s and the 1960s, we would have radios and televisions in our homes and we
+00:02:47,353 --> 00:02:48,080
+going to be playing
 
 61
-00:05:51,400 --> 00:05:56,720
- would have to go to the store and buy new tubes when the tubes broke down. So this tube
+00:02:48,080 --> 00:02:52,311
+with, control input and output. So
+I'm going to be putting electricity
 
 62
-00:05:56,720 --> 00:06:04,440
- that I showed you before actually has a number. Its number is 6CG8A and after this I will
+00:02:52,311 --> 00:02:53,520
+on the control input
 
 63
-00:06:04,440 --> 00:06:08,920
- show you the spec that you can still read online for that. The other thing that's interesting
+00:02:53,520 --> 00:02:59,030
+and what you've got is a spring that
+keeps contacts one way and then an
 
 64
-00:06:08,920 --> 00:06:12,960
- is the packaging. It's a little paper but it was designed for you to go to the store
+00:02:59,030 --> 00:03:00,040
+electromagnet
 
 65
-00:06:12,960 --> 00:06:18,800
- and to be able to bring home this somewhat fragile device and not break it. So here is
+00:03:00,040 --> 00:03:06,154
+that pulls the contacts another way.
+So I've got a little tiny DC power
 
 66
-00:06:18,800 --> 00:06:24,280
- the tube I showed you before and we'll look at the specification and you'll see the pins.
+00:03:06,154 --> 00:03:07,360
+supply, it's a
 
 67
-00:06:24,280 --> 00:06:29,820
- There's nine pins. It talks about the height and you'll see a bunch of graphs as compared
+00:03:07,360 --> 00:03:12,937
+simple little DC power supply,
+it's pretty safe and I'm going to
 
 68
-00:06:29,820 --> 00:06:34,680
- to if you put certain amounts of electricity and voltage on certain pins then certain things
+00:03:12,937 --> 00:03:14,680
+activate this and so
 
 69
-00:06:34,680 --> 00:06:39,120
- happen. So there's a whole bunch of graphs. So later I'll start talking to you about those
+00:03:14,680 --> 00:03:19,705
+right now the contacts, right there,
+the contacts are one way and when I
 
 70
-00:06:39,120 --> 00:06:49,120
- graphs in the abstract. Here are the specifications of the 6CG8A. It has nine inputs. It's about
+00:03:19,705 --> 00:03:21,520
+activate this the contacts
 
 71
-00:06:49,120 --> 00:06:56,120
- 2.1 inches tall and you can see which inputs go to the grid, which inputs go to the heater,
+00:03:21,520 --> 00:03:25,239
+click to the other way and you can
+kind of see the contacts moving back
 
 72
-00:06:56,120 --> 00:07:02,560
- and which inputs go to the output voltage that then is the amplified output voltage.
+00:03:25,239 --> 00:03:25,920
+and forth and
 
 73
-00:07:02,560 --> 00:07:09,000
- We have these physical devices, these digital tubes, and their original purpose was to do
+00:03:25,920 --> 00:03:29,983
+you can think of that as a zero and
+a one and on things like the Bombe
 
 74
-00:07:09,000 --> 00:07:16,720
- amplification. And to do amplification well you want a nice smooth transition as your
+00:03:29,983 --> 00:03:30,680
+we use these
 
 75
-00:07:16,720 --> 00:07:21,000
- input voltage is increased. You want a smooth transition for your output voltage. You want
+00:03:30,680 --> 00:03:35,601
+kinds of relays to capture zeros
+and ones and you can even use these
 
 76
-00:07:21,000 --> 00:07:24,640
- the output voltage to be higher but you also want it to be smooth because you're trying
+00:03:35,601 --> 00:03:36,760
+eventually to do
 
 77
-00:07:24,640 --> 00:07:31,440
- to do an amplification. And so the right curve has a nice sort of 45 degree angle linear
+00:03:36,760 --> 00:03:41,335
+addition. The problem with relays
+and why tubes are better is how fast
 
 78
-00:07:31,440 --> 00:07:38,540
- sloped amplification. The problem is that when you have such a long time before it kind
+00:03:41,335 --> 00:03:42,120
+can you move
 
 79
-00:07:38,540 --> 00:07:44,040
- of goes from the low voltage to the high voltage that makes the transition period too long.
+00:03:42,120 --> 00:03:45,632
+this back and forth, right? It's like
+I'm a video gamer pushing the keys
 
 80
-00:07:44,040 --> 00:07:49,280
- So there's a voltage range that's a zero, there's a voltage range that's transition,
+00:03:45,632 --> 00:03:46,120
+as fast as
 
 81
-00:07:49,280 --> 00:07:55,680
- and then there's a voltage range that is one. So by changing the sizes of things and resistance
+00:03:46,120 --> 00:03:50,229
+I can. The problem is because there
+is inertia, there's a spring and
 
 82
-00:07:55,680 --> 00:08:02,200
- etc., you can build a valve that is not as good of an audio amplifier but more suitable
+00:03:50,229 --> 00:03:51,680
+there's physics, there's
 
 83
-00:08:02,200 --> 00:08:08,400
- for digital. And what you want to do is you want to take the transition period from sort
+00:03:51,680 --> 00:03:55,825
+only a certain amount of speed that
+you can get to it and so ultimately
 
 84
-00:08:08,400 --> 00:08:14,120
- of zero to one and make that more narrow, meaning that it goes quickly from quiet to
+00:03:55,825 --> 00:03:56,760
+tubes don't make
 
 85
-00:08:14,120 --> 00:08:19,560
- loud, in a sense, more quickly than you'd want for a real amplifier. And you kind of
+00:03:56,760 --> 00:04:00,219
+a clicking noise. Anything that's
+physical digital makes a clicking
 
 86
-00:08:19,560 --> 00:08:24,600
- want it at the one third point, right? So as the input voltage goes from zero to the
+00:04:00,219 --> 00:04:01,200
+noise. So I'm going
 
 87
-00:08:24,600 --> 00:08:30,300
- one third point, it's kind of zero. And then there's a short transition but by the time
+00:04:01,200 --> 00:04:07,126
+to connect this and keep this connected
+and show you one more thing. So
 
 88
-00:08:30,300 --> 00:08:37,760
- it gets to like half of the input voltage, the output is a one. So the input could be
+00:04:07,126 --> 00:04:08,880
+now this is energized
 
 89
-00:08:37,760 --> 00:08:46,140
- from 0.1, 0.2, 0.3, 0.4, 0.5. But by the time the input voltage is halfway to one,
+00:04:08,880 --> 00:04:14,181
+and I'll turn my voltage down to
+zero. So now it's a zero, now it's a
 
 90
-00:08:46,140 --> 00:08:53,760
- the output voltage is one. And this allows for what we call regeneration. So if a circuit
+00:04:14,181 --> 00:04:15,180
+one, now it's
 
 91
-00:08:53,760 --> 00:08:58,040
- has an output that we want to be a zero or one and we want that to be an input to another
+00:04:15,180 --> 00:04:18,317
+a zero. But I don't know if you're
+hearing it. I'll try to make it so
 
 92
-00:08:58,040 --> 00:09:04,200
- circuit, then we can regenerate that. So you might get like 0.7 coming from a previous
+00:04:18,317 --> 00:04:19,000
+you can hear it
 
 93
-00:09:04,200 --> 00:09:09,560
- circuit and then want it to be one going into the next circuit. And so the idea is you tune
+00:04:19,000 --> 00:04:23,691
+even better. There's a moment
+where this device, the physics is
 
 94
-00:09:09,560 --> 00:09:15,280
- these things so they go up quickly and to some degree early so that we get through a
+00:04:23,691 --> 00:04:26,000
+confused. The amount of voltage
 
 95
-00:09:15,280 --> 00:09:21,840
- fast transition stage and a long regeneration stage so that you always can predictably have
+00:04:26,000 --> 00:04:30,543
+going through the electromagnet is
+not strong enough to override the
 
 96
-00:09:21,840 --> 00:09:30,080
- a zero or a one, even with a very analog device. So valves, as we've talked, they take a lot
+00:04:30,543 --> 00:04:31,880
+little spring at the
 
 97
-00:09:30,080 --> 00:09:34,680
- of power. They generate a lot of heat. Most of the tubes have heaters inside them that
+00:04:31,880 --> 00:04:36,480
+top. There's a spring right there
+and so you see that it's fighting,
 
 98
-00:09:34,680 --> 00:09:41,080
- made it easier for the electrons to come off the cathode. They're physically large. How
+00:04:36,480 --> 00:04:38,240
+okay? So the electromagnet
 
 99
-00:09:41,080 --> 00:09:48,720
- many gigabytes can you put? You can't. A hundred bytes would be large to build with tubes.
+00:04:38,240 --> 00:04:41,417
+and the spring are fighting and let
+me make the electromagnet and the
 
 100
-00:09:48,720 --> 00:09:51,960
- They're expensive and complex to manufacture because they're made of glass. They have tiny
+00:04:41,417 --> 00:04:42,200
+spring fight. And
 
 101
-00:09:51,960 --> 00:09:58,260
- little wires in them that are hard to manufacture and put together. And they have to be a vacuum.
+00:04:42,200 --> 00:04:46,317
+what you'll see at the bottom here
+is you'll see this kind of bouncing
 
 102
-00:09:58,260 --> 00:10:02,520
- They do have a soft electronic glow-in-the-dark. The soft electronic glow-in-the-dark is to
+00:04:46,317 --> 00:04:47,200
+back and forth.
 
 103
-00:10:02,520 --> 00:10:08,400
- some an advantage and, of course, from a technology and electronics perspective, when we think
+00:04:47,200 --> 00:04:51,698
+And from a digital perspective, it's
+bouncing back and forth from zero
 
 104
-00:10:08,400 --> 00:10:13,760
- about computers, they're a disadvantage. So up next we're going to talk about the semiconductors
+00:04:51,698 --> 00:04:52,920
+to one. So here I'm
 
 105
-00:10:13,760 --> 00:10:28,720
- which begin to address some of the disadvantages of valves/vacuum tubes.
+00:04:52,920 --> 00:05:02,672
+going to start it and as I move it
+up slowly, you may not be able to see
 
+106
+00:05:02,672 --> 00:05:04,840
+the movement but
+
+107
+00:05:04,840 --> 00:05:10,790
+you probably can hear the movement.
+It is just fighting and it's going
+
+108
+00:05:10,790 --> 00:05:11,980
+back and forth
+
+109
+00:05:11,980 --> 00:05:16,950
+and it's neither zero nor one at this
+point. If I go up higher, then it
+
+110
+00:05:16,950 --> 00:05:18,000
+switches and it
+
+111
+00:05:18,000 --> 00:05:24,308
+stops and that transition is an
+important part of turning analog devices
+
+112
+00:05:24,308 --> 00:05:25,360
+into digital
+
+113
+00:05:25,360 --> 00:05:28,568
+devices because we have to compensate
+for that. We have to make sure
+
+114
+00:05:28,568 --> 00:05:29,560
+that whatever voltage
+
+115
+00:05:29,560 --> 00:05:34,730
+it is that leaves this in an intermediate
+state halfway between zero and
+
+116
+00:05:34,730 --> 00:05:35,880
+one is something
+
+117
+00:05:35,880 --> 00:05:43,159
+we compensate for with logic outside
+of this device. So here I have some
+
+118
+00:05:43,159 --> 00:05:45,080
+consumer packaging.
+
+119
+00:05:45,080 --> 00:05:50,237
+And in the 1950s and the 1960s, we
+would have radios and televisions in
+
+120
+00:05:50,237 --> 00:05:51,400
+our homes and we
+
+121
+00:05:51,400 --> 00:05:55,606
+would have to go to the store and
+buy new tubes when the tubes broke
+
+122
+00:05:55,606 --> 00:05:56,720
+down. So this tube
+
+123
+00:05:56,720 --> 00:06:02,948
+that I showed you before actually
+has a number. Its number is 6CG8A and
+
+124
+00:06:02,948 --> 00:06:04,440
+after this I will
+
+125
+00:06:04,440 --> 00:06:07,751
+show you the spec that you can still
+read online for that. The other
+
+126
+00:06:07,751 --> 00:06:08,920
+thing that's interesting
+
+127
+00:06:08,920 --> 00:06:12,375
+is the packaging. It's a little paper
+but it was designed for you to go
+
+128
+00:06:12,375 --> 00:06:12,960
+to the store
+
+129
+00:06:12,960 --> 00:06:17,838
+and to be able to bring home this
+somewhat fragile device and not break
+
+130
+00:06:17,838 --> 00:06:18,800
+it. So here is
+
+131
+00:06:18,800 --> 00:06:23,034
+the tube I showed you before and
+we'll look at the specification and
+
+132
+00:06:23,034 --> 00:06:24,280
+you'll see the pins.
+
+133
+00:06:24,280 --> 00:06:28,686
+There's nine pins. It talks about
+the height and you'll see a bunch of
+
+134
+00:06:28,686 --> 00:06:29,820
+graphs as compared
+
+135
+00:06:29,820 --> 00:06:33,665
+to if you put certain amounts of
+electricity and voltage on certain pins
+
+136
+00:06:33,665 --> 00:06:34,680
+then certain things
+
+137
+00:06:34,680 --> 00:06:38,222
+happen. So there's a whole bunch of
+graphs. So later I'll start talking
+
+138
+00:06:38,222 --> 00:06:39,120
+to you about those
+
+139
+00:06:39,120 --> 00:06:46,698
+graphs in the abstract. Here are the
+specifications of the 6CG8A. It has
+
+140
+00:06:46,698 --> 00:06:49,120
+nine inputs. It's about
+
+141
+00:06:49,120 --> 00:06:54,253
+2.1 inches tall and you can see
+which inputs go to the grid, which
+
+142
+00:06:54,253 --> 00:06:56,120
+inputs go to the heater,
+
+143
+00:06:56,120 --> 00:07:01,396
+and which inputs go to the output
+voltage that then is the amplified
+
+144
+00:07:01,396 --> 00:07:02,560
+output voltage.
+
+145
+00:07:02,560 --> 00:07:07,755
+We have these physical devices, these
+digital tubes, and their original
+
+146
+00:07:07,755 --> 00:07:09,000
+purpose was to do
+
+147
+00:07:09,000 --> 00:07:15,065
+amplification. And to do amplification
+well you want a nice smooth
+
+148
+00:07:15,065 --> 00:07:16,720
+transition as your
+
+149
+00:07:16,720 --> 00:07:20,182
+input voltage is increased. You want
+a smooth transition for your output
+
+150
+00:07:20,182 --> 00:07:21,000
+voltage. You want
+
+151
+00:07:21,000 --> 00:07:23,751
+the output voltage to be higher
+but you also want it to be smooth
+
+152
+00:07:23,751 --> 00:07:24,640
+because you're trying
+
+153
+00:07:24,640 --> 00:07:29,954
+to do an amplification. And so the
+right curve has a nice sort of 45
+
+154
+00:07:29,954 --> 00:07:31,440
+degree angle linear
+
+155
+00:07:31,440 --> 00:07:37,384
+sloped amplification. The problem is
+that when you have such a long time
+
+156
+00:07:37,384 --> 00:07:38,540
+before it kind
+
+157
+00:07:38,540 --> 00:07:42,390
+of goes from the low voltage to
+the high voltage that makes the
+
+158
+00:07:42,390 --> 00:07:44,040
+transition period too long.
+
+159
+00:07:44,040 --> 00:07:48,585
+So there's a voltage range that's a
+zero, there's a voltage range that's
+
+160
+00:07:48,585 --> 00:07:49,280
+transition,
+
+161
+00:07:49,280 --> 00:07:54,045
+and then there's a voltage range
+that is one. So by changing the sizes
+
+162
+00:07:54,045 --> 00:07:55,680
+of things and resistance
+
+163
+00:07:55,680 --> 00:08:00,911
+etc., you can build a valve that is
+not as good of an audio amplifier
+
+164
+00:08:00,911 --> 00:08:02,200
+but more suitable
+
+165
+00:08:02,200 --> 00:08:07,259
+for digital. And what you want to do
+is you want to take the transition
+
+166
+00:08:07,259 --> 00:08:08,400
+period from sort
+
+167
+00:08:08,400 --> 00:08:13,224
+of zero to one and make that more
+narrow, meaning that it goes quickly
+
+168
+00:08:13,224 --> 00:08:14,120
+from quiet to
+
+169
+00:08:14,120 --> 00:08:18,839
+loud, in a sense, more quickly than
+you'd want for a real amplifier. And
+
+170
+00:08:18,839 --> 00:08:19,560
+you kind of
+
+171
+00:08:19,560 --> 00:08:23,932
+want it at the one third point, right?
+So as the input voltage goes from
+
+172
+00:08:23,932 --> 00:08:24,600
+zero to the
+
+173
+00:08:24,600 --> 00:08:29,305
+one third point, it's kind of zero.
+And then there's a short transition
+
+174
+00:08:29,305 --> 00:08:30,300
+but by the time
+
+175
+00:08:30,300 --> 00:08:36,516
+it gets to like half of the input
+voltage, the output is a one. So the
+
+176
+00:08:36,516 --> 00:08:37,760
+input could be
+
+177
+00:08:37,760 --> 00:08:44,588
+from 0.1, 0.2, 0.3, 0.4, 0.5.
+But by the time the input voltage is
+
+178
+00:08:44,588 --> 00:08:46,140
+halfway to one,
+
+179
+00:08:46,140 --> 00:08:51,248
+the output voltage is one.
+And this allows for what we call
+
+180
+00:08:51,248 --> 00:08:53,760
+regeneration. So if a circuit
+
+181
+00:08:53,760 --> 00:08:57,261
+has an output that we want to be a
+zero or one and we want that to be an
+
+182
+00:08:57,261 --> 00:08:58,040
+input to another
+
+183
+00:08:58,040 --> 00:09:03,112
+circuit, then we can regenerate that.
+So you might get like 0.7 coming
+
+184
+00:09:03,112 --> 00:09:04,200
+from a previous
+
+185
+00:09:04,200 --> 00:09:08,368
+circuit and then want it to be one
+going into the next circuit. And so
+
+186
+00:09:08,368 --> 00:09:09,560
+the idea is you tune
+
+187
+00:09:09,560 --> 00:09:14,384
+these things so they go up quickly
+and to some degree early so that we
+
+188
+00:09:14,384 --> 00:09:15,280
+get through a
+
+189
+00:09:15,280 --> 00:09:20,382
+fast transition stage and a long
+regeneration stage so that you always
+
+190
+00:09:20,382 --> 00:09:21,840
+can predictably have
+
+191
+00:09:21,840 --> 00:09:27,997
+a zero or a one, even with a very
+analog device. So valves, as we've
+
+192
+00:09:27,997 --> 00:09:30,080
+talked, they take a lot
+
+193
+00:09:30,080 --> 00:09:33,814
+of power. They generate a lot of
+heat. Most of the tubes have heaters
+
+194
+00:09:33,814 --> 00:09:34,680
+inside them that
+
+195
+00:09:34,680 --> 00:09:39,517
+made it easier for the electrons
+to come off the cathode. They're
+
+196
+00:09:39,517 --> 00:09:41,080
+physically large. How
+
+197
+00:09:41,080 --> 00:09:47,260
+many gigabytes can you put? You can't.
+A hundred bytes would be large to
+
+198
+00:09:47,260 --> 00:09:48,720
+build with tubes.
+
+199
+00:09:48,720 --> 00:09:51,195
+They're expensive and complex to
+manufacture because they're made of
+
+200
+00:09:51,195 --> 00:09:51,960
+glass. They have tiny
+
+201
+00:09:51,960 --> 00:09:56,619
+little wires in them that are hard
+to manufacture and put together. And
+
+202
+00:09:56,619 --> 00:09:58,260
+they have to be a vacuum.
+
+203
+00:09:58,260 --> 00:10:01,478
+They do have a soft electronic
+glow-in-the-dark. The soft electronic
+
+204
+00:10:01,478 --> 00:10:02,520
+glow-in-the-dark is to
+
+205
+00:10:02,520 --> 00:10:06,756
+some an advantage and, of course,
+from a technology and electronics
+
+206
+00:10:06,756 --> 00:10:08,400
+perspective, when we think
+
+207
+00:10:08,400 --> 00:10:12,405
+about computers, they're a disadvantage.
+So up next we're going to talk
+
+208
+00:10:12,405 --> 00:10:13,760
+about the semiconductors
+
+209
+00:10:13,760 --> 00:10:28,720
+which begin to address some of the
+disadvantages of valves/vacuum tubes.

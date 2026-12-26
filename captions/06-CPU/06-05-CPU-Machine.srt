@@ -1,1269 +1,1410 @@
 1
-00:00:00,000 --> 00:00:06,100
+00:00:00,000 --> 00:00:04,511
 So now we're going to do a bit of a
 deep dive into the machine language
-of our CDC 6504 emulator.
 
 2
-00:00:06,100 --> 00:00:15,200
+00:00:04,511 --> 00:00:06,100
+of our CDC 6504 emulator.
+
+3
+00:00:06,100 --> 00:00:10,816
 I would suggest that if you're doing
 extensive work or even if you have
+
+4
+00:00:10,816 --> 00:00:15,200
 some visual limitations that you
 look at the online documentation.
 
-3
-00:00:15,200 --> 00:00:25,000
+5
+00:00:15,200 --> 00:00:20,766
 It's complete and it's simple and to
 some degree this lecture is really
+
+6
+00:00:20,766 --> 00:00:25,000
 derived from the online
 documentation of the CDC 6504.
 
-4
-00:00:25,000 --> 00:00:28,800
+7
+00:00:25,000 --> 00:00:28,336
 And so we always are going to start
 and talk about the register and just
+
+8
+00:00:28,336 --> 00:00:28,800
 review it.
 
-5
+9
 00:00:28,800 --> 00:00:32,100
 Hopefully after a couple of lectures
 it'll be sort of natural to you.
 
-6
+10
 00:00:32,100 --> 00:00:37,400
 The program counter is the what next.
 Instruction memory starts at zero.
 
-7
-00:00:37,400 --> 00:00:51,100
+11
+00:00:37,400 --> 00:00:43,177
 The accumulator is the best register
 so the CDC 6504 is an accumulator
-based computer which means that you
-can do more things with the
+
+12
+00:00:43,177 --> 00:00:48,376
+based computer which means that
+you can do more things with the
+
+13
+00:00:48,376 --> 00:00:51,100
 accumulator than other registers.
 
-8
-00:00:51,100 --> 00:00:57,600
-There are flags,
-the Z and the N and there's actually
-more in the 6502 but Z and the N is
+14
+00:00:51,100 --> 00:00:55,352
+There are flags, the Z and the N and
+there's actually more in the 6502
+
+15
+00:00:55,352 --> 00:00:57,600
+but Z and the N is
 all I put in here.
 
-9
-00:00:57,600 --> 00:01:04,300
+16
+00:00:57,600 --> 00:01:02,337
 Z says when you're fiddling with
-registers was the last result zero
-or was the last result negative.
+registers was the last result zero or
 
-10
+17
+00:01:02,337 --> 00:01:04,300
+was the last result negative.
+
+18
 00:01:04,300 --> 00:01:09,400
 And these are used to control ifs
 and jumps and loops, the Z and the N.
 
-11
-00:01:09,400 --> 00:01:18,200
+19
+00:01:09,400 --> 00:01:13,510
 The X and the Y are index registers.
 They're just a little less capable
+
+20
+00:01:13,510 --> 00:01:17,621
 of the accumulator register and
-they're actually used in index loads
-as we'll see.
+they're actually used in index loads as
 
-12
-00:01:18,200 --> 00:01:21,800
-Instruction memory is shown
-in base two for easy decoding.
+21
+00:01:17,621 --> 00:01:21,800
+we'll see. Instruction memory is
+shown in base two for easy decoding.
 
-13
-00:01:21,800 --> 00:01:29,900
+22
+00:01:21,800 --> 00:01:26,541
 Now the data memory I show that in
-hex because mostly what we're
-putting in the data memory is
+hex because mostly what we're putting
+
+23
+00:01:26,541 --> 00:01:29,900
+in the data memory is
 strings and ASCII characters.
 
-14
-00:01:29,900 --> 00:01:41,500
-Okay, so the index instructions are
-good for loops and the X and Y
+24
+00:01:29,900 --> 00:01:34,745
+Okay, so the index instructions
+are good for loops and the X and Y
+
+25
+00:01:34,745 --> 00:01:39,591
 registers are often used to control
 counted loops or actually look
+
+26
+00:01:39,591 --> 00:01:41,500
 things up within an array.
 
-15
-00:01:41,500 --> 00:01:51,600
+27
+00:01:41,500 --> 00:01:46,622
 And so we have an opcode to clear
-the X register,
-clear the Y register,
-add one to it,
-add one to X and Y and then subtract
-one from X and Y.
+the X register, clear the Y register,
 
-16
-00:01:51,600 --> 00:01:59,600
-Now if you think about it,
-the CPU that we built clears and
-increments with two instructions.
+28
+00:01:46,622 --> 00:01:51,600
+add one to it, add one to X and Y
+and then subtract one from X and Y.
 
-17
+29
+00:01:51,600 --> 00:01:57,686
+Now if you think about it, the CPU
+that we built clears and increments
+
+30
+00:01:57,686 --> 00:01:59,600
+with two instructions.
+
+31
 00:01:59,600 --> 00:02:05,000
 So we had an instruction of one which
 increments and zero which clears.
 
-18
+32
 00:02:05,000 --> 00:02:09,900
 So in addition to 8-bit instructions,
 there are 16-bit instructions.
 
-19
-00:02:09,900 --> 00:02:17,500
-And so in 16-bit instructions,
-there is usually a numeric value or
-a constant or an address that is in
-the immediately following.
+33
+00:02:09,900 --> 00:02:13,937
+And so in 16-bit instructions, there
+is usually a numeric value or a
 
-20
+34
+00:02:13,937 --> 00:02:17,500
+constant or an address that is
+in the immediately following.
+
+35
 00:02:17,500 --> 00:02:22,000
 So that means that the program
 counter in this case goes up by two.
 
-21
+36
 00:02:22,000 --> 00:02:27,000
 And so the load A instruction
 can take a constant value.
 
-22
+37
 00:02:27,000 --> 00:02:31,500
 So you can load A, the character
 asterisk, which is a 42.
 
-23
+38
 00:02:31,500 --> 00:02:35,300
 And so you see the load A
 instruction at memory location zero.
 
-24
+39
 00:02:35,300 --> 00:02:40,800
 And then the actual 42 value, in this
 case base two, is instruction one.
 
-25
-00:02:40,800 --> 00:02:50,100
+40
+00:02:40,800 --> 00:02:45,999
 Or you can basically say we're going
-to do a load,
-but the address that we want to load
-from is taken from the following
-8-bits.
+to do a load, but the address that
 
-26
-00:02:50,100 --> 00:02:56,800
-In this case,
-we're going to load from memory
-location two and the two is stored
-in instruction memory location
-three.
+41
+00:02:45,999 --> 00:02:50,100
+we want to load from is taken
+from the following 8-bits.
 
-27
+42
+00:02:50,100 --> 00:02:54,108
+In this case, we're going to load
+from memory location two and the two
+
+43
+00:02:54,108 --> 00:02:56,800
+is stored in instruction
+memory location three.
+
+44
 00:02:56,800 --> 00:02:58,700
 So we call these immediate.
 
-28
-00:02:58,700 --> 00:03:05,700
+45
+00:02:58,700 --> 00:03:02,489
 And the reason we kind of call these
 things immediate is the constant or
-the address is immediately following
-the instruction in case.
 
-29
+46
+00:03:02,489 --> 00:03:05,700
+the address is immediately
+following the instruction in case.
+
+47
 00:03:05,700 --> 00:03:08,400
 And so these turn into
 16-bit instructions.
 
-30
-00:03:08,400 --> 00:03:15,400
+48
+00:03:08,400 --> 00:03:12,161
 You can see it as you load one
-instruction in and there will
-probably be both a current
-instruction register and an
-immediate register.
+instruction in and there will probably be
 
-31
-00:03:15,400 --> 00:03:21,400
+49
+00:03:12,161 --> 00:03:15,400
+both a current instruction
+register and an immediate register.
+
+50
+00:03:15,400 --> 00:03:20,640
 And you would notice that this
-instruction that we just loaded has
-an immediate.
+instruction that we just loaded has an
 
-32
-00:03:21,400 --> 00:03:27,200
-And so we'd load both of those
-things and then have them in the CPU
-to work.
+51
+00:03:20,640 --> 00:03:21,400
+immediate.
 
-33
-00:03:27,200 --> 00:03:31,300
-So loading and storing
+52
+00:03:21,400 --> 00:03:26,813
+And so we'd load both of those things
+and then have them in the CPU to
+
+53
+00:03:26,813 --> 00:03:31,300
+work. So loading and storing
 operations are important.
 
-34
-00:03:31,300 --> 00:03:40,000
+54
+00:03:31,300 --> 00:03:35,839
 So you can load into the A register,
-the X register,
-and the Y register,
+the X register, and the Y register,
+
+55
+00:03:35,839 --> 00:03:40,000
 and you can store into the A
-register, X register,
-and Y register.
+register, X register, and Y register.
 
-35
-00:03:40,000 --> 00:03:46,400
+56
+00:03:40,000 --> 00:03:45,973
 And you can either load a constant
-like set A to zero, load A,
-hashtag zero.
+like set A to zero, load A, hashtag
 
-36
-00:03:46,400 --> 00:03:53,600
-Or you can say go get memory
+57
+00:03:45,973 --> 00:03:53,600
+zero. Or you can say go get memory
 location F3 and load that in.
 
-37
+58
 00:03:53,600 --> 00:03:56,900
 And so those are the instructions
 that do loading and storing.
 
-38
+59
 00:03:56,900 --> 00:04:01,900
 Now, when we start dealing with the
 arrays, we can use the X and the Y.
 
-39
-00:04:01,900 --> 00:04:07,700
+60
+00:04:01,900 --> 00:04:05,518
 So we can say this address is kind
 of the beginning of the array and
-then X and Y are the offset in the
-array.
 
-40
+61
+00:04:05,518 --> 00:04:07,700
+then X and Y are the
+offset in the array.
+
+62
 00:04:07,700 --> 00:04:11,300
 So you start seeing that
 you can set X to zero.
 
-41
-00:04:11,300 --> 00:04:21,200
-You can load something from a
-starting point in memory plus X and
-then you can add one to zero and
-then load something again from that
-same place in memory plus X.
+63
+00:04:11,300 --> 00:04:15,604
+You can load something from a starting
+point in memory plus X and then
 
-42
-00:04:21,200 --> 00:04:29,500
+64
+00:04:15,604 --> 00:04:19,785
+you can add one to zero and then
+load something again from that same
+
+65
+00:04:19,785 --> 00:04:21,200
+place in memory plus X.
+
+66
+00:04:21,200 --> 00:04:28,435
 And then X become and Y are really
 well designed to use as iteration
+
+67
+00:04:28,435 --> 00:04:29,500
 variables.
 
-43
-00:04:29,500 --> 00:04:35,700
+68
+00:04:29,500 --> 00:04:32,757
 And then this is where the
-accumulator is important,
-where the accumulator is the
-register that can do the most
-things.
+accumulator is important, where the
 
-44
+69
+00:04:32,757 --> 00:04:35,700
+accumulator is the register
+that can do the most things.
+
+70
 00:04:35,700 --> 00:04:38,000
 So we can't add arbitrary values.
 
-45
-00:04:38,000 --> 00:04:44,300
-So we can't add we can add one to X
-and Y registers,
-but we can't add five.
+71
+00:04:38,000 --> 00:04:43,874
+So we can't add we can add one to
+X and Y registers, but we can't add
 
-46
-00:04:44,300 --> 00:04:48,200
-So ADC hashtag five adds five to it.
+72
+00:04:43,874 --> 00:04:48,200
+five. So ADC hashtag
+five adds five to it.
 
-47
-00:04:48,200 --> 00:04:54,300
-So the same for subtraction and that
-you can either add an immediate
+73
+00:04:48,200 --> 00:04:52,860
+So the same for subtraction and
+that you can either add an immediate
+
+74
+00:04:52,860 --> 00:04:54,300
 value like a constant
 
-48
-00:04:54,300 --> 00:04:57,800
+75
+00:04:54,300 --> 00:04:57,281
 or you can go into some memory and
 grab that memory and add it to the
+
+76
+00:04:57,281 --> 00:04:57,800
 accumulator.
 
-49
+77
 00:04:57,800 --> 00:05:03,400
 So you can see it says ACC equals
 ACC plus memory bracket address.
 
-50
-00:05:03,400 --> 00:05:07,200
+78
+00:05:03,400 --> 00:05:06,810
 That means that we're adding in the
 data memory at the position that's
+
+79
+00:05:06,810 --> 00:05:07,200
 address.
 
-51
-00:05:07,200 --> 00:05:12,100
+80
+00:05:07,200 --> 00:05:10,547
 But the address it's an immediate
 instruction and the next one is the
+
+81
+00:05:10,547 --> 00:05:12,100
 address that we're going to add.
 
-52
+82
 00:05:12,100 --> 00:05:16,000
 So adding and subtracting
 is the accumulator.
 
-53
-00:05:16,000 --> 00:05:26,700
+83
+00:05:16,000 --> 00:05:21,309
 Now the everything that is adding,
-subtracting, loading,
-storing, whatever is doing to
-whatever register sets the Z and the
-N flags.
+subtracting, loading, storing,
 
-54
-00:05:26,700 --> 00:05:33,700
+84
+00:05:21,309 --> 00:05:26,700
+whatever is doing to whatever
+register sets the Z and the N flags.
+
+85
+00:05:26,700 --> 00:05:32,427
 And so it just as part of the final
 putting the value into the register,
+
+86
+00:05:32,427 --> 00:05:33,700
 it sets Z and N.
 
-55
-00:05:33,700 --> 00:05:38,900
+87
+00:05:33,700 --> 00:05:38,626
 So if the value we put in to the
-register was zero,
-the Z flag will be a one.
+register was zero, the Z flag will be a
 
-56
+88
+00:05:38,626 --> 00:05:38,900
+one.
+
+89
 00:05:38,900 --> 00:05:43,900
 It'll be set. If the value we put
 in was 42, the Z flag will be zero.
 
-57
-00:05:43,900 --> 00:05:50,500
+90
+00:05:43,900 --> 00:05:48,040
 And the same with positive and
-negative. Negative numbers are
-numbers that have the first bit,
+negative. Negative numbers are numbers
+
+91
+00:05:48,040 --> 00:05:50,500
+that have the first bit,
 the tie bit one.
 
-58
-00:05:50,500 --> 00:05:53,900
-We're not doing too much.
-We won't be doing too much with
-negative in this class.
+92
+00:05:50,500 --> 00:05:53,432
+We're not doing too much. We won't
+be doing too much with negative in
 
-59
-00:05:53,900 --> 00:06:00,300
-We'll mostly be setting the zero,
-but you can do like less than or
-equal with the negative.
+93
+00:05:53,432 --> 00:05:53,900
+this class.
 
-60
-00:06:00,300 --> 00:06:06,900
+94
+00:05:53,900 --> 00:05:59,020
+We'll mostly be setting the zero, but
+you can do like less than or equal
+
+95
+00:05:59,020 --> 00:06:00,300
+with the negative.
+
+96
+00:06:00,300 --> 00:06:04,994
 So combinations of Z and N can do
-greater than or equal,
-less than or equal, et cetera,
-et cetera.
+greater than or equal, less than or
 
-61
-00:06:06,900 --> 00:06:17,000
-And so there is a special
-instruction called the compare
-instruction that says, hey,
-let's check to see if the
-accumulator equals five.
+97
+00:06:04,994 --> 00:06:06,900
+equal, et cetera, et cetera.
 
-62
+98
+00:06:06,900 --> 00:06:12,025
+And so there is a special instruction
+called the compare instruction
+
+99
+00:06:12,025 --> 00:06:17,000
+that says, hey, let's check to see
+if the accumulator equals five.
+
+100
 00:06:17,000 --> 00:06:20,700
 But you're really saying
 five accumulator, check them.
 
-63
+101
 00:06:20,700 --> 00:06:23,800
 It's kind of like a subtraction
 without actually doing the subtraction.
 
-64
-00:06:23,800 --> 00:06:31,500
-And then set, subtract,
-set the Z and N flags from the
-result of the subtraction and then
-throw away the result of the
-subtraction.
+102
+00:06:23,800 --> 00:06:27,827
+And then set, subtract, set the Z
+and N flags from the result of the
 
-65
-00:06:31,500 --> 00:06:41,200
-So that's what the comparison
-operators are. OK.
-And so you can compare the
-accumulator, the X and the Y.
+103
+00:06:27,827 --> 00:06:31,500
+subtraction and then throw away
+the result of the subtraction.
 
-66
-00:06:41,200 --> 00:06:46,800
+104
+00:06:31,500 --> 00:06:38,122
+So that's what the comparison operators
+are. OK. And so you can compare
+
+105
+00:06:38,122 --> 00:06:41,200
+the accumulator, the X and the Y.
+
+106
+00:06:41,200 --> 00:06:45,524
 So there's no if statement in
-machine code.
-All there are are conditional jumps.
+machine code. All there are are
 
-67
-00:06:46,800 --> 00:06:53,700
-And so that you have to get used to
-it. When I started in Fortran,
-everything was a go to before we had
-structured ifs, if then else.
+107
+00:06:45,524 --> 00:06:46,800
+conditional jumps.
 
-68
-00:06:53,700 --> 00:06:59,300
+108
+00:06:46,800 --> 00:06:50,250
+And so that you have to get used
+to it. When I started in Fortran,
+
+109
+00:06:50,250 --> 00:06:53,700
+everything was a go to before we
+had structured ifs, if then else.
+
+110
+00:06:53,700 --> 00:06:58,166
 That that's not in machine code.
-There is a conditional jump,
-which we'll talk about.
+There is a conditional jump, which
 
-69
-00:06:59,300 --> 00:07:08,900
+111
+00:06:58,166 --> 00:06:59,300
+we'll talk about.
+
+112
+00:06:59,300 --> 00:07:02,681
 And the way you get the conditional
 jumps to activate is every
+
+113
+00:07:02,681 --> 00:07:06,445
 instruction that changes a register
 and the compare instructions with
+
+114
+00:07:06,445 --> 00:07:08,900
 don't change registers,
 set the result flags.
 
-70
-00:07:08,900 --> 00:07:16,200
-There's a Z,
-which is was the result zero or not.
-And then the N is was the result
-negative or not.
+115
+00:07:08,900 --> 00:07:14,188
+There's a Z, which is was the result
+zero or not. And then the N is was
 
-71
-00:07:16,200 --> 00:07:20,400
-And so if the result is zero,
-the Z is one and the N is zero,
-because zero is not negative.
+116
+00:07:14,188 --> 00:07:16,200
+the result negative or not.
 
-72
-00:07:20,400 --> 00:07:25,500
-If the result is positive,
-Z is zero because it's not zero and
-N is zero because it's not negative.
+117
+00:07:16,200 --> 00:07:19,420
+And so if the result is zero, the
+Z is one and the N is zero, because
 
-73
+118
+00:07:19,420 --> 00:07:20,400
+zero is not negative.
+
+119
+00:07:20,400 --> 00:07:24,146
+If the result is positive, Z is zero
+because it's not zero and N is zero
+
+120
+00:07:24,146 --> 00:07:25,500
+because it's not negative.
+
+121
 00:07:25,500 --> 00:07:30,700
 And if the result is negative,
 Z is zero and one is negative.
 
-74
-00:07:30,700 --> 00:07:37,500
+122
+00:07:30,700 --> 00:07:34,616
 And yes, you can use these together
-to create greater than,
-greater than or equal to,
-equal, less than,
+to create greater than, greater than
+
+123
+00:07:34,616 --> 00:07:37,500
+or equal to, equal, less than,
 less than or equal to.
 
-75
-00:07:37,500 --> 00:07:47,900
-So that's kind of what you're
-thinking about, right,
-is how to implement what we think of
-as the traditional logical operators
-in a high level language.
+124
+00:07:37,500 --> 00:07:42,492
+So that's kind of what you're thinking
+about, right, is how to implement
 
-76
-00:07:47,900 --> 00:07:55,400
+125
+00:07:42,492 --> 00:07:47,276
+what we think of as the traditional
+logical operators in a high level
+
+126
+00:07:47,276 --> 00:07:47,900
+language.
+
+127
+00:07:47,900 --> 00:07:53,845
 So the closest we have to an if
 statement is a compare and then a
+
+128
+00:07:53,845 --> 00:07:55,400
 conditional jump.
 
-77
+129
 00:07:55,400 --> 00:08:00,500
 And so there are four
 instructions, right?
 
-78
+130
 00:08:00,500 --> 00:08:02,900
 There's more of them,
 but these are the four that matter.
 
-79
+131
 00:08:02,900 --> 00:08:07,300
 The BEQ branch if equal,
 that means the Z flag is set.
 
-80
+132
 00:08:07,300 --> 00:08:11,900
 BNE branch if not equal
 means the Z flag is clear.
 
-81
+133
 00:08:11,900 --> 00:08:17,300
 And then branch minus B, M, I and
 then B, P, L means branch plus.
 
-82
-00:08:17,300 --> 00:08:22,600
-So, for example,
-here's a little tiny bit of code
-that we can do an uppercase.
+134
+00:08:17,300 --> 00:08:21,911
+So, for example, here's a little
+tiny bit of code that we can do an
 
-83
-00:08:22,600 --> 00:08:26,800
+135
+00:08:21,911 --> 00:08:22,600
+uppercase.
+
+136
+00:08:22,600 --> 00:08:26,454
 We're going to convert a lowercase
 to uppercase and leave uppercase
+
+137
+00:08:26,454 --> 00:08:26,800
 alone.
 
-84
-00:08:26,800 --> 00:08:35,300
-OK, so we do a LDA hashtag,
-quote, P, quote,
-which is the ASCII value per P.
+138
+00:08:26,800 --> 00:08:34,620
+OK, so we do a LDA hashtag, quote,
+P, quote, which is the ASCII value
 
-85
-00:08:35,300 --> 00:08:38,800
-Now, normally we'd read this from
-input, but we're not going to.
+139
+00:08:34,620 --> 00:08:38,800
+per P. Now, normally we'd read this
+from input, but we're not going to.
 
-86
+140
 00:08:38,800 --> 00:08:42,400
 We're just going to hard code
 the value we're going to convert.
 
-87
+141
 00:08:42,400 --> 00:08:47,400
 Then we're going to compare
 that to the ASCII value for A.
 
-88
+142
 00:08:47,400 --> 00:08:51,900
 So that comparison then
 sets the Z and the N.
 
-89
-00:08:51,900 --> 00:08:59,100
+143
+00:08:51,900 --> 00:08:57,693
 And then we're going to say BMI to
-location 08,
-which we'll talk about this in a
-second,
+location 08, which we'll talk about
 
-90
-00:08:59,100 --> 00:09:02,500
-how that works,
-how you know that that's 08.
+144
+00:08:57,693 --> 00:08:59,100
+this in a second,
 
-91
-00:09:02,500 --> 00:09:03,400
-That's kind of tricky.
+145
+00:08:59,100 --> 00:09:03,400
+how that works, how you know that
+that's 08. That's kind of tricky.
 
-92
+146
 00:09:03,400 --> 00:09:07,600
 But that's an address in
 instruction memory, the 08.
 
-93
+147
 00:09:07,600 --> 00:09:13,300
 And then if it's minus,
 we will skip the next instruction.
 
-94
+148
 00:09:13,300 --> 00:09:17,600
 But if it's not minus, we're
 going to subtract 20, a hex 20,
 
-95
+149
 00:09:17,600 --> 00:09:19,000
 because that's
 converting to lowercase.
 
-96
-00:09:19,000 --> 00:09:23,900
-If you look at the ASCII table,
-you see that the difference between
-an uppercase A
+150
+00:09:19,000 --> 00:09:23,234
+If you look at the ASCII table, you
+see that the difference between an
 
-97
-00:09:23,900 --> 00:09:27,300
-and a lowercase A is 20.
+151
+00:09:23,234 --> 00:09:27,300
+uppercase A and a lowercase A is 20.
 
-98
+152
 00:09:27,300 --> 00:09:32,200
 The lowercase A is 20 hex
 higher than an uppercase A.
 
-99
-00:09:32,200 --> 00:09:38,000
-And then that BMI 08,
-if it's already uppercase,
-meaning it's a lower number,
+153
+00:09:32,200 --> 00:09:37,465
+And then that BMI 08, if it's already
+uppercase, meaning it's a lower
 
-100
-00:09:38,000 --> 00:09:40,400
-that jumps to the BRK
-and the program stops.
+154
+00:09:37,465 --> 00:09:40,400
+number, that jumps to the
+BRK and the program stops.
 
-101
+155
 00:09:40,400 --> 00:09:47,200
 You can think of this as if the
 accumulator is less than the letter A,
 
-102
+156
 00:09:47,200 --> 00:09:49,700
 we're going to skip
 the next instruction.
 
-103
+157
 00:09:49,700 --> 00:09:55,000
 And if we don't skip,
 we're going to subtract 20 hex.
 
-104
+158
 00:09:55,000 --> 00:09:56,600
 And if we do skip, we're done.
 
-105
+159
 00:09:56,600 --> 00:09:59,300
 And then in the accumulator
 will be the uppercase letter,
 
-106
+160
 00:09:59,300 --> 00:10:03,400
 whether or not the original letter
 that was loaded into the accumulator
 
-107
+161
 00:10:03,400 --> 00:10:07,800
 was uppercase or lowercase.
 
-108
+162
 00:10:07,800 --> 00:10:11,000
 And so this is where
 flowcharts come back.
 
-109
+163
 00:10:11,000 --> 00:10:14,000
 Remember I said
 flowcharts are not cool.
 
-110
+164
 00:10:14,000 --> 00:10:16,900
 Although if you ask AI,
 often flowcharts are cool.
 
-111
+165
 00:10:16,900 --> 00:10:18,600
 They're very retro.
 
-112
+166
 00:10:18,600 --> 00:10:24,200
 Well, the key to flowcharts is that
 they work exactly like assembly
 
-113
+167
 00:10:24,200 --> 00:10:26,000
 and machine language.
 
-114
-00:10:26,000 --> 00:10:30,900
+168
+00:10:26,000 --> 00:10:30,181
 And so if we look at the first
-instruction,
-which is loading the accumulator
+instruction, which is loading the
 
-115
-00:10:30,900 --> 00:10:35,300
-with the letter,
-the lowercase P,
-then we're doing a compare
+169
+00:10:30,181 --> 00:10:34,566
+accumulator with the letter, the
+lowercase P, then we're doing a compare
+
+170
+00:10:34,566 --> 00:10:35,300
 instruction.
 
-116
-00:10:35,300 --> 00:10:38,800
+171
+00:10:35,300 --> 00:10:38,406
 So the compare instruction is not
-something we think of in a high
-level language.
+something we think of in a high level
 
-117
-00:10:38,800 --> 00:10:40,500
-We're asking a question.
+172
+00:10:38,406 --> 00:10:40,500
+language. We're asking a question.
 
-118
+173
 00:10:40,500 --> 00:10:45,800
 We're like, huh, compare the
 accumulator to A and set the flags.
 
-119
+174
 00:10:45,800 --> 00:10:47,900
 That's what the compare
 instruction is doing.
 
-120
+175
 00:10:47,900 --> 00:10:54,900
 Is accumulator equal to
 less than or greater than A?
 
-121
-00:10:54,900 --> 00:11:02,100
-And so then we say,
-was the result of that particular
-compare, a BMI, negative?
+176
+00:10:54,900 --> 00:11:01,269
+And so then we say, was the result
+of that particular compare, a BMI,
 
-122
-00:11:02,100 --> 00:11:05,400
-Because BMI means is the N flag set?
+177
+00:11:01,269 --> 00:11:05,400
+negative? Because BMI
+means is the N flag set?
 
-123
-00:11:05,400 --> 00:11:13,000
-And if the N flag is set,
-we're going to jump to instruction
-memory location 08.
+178
+00:11:05,400 --> 00:11:11,845
+And if the N flag is set, we're
+going to jump to instruction memory
 
-124
+179
+00:11:11,845 --> 00:11:13,000
+location 08.
+
+180
 00:11:13,000 --> 00:11:15,300
 If not, we're going to fall through.
 
-125
-00:11:15,300 --> 00:11:24,400
-And by the way,
-the actual $0.08 is in the
-immediately following instruction
-memory.
+181
+00:11:15,300 --> 00:11:22,316
+And by the way, the actual $0.08
+is in the immediately following
 
-126
+182
+00:11:22,316 --> 00:11:24,400
+instruction memory.
+
+183
 00:11:24,400 --> 00:11:28,500
 And so where to jump is the 08.
 
-127
+184
 00:11:28,500 --> 00:11:33,200
 Then if we don't jump,
 we're going to subtract 20 hex.
 
-128
+185
 00:11:33,200 --> 00:11:36,200
 And the 20 is also
 in immediate memory.
 
-129
+186
 00:11:36,200 --> 00:11:44,200
 And then the place the program
 stops is at instruction memory 0x08.
 
-130
+187
 00:11:44,200 --> 00:11:47,900
 So the way, if you're
 doing this by hand,
 
-131
-00:11:47,900 --> 00:11:55,100
-you actually kind of leave
-instruction memory 05 blank,
-lay everything else out.
+188
+00:11:47,900 --> 00:11:54,279
+you actually kind of leave instruction
+memory 05 blank, lay everything
 
-132
-00:11:55,100 --> 00:11:59,200
-And then you see where 0x08,
-the halt works.
+189
+00:11:54,279 --> 00:11:59,200
+else out. And then you see
+where 0x08, the halt works.
 
-133
+190
 00:11:59,200 --> 00:12:06,500
 And then you would go copy that
 back in to the 0x05 memory location.
 
-134
+191
 00:12:06,500 --> 00:12:11,800
 That seems painful,
 painful even for eight instructions.
 
-135
+192
 00:12:11,800 --> 00:12:15,500
 Thankfully, we have this thing
 called assembly language.
 
-136
+193
 00:12:15,500 --> 00:12:18,700
 So there's no need to compute
 these instructions by hand.
 
-137
+194
 00:12:18,700 --> 00:12:24,000
 And so if you look at the BMI
 in this code, you say BMI skip.
 
-138
+195
 00:12:24,000 --> 00:12:26,500
 And then right before the
 instruction that you want to skip to,
 
-139
+196
 00:12:26,500 --> 00:12:29,900
 you put a little label with a colon,
 so skip colon.
 
-140
+197
 00:12:29,900 --> 00:12:33,700
 Now, it turns out that just like
 I told you on the last slide,
 
-141
+198
 00:12:33,700 --> 00:12:36,500
 the assembler is making two passes.
 
-142
-00:12:36,500 --> 00:12:42,100
+199
+00:12:36,500 --> 00:12:41,462
 It literally is assembling all the
 code and remembering where it needs
-to change
 
-143
-00:12:42,100 --> 00:12:42,900
-addresses.
+200
+00:12:41,462 --> 00:12:42,900
+to change addresses.
 
-144
-00:12:42,900 --> 00:12:46,500
+201
+00:12:42,900 --> 00:12:46,354
 So it kind of keeps track of that's
 going to wherever skip turns out to
-be,
 
-145
-00:12:46,500 --> 00:12:48,300
-because skip could be later.
+202
+00:12:46,354 --> 00:12:48,300
+be, because skip could be later.
 
-146
-00:12:48,300 --> 00:12:51,600
-So it has to do it all,
-has to lay it all out,
-has to figure out where it's going
+203
+00:12:48,300 --> 00:12:51,187
+So it has to do it all, has to lay
+it all out, has to figure out where
 
-147
+204
+00:12:51,187 --> 00:12:51,600
+it's going
+
+205
 00:12:51,600 --> 00:12:56,500
 to go in the memory, and then it
 has to go back and replace the skip
 
-148
+206
 00:12:56,500 --> 00:12:59,200
 with the eight hex so that
 it knows what it's doing.
 
-149
+207
 00:12:59,200 --> 00:13:00,800
 But for us, we don't care.
 
-150
+208
 00:13:00,800 --> 00:13:02,000
 We write assembly language.
 
-151
-00:13:02,000 --> 00:13:08,900
+209
+00:13:02,000 --> 00:13:08,440
 We use labels and the whole notion
 that you've got to do two passes by
-hand,
 
-152
-00:13:08,900 --> 00:13:11,000
-we just write assembly language.
+210
+00:13:08,440 --> 00:13:11,000
+hand, we just write
+assembly language.
 
-153
+211
 00:13:11,000 --> 00:13:18,400
 And so our larger example codes
 will be assembly language.
 
-154
+212
 00:13:18,400 --> 00:13:23,200
 And so the jumps, like I said,
 are far simpler than if logic.
 
-155
+213
 00:13:23,200 --> 00:13:27,700
 So in addition to the BEQ,
 the branch equal, branch not equal,
 
-156
+214
 00:13:27,700 --> 00:13:32,900
 branch minus, and branch plus,
 we also have an unconditional jump.
 
-157
+215
 00:13:32,900 --> 00:13:36,700
 That's ignoring jump to an address.
 
-158
+216
 00:13:36,700 --> 00:13:41,600
 That just says don't look at the
 flags, just unconditionally jump.
 
-159
+217
 00:13:41,600 --> 00:13:44,300
 But just think about
 this for a second.
 
-160
+218
 00:13:44,300 --> 00:13:49,600
 The PC, the program counter,
 is itself a register.
 
-161
+219
 00:13:49,600 --> 00:13:57,800
 So even though we have these opcodes
 that say branch, sure, or jump,
 
-162
+220
 00:13:57,800 --> 00:14:01,800
 in a sense, you could think of
 these as just a set of the PC.
 
-163
+221
 00:14:01,800 --> 00:14:07,400
 If we had a assembly language
 that said set PC to this address,
 
-164
-00:14:07,400 --> 00:14:12,800
+222
+00:14:07,400 --> 00:14:11,990
 then that would mean that the PC,
 the next time it would retrieve an
-instruction,
 
-165
-00:14:12,800 --> 00:14:14,000
+223
+00:14:11,990 --> 00:14:14,000
+instruction,
 would go to where it's at.
 
-166
+224
 00:14:14,000 --> 00:14:19,800
 So you can think of a jump as
 set the PC to this address.
 
-167
-00:14:19,800 --> 00:14:25,600
-Or a jump conditional says,
-if this condition is true,
-set the PC to this address.
+225
+00:14:19,800 --> 00:14:24,669
+Or a jump conditional says, if this
+condition is true, set the PC to
 
-168
-00:14:25,600 --> 00:14:29,600
-And of course,
+226
+00:14:24,669 --> 00:14:29,600
+this address. And of course,
 these are all 16-bit instructions.
 
-169
-00:14:29,600 --> 00:14:37,800
+227
+00:14:29,600 --> 00:14:37,238
 And so that address is in the
-immediately following memory
-location, okay?
+immediately following memory location,
 
-170
-00:14:37,800 --> 00:14:43,800
-So there are also no for and
+228
+00:14:37,238 --> 00:14:43,800
+okay? So there are also no for and
 while loops in machine language.
 
-171
-00:14:43,800 --> 00:14:49,900
-And so we have to construct them
-with these comparisons and
-conditional branching.
+229
+00:14:43,800 --> 00:14:49,146
+And so we have to construct them with
+these comparisons and conditional
 
-172
+230
+00:14:49,146 --> 00:14:49,900
+branching.
+
+231
 00:14:49,900 --> 00:14:54,200
 So I'm not going to bother showing
 you the machine language for this.
 
-173
+232
 00:14:54,200 --> 00:14:56,900
 The emulator will
 allow you to see that.
 
-174
+233
 00:14:56,900 --> 00:14:58,200
 I'm just going to
 show you the assembly.
 
-175
+234
 00:14:58,200 --> 00:15:01,400
 So on the left is assembly language.
 
-176
+235
 00:15:01,400 --> 00:15:06,700
 And assembly language is a textual
 language that is not zeros and ones,
 
-177
-00:15:06,700 --> 00:15:12,200
-but there is a one-to-one
-correspondence that every single
-assembly language
+236
+00:15:06,700 --> 00:15:11,613
+but there is a one-to-one correspondence
+that every single assembly
 
-178
-00:15:12,200 --> 00:15:15,300
-statement turns into directly
-into machine language.
+237
+00:15:11,613 --> 00:15:15,300
+language statement turns into
+directly into machine language.
 
-179
+238
 00:15:15,300 --> 00:15:19,400
 Now it might be an 8-bit machine
 language or a 16-bit machine language.
 
-180
-00:15:19,400 --> 00:15:25,000
-And the assembler,
-which is a program that converts
-this text to machine language,
+239
+00:15:19,400 --> 00:15:24,377
+And the assembler, which is a program
+that converts this text to machine
 
-181
+240
+00:15:24,377 --> 00:15:25,000
+language,
+
+241
 00:15:25,000 --> 00:15:30,200
 the assembler knows all the rules,
 the syntax of the pound sign 5.
 
-182
+242
 00:15:30,200 --> 00:15:33,400
 So really, while we have been
 talking about machine language,
 
-183
+243
 00:15:33,400 --> 00:15:35,900
 we mostly been talking
 about assembly language.
 
-184
+244
 00:15:35,900 --> 00:15:38,300
 So let's take a look at
 a really simple for loop.
 
-185
-00:15:38,300 --> 00:15:42,600
-Now this for loop doesn't do
-anything, it's just constructing
-this for loop.
+245
+00:15:38,300 --> 00:15:42,313
+Now this for loop doesn't do anything,
+it's just constructing this for
 
-186
-00:15:42,600 --> 00:15:45,000
-Or a while loop,
+246
+00:15:42,313 --> 00:15:45,000
+loop. Or a while loop,
 it's a top-tested loop.
 
-187
+247
 00:15:45,000 --> 00:15:48,000
 So if we go through this,
 the first thing we do,
 
-188
+248
 00:15:48,000 --> 00:15:51,900
 and I mentioned that X registers
 are good for loops and arrays.
 
-189
+249
 00:15:51,900 --> 00:15:56,000
 First thing we're going to do is
 we're going to clear the X register.
 
-190
-00:15:56,000 --> 00:16:00,600
+250
+00:15:56,000 --> 00:15:59,744
 Then we're going to have a label
-that says, here's a place we're
-going to come back to.
+that says, here's a place we're going
 
-191
-00:16:00,600 --> 00:16:02,300
+251
+00:15:59,744 --> 00:16:02,300
+to come back to.
 But that doesn't take up any memory.
 
-192
-00:16:02,300 --> 00:16:06,100
+252
+00:16:02,300 --> 00:16:05,650
 That just is something that the
 assembler is going to remember that
-location,
 
-193
-00:16:06,100 --> 00:16:07,800
-wherever that location is.
+253
+00:16:05,650 --> 00:16:07,800
+location, wherever that location is.
 
-194
+254
 00:16:07,800 --> 00:16:10,200
 Then we're going to compare
 the X register to 5,
 
-195
+255
 00:16:10,200 --> 00:16:14,800
 like that's saying, huh, hey, let's
 just look at X, let's look at 5,
 
-196
+256
 00:16:14,800 --> 00:16:17,400
 and then set the Z and the N flags.
 
-197
+257
 00:16:17,400 --> 00:16:22,000
 And BEQ to end,
 end is a label in this case.
 
-198
+258
 00:16:22,000 --> 00:16:28,600
 So if X equals 5, we're going
 to jump to the end label.
 
-199
+259
 00:16:28,600 --> 00:16:32,600
 If we're not jumping, we're coming
 through, we're going to add 1 to X,
 
-200
+260
 00:16:32,600 --> 00:16:37,000
 which is the INX instruction,
 or X equals X plus 1.
 
-201
-00:16:37,000 --> 00:16:42,600
+261
+00:16:37,000 --> 00:16:41,918
 Now on this right-hand side,
 these Xs are not really just any old
-variable.
 
-202
-00:16:42,600 --> 00:16:44,500
-That means the X register.
+262
+00:16:41,918 --> 00:16:44,500
+variable. That means the X register.
 
-203
-00:16:44,500 --> 00:16:50,100
+263
+00:16:44,500 --> 00:16:49,577
 So there's only like the accumulator
 and the X and the Y and program
-counter
 
-204
-00:16:50,100 --> 00:16:51,100
-and instruction register.
+264
+00:16:49,577 --> 00:16:51,100
+counter and instruction register.
 
-205
+265
 00:16:51,100 --> 00:16:52,600
 But these are not variables.
 
-206
+266
 00:16:52,600 --> 00:16:55,900
 These are just plain old registers.
 
-207
+267
 00:16:55,900 --> 00:17:00,400
 So after the INX instruction,
 we do an unconditional jump.
 
-208
+268
 00:17:00,400 --> 00:17:03,600
 And you can see that on the flow
 chart on the right-hand side,
 
-209
+269
 00:17:03,600 --> 00:17:07,000
 perfectly represented
 to jump back to loop.
 
-210
+270
 00:17:07,000 --> 00:17:08,300
 Now, where is loop?
 
-211
+271
 00:17:08,300 --> 00:17:09,900
 What number is loop?
 
-212
+272
 00:17:09,900 --> 00:17:11,900
 We don't know, and we don't care.
 
-213
-00:17:11,900 --> 00:17:15,500
+273
+00:17:11,900 --> 00:17:15,130
 But the assembler is going to turn
 that before it gets loaded into the
-memory's
 
-214
-00:17:15,500 --> 00:17:16,500
-machine language.
+274
+00:17:15,130 --> 00:17:16,500
+memory's machine language.
 
-215
+275
 00:17:16,500 --> 00:17:20,400
 Loop becomes a number,
 just like end becomes a number.
 
-216
+276
 00:17:20,400 --> 00:17:22,400
 So we jump to the top
 of the loop, and you
 
-217
+277
 00:17:22,400 --> 00:17:26,000
 can see that we added 1 to X,
 and then we compare it to X.
 
-218
+278
 00:17:26,000 --> 00:17:29,400
 We check the branch,
 which in the second time around,
 
-219
+279
 00:17:29,400 --> 00:17:32,600
 it goes straight down
 and adds 1 again.
 
-220
-00:17:32,600 --> 00:17:35,600
+280
+00:17:32,600 --> 00:17:35,405
 So you can see this is a for loop
-that's going to go round and round
-and round
+that's going to go round and round and
 
-221
-00:17:35,600 --> 00:17:42,200
-until X is equal to 5,
+281
+00:17:35,405 --> 00:17:42,200
+round until X is equal to 5,
 and then it's going to jump to end.
 
-222
+282
 00:17:42,200 --> 00:17:45,300
 And at end, the program
 is going to halt.
 
-223
+283
 00:17:45,300 --> 00:17:48,800
 In the next section,
 we're going to go into--
 
-224
+284
 00:17:48,800 --> 00:17:52,400
 we're not going to worry quite so
 much about the machine language.
 
-225
+285
 00:17:52,400 --> 00:17:55,000
 We're going to worry more
 about the assembly language.
 
-226
+286
 00:17:55,000 --> 00:17:59,700
 So we could talk about building
 simple algorithms in machine language,
 
-227
+287
 00:17:59,700 --> 00:18:02,800
 but writing them in
 assembly language.
 
-228
+288
 00:18:02,800 --> 00:18:05,800
 So if you look at the summary
 of the machine language
 
-229
+289
 00:18:05,800 --> 00:18:09,400
 we've talked about so far,
 this is not all of them.
 
-230
+290
 00:18:09,400 --> 00:18:12,000
 But they're kind of simple.
 
-231
+291
 00:18:12,000 --> 00:18:17,400
 You load, you compare,
 you jump, et cetera.
 
-232
+292
 00:18:17,400 --> 00:18:22,200
 And you can branch, and jump,
 and clear, and increment, and stop.
 
-233
+293
 00:18:22,200 --> 00:18:24,640
 And it's a real,
 really simple thing.
 
-234
+294
 00:18:24,640 --> 00:18:29,760
 And it is both simple and powerful,
 but it's actually super verbose
 
-235
+295
 00:18:29,760 --> 00:18:33,000
 because of its simplicity.

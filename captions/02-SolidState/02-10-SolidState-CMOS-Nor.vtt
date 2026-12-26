@@ -1,221 +1,506 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.520
- Hello, and welcome to a hardware layout walkthrough for Computer Architecture for Everybody.
+00:00:00.000 --> 00:00:05.288
+Hello, and welcome to a hardware
+layout walkthrough for Computer
 
-00:00:07.520 --> 00:00:14.960
- This walkthrough is going to design a CMOS NOR gate circuit, which is actually one of the assignments,
+00:00:05.288 --> 00:00:07.520
+Architecture for Everybody.
 
-00:00:14.960 --> 00:00:19.840
- but I'm going to use this to show you how the tool works. So let's go across the top. We have a button
+00:00:07.520 --> 00:00:12.602
+This walkthrough is going to design
+a CMOS NOR gate circuit, which is
 
-00:00:19.840 --> 00:00:26.720
- to add a switch, so that's how we give inputs. We have a button to add a probe, that's how we measure
+00:00:12.602 --> 00:00:14.960
+actually one of the assignments,
 
-00:00:26.720 --> 00:00:31.040
- outputs. So you click the probe button, and then you click where the probe is at, and you'll notice
+00:00:14.960 --> 00:00:18.293
+but I'm going to use this to show
+you how the tool works. So let's go
 
-00:00:31.040 --> 00:00:36.080
- that the switch has a little output dot, and the probe has an input and an output dot. Then you can
+00:00:18.293 --> 00:00:19.840
+across the top. We have a button
 
-00:00:36.080 --> 00:00:41.840
- put some transistors down. You can put NMOS transistors down. The way I remember NMOS transistors
+00:00:19.840 --> 00:00:24.793
+to add a switch, so that's how we
+give inputs. We have a button to add a
 
-00:00:41.840 --> 00:00:47.680
- is NMOS transistors are like the original ones, that basically when their input is one, they're
+00:00:24.793 --> 00:00:26.720
+probe, that's how we measure
 
-00:00:47.680 --> 00:00:52.640
- conducting, and when their input is zero, they're not conducting. And then you have a PMOS transistor,
+00:00:26.720 --> 00:00:29.717
+outputs. So you click the probe
+button, and then you click where the
 
-00:00:52.640 --> 00:00:58.000
- where it's the opposite. So let me just connect this little input, five volt input, to the inputs
+00:00:29.717 --> 00:00:31.040
+probe is at, and you'll notice
 
-00:00:58.000 --> 00:01:03.520
- of the NMOS that I put at the bottom, and the PMOS that I put at the top. And so you'll see that
+00:00:31.040 --> 00:00:34.691
+that the switch has a little output
+dot, and the probe has an input and
 
-00:01:03.520 --> 00:01:09.200
- when I'm pointing five volts to the NMOS, it's on, and the PMOS is off. And then when I flip it
+00:00:34.691 --> 00:00:36.080
+an output dot. Then you can
 
-00:01:09.200 --> 00:01:18.160
- to zero volts, the PMOS is on, and the NMOS is off. So you can place all three of these components,
+00:00:36.080 --> 00:00:40.340
+put some transistors down. You can
+put NMOS transistors down. The way I
 
-00:01:18.160 --> 00:01:24.400
- and you can draw wires by basically dragging them to the inputs. And then you have the ability to
+00:00:40.340 --> 00:00:41.840
+remember NMOS transistors
 
-00:01:24.400 --> 00:01:29.600
- move things around. You can move them around by pressing the little hand, and then dragging and
+00:00:41.840 --> 00:00:46.002
+is NMOS transistors are like the
+original ones, that basically when
 
-00:01:29.600 --> 00:01:34.080
- moving them around. You have a little trash can icon that allows you to get rid of something.
+00:00:46.002 --> 00:00:47.680
+their input is one, they're
 
-00:01:34.080 --> 00:01:40.560
- You can clear it all. You can actually load and store circuits. So I can save this one as
+00:00:47.680 --> 00:00:51.068
+conducting, and when their input is
+zero, they're not conducting. And
 
-00:01:41.680 --> 00:01:49.280
- test one, and then you can load it back up. And so that way you can work on a circuit,
+00:00:51.068 --> 00:00:52.640
+then you have a PMOS transistor,
 
-00:01:49.280 --> 00:01:54.080
- and then reload it. Now this is the same circuit, but this way you can walk away from your computer.
+00:00:52.640 --> 00:00:56.604
+where it's the opposite. So let me
+just connect this little input, five
 
-00:01:54.080 --> 00:01:58.960
- Now this actually stores the circuits in local storage on your browser, not in the server. So
+00:00:56.604 --> 00:00:58.000
+volt input, to the inputs
 
-00:01:58.960 --> 00:02:03.440
- the same browser will have your circuits. Now let's just go ahead and delete that circuit.
+00:00:58.000 --> 00:01:01.951
+of the NMOS that I put at the bottom,
+and the PMOS that I put at the
 
-00:02:03.440 --> 00:02:11.040
- Delete test one. Okay. And you won't see this instructor button, but then here's the assignment
+00:01:01.951 --> 00:01:03.520
+top. And so you'll see that
 
-00:02:11.040 --> 00:02:15.600
- button. So if you click on the assignment button, it tells you what your assignment is. And it also
+00:01:03.520 --> 00:01:07.810
+when I'm pointing five volts to the
+NMOS, it's on, and the PMOS is off.
 
-00:02:15.600 --> 00:02:19.760
- lets you see the, in this case, because it's a NOR gate, you can see the truth table. And again,
+00:01:07.810 --> 00:01:09.200
+And then when I flip it
 
-00:02:19.760 --> 00:02:25.760
- remember NOR is not OR. You know, if either of them are true, then OR would be true, but really
+00:01:09.200 --> 00:01:15.782
+to zero volts, the PMOS is on, and
+the NMOS is off. So you can place all
 
-00:02:25.760 --> 00:02:30.640
- it's not OR, so they're false. So the only time that this output is supposed to be high is when
+00:01:15.782 --> 00:01:18.160
+three of these components,
 
-00:02:30.640 --> 00:02:35.760
- both A and B are low. So let's also take a look at the reference image. And this is straight from
+00:01:18.160 --> 00:01:22.580
+and you can draw wires by basically
+dragging them to the inputs. And
 
-00:02:35.760 --> 00:02:43.280
- the lecture. So we have our voltage at the top, and then we have two PMOS transistors in series
+00:01:22.580 --> 00:01:24.400
+then you have the ability to
 
-00:02:43.280 --> 00:02:49.360
- to the common output. And then we have two NMOS's in parallel. And part of this is, is remember that
+00:01:24.400 --> 00:01:28.106
+move things around. You can move
+them around by pressing the little
 
-00:02:49.360 --> 00:02:55.600
- NMOS's conduct when they're a one. So if A is a one or B is a one, ground is going to conduct out.
+00:01:28.106 --> 00:01:29.600
+hand, and then dragging and
 
-00:02:55.600 --> 00:03:02.160
- And the only way a one or a positive is going to conduct out is if A and B are both zero. Okay. So
+00:01:29.600 --> 00:01:33.057
+moving them around. You have a little
+trash can icon that allows you to
 
-00:03:02.160 --> 00:03:07.680
- that is the definition of NAND. And so I tend to draw these, and most people tend to draw these
+00:01:33.057 --> 00:01:34.080
+get rid of something.
 
-00:03:07.680 --> 00:03:13.120
- with the PMOS's near the top and the NMOS's near the bottom. In the real world, they get laid out
+00:01:34.080 --> 00:01:39.381
+You can clear it all. You can actually
+load and store circuits. So I can
 
-00:03:13.120 --> 00:03:18.160
- much more intricately, but that's okay. Right now we're kind of pretending that we have NMOS
+00:01:39.381 --> 00:01:40.560
+save this one as
 
-00:03:18.160 --> 00:03:23.040
- transistors and PMOS transistors. So let's go ahead and start putting this together. So one of
+00:01:41.680 --> 00:01:48.117
+test one, and then you can load it
+back up. And so that way you can work
 
-00:03:23.040 --> 00:03:27.440
- the things we need to do is we need to put in two switches. So I'm going to put a second switch in,
+00:01:48.117 --> 00:01:49.280
+on a circuit,
 
-00:03:27.440 --> 00:03:32.720
- and then I'm going to put labels on those switches. So I'm going to say this switch is A, so the top
+00:01:49.280 --> 00:01:52.673
+and then reload it. Now this is the
+same circuit, but this way you can
 
-00:03:32.720 --> 00:03:38.400
- switch is A, and then press the label button again. And then I say the bottoms, I select the bottom
+00:01:52.673 --> 00:01:54.080
+walk away from your computer.
 
-00:03:38.400 --> 00:03:45.760
- switch and that is B. And let's see here. I'm going to, I'm going to start over fresh. Let me just
+00:01:54.080 --> 00:01:57.846
+Now this actually stores the circuits
+in local storage on your browser,
 
-00:03:45.760 --> 00:03:51.920
- delete, let me delete the transistors so we can sort of follow the diagram. So we've got an A and
+00:01:57.846 --> 00:01:58.960
+not in the server. So
 
-00:03:51.920 --> 00:03:59.440
- a B input, and then we're going to put two PMOS transistors at the top, kind of in series. So we
+00:01:58.960 --> 00:02:02.433
+the same browser will have your
+circuits. Now let's just go ahead and
 
-00:03:59.440 --> 00:04:05.920
- just kind of connect them end-to-end, and we'll just connect from the in between them. We take the
+00:02:02.433 --> 00:02:03.440
+delete that circuit.
 
-00:04:05.920 --> 00:04:11.520
- S and the D and we connect them in between, and so that's sort of the top part of the circuit.
+00:02:03.440 --> 00:02:08.937
+Delete test one. Okay. And you won't
+see this instructor button, but
 
-00:04:11.520 --> 00:04:18.320
- So I might as well connect the A input and the B input to these guys. Okay, and then we have to
+00:02:08.937 --> 00:02:11.040
+then here's the assignment
 
-00:04:18.320 --> 00:04:24.880
- put a couple of NMOSes. Well, okay, we'll put a couple of NMOSes here and we'll put them sort of
+00:02:11.040 --> 00:02:14.390
+button. So if you click on the
+assignment button, it tells you what your
 
-00:04:24.880 --> 00:04:31.280
- next to each other, just like in the diagram. I guess I should connect the positive voltage to
+00:02:14.390 --> 00:02:15.600
+assignment is. And it also
 
-00:04:31.280 --> 00:04:39.280
- the top PMOS transistor, and then I am going to connect, just like in the picture, I'm going to
+00:02:15.600 --> 00:02:18.752
+lets you see the, in this case, because
+it's a NOR gate, you can see the
 
-00:04:39.280 --> 00:04:46.400
- connect the bottom of the second PMOS transistor to the top of the NMOS transistors, but the output of
+00:02:18.752 --> 00:02:19.760
+truth table. And again,
 
-00:04:46.400 --> 00:04:51.280
- these NMOS transistors is supposed to be connected together, and so we're going to have a common
+00:02:19.760 --> 00:02:24.164
+remember NOR is not OR. You know,
+if either of them are true, then OR
 
-00:04:51.280 --> 00:04:58.960
- output, and it turns out that when we put our probe here, we can connect it to any of these
+00:02:24.164 --> 00:02:25.760
+would be true, but really
 
-00:04:58.960 --> 00:05:02.480
- connections because they're just one wire, basically. So they're all connected together,
+00:02:25.760 --> 00:02:29.238
+it's not OR, so they're false.
+So the only time that this output is
 
-00:05:02.480 --> 00:05:08.880
- and so that's our output, and then the next thing we need to do is connect our input to both of the
+00:02:29.238 --> 00:02:30.640
+supposed to be high is when
 
-00:05:08.880 --> 00:05:15.600
- NMOS transistors at the bottom, and you see it's kind of toggling on and off, and then the last
+00:02:30.640 --> 00:02:34.426
+both A and B are low. So let's also
+take a look at the reference image.
 
-00:05:15.600 --> 00:05:20.320
- thing we've got to do is we've got to connect the ground to the bottom of the NMOS transistors.
+00:02:34.426 --> 00:02:35.760
+And this is straight from
 
-00:05:20.320 --> 00:05:26.560
- So at this point, I think that I have replicated this circuit on the right-hand side, so let's
+00:02:35.760 --> 00:02:41.200
+the lecture. So we have our voltage
+at the top, and then we have two
 
-00:05:26.560 --> 00:05:31.520
- take a look at the specifications. We're supposed to add a probe component and label it Q, so we
+00:02:41.200 --> 00:02:43.280
+PMOS transistors in series
 
-00:05:31.520 --> 00:05:38.000
- need to go to the label button and put Q on as our label, and that way the grader can grade it,
+00:02:43.280 --> 00:02:47.640
+to the common output. And then we
+have two NMOS's in parallel. And part
 
-00:05:38.000 --> 00:05:42.880
- connect the inputs, the A and B are the inputs. Let's look at the truth table,
+00:02:47.640 --> 00:02:49.360
+of this is, is remember that
 
-00:05:43.680 --> 00:05:49.120
- and so right now we have A as zero and B as zero, so if we make them both zero,
+00:02:49.360 --> 00:02:53.605
+NMOS's conduct when they're a one.
+So if A is a one or B is a one,
 
-00:05:49.120 --> 00:05:54.800
- then we should get a one as the output, so A and B are now both zero, and Q is output of one. So
+00:02:53.605 --> 00:02:55.600
+ground is going to conduct out.
 
-00:05:54.800 --> 00:06:00.800
- now if we turn any of these to one, the output would be zero, so A of one and B of zero is the
+00:02:55.600 --> 00:03:00.469
+And the only way a one or a positive
+is going to conduct out is if A and
 
-00:06:00.800 --> 00:06:08.000
- output of zero, A of one and B of one output is zero, and let's see, which one, B of one output,
+00:03:00.469 --> 00:03:02.160
+B are both zero. Okay. So
 
-00:06:08.000 --> 00:06:14.240
- B of one and A of zero output of one, and so the only time the output turns to one is when both
+00:03:02.160 --> 00:03:06.211
+that is the definition of NAND. And
+so I tend to draw these, and most
 
-00:06:14.240 --> 00:06:23.680
- A and B, and so we have correctly built, replicated the image that we had from class,
+00:03:06.211 --> 00:03:07.680
+people tend to draw these
 
-00:06:23.680 --> 00:06:28.640
- and we have tested it, so now let's see if the auto grader likes it, so let's see what it does.
+00:03:07.680 --> 00:03:11.760
+with the PMOS's near the top and the
+NMOS's near the bottom. In the real
+
+00:03:11.760 --> 00:03:13.120
+world, they get laid out
+
+00:03:13.120 --> 00:03:16.609
+much more intricately, but that's
+okay. Right now we're kind of
+
+00:03:16.609 --> 00:03:18.160
+pretending that we have NMOS
+
+00:03:18.160 --> 00:03:21.780
+transistors and PMOS transistors.
+So let's go ahead and start putting
+
+00:03:21.780 --> 00:03:23.040
+this together. So one of
+
+00:03:23.040 --> 00:03:26.272
+the things we need to do is we need
+to put in two switches. So I'm going
+
+00:03:26.272 --> 00:03:27.440
+to put a second switch in,
+
+00:03:27.440 --> 00:03:31.226
+and then I'm going to put labels on
+those switches. So I'm going to say
+
+00:03:31.226 --> 00:03:32.720
+this switch is A, so the top
+
+00:03:32.720 --> 00:03:36.777
+switch is A, and then press the label
+button again. And then I say the
+
+00:03:36.777 --> 00:03:38.400
+bottoms, I select the bottom
+
+00:03:38.400 --> 00:03:43.559
+switch and that is B. And let's see
+here. I'm going to, I'm going to
+
+00:03:43.559 --> 00:03:45.760
+start over fresh. Let me just
+
+00:03:45.760 --> 00:03:49.995
+delete, let me delete the transistors
+so we can sort of follow the
+
+00:03:49.995 --> 00:03:51.920
+diagram. So we've got an A and
+
+00:03:51.920 --> 00:03:57.540
+a B input, and then we're going to
+put two PMOS transistors at the top,
+
+00:03:57.540 --> 00:03:59.440
+kind of in series. So we
+
+00:03:59.440 --> 00:04:04.249
+just kind of connect them end-to-end,
+and we'll just connect from the in
+
+00:04:04.249 --> 00:04:05.920
+between them. We take the
+
+00:04:05.920 --> 00:04:10.074
+S and the D and we connect them in
+between, and so that's sort of the
+
+00:04:10.074 --> 00:04:11.520
+top part of the circuit.
+
+00:04:11.520 --> 00:04:16.511
+So I might as well connect the A
+input and the B input to these guys.
+
+00:04:16.511 --> 00:04:18.320
+Okay, and then we have to
+
+00:04:18.320 --> 00:04:23.084
+put a couple of NMOSes. Well, okay,
+we'll put a couple of NMOSes here
+
+00:04:23.084 --> 00:04:24.880
+and we'll put them sort of
+
+00:04:24.880 --> 00:04:29.697
+next to each other, just like in the
+diagram. I guess I should connect
+
+00:04:29.697 --> 00:04:31.280
+the positive voltage to
+
+00:04:31.280 --> 00:04:37.152
+the top PMOS transistor, and then
+I am going to connect, just like in
+
+00:04:37.152 --> 00:04:39.280
+the picture, I'm going to
+
+00:04:39.280 --> 00:04:44.285
+connect the bottom of the second PMOS
+transistor to the top of the NMOS
+
+00:04:44.285 --> 00:04:46.400
+transistors, but the output of
+
+00:04:46.400 --> 00:04:49.841
+these NMOS transistors is supposed
+to be connected together, and so
+
+00:04:49.841 --> 00:04:51.280
+we're going to have a common
+
+00:04:51.280 --> 00:04:57.424
+output, and it turns out that when
+we put our probe here, we can connect
+
+00:04:57.424 --> 00:04:58.960
+it to any of these
+
+00:04:58.960 --> 00:05:01.711
+connections because they're just
+one wire, basically. So they're all
+
+00:05:01.711 --> 00:05:02.480
+connected together,
+
+00:05:02.480 --> 00:05:06.790
+and so that's our output, and then
+the next thing we need to do is
+
+00:05:06.790 --> 00:05:08.880
+connect our input to both of the
+
+00:05:08.880 --> 00:05:14.027
+NMOS transistors at the bottom, and
+you see it's kind of toggling on and
+
+00:05:14.027 --> 00:05:15.600
+off, and then the last
+
+00:05:15.600 --> 00:05:19.114
+thing we've got to do is we've got
+to connect the ground to the bottom
+
+00:05:19.114 --> 00:05:20.320
+of the NMOS transistors.
+
+00:05:20.320 --> 00:05:24.882
+So at this point, I think that I
+have replicated this circuit on the
+
+00:05:24.882 --> 00:05:26.560
+right-hand side, so let's
+
+00:05:26.560 --> 00:05:29.901
+take a look at the specifications.
+We're supposed to add a probe
+
+00:05:29.901 --> 00:05:31.520
+component and label it Q, so we
+
+00:05:31.520 --> 00:05:36.345
+need to go to the label button and
+put Q on as our label, and that way
+
+00:05:36.345 --> 00:05:38.000
+the grader can grade it,
+
+00:05:38.000 --> 00:05:42.499
+connect the inputs, the A and B are
+the inputs. Let's look at the truth
+
+00:05:42.499 --> 00:05:42.880
+table,
+
+00:05:43.680 --> 00:05:48.422
+and so right now we have A as zero
+and B as zero, so if we make them
+
+00:05:48.422 --> 00:05:49.120
+both zero,
+
+00:05:49.120 --> 00:05:53.245
+then we should get a one as the
+output, so A and B are now both zero,
+
+00:05:53.245 --> 00:05:54.800
+and Q is output of one. So
+
+00:05:54.800 --> 00:05:59.251
+now if we turn any of these to one,
+the output would be zero, so A of
+
+00:05:59.251 --> 00:06:00.800
+one and B of zero is the
+
+00:06:00.800 --> 00:06:05.953
+output of zero, A of one and B of
+one output is zero, and let's see,
+
+00:06:05.953 --> 00:06:08.000
+which one, B of one output,
+
+00:06:08.000 --> 00:06:12.580
+B of one and A of zero output of
+one, and so the only time the output
+
+00:06:12.580 --> 00:06:14.240
+turns to one is when both
+
+00:06:14.240 --> 00:06:21.994
+A and B, and so we have correctly
+built, replicated the image that we
+
+00:06:21.994 --> 00:06:23.680
+had from class,
+
+00:06:23.680 --> 00:06:27.426
+and we have tested it, so now let's
+see if the auto grader likes it, so
+
+00:06:27.426 --> 00:06:28.640
+let's see what it does.
 
 00:06:28.640 --> 00:06:33.440
- So at first it looks to see if we have A and B and Q labeled correctly,
+So at first it looks to see if we
+have A and B and Q labeled correctly,
 
-00:06:34.240 --> 00:06:38.640
- and then it says we're going to go through, it looks like it's going to go through all the truth tables,
+00:06:34.240 --> 00:06:37.273
+and then it says we're going to go
+through, it looks like it's going to
 
-00:06:38.640 --> 00:06:45.120
- truth table, truth table, truth table, and we have been successful, and let's save this
+00:06:37.273 --> 00:06:38.640
+go through all the truth tables,
 
-00:06:45.120 --> 00:06:52.880
- before we're done. This is a NOR, and so if we come back, we could load this back up,
+00:06:38.640 --> 00:06:43.989
+truth table, truth table, truth table,
+and we have been successful, and
 
-00:06:52.880 --> 00:06:58.400
- so if you're fooling around and you're building your own circuits, and so you can save things,
+00:06:43.989 --> 00:06:45.120
+let's save this
 
-00:06:58.400 --> 00:07:01.760
- or if you're working on it and you're not sure you got it right, you want to go back and watch
+00:06:45.120 --> 00:06:51.679
+before we're done. This is a NOR,
+and so if we come back, we could load
 
-00:07:01.760 --> 00:07:10.320
- the lecture, so I think that pretty much covers all of the feature of our CMOS layout editor
+00:06:51.679 --> 00:06:52.880
+this back up,
+
+00:06:52.880 --> 00:06:57.034
+so if you're fooling around and
+you're building your own circuits, and
+
+00:06:57.034 --> 00:06:58.400
+so you can save things,
+
+00:06:58.400 --> 00:07:00.856
+or if you're working on it and
+you're not sure you got it right, you
+
+00:07:00.856 --> 00:07:01.760
+want to go back and watch
+
+00:07:01.760 --> 00:07:08.250
+the lecture, so I think that pretty
+much covers all of the feature of
+
+00:07:08.250 --> 00:07:10.320
+our CMOS layout editor
 
 00:07:10.320 --> 00:07:16.960
- for Computer Architecture for Everybody. Cheers!
-
+for Computer Architecture
+for Everybody. Cheers!

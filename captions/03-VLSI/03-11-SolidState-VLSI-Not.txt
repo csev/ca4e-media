@@ -1,51 +1,68 @@
-Hello, and welcome to another walkthrough of Computer Architecture for Everybody.
-This is a walkthrough of our VLSI design layout tool, very large-scale integration.
-The tool where we sort of build circuits by painting layers that turn into photolithography,
-although it's probably these days laser lithography, but you get the idea.
-The basic idea is you can draw these pure areas that are going to have metal placed on them.
-You can also erase them, and it doesn't really matter how you place them,
-as long as you erase them and put them together, you can end up with quite weird shapes.
-I'll put some positive voltage in one area, and you see the positive voltage goes wherever the metal is,
-even though the way I drew it was I drew a piece, then I chopped a piece out of it, et cetera, et cetera.
+Hello, and welcome to another walkthrough of Computer Architecture for
+Everybody.
+This is a walkthrough of our VLSI design layout tool, very large-scale
+integration.
+The tool where we sort of build circuits by painting layers that turn
+into photolithography,
+although it's probably these days laser lithography, but you get the
+idea.
+The basic idea is you can draw these pure areas that are going to have
+metal placed on them.
+You can also erase them, and it doesn't really matter how you place
+them,
+as long as you erase them and put them together, you can end up with
+quite weird shapes.
+I'll put some positive voltage in one area, and you see the positive
+voltage goes wherever the metal is,
+even though the way I drew it was I drew a piece, then I chopped a piece
+out of it, et cetera, et cetera.
 So let me clear this all out, and let me work on a not gate,
-because a not gate is a pretty good and simple way to understand how this works.
-So you could take a look at the image from the lecture and paint exactly the thing it does,
-and that's a good thing to do, but I'm going to do it a little differently.
-I'm going to start from the transistors outward,
+because a not gate is a pretty good and simple way to understand how
+this works.
+So you could take a look at the image from the lecture and paint exactly
+the thing it does,
+and that's a good thing to do, but I'm going to do it a little
+differently. I'm going to start from the transistors outward,
 and so I'm going to start with the PMOS transistor at the top.
 So I'm going to have a vertical bit of P-doped silicon,
 and then I'm going to make a vertical piece of N-doped silicon,
 and then I'm going to take some polysilicon and run across,
-because where the intersection happens between a P-silicon and N-doped and a P-silicon and a P-doped,
-that's where transistors happen, so at these two intersections, there are transistors, okay?
-And so if we take a look at the layers, we can see, because there's always this layer viewer,
+because where the intersection happens between a P-silicon and N-doped
+and a P-silicon and a P-doped,
+that's where transistors happen, so at these two intersections, there
+are transistors, okay?
+And so if we take a look at the layers, we can see, because there's
+always this layer viewer,
 then there is an NMOS transistor that is created.
 So we now have, oh, I've got to erase that.
 You can just erase stuff if you mess it up.
-So now what we've got to do is we've got to get some electricity to these,
-so we've got to draw the rest of the circuit, okay?
+So now what we've got to do is we've got to get some electricity to
+these, so we've got to draw the rest of the circuit, okay?
 So the first thing I'm going to do is I'm going to draw the output,
 and that's going to be a bit of metal, a bit of metal.
 So I overlap the metal with the P-diffusion and the N-diffusion.
-Now, if I take a look at the layers, you see that where I overlap the metal and the P-diffusion,
-there's still a gap, and where I met the N-diffusion and the metal, there's still a gap.
-If I want to actually connect them together, I have to explicitly connect them together.
+Now, if I take a look at the layers, you see that where I overlap the
+metal and the P-diffusion,
+there's still a gap, and where I met the N-diffusion and the metal,
+there's still a gap.
+If I want to actually connect them together, I have to explicitly
+connect them together.
 So I am going to do that by punching a via.
-It's like drilling a little hole and then pouring, I don't know, metal into it.
+It's like drilling a little hole and then pouring, I don't know, metal
+into it.
 But so now what we have is we have the P-diffusion overlapping the metal
 and the N-diffusion overlapping the metal,
 but now there's a little connector that goes down through the center.
 So we are working in three dimensions here.
 They are all kind of layered on top of one another,
-but then we want to connect the layers.
-Away we go.
+but then we want to connect the layers. Away we go.
 Okay, so now I want to actually make some input.
 So I'm going to take the input, these two polysilicons,
 and then I'll just drop a little input out here a little bit.
-And so the polysilicon and the metal do not touch until I punch a via there.
-So I punch a little hole, punch a little hole, and away we go.
-And then the next thing I want to do is I want to have a place to get the output.
-So I'll pull a little bit of metal out here.
+And so the polysilicon and the metal do not touch until I punch a via
+there. So I punch a little hole, punch a little hole, and away we go.
+And then the next thing I want to do is I want to have a place to get the
+output. So I'll pull a little bit of metal out here.
 Metal touching metal doesn't need a via.
 So we're pretty much almost done at this point.
 If we put some voltage up here in the orange in the P-doped silicon,
@@ -55,27 +72,31 @@ but because there's no voltage on the transistor,
 the transistor ends up being a block to the whole thing.
 Okay?
 So if you recall, the PMOS is open on ground and closed on positive,
-and the NMOS is the opposite, where it is closed on ground and opened on positive.
-So let's just go ahead and put some voltage in.
+and the NMOS is the opposite, where it is closed on ground and opened on
+positive. So let's just go ahead and put some voltage in.
 I probably should have done that.
 So now you see the transistor in operation.
 So I've got voltage on the input,
-and that is causing the upper PMOS transistor to block voltage from flowing.
-So voltage would come into the PMOS transistor, but not leave the transistor.
-If we then look at the NMOS transistor in the bottom, you see the ground is flowing up,
-but in this case, it's flowing through the NMOS transistor to the output.
-And so the output is negative.
+and that is causing the upper PMOS transistor to block voltage from
+flowing.
+So voltage would come into the PMOS transistor, but not leave the
+transistor.
+If we then look at the NMOS transistor in the bottom, you see the ground
+is flowing up,
+but in this case, it's flowing through the NMOS transistor to the
+output. And so the output is negative.
 Now, if we switch and put ground as the input, which we do like that,
 then you see that the PMOS at the top is conducting,
 and the plus is going all the way out to the output.
 Oops, I just put a ground there. That messes that thing up.
-But I can fix that. Watch. I can just say, "Erase. Come back. Come back."
-I just hovered and hit it. So I erased that guy.
+But I can fix that. Watch. I can just say, "Erase. Come back. Come
+back." I just hovered and hit it. So I erased that guy.
 So now it's back to being a happy little NOT gate.
 OK? So that's a happy little NOT gate.
 Let's go ahead and turn this in for our assignment.
-It tells you to place a probe with the label A on the input to your NOT gate.
-So there's a thing called a probe, and we're going to replace this ground with input A.
+It tells you to place a probe with the label A on the input to your NOT
+gate. So there's a thing called a probe, and we're going to replace this
+ground with input A.
 And it says, "Place a probe with the label Q on the output."
 So we got A and Q. So now I think we're in good shape.
 We already built the NOT gate and we tested it.
@@ -83,30 +104,46 @@ So let's just go ahead and start the grading.
 So it checks to see if there's an A and a Q probe.
 And we named them correctly.
 It doesn't know. We may have them in the wrong place.
-We're going to set A to ground and check to see if the output is VCC, which is right.
-That's the first half of the NOT.
+We're going to set A to ground and check to see if the output is VCC,
+which is right. That's the first half of the NOT.
 Now it checks, sets A to VCC and then checks to see if the Q is ground.
-And that's correct. And so we are done and we have earned our grade in that.
-So before I stop here, a couple other things to show you.
+And that's correct. And so we are done and we have earned our grade in
+that. So before I stop here, a couple other things to show you.
 There is this really cool feature called read circuit.
 I'm going to press it and then just stay quiet.
 Draw VCC at 8, 1. Draw probe A at 4, 6 with voltage VCC.
 Draw P plus diffusion from 8, 1, 2, 8, 5.
 Draw polysilicon from 6, 3, 2, 10, 3.
-draw polysilicon from six nine two ten nine draw metal from six three two six nine draw metal from
-eight five two eight seven draw metal from four six two six six draw metal from eight six two eleven
-six draw via six three draw via eight five draw via eight seven draw via six nine draw probe a
-at four six with voltage vcc draw probe q at eleven six with voltage zero draw n plus diffusion from
-eight seven two eight twelve draw gnd at eight twelve so that's pretty cool there's also a way
-for you to load and save this is going to use um space on your on your browser this is using
+draw polysilicon from six nine two ten nine draw metal from six three
+two six nine draw metal from
+eight five two eight seven draw metal from four six two six six draw
+metal from eight six two eleven
+six draw via six three draw via eight five draw via eight seven draw via
+six nine draw probe a
+at four six with voltage vcc draw probe q at eleven six with voltage
+zero draw n plus diffusion from
+eight seven two eight twelve draw gnd at eight twelve so that's pretty
+cool there's also a way
+for you to load and save this is going to use um space on your on your
+browser this is using
 what's called browser local storage so i'll just call this one not two
-and so if you look and do load you could reload to not two so i'll just leave that for a bit
-the one last thing i will show you is there is this command line and so you can type you can
-type commands here i'm going to say draw metal from two comma two to ten comma ten
-this is going to ruin my circuit but you'll get the idea so that just drew the metal and so i
-messed up my whole circuit but you can see that you could place these things so if i started over
-from scratch i could type draw draw polysilicon from three comma six to ten comma six see so you
-could draw all those things that's actually what the save and the restore actually knows all of
-those items so there's some help for this that you might find useful talks a lot about how to do
-stuff it gives you hints as to how to complete your homework etc so i hope you found this
-interesting this walkthrough on the vlsi design system for Computer Architecture for Everybody
+and so if you look and do load you could reload to not two so i'll just
+leave that for a bit
+the one last thing i will show you is there is this command line and so
+you can type you can
+type commands here i'm going to say draw metal from two comma two to ten
+comma ten
+this is going to ruin my circuit but you'll get the idea so that just
+drew the metal and so i
+messed up my whole circuit but you can see that you could place these
+things so if i started over
+from scratch i could type draw draw polysilicon from three comma six to
+ten comma six see so you
+could draw all those things that's actually what the save and the
+restore actually knows all of
+those items so there's some help for this that you might find useful
+talks a lot about how to do
+stuff it gives you hints as to how to complete your homework etc so i
+hope you found this
+interesting this walkthrough on the vlsi design system for Computer
+Architecture for Everybody

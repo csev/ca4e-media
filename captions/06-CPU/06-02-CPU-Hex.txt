@@ -1,121 +1,188 @@
- So let's learn base 16, otherwise known as hexadecimal.
- So the key to, it'd be nice if we could just use base 2 for everything, but zeros and ones are easy to understand.
- But when numbers get larger, like characters, for example, are eight bits, it's really hard to represent that all in base 2.
- So we tend to see in the real world that most machine language and other things require you to understand hexadecimal.
- So if you take a look at base 2, it was easy. We had a simple conversion table, and I hope by now some of you have memorized this little table.
- I know I've memorized. I just, you know, when I see seven, I see three ones. When I see six, I see one, one, zero.
- I know this by heart, okay? Now, that's cool. We're seeing all numbers that we're familiar with.
- Base 16 says we are going to represent 0 through 15 with a single digit, right? So 15 is 15, but with two digits.
- And so the whole idea of changing bases is that we have digits.
- So we need to come up with a single digit that represents 9, 10, 11, 12, 13, 14, and 15.
- And so I basically said, okay, wouldn't it be cool if we would use emojis for that? Because I have trouble remembering hexadecimal.
- So if we imagine that 10, which is kind of 0, 11, 12, 13, they don't have an emoji for four fingers, and then 15.
- So I put a shamrock in for 14. And so the point here is you need a single character to represent it.
- And so I made this up, and then I'm like, hey, AI, what emojis would you use to represent 10 through 15?
- So there is an actual emoji that's 10, but there is no emoji for 11. And so they use the pause emoji.
- And then they used a clock, 12 o'clock, 1 o'clock, 2 o'clock, and 3 o'clock. And it's not too bad.
- And American Sign Languages uses one hand. I think this is 11, or maybe, yeah, I think this is 11.
- And so British Sign Language is different. The problem is we don't get motion when we make emojis.
- So we can't really use American Sign Language even though American Sign Language has way to represent 11, 12, 13, and 14, and 15 with kind of a gesture.
- So the problem was, is basically whatever, 1930, 1940, when we started using hexadecimal, we didn't have emojis.
- It was just too early. And so all we had was ASCII characters.
- And so we have repurposed A through F to represent 10 through 15 for base 16 numbers.
- So A is 10, the first number that is not a single digit, right? And F is 15, and F is all ones, four ones is 11111 is F.
- OK, so we just used A through F. It's a little weird because there's the letter A and then there is the hexadecimal digit A.
- But you have to kind of get used to it and say, oh, we're in a context of a number here. So that means 10. A means 10.
- So if we look at the conversion between base 16 and base 10, and I got my little cheat sheet here of 10 through 15 because 0 through 9 is pretty easy.
- Again, base 10 says that each column is a power of 10. So the far right column is 10 to the 0, which is the ones column.
- The middle column is 10 to the 1, which is the tens column.
- And then the third column is 10 squared, which is the hundreds column. And so 123 is 1 times 100, 2 times 10, plus 3 times 1, which is 123 base 10, which of course it is.
- In base 16 now, we have more digits to work with. So we have 7B base 16.
- Well, the far right is 16 to the 0 or 1. And then the second digit is 16 to the first power.
- So the result is 7 times 16 plus 11 times 1, which is 112 plus 11, which is 123.
- Now, one thing we like about base 16 is it's easily converted to and from base 2.
- And so if you have 8-bit numbers, you can represent them with two base 16 digits.
- And that's what we're going to work with a lot going forward is 8-bit numbers.
- So you can take and convert like 7B base 16, which is a byte.
- And you can convert the 7 and then you convert the B and that's the base 2.
- And so to some degree, hexadecimal is just a more succinct base 2, where four digits of base 2 become one digit of base 16.
- If we did this on base 10, there wouldn't be this nice lineup because you can make really long hexadecimal numbers.
- And they still line up on every 4-bit boundary with base 2.
- So for now, keep it simple. I tend to have to go through base 10.
- You know, we have 8's column now. So the top line is 1, 8 plus 1, 2, which is 10, 8 plus 2 is 10.
- And that is A base 16. 8, which is 1, 0, 0, 0 is 8 base 10 and 8 base 16.
- So all the numbers 0 through 9 are easy. And then all 1's, 1, 1, 1, 1 is 8 plus 4 plus 2 plus 1, which is 15.
- And that's F and base 16. So I've told you that I'm pretty much a whiz at base 8, which is 3 base 2 digits.
- I can kind of do that in my sleep. I am not very good at base 16. Hopefully you'll be better at it or maybe not.
- So this is my, this is how I do base 16 in my head and it's not pretty.
- So F is easy because that's 15. That's the largest base 16 digit and it's all 1's, right?
- That's cool. It's base 16. F is 1 less. It's all 1's. If you add 1 to it, it turns into the 16 column.
- So an E, I can do E because I just take the all the digits and I take off the 1 bit, right?
- So that's like 14. I can get that. A is easy because it's like 9. What's after 9? Oh, it's A.
- And so I can do that. So I understand that's 10 and B is 11 and is like, it's kind of like 1 beyond A.
- And so I can see what B is. I have problems with C and D, right?
- I mean, I eventually have to slow down and use my brain and go A 10, B 11, C 12.
- And then I have to convert to base 2, which is 1, 1, 0. And then I'm like, oh, that's A plus 4.
- Oh, yeah, 12. Yeah, there you go. And D just makes me crazy, right?
- I sooner or later, sometimes with D, I'm like, oh, what is it? And then I have to write it down.
- So for a good time, you can go ahead and ask AI, what is a good way to do hex to base 2 conversions in your head?
- I did that and it was really complex. So maybe I'm OK by being confused about this.
- So just make yourself a little cheat sheet whenever you have to do hex or just get used to it or look at a table.
- A lot of what we're going to do is represent characters and characters are asking characters are 8 bits
- and can really nicely and densely be represented by two hex digits.
- We call these half bytes nibbles, not that it matters much, but this ASCII chart shows the decimal,
- the hex, octal, which we tend not to use, and then the binary.
- So if you look at 42, it's kind of small on the screen, but you see that it's 42 decimal and 0x to a hexadecimal, which is asterisk.
- And so I tend to just look these things up and I don't really convert them
- and just use hex as a way to look things up in things like ASCII tables.
- Now, while we're speaking about ASCII, so ASCII is a historical code set,
- basically, that is very Western and really goes back to Latin, really.
- And because we have 8 bit bytes and the West built computers early on,
- we tended to have ASCII character sets were universal across computers, but that's not real.
- There's Asian character sets and Indian character sets and Arabic and Persian character sets.
- They're all kind of different.
- And so what happened was in the time where computing became a world wide activity,
- we needed to come up with a way to interchange characters that are way bigger than 8 bits.
- And somebody came up with the idea of Unicode.
- And Unicode has all kinds of character sets, you know, Latin and ASCII start.
- And then they just have all kinds of character sets.
- Some of these are Latin characters with like umlauts and all things like that.
- And some of them are like Asian characters that are pictograms.
- Now, recently emojis are in Unicode as well.
- And so some of the emojis that I've showed you are actually have a Unicode code.
- Unicode represents things by 32 bits.
- That's pretty large given that 8 bits is how ASCII is represented and Unicode is 32 bits.
- But the idea is, is there's a lot of characters sets around this universe.
- Now, we're not inventing too many more.
- And they did things like added emojis to Unicode.
- But basically 32 bits is like in the billions of possible characters.
- So I think we're probably okay.
- The problem is, is as we move between computers or store data on hard drives,
- we don't really want every character to take up 32 bits.
- So for example, Python 3 internally represents strings as Unicode,
- which means they're pretty large.
- Okay, but then before we stick them on a hard drive or send them across a network,
- we condense them.
- And there are ways to compress these 32 bit Unicodes into shorter.
- So one is UTF-32, which is four byte stuff.
- That's the long one, it's fixed length.
- And it just says we'll take that whole Unicode and send it along.
- UTF-16 is fixed length.
- It's two bytes.
- It's a lot denser.
- And there's a mapping.
- But the most successful one of these is a thing called UTF-8, which might not be intuitive.
- But basically UTF-8 is one to four bytes.
- And it is for most ASCII, UTF-8 and ASCII are the same things.
- And then there's these little extension codes.
- I mean, this is a 16-bit code or a 32-bit code.
- And so you can represent all of Unicode with UTF-8.
- Sometimes you're sending one byte if it's ASCII, sometimes two, three, and even four
- bytes are being sent across.
- And so UTF-8 is pretty much the practice for encoding data to be exchanged across systems.
- So I got to have a graph here that sort of shows that in 2008 there was choices to be made.
- But since then, everything is pretty much UTF-8.
- And so we're at the point now where systems that are reading and writing data to disk or the network
- only pretty much use UTF-8.
- And it happens to be ASCII, that works okay.
- But what we're doing is we're working on a computer from the 1970s, which is this 6502 computer.
- And so we're going to just accept that it's ASCII for now.
- But real computers tend to work in UTF-8 and can convert from ASCII or Unicode to UTF-8 quite nicely.
- [ Music ]
+So let's learn base 16, otherwise known as hexadecimal.
+So the key to, it'd be nice if we could just use base 2 for everything,
+but zeros and ones are easy to understand.
+But when numbers get larger, like characters, for example, are eight
+bits, it's really hard to represent that all in base 2.
+So we tend to see in the real world that most machine language and other
+things require you to understand hexadecimal.
+So if you take a look at base 2, it was easy. We had a simple conversion
+table, and I hope by now some of you have memorized this little table.
+I know I've memorized. I just, you know, when I see seven, I see three
+ones. When I see six, I see one, one, zero.
+I know this by heart, okay? Now, that's cool. We're seeing all numbers
+that we're familiar with.
+Base 16 says we are going to represent 0 through 15 with a single digit,
+right? So 15 is 15, but with two digits.
+And so the whole idea of changing bases is that we have digits.
+So we need to come up with a single digit that represents 9, 10, 11, 12,
+13, 14, and 15.
+And so I basically said, okay, wouldn't it be cool if we would use
+emojis for that? Because I have trouble remembering hexadecimal.
+So if we imagine that 10, which is kind of 0, 11, 12, 13, they don't
+have an emoji for four fingers, and then 15.
+So I put a shamrock in for 14. And so the point here is you need a
+single character to represent it.
+And so I made this up, and then I'm like, hey, AI, what emojis would you
+use to represent 10 through 15?
+So there is an actual emoji that's 10, but there is no emoji for 11. And
+so they use the pause emoji.
+And then they used a clock, 12 o'clock, 1 o'clock, 2 o'clock, and 3
+o'clock. And it's not too bad.
+And American Sign Languages uses one hand. I think this is 11, or maybe,
+yeah, I think this is 11.
+And so British Sign Language is different. The problem is we don't get
+motion when we make emojis.
+So we can't really use American Sign Language even though American Sign
+Language has way to represent 11, 12, 13, and 14, and 15 with kind of a
+gesture.
+So the problem was, is basically whatever, 1930, 1940, when we started
+using hexadecimal, we didn't have emojis.
+It was just too early. And so all we had was ASCII characters.
+And so we have repurposed A through F to represent 10 through 15 for
+base 16 numbers.
+So A is 10, the first number that is not a single digit, right? And F is
+15, and F is all ones, four ones is 11111 is F.
+OK, so we just used A through F. It's a little weird because there's the
+letter A and then there is the hexadecimal digit A.
+But you have to kind of get used to it and say, oh, we're in a context
+of a number here. So that means 10. A means 10.
+So if we look at the conversion between base 16 and base 10, and I got
+my little cheat sheet here of 10 through 15 because 0 through 9 is
+pretty easy.
+Again, base 10 says that each column is a power of 10. So the far right
+column is 10 to the 0, which is the ones column.
+The middle column is 10 to the 1, which is the tens column.
+And then the third column is 10 squared, which is the hundreds column.
+And so 123 is 1 times 100, 2 times 10, plus 3 times 1, which is 123 base
+10, which of course it is.
+In base 16 now, we have more digits to work with. So we have 7B base 16.
+Well, the far right is 16 to the 0 or 1. And then the second digit is 16
+to the first power.
+So the result is 7 times 16 plus 11 times 1, which is 112 plus 11, which
+is 123.
+Now, one thing we like about base 16 is it's easily converted to and from
+base 2.
+And so if you have 8-bit numbers, you can represent them with two base
+16 digits.
+And that's what we're going to work with a lot going forward is 8-bit
+numbers. So you can take and convert like 7B base 16, which is a byte.
+And you can convert the 7 and then you convert the B and that's the base
+2.
+And so to some degree, hexadecimal is just a more succinct base 2, where
+four digits of base 2 become one digit of base 16.
+If we did this on base 10, there wouldn't be this nice lineup because
+you can make really long hexadecimal numbers.
+And they still line up on every 4-bit boundary with base 2.
+So for now, keep it simple. I tend to have to go through base 10.
+You know, we have 8's column now. So the top line is 1, 8 plus 1, 2,
+which is 10, 8 plus 2 is 10.
+And that is A base 16. 8, which is 1, 0, 0, 0 is 8 base 10 and 8 base
+16.
+So all the numbers 0 through 9 are easy. And then all 1's, 1, 1, 1, 1 is
+8 plus 4 plus 2 plus 1, which is 15.
+And that's F and base 16. So I've told you that I'm pretty much a whiz
+at base 8, which is 3 base 2 digits.
+I can kind of do that in my sleep. I am not very good at base 16.
+Hopefully you'll be better at it or maybe not.
+So this is my, this is how I do base 16 in my head and it's not pretty.
+So F is easy because that's 15. That's the largest base 16 digit and
+it's all 1's, right?
+That's cool. It's base 16. F is 1 less. It's all 1's. If you add 1 to
+it, it turns into the 16 column.
+So an E, I can do E because I just take the all the digits and I take
+off the 1 bit, right?
+So that's like 14. I can get that. A is easy because it's like 9. What's
+after 9? Oh, it's A.
+And so I can do that. So I understand that's 10 and B is 11 and is like,
+it's kind of like 1 beyond A.
+And so I can see what B is. I have problems with C and D, right?
+I mean, I eventually have to slow down and use my brain and go A 10, B
+11, C 12.
+And then I have to convert to base 2, which is 1, 1, 0. And then I'm
+like, oh, that's A plus 4.
+Oh, yeah, 12. Yeah, there you go. And D just makes me crazy, right?
+I sooner or later, sometimes with D, I'm like, oh, what is it? And then
+I have to write it down.
+So for a good time, you can go ahead and ask AI, what is a good way to
+do hex to base 2 conversions in your head?
+I did that and it was really complex. So maybe I'm OK by being confused
+about this.
+So just make yourself a little cheat sheet whenever you have to do hex or
+just get used to it or look at a table.
+A lot of what we're going to do is represent characters and characters
+are asking characters are 8 bits
+and can really nicely and densely be represented by two hex digits.
+We call these half bytes nibbles, not that it matters much, but this
+ASCII chart shows the decimal,
+the hex, octal, which we tend not to use, and then the binary.
+So if you look at 42, it's kind of small on the screen, but you see that
+it's 42 decimal and 0x to a hexadecimal, which is asterisk.
+And so I tend to just look these things up and I don't really convert
+them
+and just use hex as a way to look things up in things like ASCII tables.
+Now, while we're speaking about ASCII, so ASCII is a historical code
+set,
+basically, that is very Western and really goes back to Latin, really.
+And because we have 8 bit bytes and the West built computers early on,
+we tended to have ASCII character sets were universal across computers,
+but that's not real.
+There's Asian character sets and Indian character sets and Arabic and
+Persian character sets.
+They're all kind of different.
+And so what happened was in the time where computing became a world wide
+activity,
+we needed to come up with a way to interchange characters that are way
+bigger than 8 bits.
+And somebody came up with the idea of Unicode.
+And Unicode has all kinds of character sets, you know, Latin and ASCII
+start. And then they just have all kinds of character sets.
+Some of these are Latin characters with like umlauts and all things like
+that. And some of them are like Asian characters that are pictograms.
+Now, recently emojis are in Unicode as well.
+And so some of the emojis that I've showed you are actually have a
+Unicode code. Unicode represents things by 32 bits.
+That's pretty large given that 8 bits is how ASCII is represented and
+Unicode is 32 bits.
+But the idea is, is there's a lot of characters sets around this
+universe. Now, we're not inventing too many more.
+And they did things like added emojis to Unicode.
+But basically 32 bits is like in the billions of possible characters.
+So I think we're probably okay.
+The problem is, is as we move between computers or store data on hard
+drives, we don't really want every character to take up 32 bits.
+So for example, Python 3 internally represents strings as Unicode,
+which means they're pretty large.
+Okay, but then before we stick them on a hard drive or send them across
+a network, we condense them.
+And there are ways to compress these 32 bit Unicodes into shorter.
+So one is UTF-32, which is four byte stuff.
+That's the long one, it's fixed length.
+And it just says we'll take that whole Unicode and send it along.
+UTF-16 is fixed length.
+It's two bytes.
+It's a lot denser.
+And there's a mapping.
+But the most successful one of these is a thing called UTF-8, which might
+not be intuitive.
+But basically UTF-8 is one to four bytes.
+And it is for most ASCII, UTF-8 and ASCII are the same things.
+And then there's these little extension codes.
+I mean, this is a 16-bit code or a 32-bit code.
+And so you can represent all of Unicode with UTF-8.
+Sometimes you're sending one byte if it's ASCII, sometimes two, three,
+and even four bytes are being sent across.
+And so UTF-8 is pretty much the practice for encoding data to be
+exchanged across systems.
+So I got to have a graph here that sort of shows that in 2008 there was
+choices to be made.
+But since then, everything is pretty much UTF-8.
+And so we're at the point now where systems that are reading and writing
+data to disk or the network
+only pretty much use UTF-8.
+And it happens to be ASCII, that works okay.
+But what we're doing is we're working on a computer from the 1970s,
+which is this 6502 computer.
+And so we're going to just accept that it's ASCII for now.
+But real computers tend to work in UTF-8 and can convert from ASCII or
+Unicode to UTF-8 quite nicely.
+[ Music ]

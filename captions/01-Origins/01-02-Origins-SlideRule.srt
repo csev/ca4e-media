@@ -1,584 +1,1100 @@
 1
 00:00:00,000 --> 00:00:04,640
- Hello, and welcome to our lecture on continuous analog computing.
+Hello, and welcome to our lecture
+on continuous analog computing.
 
 2
 00:00:04,640 --> 00:00:07,320
- So, there's a lot of things I'm going to show you.
+So, there's a lot of things
+I'm going to show you.
 
 3
-00:00:07,320 --> 00:00:13,760
- They don't matter too much because the real overall theme here is continuous means that these are devices
+00:00:07,320 --> 00:00:11,345
+They don't matter too much because
+the real overall theme here is
 
 4
-00:00:13,760 --> 00:00:20,880
- that have sort of knobs or gears or sliders that use physical movement to approximate a computation.
+00:00:11,345 --> 00:00:13,760
+continuous means that
+these are devices
 
 5
-00:00:20,880 --> 00:00:24,640
- The key to these devices, like this device we'll play with in a little bit,
+00:00:13,760 --> 00:00:18,794
+that have sort of knobs or gears or
+sliders that use physical movement
 
 6
-00:00:24,640 --> 00:00:29,320
- is the carefully printed scales that are on these devices.
+00:00:18,794 --> 00:00:20,880
+to approximate a computation.
 
 7
-00:00:29,320 --> 00:00:35,520
- Because as you move them, you are reading from the scales, you're inputting data into them using the scales,
+00:00:20,880 --> 00:00:24,436
+The key to these devices, like this
+device we'll play with in a little
 
 8
-00:00:35,520 --> 00:00:38,280
- and you're taking data out of them using the scales.
+00:00:24,436 --> 00:00:29,320
+bit, is the carefully printed
+scales that are on these devices.
 
 9
-00:00:38,280 --> 00:00:47,080
- And so that's a critical element of these, is that the scales are very, very carefully calibrated and built.
+00:00:29,320 --> 00:00:33,086
+Because as you move them, you are
+reading from the scales, you're
 
 10
-00:00:47,080 --> 00:00:50,800
- But then once you've got those scales, the device is pretty simple to operate.
+00:00:33,086 --> 00:00:35,520
+inputting data into
+them using the scales,
 
 11
-00:00:50,800 --> 00:00:52,560
- That's the basic idea.
+00:00:35,520 --> 00:00:38,280
+and you're taking data out
+of them using the scales.
 
 12
-00:00:52,560 --> 00:00:57,800
- Now, the oldest known continuous analog computer is the Antikythera mechanism.
+00:00:38,280 --> 00:00:44,119
+And so that's a critical element of
+these, is that the scales are very,
 
 13
-00:00:57,800 --> 00:01:04,200
- It was found in a shipwreck in, around Greece near an island called Antikythera.
+00:00:44,119 --> 00:00:47,080
+very carefully calibrated and built.
 
 14
-00:01:04,200 --> 00:01:07,720
- And it uses gears to model the known solar system.
+00:00:47,080 --> 00:00:50,413
+But then once you've got those scales,
+the device is pretty simple to
 
 15
-00:01:07,720 --> 00:01:12,520
- It can model the sun and the moon and the earth, Mercury, Venus, Mars, Jupiter, and Saturn.
+00:00:50,413 --> 00:00:52,560
+operate. That's the basic idea.
 
 16
-00:01:12,520 --> 00:01:17,200
- And it doesn't just think of it as 24 hours a day, 365 days a year.
+00:00:52,560 --> 00:00:57,119
+Now, the oldest known continuous
+analog computer is the Antikythera
 
 17
-00:01:17,200 --> 00:01:20,920
- That actually is just a simplification. That's why we have leap years.
+00:00:57,119 --> 00:00:57,800
+mechanism.
 
 18
-00:01:20,920 --> 00:01:27,520
- It can model the more complex cycles, where 19-year cycles and a 76-year cycle and a 223-cycle.
+00:00:57,800 --> 00:01:03,227
+It was found in a shipwreck in,
+around Greece near an island called
 
 19
-00:01:27,520 --> 00:01:33,240
- And when this is, a lot of people want to think of this thing as quite mystical, like Holy Macro.
+00:01:03,227 --> 00:01:07,720
+Antikythera. And it uses gears
+to model the known solar system.
 
 20
-00:01:33,240 --> 00:01:38,320
- People built a computer this long ago and they, it turns out it's not that all complex.
+00:01:07,720 --> 00:01:11,453
+It can model the sun and the moon
+and the earth, Mercury, Venus, Mars,
 
 21
-00:01:38,320 --> 00:01:45,520
- But it had this idea of such an early, such a precise device, so much data,
+00:01:11,453 --> 00:01:12,520
+Jupiter, and Saturn.
 
 22
-00:01:45,520 --> 00:01:55,600
- solar, star, and planet observation that went into this, that it really has this air of mystery and mysticism about it.
+00:01:12,520 --> 00:01:17,200
+And it doesn't just think of it as
+24 hours a day, 365 days a year.
 
 23
-00:01:55,600 --> 00:01:59,280
- And this led to a movie called Indiana Jones and the Dial of Destiny.
+00:01:17,200 --> 00:01:20,920
+That actually is just a simplification.
+That's why we have leap years.
 
 24
-00:01:59,280 --> 00:02:07,200
- And the basic idea was, is that in addition to the 24/7/365 cycle, there's an even longer cycle.
+00:01:20,920 --> 00:01:25,975
+It can model the more complex cycles,
+where 19-year cycles and a 76-year
 
 25
-00:02:07,200 --> 00:02:15,720
- And at some point, this Dial of Destiny, which is an Antikythera mechanism, will predict when a time portal will open and close.
+00:01:25,975 --> 00:01:27,520
+cycle and a 223-cycle.
 
 26
-00:02:15,720 --> 00:02:22,960
- So you can go back in time, sort of for one 24-hour period. And that's pretty fun.
+00:01:27,520 --> 00:01:31,690
+And when this is, a lot of people
+want to think of this thing as quite
 
 27
-00:02:22,960 --> 00:02:27,080
- And I love the movie and I love the Antikythera mechanism.
+00:01:31,690 --> 00:01:33,240
+mystical, like Holy Macro.
 
 28
-00:02:27,080 --> 00:02:33,680
- They've made replicas of the Antikythera mechanism in various museums.
+00:01:33,240 --> 00:01:37,315
+People built a computer this long
+ago and they, it turns out it's not
 
 29
-00:02:33,680 --> 00:02:40,400
- But here's the interesting thing. They're not very mystical at all because you can buy one on Amazon.
+00:01:37,315 --> 00:01:38,320
+that all complex.
 
 30
-00:02:40,400 --> 00:02:46,960
- And I did. So here is a cheap imitation Antikythera mechanism.
+00:01:38,320 --> 00:01:45,033
+But it had this idea of such an
+early, such a precise device, so much
 
 31
-00:02:46,960 --> 00:02:52,440
- And you can see here that it has gears and it has very careful scales, right?
+00:01:45,033 --> 00:01:45,520
+data,
 
 32
-00:02:52,440 --> 00:02:56,840
- It's got these scales for both the sun scale and the moon scale.
+00:01:45,520 --> 00:01:51,585
+solar, star, and planet observation
+that went into this, that it really
 
 33
-00:02:56,840 --> 00:03:02,320
- So that the phases of the moon, you know, whether it's a full moon, a new moon, etc.
+00:01:51,585 --> 00:01:55,600
+has this air of mystery
+and mysticism about it.
 
 34
-00:03:02,320 --> 00:03:09,640
- And so the idea is, is that the sizes of these gears is carefully calculated by the data in the solar system.
+00:01:55,600 --> 00:01:59,280
+And this led to a movie called
+Indiana Jones and the Dial of Destiny.
 
 35
-00:03:09,640 --> 00:03:22,040
- And when you spin it around, there we go, you can see that the gears are keeping everything in control and you can then stop and then read.
+00:01:59,280 --> 00:02:04,782
+And the basic idea was, is that
+in addition to the 24/7/365 cycle,
 
 36
-00:03:22,040 --> 00:03:28,280
- So we're now in the middle of summer and it's a particular day and the moon is in a particular spot.
+00:02:04,782 --> 00:02:07,200
+there's an even longer cycle.
 
 37
-00:03:28,280 --> 00:03:33,480
- And so that is a very simple Antikythera mechanism.
+00:02:07,200 --> 00:02:11,493
+And at some point, this Dial of
+Destiny, which is an Antikythera
 
 38
-00:03:33,480 --> 00:03:43,000
- Now, ironically, the way I'm holding this, we have this simple notion that we were taught in school about the solar system,
+00:02:11,493 --> 00:02:15,720
+mechanism, will predict when a
+time portal will open and close.
 
 39
-00:03:43,000 --> 00:03:49,600
- that it says flat plane like this and all of the planets are kind of in one plane.
+00:02:15,720 --> 00:02:21,976
+So you can go back in time, sort of
+for one 24-hour period. And that's
 
 40
-00:03:49,600 --> 00:03:56,200
- But it's not true because it just turns out that the whole sun is moving.
+00:02:21,976 --> 00:02:27,080
+pretty fun. And I love the movie and
+I love the Antikythera mechanism.
 
 41
-00:03:56,200 --> 00:04:04,160
- So it's like the sun is moving through the Milky Way and I don't know if I got that very well, but there you go.
+00:02:27,080 --> 00:02:33,680
+They've made replicas of the Antikythera
+mechanism in various museums.
 
 42
-00:04:04,160 --> 00:04:06,360
- The sun is moving through the Milky Way.
+00:02:33,680 --> 00:02:38,115
+But here's the interesting thing.
+They're not very mystical at all
 
 43
-00:04:06,360 --> 00:04:15,280
- So you can, I couldn't get licensing for a really good video of this, but there are some really pretty videos called, you can go search or look for AI.
+00:02:38,115 --> 00:02:40,400
+because you can buy one on Amazon.
 
 44
-00:04:15,280 --> 00:04:19,880
- Like tell me about the actual motion of the earth through the Milky Way galaxy.
+00:02:40,400 --> 00:02:46,960
+And I did. So here is a cheap
+imitation Antikythera mechanism.
 
 45
-00:04:19,880 --> 00:04:25,200
- Oh, and by the way, the notion that the sun was the thing around which everything was rotating,
+00:02:46,960 --> 00:02:52,007
+And you can see here that it has
+gears and it has very careful scales,
 
 46
-00:04:25,200 --> 00:04:34,040
- the heliocentrism got Nicholas Copernicus in trouble in 1543 and you can Google that as well.
+00:02:52,007 --> 00:02:56,840
+right? It's got these scales for both
+the sun scale and the moon scale.
 
 47
-00:04:34,040 --> 00:04:38,160
- Now I want to talk a little bit about modern continuous analog devices.
+00:02:56,840 --> 00:03:01,395
+So that the phases of the moon, you
+know, whether it's a full moon, a
 
 48
-00:04:38,160 --> 00:04:43,480
- One's not quite so modern, it's been replaced by the hand calculator, which is the slide rule.
+00:03:01,395 --> 00:03:02,320
+new moon, etc.
 
 49
-00:04:43,480 --> 00:04:51,800
- And the other is a wind calculator for airplane pilots that uses a circular calculator to do trigonometry and Pythagorean theorem,
+00:03:02,320 --> 00:03:06,725
+And so the idea is, is that the
+sizes of these gears is carefully
 
 50
-00:04:51,800 --> 00:04:54,880
- mostly to compensate for wind direction on an airplane.
+00:03:06,725 --> 00:03:09,640
+calculated by the data
+in the solar system.
 
 51
-00:04:54,880 --> 00:04:56,760
- We'll talk about both of them.
+00:03:09,640 --> 00:03:16,109
+And when you spin it around, there
+we go, you can see that the gears are
 
 52
-00:04:56,760 --> 00:04:58,600
- So let's start talking about a slide rule.
+00:03:16,109 --> 00:03:22,040
+keeping everything in control and
+you can then stop and then read.
 
 53
-00:04:58,600 --> 00:05:04,960
- So a slide rule is a device, again, all analog continuous devices have a scale on them.
+00:03:22,040 --> 00:03:26,452
+So we're now in the middle of summer
+and it's a particular day and the
 
 54
-00:05:04,960 --> 00:05:11,480
- And this is a really tiny, very fine, highly accurate scale that maps numbers to their corresponding logarithm.
+00:03:26,452 --> 00:03:28,280
+moon is in a particular spot.
 
 55
-00:05:11,480 --> 00:05:17,680
- So you could think of this entire device as a function mapping x to log x.
+00:03:28,280 --> 00:03:33,480
+And so that is a very simple
+Antikythera mechanism.
 
 56
-00:05:17,680 --> 00:05:24,880
- And then what you do is you move this back and forth and you can affect doing addition and subtraction.
+00:03:33,480 --> 00:03:38,864
+Now, ironically, the way I'm holding
+this, we have this simple notion
 
 57
-00:05:24,880 --> 00:05:27,160
- And then you can add logarithms.
+00:03:38,864 --> 00:03:43,000
+that we were taught in school
+about the solar system,
 
 58
-00:05:27,160 --> 00:05:35,520
- And that's the same as multiplying and subtracting logarithms is the same as dividing as long as you can keep track of the exponent.
+00:03:43,000 --> 00:03:48,785
+that it says flat plane like this
+and all of the planets are kind of in
 
 59
-00:05:35,520 --> 00:05:40,280
- And so if you go back in the 50s and the 60s, or if you watch the movie Hidden Figures,
+00:03:48,785 --> 00:03:49,600
+one plane.
 
 60
-00:05:40,280 --> 00:05:43,720
- you will see that everyone is carrying around a slide rule.
+00:03:49,600 --> 00:03:55,558
+But it's not true because it just
+turns out that the whole sun is
 
 61
-00:05:43,720 --> 00:05:48,800
- And when I watched that movie Hidden Figures, I absolutely loved that detail of everyone having a slide rule,
+00:03:55,558 --> 00:03:56,200
+moving.
 
 62
-00:05:48,800 --> 00:05:54,440
- because that's really what it was like to be an engineer back in those times, because we didn't have hand calculators.
+00:03:56,200 --> 00:04:01,363
+So it's like the sun is moving through
+the Milky Way and I don't know if
 
 63
-00:05:54,440 --> 00:05:58,200
- All we had was a slide rule to do our multiplication for you.
+00:04:01,363 --> 00:04:04,160
+I got that very well,
+but there you go.
 
 64
-00:05:58,200 --> 00:06:03,040
- And I built an online slide rule that you can play with.
+00:04:04,160 --> 00:04:06,360
+The sun is moving
+through the Milky Way.
 
 65
-00:06:03,040 --> 00:06:08,400
- So the next thing I want to talk about is computing wind correction in an airplane.
+00:04:06,360 --> 00:04:10,730
+So you can, I couldn't get licensing
+for a really good video of this, but
 
 66
-00:06:08,400 --> 00:06:15,560
- So if you take an airplane, it spins a propeller and it goes through the sky at a certain speed.
+00:04:10,730 --> 00:04:14,860
+there are some really pretty videos
+called, you can go search or look
 
 67
-00:06:15,560 --> 00:06:17,440
- And you can point it in any direction you want.
+00:04:14,860 --> 00:04:15,280
+for AI.
 
 68
-00:06:17,440 --> 00:06:22,080
- And then you go up and you fly for a while, point it wherever you want, and then you come back down.
+00:04:15,280 --> 00:04:19,467
+Like tell me about the actual motion
+of the earth through the Milky Way
 
 69
-00:06:22,080 --> 00:06:27,960
- And if you know the distance and you know the speed, you can figure out about how long it's going to take an hour and 15 minutes to get there.
+00:04:19,467 --> 00:04:19,880
+galaxy.
 
 70
-00:06:27,960 --> 00:06:29,720
- But there's a problem.
+00:04:19,880 --> 00:04:23,841
+Oh, and by the way, the notion that
+the sun was the thing around which
 
 71
-00:06:29,720 --> 00:06:30,840
- There's wind.
+00:04:23,841 --> 00:04:25,200
+everything was rotating,
 
 72
-00:06:30,840 --> 00:06:34,800
- So let's just say I want to fly this little airplane from me to you.
+00:04:25,200 --> 00:04:32,118
+the heliocentrism got Nicholas
+Copernicus in trouble in 1543 and you can
 
 73
-00:06:34,800 --> 00:06:35,920
- Let me grab it better.
+00:04:32,118 --> 00:04:34,040
+Google that as well.
 
 74
-00:06:35,920 --> 00:06:43,560
- I want to fly this airplane from me to you, and you're 100 miles away-ish, and it's going to take me an hour to get to you.
+00:04:34,040 --> 00:04:38,160
+Now I want to talk a little bit about
+modern continuous analog devices.
 
 75
-00:06:43,560 --> 00:06:49,120
- But what if there is a wind that's coming from this direction?
+00:04:38,160 --> 00:04:42,107
+One's not quite so modern, it's been
+replaced by the hand calculator,
 
 76
-00:06:49,120 --> 00:06:55,280
- So the problem is if I fly aim at you, the wind is just going to push me and I'm not going to get to you.
+00:04:42,107 --> 00:04:43,480
+which is the slide rule.
 
 77
-00:06:55,280 --> 00:07:00,560
- And not only it'll take me more than an hour, because the wind is actually not just moving me, but slowing me down.
+00:04:43,480 --> 00:04:47,736
+And the other is a wind calculator
+for airplane pilots that uses a
 
 78
-00:07:00,560 --> 00:07:06,720
- So when that hour is done, I will not be where you're at.
+00:04:47,736 --> 00:04:51,800
+circular calculator to do
+trigonometry and Pythagorean theorem,
 
 79
-00:07:06,720 --> 00:07:08,560
- I'll be lost.
+00:04:51,800 --> 00:04:54,880
+mostly to compensate for wind
+direction on an airplane.
 
 80
-00:07:08,560 --> 00:07:16,680
- And so a big part of teaching us pilots is to know how to adjust what we call the crab angle,
+00:04:54,880 --> 00:04:56,760
+We'll talk about both of them.
 
 81
-00:07:16,680 --> 00:07:23,440
- which is to aim the airplane in a different direction than we want to go to compensate for the wind that's pushing us.
+00:04:56,760 --> 00:04:58,600
+So let's start talking
+about a slide rule.
 
 82
-00:07:23,440 --> 00:07:29,560
- For our airplane goes 100 knots, which is like roughly miles per hour, and we want to go west 270 degrees.
+00:04:58,600 --> 00:05:03,924
+So a slide rule is a device, again,
+all analog continuous devices have a
 
 83
-00:07:29,560 --> 00:07:33,040
- And the wind is out of 300 degrees at 15 knots.
+00:05:03,924 --> 00:05:04,960
+scale on them.
 
 84
-00:07:33,040 --> 00:07:37,640
- If we fly west, the wind will both slow us down.
+00:05:04,960 --> 00:05:09,049
+And this is a really tiny, very fine,
+highly accurate scale that maps
 
 85
-00:07:37,640 --> 00:07:42,600
- So where should we actually point the plane to actually have a ground track that is west?
+00:05:09,049 --> 00:05:11,480
+numbers to their
+corresponding logarithm.
 
 86
-00:07:42,600 --> 00:07:49,640
- And what is our effective speed so we can calculate how long it's going to take us to get there?
+00:05:11,480 --> 00:05:17,510
+So you could think of this entire
+device as a function mapping x to log
 
 87
-00:07:49,640 --> 00:07:53,520
- So one way to do this is the law of signs.
+00:05:17,510 --> 00:05:17,680
+x.
 
 88
-00:07:53,520 --> 00:07:55,480
- Everybody knows the law of signs.
+00:05:17,680 --> 00:05:22,691
+And then what you do is you move this
+back and forth and you can affect
 
 89
-00:07:55,480 --> 00:08:08,960
- The law of signs says that the ratio of the sign of an angle to the length of the side opposite that angle is the same for triangles, most triangles.
+00:05:22,691 --> 00:05:24,880
+doing addition and subtraction.
 
 90
-00:08:08,960 --> 00:08:13,840
- Turns out if the angles get too big or too small, you've got to kind of transform a little bit.
+00:05:24,880 --> 00:05:27,160
+And then you can add logarithms.
 
 91
-00:08:13,840 --> 00:08:16,240
- So it's not too easy.
+00:05:27,160 --> 00:05:31,499
+And that's the same as multiplying
+and subtracting logarithms is the
 
 92
-00:08:16,240 --> 00:08:22,240
- But, you know, there is math that tells you how to calculate this effect of wind on an airplane,
+00:05:31,499 --> 00:05:35,520
+same as dividing as long as you
+can keep track of the exponent.
 
 93
-00:08:22,240 --> 00:08:26,920
- both in terms of changing ground speed and direction you have to go.
+00:05:35,520 --> 00:05:39,449
+And so if you go back in the 50s and
+the 60s, or if you watch the movie
 
 94
-00:08:26,920 --> 00:08:33,320
- And so you'll see we have a headwind, the first one, where the wind is coming from our right and in front of us.
+00:05:39,449 --> 00:05:40,280
+Hidden Figures,
 
 95
-00:08:33,320 --> 00:08:36,800
- Then we have a side wind where it's just coming from our right.
+00:05:40,280 --> 00:05:43,720
+you will see that everyone is
+carrying around a slide rule.
 
 96
-00:08:36,800 --> 00:08:41,200
- And then we have a tailwind, which is coming from our right and behind us.
+00:05:43,720 --> 00:05:46,965
+And when I watched that movie Hidden
+Figures, I absolutely loved that
 
 97
-00:08:41,200 --> 00:08:48,840
- And you have to calculate all those things because your plane may speed up or slow down and it might affect where you have to point the plane.
+00:05:46,965 --> 00:05:48,800
+detail of everyone
+having a slide rule,
 
 98
-00:08:48,840 --> 00:08:53,880
- And I provide there some simple, beautiful mathematics in Python.
+00:05:48,800 --> 00:05:52,174
+because that's really what it was
+like to be an engineer back in those
 
 99
-00:08:53,880 --> 00:08:57,760
- And it's actually more complex than that because not every triangle works this way.
+00:05:52,174 --> 00:05:54,440
+times, because we didn't
+have hand calculators.
 
 100
-00:08:57,760 --> 00:09:00,160
- And so you have to adjust your triangle sometimes.
+00:05:54,440 --> 00:05:58,200
+All we had was a slide rule to
+do our multiplication for you.
 
 101
-00:09:00,160 --> 00:09:03,400
- So our airplane goes west and we want to go 270 degrees.
+00:05:58,200 --> 00:06:03,040
+And I built an online slide
+rule that you can play with.
 
 102
-00:09:03,400 --> 00:09:06,960
- The wind is out of the northwest at 300 degrees and 15 knots.
+00:06:03,040 --> 00:06:07,615
+So the next thing I want to talk
+about is computing wind correction in
 
 103
-00:09:06,960 --> 00:09:16,760
- The answer is we're going to fly a heading of 274 degrees and calculate our distance based on a westward ground speed of 87 knots.
+00:06:07,615 --> 00:06:08,400
+an airplane.
 
 104
-00:09:16,760 --> 00:09:21,080
- That's the answer, which we could get to trigonometry.
+00:06:08,400 --> 00:06:13,826
+So if you take an airplane, it spins
+a propeller and it goes through the
 
 105
-00:09:21,080 --> 00:09:27,600
- But we really don't want to have pilots running trigonometry in a plane, maybe at night.
+00:06:13,826 --> 00:06:15,560
+sky at a certain speed.
 
 106
-00:09:27,600 --> 00:09:33,120
- They get a call on a radio and it says the wind is no longer out of 300 at 15 knots.
+00:06:15,560 --> 00:06:17,440
+And you can point it in
+any direction you want.
 
 107
-00:09:33,120 --> 00:09:37,880
- It's out of 243 at 80 knots or whatever.
+00:06:17,440 --> 00:06:20,767
+And then you go up and you fly for
+a while, point it wherever you want,
 
 108
-00:09:37,880 --> 00:09:42,120
- And you got to recalculate where you're at because you're like, you know, you've gone a certain distance.
+00:06:20,767 --> 00:06:22,080
+and then you come back down.
 
 109
-00:09:42,120 --> 00:09:46,280
- You got to recalculate where you're going to point the plane, all those things.
+00:06:22,080 --> 00:06:25,040
+And if you know the distance and you
+know the speed, you can figure out
 
 110
-00:09:46,280 --> 00:09:58,920
- And as interesting, as complex as the trigonometry is, we really don't want pilots to be doing sign computations in the darkness.
+00:06:25,040 --> 00:06:27,960
+about how long it's going to take
+an hour and 15 minutes to get there.
 
 111
-00:09:58,920 --> 00:10:00,840
- And they don't have hand calculators.
+00:06:27,960 --> 00:06:29,720
+But there's a problem.
 
 112
-00:10:00,840 --> 00:10:11,960
- And so part of the reason that pilots still train on this stuff is that we don't want to depend too much on technology.
+00:06:29,720 --> 00:06:30,840
+There's wind.
 
 113
-00:10:11,960 --> 00:10:24,200
- I literally have on my cell phone an application that can tell me where the weather is, where I'm at, how high I am, how fast I'm going, all the other planes in the sky, etc.
+00:06:30,840 --> 00:06:34,800
+So let's just say I want to fly
+this little airplane from me to you.
 
 114
-00:10:24,200 --> 00:10:28,880
- And that's great. But part of piloting is not depending on technology too much.
+00:06:34,800 --> 00:06:35,920
+Let me grab it better.
 
 115
-00:10:28,880 --> 00:10:33,440
- You need to be able to just fly the plane if somehow the technology fails you.
+00:06:35,920 --> 00:06:39,927
+I want to fly this airplane from
+me to you, and you're 100 miles
 
 116
-00:10:33,440 --> 00:10:37,240
- And so this is still taught in pilot training.
+00:06:39,927 --> 00:06:43,560
+away-ish, and it's going to
+take me an hour to get to you.
 
 117
-00:10:37,240 --> 00:10:43,200
- It's still tested in your pilot exam. And it's an interesting thing.
+00:06:43,560 --> 00:06:49,120
+But what if there is a wind
+that's coming from this direction?
 
 118
-00:10:43,200 --> 00:10:54,160
- And the notion that this is something that came from probably the 30s or the 40s, it's a really cool analog computer that we learn today as pilots.
+00:06:49,120 --> 00:06:53,384
+So the problem is if I fly aim at you,
+the wind is just going to push me
 
 119
-00:10:54,160 --> 00:10:56,400
- So let me show you how this works.
+00:06:53,384 --> 00:06:55,280
+and I'm not going to get to you.
 
 120
-00:10:56,400 --> 00:11:03,520
- We're going to do a simple calculation for airspeed correction and heading correction on an E6B.
+00:06:55,280 --> 00:06:58,290
+And not only it'll take me more
+than an hour, because the wind is
 
 121
-00:11:03,520 --> 00:11:16,240
- Our problem is a 15 knot headwind. So we put our little hole at 100 and then we go up 15 knots, 110, 115, and put a mark right at the 15 knot mark.
+00:06:58,290 --> 00:07:00,560
+actually not just moving me,
+but slowing me down.
 
 122
-00:11:16,240 --> 00:11:21,120
- And the direction the wind is coming from is 300 degrees.
+00:07:00,560 --> 00:07:06,720
+So when that hour is done,
+I will not be where you're at.
 
 123
-00:11:21,120 --> 00:11:27,720
- We're flying 300 degrees, we would have a headwind of 15 knots, which would slow us down.
+00:07:06,720 --> 00:07:08,560
+I'll be lost.
 
 124
-00:11:27,720 --> 00:11:33,720
- Our plane goes 100 knots, so it'd be going 85 on the ground. But that's not where we want to go.
+00:07:08,560 --> 00:07:14,914
+And so a big part of teaching us
+pilots is to know how to adjust what we
 
 125
-00:11:33,720 --> 00:11:38,200
- We don't want to fly to 300. We want to fly to 270.
+00:07:14,914 --> 00:07:16,680
+call the crab angle,
 
 126
-00:11:38,200 --> 00:11:44,960
- Now, as we're moving this, in a sense, this analog calculator is doing a bunch of sines and cosines.
+00:07:16,680 --> 00:07:20,840
+which is to aim the airplane in a
+different direction than we want to go
 
 127
-00:11:44,960 --> 00:11:52,280
- But we don't care. We're just moving it. It is a physical thing and it is recalculated.
+00:07:20,840 --> 00:07:23,440
+to compensate for the
+wind that's pushing us.
 
 128
-00:11:52,280 --> 00:11:59,280
- So the first thing we do is we put the heading that we intend to fly up there at the true index.
+00:07:23,440 --> 00:07:27,520
+For our airplane goes 100 knots,
+which is like roughly miles per hour,
 
 129
-00:11:59,280 --> 00:12:03,480
- So we're going to fly 270 or westerly.
+00:07:27,520 --> 00:07:29,560
+and we want to go west 270 degrees.
 
 130
-00:12:03,480 --> 00:12:13,800
- Then what we've got to do is we've got to take the point, this point here, we've got to move it down to 100 knots because that's how fast our plane is.
+00:07:29,560 --> 00:07:33,040
+And the wind is out of
+300 degrees at 15 knots.
 
 131
-00:12:13,800 --> 00:12:17,200
- And you can see that the headwind is slowing us down.
+00:07:33,040 --> 00:07:37,640
+If we fly west,
+the wind will both slow us down.
 
 132
-00:12:17,200 --> 00:12:23,720
- So now we've compensated for the headwind. And so if you look, our plane normally goes 100 knots.
+00:07:37,640 --> 00:07:41,529
+So where should we actually point
+the plane to actually have a ground
 
 133
-00:12:23,720 --> 00:12:30,600
- But with this particular wind, this 15 knot wind, it's going to do 86, 87 knots.
+00:07:41,529 --> 00:07:42,600
+track that is west?
 
 134
-00:12:30,600 --> 00:12:39,600
- And we also have to figure out what we call the crab angle, which is the way we have to fly to go to the west to compensate for the wind.
+00:07:42,600 --> 00:07:47,861
+And what is our effective speed so
+we can calculate how long it's going
 
 135
-00:12:39,600 --> 00:12:46,680
- So we have to add four degrees. And that is one, two, three, four.
+00:07:47,861 --> 00:07:49,640
+to take us to get there?
 
 136
-00:12:46,680 --> 00:12:53,040
- So now we have without doing any mathematics, nothing but manipulating a physical device.
+00:07:49,640 --> 00:07:53,520
+So one way to do this
+is the law of signs.
 
 137
-00:12:53,040 --> 00:13:05,840
- We have calculated the actual airspeed and the compensation that we need to do for a wind of 15 knots out of a heading of 300 in order to maintain a heading of 270.
+00:07:53,520 --> 00:07:55,480
+Everybody knows the law of signs.
 
 138
-00:13:05,840 --> 00:13:10,160
- The point of this is not to teach flying.
+00:07:55,480 --> 00:08:01,623
+The law of signs says that the
+ratio of the sign of an angle to the
 
 139
-00:13:10,160 --> 00:13:20,800
- It is to the fact that a carefully engineered, carefully calibrated physical analog device can do beautiful calculations that are graphical in nature and frankly very easy to use.
+00:08:01,623 --> 00:08:08,042
+length of the side opposite that
+angle is the same for triangles, most
 
 140
-00:13:20,800 --> 00:13:29,320
- Don't need a lot of training. You just have to know how to rotate and move and read using things like sliding, rotating scales, gears.
+00:08:08,042 --> 00:08:08,960
+triangles.
 
 141
-00:13:29,320 --> 00:13:34,360
- You can even do crazy calculations with things like water and pulleys.
+00:08:08,960 --> 00:08:12,645
+Turns out if the angles get too big
+or too small, you've got to kind of
 
 142
-00:13:34,360 --> 00:13:38,880
- So this kind of concludes our brief look at analog computing devices.
+00:08:12,645 --> 00:08:13,840
+transform a little bit.
 
 143
-00:13:38,880 --> 00:13:47,520
- Up next, we're going to talk about digital computing devices and digital computing devices are things that make clicking noises.
+00:08:13,840 --> 00:08:16,240
+So it's not too easy.
 
 144
-00:13:47,520 --> 00:13:59,480
- They're still physical devices. They're by definition analog, but they have two states and they are stable when in each of the states and we can have input to change their state.
+00:08:16,240 --> 00:08:20,787
+But, you know, there is math that
+tells you how to calculate this effect
 
 145
-00:13:59,480 --> 00:14:03,920
- So a pen is kind of a classic physical digital device.
+00:08:20,787 --> 00:08:22,240
+of wind on an airplane,
 
 146
-00:14:08,880 --> 00:14:13,920
- [ Music ]
+00:08:22,240 --> 00:08:26,920
+both in terms of changing ground
+speed and direction you have to go.
 
+147
+00:08:26,920 --> 00:08:30,956
+And so you'll see we have a headwind,
+the first one, where the wind is
+
+148
+00:08:30,956 --> 00:08:33,320
+coming from our right
+and in front of us.
+
+149
+00:08:33,320 --> 00:08:36,800
+Then we have a side wind where
+it's just coming from our right.
+
+150
+00:08:36,800 --> 00:08:41,019
+And then we have a tailwind, which
+is coming from our right and behind
+
+151
+00:08:41,019 --> 00:08:41,200
+us.
+
+152
+00:08:41,200 --> 00:08:45,047
+And you have to calculate all those
+things because your plane may speed
+
+153
+00:08:45,047 --> 00:08:48,840
+up or slow down and it might affect
+where you have to point the plane.
+
+154
+00:08:48,840 --> 00:08:53,880
+And I provide there some simple,
+beautiful mathematics in Python.
+
+155
+00:08:53,880 --> 00:08:57,050
+And it's actually more complex than
+that because not every triangle
+
+156
+00:08:57,050 --> 00:09:00,160
+works this way. And so you have
+to adjust your triangle sometimes.
+
+157
+00:09:00,160 --> 00:09:03,400
+So our airplane goes west and
+we want to go 270 degrees.
+
+158
+00:09:03,400 --> 00:09:06,960
+The wind is out of the northwest
+at 300 degrees and 15 knots.
+
+159
+00:09:06,960 --> 00:09:12,353
+The answer is we're going to fly a
+heading of 274 degrees and calculate
+
+160
+00:09:12,353 --> 00:09:16,760
+our distance based on a westward
+ground speed of 87 knots.
+
+161
+00:09:16,760 --> 00:09:21,080
+That's the answer,
+which we could get to trigonometry.
+
+162
+00:09:21,080 --> 00:09:26,475
+But we really don't want to have
+pilots running trigonometry in a plane,
+
+163
+00:09:26,475 --> 00:09:27,600
+maybe at night.
+
+164
+00:09:27,600 --> 00:09:32,321
+They get a call on a radio and it
+says the wind is no longer out of 300
+
+165
+00:09:32,321 --> 00:09:37,880
+at 15 knots. It's out of
+243 at 80 knots or whatever.
+
+166
+00:09:37,880 --> 00:09:40,611
+And you got to recalculate where
+you're at because you're like, you
+
+167
+00:09:40,611 --> 00:09:42,120
+know, you've gone
+a certain distance.
+
+168
+00:09:42,120 --> 00:09:45,906
+You got to recalculate where you're
+going to point the plane, all those
+
+169
+00:09:45,906 --> 00:09:46,280
+things.
+
+170
+00:09:46,280 --> 00:09:53,192
+And as interesting, as complex as
+the trigonometry is, we really don't
+
+171
+00:09:53,192 --> 00:09:58,920
+want pilots to be doing sign
+computations in the darkness.
+
+172
+00:09:58,920 --> 00:10:00,840
+And they don't have
+hand calculators.
+
+173
+00:10:00,840 --> 00:10:07,530
+And so part of the reason that pilots
+still train on this stuff is that
+
+174
+00:10:07,530 --> 00:10:11,960
+we don't want to depend
+too much on technology.
+
+175
+00:10:11,960 --> 00:10:17,012
+I literally have on my cell phone an
+application that can tell me where
+
+176
+00:10:17,012 --> 00:10:22,136
+the weather is, where I'm at, how
+high I am, how fast I'm going, all the
+
+177
+00:10:22,136 --> 00:10:24,200
+other planes in the sky, etc.
+
+178
+00:10:24,200 --> 00:10:28,340
+And that's great. But part of piloting
+is not depending on technology
+
+179
+00:10:28,340 --> 00:10:28,880
+too much.
+
+180
+00:10:28,880 --> 00:10:32,847
+You need to be able to just fly
+the plane if somehow the technology
+
+181
+00:10:32,847 --> 00:10:37,240
+fails you. And so this is
+still taught in pilot training.
+
+182
+00:10:37,240 --> 00:10:43,200
+It's still tested in your pilot
+exam. And it's an interesting thing.
+
+183
+00:10:43,200 --> 00:10:48,642
+And the notion that this is something
+that came from probably the 30s or
+
+184
+00:10:48,642 --> 00:10:53,630
+the 40s, it's a really cool analog
+computer that we learn today as
+
+185
+00:10:53,630 --> 00:10:56,400
+pilots. So let me show
+you how this works.
+
+186
+00:10:56,400 --> 00:11:01,346
+We're going to do a simple calculation
+for airspeed correction and
+
+187
+00:11:01,346 --> 00:11:03,520
+heading correction on an E6B.
+
+188
+00:11:03,520 --> 00:11:09,748
+Our problem is a 15 knot headwind.
+So we put our little hole at 100 and
+
+189
+00:11:09,748 --> 00:11:15,801
+then we go up 15 knots, 110, 115,
+and put a mark right at the 15 knot
+
+190
+00:11:15,801 --> 00:11:21,120
+mark. And the direction the wind
+is coming from is 300 degrees.
+
+191
+00:11:21,120 --> 00:11:26,295
+We're flying 300 degrees, we would
+have a headwind of 15 knots, which
+
+192
+00:11:26,295 --> 00:11:27,720
+would slow us down.
+
+193
+00:11:27,720 --> 00:11:32,204
+Our plane goes 100 knots, so it'd be
+going 85 on the ground. But that's
+
+194
+00:11:32,204 --> 00:11:33,720
+not where we want to go.
+
+195
+00:11:33,720 --> 00:11:38,200
+We don't want to fly to 300.
+We want to fly to 270.
+
+196
+00:11:38,200 --> 00:11:43,116
+Now, as we're moving this, in a sense,
+this analog calculator is doing a
+
+197
+00:11:43,116 --> 00:11:44,960
+bunch of sines and cosines.
+
+198
+00:11:44,960 --> 00:11:50,918
+But we don't care. We're just moving
+it. It is a physical thing and it
+
+199
+00:11:50,918 --> 00:11:52,280
+is recalculated.
+
+200
+00:11:52,280 --> 00:11:57,511
+So the first thing we do is we put
+the heading that we intend to fly up
+
+201
+00:11:57,511 --> 00:11:59,280
+there at the true index.
+
+202
+00:11:59,280 --> 00:12:03,480
+So we're going to
+fly 270 or westerly.
+
+203
+00:12:03,480 --> 00:12:08,189
+Then what we've got to do is we've
+got to take the point, this point
+
+204
+00:12:08,189 --> 00:12:13,176
+here, we've got to move it down to
+100 knots because that's how fast our
+
+205
+00:12:13,176 --> 00:12:17,200
+plane is. And you can see that
+the headwind is slowing us down.
+
+206
+00:12:17,200 --> 00:12:22,090
+So now we've compensated for the
+headwind. And so if you look, our plane
+
+207
+00:12:22,090 --> 00:12:23,720
+normally goes 100 knots.
+
+208
+00:12:23,720 --> 00:12:29,816
+But with this particular wind, this
+15 knot wind, it's going to do 86,
+
+209
+00:12:29,816 --> 00:12:30,600
+87 knots.
+
+210
+00:12:30,600 --> 00:12:35,364
+And we also have to figure out what
+we call the crab angle, which is the
+
+211
+00:12:35,364 --> 00:12:39,600
+way we have to fly to go to the
+west to compensate for the wind.
+
+212
+00:12:39,600 --> 00:12:46,680
+So we have to add four degrees.
+And that is one, two, three, four.
+
+213
+00:12:46,680 --> 00:12:51,883
+So now we have without doing any
+mathematics, nothing but manipulating a
+
+214
+00:12:51,883 --> 00:12:53,040
+physical device.
+
+215
+00:12:53,040 --> 00:12:58,728
+We have calculated the actual airspeed
+and the compensation that we need
+
+216
+00:12:58,728 --> 00:13:03,785
+to do for a wind of 15 knots out
+of a heading of 300 in order to
+
+217
+00:13:03,785 --> 00:13:05,840
+maintain a heading of 270.
+
+218
+00:13:05,840 --> 00:13:10,160
+The point of this is
+not to teach flying.
+
+219
+00:13:10,160 --> 00:13:14,187
+It is to the fact that a carefully
+engineered, carefully calibrated
+
+220
+00:13:14,187 --> 00:13:18,455
+physical analog device can do beautiful
+calculations that are graphical
+
+221
+00:13:18,455 --> 00:13:20,800
+in nature and frankly
+very easy to use.
+
+222
+00:13:20,800 --> 00:13:25,220
+Don't need a lot of training. You
+just have to know how to rotate and
+
+223
+00:13:25,220 --> 00:13:29,320
+move and read using things like
+sliding, rotating scales, gears.
+
+224
+00:13:29,320 --> 00:13:34,360
+You can even do crazy calculations
+with things like water and pulleys.
+
+225
+00:13:34,360 --> 00:13:38,880
+So this kind of concludes our brief
+look at analog computing devices.
+
+226
+00:13:38,880 --> 00:13:43,778
+Up next, we're going to talk about
+digital computing devices and digital
+
+227
+00:13:43,778 --> 00:13:47,520
+computing devices are things
+that make clicking noises.
+
+228
+00:13:47,520 --> 00:13:52,276
+They're still physical devices.
+They're by definition analog, but they
+
+229
+00:13:52,276 --> 00:13:56,965
+have two states and they are stable
+when in each of the states and we
+
+230
+00:13:56,965 --> 00:13:59,480
+can have input to
+change their state.
+
+231
+00:13:59,480 --> 00:14:03,920
+So a pen is kind of a classic
+physical digital device.
+
+232
+00:14:08,880 --> 00:14:13,920
+[ Music ]

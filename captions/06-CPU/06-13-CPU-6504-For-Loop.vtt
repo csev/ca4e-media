@@ -1,251 +1,580 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.640
- Hello and welcome to another walkthrough for Computer Architecture for Everybody. In this
+00:00:00.000 --> 00:00:03.690
+Hello and welcome to another walkthrough
+for Computer Architecture for
 
-00:00:04.640 --> 00:00:11.280
- walkthrough we are going to do some more work with our CDC6504 emulator. We're going to build our
+00:00:03.690 --> 00:00:04.640
+Everybody. In this
 
-00:00:11.280 --> 00:00:17.440
- first loop. So let me go ahead and load that loop up and then turn on the assembler so we can see it.
+00:00:04.640 --> 00:00:09.620
+walkthrough we are going to do some
+more work with our CDC6504 emulator.
 
-00:00:17.440 --> 00:00:22.160
- Oh, not that one. We're going to change it. That would be where we would change it. Let's view the
+00:00:09.620 --> 00:00:11.280
+We're going to build our
 
-00:00:22.160 --> 00:00:26.640
- assembly. We just want to be able to look at it when we're near it. Okay, so this is not going to
+00:00:11.280 --> 00:00:15.530
+first loop. So let me go ahead and
+load that loop up and then turn on
 
-00:00:26.640 --> 00:00:31.200
- use any memory so I can just kind of leave the view assembly over here. Actually, I can bring it all
+00:00:15.530 --> 00:00:17.440
+the assembler so we can see it.
 
-00:00:31.200 --> 00:00:35.120
- the way over here because we're not going to get into the second half of the instruction memory
+00:00:17.440 --> 00:00:20.943
+Oh, not that one. We're going to
+change it. That would be where we would
 
-00:00:35.120 --> 00:00:40.480
- because we're done here. So let's get a review of what we're going to do. So this is kind of like a
+00:00:20.943 --> 00:00:22.160
+change it. Let's view the
 
-00:00:40.480 --> 00:00:48.400
- Python for the X register in range 5. There's going to be a loop that goes 0, 1, 2, 3, 4,
+00:00:22.160 --> 00:00:25.566
+assembly. We just want to be able to
+look at it when we're near it. Okay,
 
-00:00:48.400 --> 00:00:52.320
- and then when it hits 5 it's going to jump out. It's not going to execute the body of the loop
+00:00:25.566 --> 00:00:26.640
+so this is not going to
 
-00:00:52.320 --> 00:00:57.120
- for the value 5. As soon as it hits 5, as soon as it's equal to 5, we're going to jump out of the
+00:00:26.640 --> 00:00:29.910
+use any memory so I can just kind of
+leave the view assembly over here.
 
-00:00:57.120 --> 00:01:03.600
- loop. So the first thing to note is the syntax of a label. Labels are not actually in the machine
+00:00:29.910 --> 00:00:31.200
+Actually, I can bring it all
 
-00:01:03.600 --> 00:01:10.000
- language. They're making it so that we don't have to put numbers in like this jump instruction or
+00:00:31.200 --> 00:00:34.202
+the way over here because we're not
+going to get into the second half of
 
-00:01:10.000 --> 00:01:15.200
- the branch if equal instruction. So we can basically say, "Hey assembler, you're pretty good at keeping
+00:00:34.202 --> 00:00:35.120
+the instruction memory
 
-00:01:15.200 --> 00:01:20.400
- track of stuff. This loop is going to turn into an address and we're going to jump to an address,
+00:00:35.120 --> 00:00:38.893
+because we're done here. So let's
+get a review of what we're going to
 
-00:01:20.400 --> 00:01:26.240
- which is a number, or we're going to jump to an offset and please calculate the offset. Do all that
+00:00:38.893 --> 00:00:40.480
+do. So this is kind of like a
 
-00:01:26.240 --> 00:01:30.640
- calculation for me so I don't have to put numbers in here." So these aren't really instructions.
+00:00:40.480 --> 00:00:46.690
+Python for the X register in range
+5. There's going to be a loop that
 
-00:01:30.640 --> 00:01:35.120
- They're kind of pseudo instructions, much like the data pseudo instruction. So let's take a look at
+00:00:46.690 --> 00:00:48.400
+goes 0, 1, 2, 3, 4,
 
-00:01:35.120 --> 00:01:40.400
- how these things end up in the machine language. So let's take a look at the jump to loop. That
+00:00:48.400 --> 00:00:51.139
+and then when it hits 5 it's going
+to jump out. It's not going to
 
-00:01:40.400 --> 00:01:46.720
- jump to loop is the jump back up to the top and so we're sitting here at location 0x06 and that's a
+00:00:51.139 --> 00:00:52.320
+execute the body of the loop
 
-00:01:46.720 --> 00:01:52.000
- jump instruction and the loop is the address, which is what the program counter is going to get
+00:00:52.320 --> 00:00:55.920
+for the value 5. As soon as it hits
+5, as soon as it's equal to 5, we're
 
-00:01:52.000 --> 00:01:57.120
- set to and that's going to set the program counter to 1, which means it's going to jump to instruction
+00:00:55.920 --> 00:00:57.120
+going to jump out of the
 
-00:01:57.120 --> 00:02:02.960
- 1 and that is the compare instruction. So the calculation of this number 1 is done by the
+00:00:57.120 --> 00:01:01.777
+loop. So the first thing to note is
+the syntax of a label. Labels are
 
-00:02:02.960 --> 00:02:09.920
- assembler as it looks at this loop symbol and it keeps track of it, right? So it takes two passes.
+00:01:01.777 --> 00:01:03.600
+not actually in the machine
 
-00:02:09.920 --> 00:02:15.200
- You can calculate it backwards jumps, but forward jumps are a little bit harder. Now the BEQ is even
+00:01:03.600 --> 00:01:08.400
+language. They're making it so that
+we don't have to put numbers in like
 
-00:02:15.200 --> 00:02:21.760
- a little bit trickier, okay? Because of course the BEQ checks the z-flag. If the two last comparison
+00:01:08.400 --> 00:01:10.000
+this jump instruction or
 
-00:02:21.760 --> 00:02:26.960
- was equal, then the result of that subtraction would be zero and so we're going to BEQ. So here's
+00:01:10.000 --> 00:01:13.160
+the branch if equal instruction.
+So we can basically say, "Hey
 
-00:02:26.960 --> 00:02:33.200
- the BEQ at PC location 0x03 and then we take a look at the immediate. So this immediate,
+00:01:13.160 --> 00:01:15.200
+assembler, you're
+pretty good at keeping
 
-00:02:33.200 --> 00:02:38.400
- it's going to jump to location 8, which is the end of the program, which is a break instruction,
+00:01:15.200 --> 00:01:18.883
+track of stuff. This loop is going
+to turn into an address and we're
 
-00:02:38.400 --> 00:02:44.480
- but you look at this offset and that's a 3. 011 is a 3 and so what this is, is this is a
+00:01:18.883 --> 00:01:20.400
+going to jump to an address,
 
-00:02:44.480 --> 00:02:51.280
- relative offset, again computed by the assembler on our behalf. Now it turns out that this 3 is
+00:01:20.400 --> 00:01:24.273
+which is a number, or we're going
+to jump to an offset and please
 
-00:02:51.280 --> 00:02:56.000
- going to be added to the current program counter, but it's not added to 4, it's actually added to 5
+00:01:24.273 --> 00:01:26.240
+calculate the offset. Do all that
 
-00:02:56.000 --> 00:03:00.880
- and that's because the program counter retrieved the BEQ instruction, then it retrieved the
+00:01:26.240 --> 00:01:29.389
+calculation for me so I don't have
+to put numbers in here." So these
 
-00:03:00.880 --> 00:03:07.040
- immediate instruction and as a side effect, it incremented the PC. And so the PC, once this BEQ
+00:01:29.389 --> 00:01:30.640
+aren't really instructions.
 
-00:03:07.040 --> 00:03:13.520
- is executing is 5, so 5 plus 3 is 8. And you listen as you read it, it'll have computed the
+00:01:30.640 --> 00:01:33.474
+They're kind of pseudo instructions,
+much like the data pseudo
 
-00:03:13.520 --> 00:03:18.240
- 5 plus 3. It'll know that this is a 5 and it'll add 3 to it and it'll know 8. And so when we're
+00:01:33.474 --> 00:01:35.120
+instruction. So let's take a look at
 
-00:03:18.240 --> 00:03:23.840
- narrating this execution, you'll hear it talking up, branching to 8 when 8 is not really sitting
+00:01:35.120 --> 00:01:39.164
+how these things end up in the machine
+language. So let's take a look at
 
-00:03:23.840 --> 00:03:30.000
- here in the base 2. Okay, so let's go ahead and do some steps. I'll take it slow at the beginning
+00:01:39.164 --> 00:01:40.400
+the jump to loop. That
 
-00:03:30.000 --> 00:03:37.760
- and then we'll speed it up. PC 0x00 clear x register. So we cleared the x register, but again,
+00:01:40.400 --> 00:01:45.043
+jump to loop is the jump back up to
+the top and so we're sitting here at
 
-00:03:37.760 --> 00:03:41.840
- it already was zero because the program was just starting, but the PC has moved up to 1,
+00:01:45.043 --> 00:01:46.720
+location 0x06 and that's a
 
-00:03:41.840 --> 00:03:46.880
- the zero is set because we cleared the x register, we touched the x register, we did a calculation
+00:01:46.720 --> 00:01:50.708
+jump instruction and the loop is the
+address, which is what the program
 
-00:03:46.880 --> 00:03:51.360
- which means we set it to zero. Okay, and that sets the z flat. The next instruction is going
+00:01:50.708 --> 00:01:52.000
+counter is going to get
 
-00:03:51.360 --> 00:04:01.920
- to be compared to 5. PC 0x01, compare x register with immediate 0x05. Okay, now the interesting
+00:01:52.000 --> 00:01:55.447
+set to and that's going to set the
+program counter to 1, which means
 
-00:04:01.920 --> 00:04:07.840
- thing is that is not z because it's not equal, it does a subtraction. So it takes 0 minus 5,
+00:01:55.447 --> 00:01:57.120
+it's going to jump to instruction
 
-00:04:07.840 --> 00:04:12.640
- but it didn't store the result of that, it just set the flags. And so that compare instruction
+00:01:57.120 --> 00:02:01.898
+1 and that is the compare instruction.
+So the calculation of this number
 
-00:04:12.640 --> 00:04:19.360
- doesn't change registers, it just changes flags. So now we're at the point where z is not set and n
+00:02:01.898 --> 00:02:02.960
+1 is done by the
 
-00:04:19.360 --> 00:04:23.600
- is set. And so the fix we're going to do is we're going to run this BEQ instruction. And that means
+00:02:02.960 --> 00:02:07.767
+assembler as it looks at this loop
+symbol and it keeps track of it,
 
-00:04:23.600 --> 00:04:31.120
- if the z is set, we're going to jump to end. And end is 3 bytes beyond location 5. But in this first
+00:02:07.767 --> 00:02:09.920
+right? So it takes two passes.
 
-00:04:31.120 --> 00:04:37.600
- time, we're not going to jump because the z flag is not set. So let's do a step, you'll see it's
+00:02:09.920 --> 00:02:13.760
+You can calculate it backwards jumps,
+but forward jumps are a little bit
 
-00:04:37.600 --> 00:04:47.360
- going to just jump over it to location 5. PC 0x03, branch if equal address 0x08. So you notice it
+00:02:13.760 --> 00:02:15.200
+harder. Now the BEQ is even
 
-00:04:47.360 --> 00:04:55.520
- calculated the 5 plus 3 equals 8. But because the z flag is not set, it just went to PC5 and didn't
+00:02:15.200 --> 00:02:19.507
+a little bit trickier, okay?
+Because of course the BEQ checks the
 
-00:04:55.520 --> 00:05:01.360
- touch the PC. So you can always think of a branch or a jump as like a setting of the PC value. But
+00:02:19.507 --> 00:02:21.760
+z-flag. If the two last comparison
 
-00:05:01.360 --> 00:05:07.360
- in this case, it computed a relative offset of the current PC, which was 5, plus 3, and that would
+00:02:21.760 --> 00:02:25.389
+was equal, then the result of that
+subtraction would be zero and so
 
-00:05:07.360 --> 00:05:11.520
- have been where we jumped. So the next thing we're going to do after we didn't jump is we're going
+00:02:25.389 --> 00:02:26.960
+we're going to BEQ. So here's
 
-00:05:11.520 --> 00:05:20.960
- to increment x. PC 0x05, increment x register. So now x is 1, it's not negative, and it's not 0.
+00:02:26.960 --> 00:02:32.124
+the BEQ at PC location 0x03 and then
+we take a look at the immediate. So
 
-00:05:20.960 --> 00:05:25.760
- And the next thing we're going to do is we're going to jump back up to location 1. So this is an
+00:02:32.124 --> 00:02:33.200
+this immediate,
 
-00:05:25.760 --> 00:05:35.200
- absolute jump to location 1, whereas the branch EQ was a positive offset jump. PC 0x06, jump to
+00:02:33.200 --> 00:02:37.141
+it's going to jump to location 8,
+which is the end of the program, which
 
-00:05:35.200 --> 00:05:40.560
- address 1. So we're back at 1, you see the PC is 1, and now the next thing we're doing is going
+00:02:37.141 --> 00:02:38.400
+is a break instruction,
 
-00:05:40.560 --> 00:05:50.480
- to do the comparison. PC 0x01, compare x register with immediate 0x05. Now 1 is less than 5, so we
+00:02:38.400 --> 00:02:43.361
+but you look at this offset and that's
+a 3. 011 is a 3 and so what this
 
-00:05:50.480 --> 00:05:57.680
- get the n flag, so we're not going to file this branch. PC 0x03, branch if equal address 0x08.
+00:02:43.361 --> 00:02:44.480
+is, is this is a
 
-00:05:58.960 --> 00:06:06.560
- Didn't branch. Now we're going to increment PC 0x05, increment x register. And now we're going to
+00:02:44.480 --> 00:02:49.543
+relative offset, again computed by
+the assembler on our behalf. Now it
 
-00:06:06.560 --> 00:06:15.840
- do an absolute jump, like a go-to. PC 0x06, jump to address 1. So let's go ahead and just run it for
+00:02:49.543 --> 00:02:51.280
+turns out that this 3 is
 
-00:06:15.840 --> 00:06:22.080
- a while. We'll wait, maybe I'll try to stop it when x is 3 and then see what's going on. So let's just
+00:02:51.280 --> 00:02:54.699
+going to be added to the current
+program counter, but it's not added to
 
-00:06:22.080 --> 00:06:35.280
- run it. PC 0x01, compare x register with immediate 0x05. PC 0x03, branch if equal address 0x08.
+00:02:54.699 --> 00:02:56.000
+4, it's actually added to 5
 
-00:06:35.280 --> 00:06:48.000
- PC 0x05, increment x register. PC 0x06, jump to address 1. PC 0x01, compare x register with
+00:02:56.000 --> 00:02:59.741
+and that's because the program
+counter retrieved the BEQ instruction,
 
-00:06:48.000 --> 00:07:02.560
- immediate 0x05. PC 0x03, branch if equal address 0x08. PC 0x05, increment x register. PC 0x06,
+00:02:59.741 --> 00:03:00.880
+then it retrieved the
 
-00:07:02.560 --> 00:07:10.800
- jump to address 1. Okay, so now we are jumped to address 1. I caught it halfway through it.
+00:03:00.880 --> 00:03:05.467
+immediate instruction and as a side
+effect, it incremented the PC. And
 
-00:07:10.800 --> 00:07:16.160
- Okay, did the compare and it fell through still because it's not equal. And next time we're coming
+00:03:05.467 --> 00:03:07.040
+so the PC, once this BEQ
 
-00:07:16.160 --> 00:07:20.320
- up, x is going to be 5. So I'm going to start stepping at this point. We're going to, I think
+00:03:07.040 --> 00:03:11.864
+is executing is 5, so 5 plus 3 is 8.
+And you listen as you read it,
 
-00:07:20.320 --> 00:07:27.360
- this is, oh no, I stopped it before the BEQ. Okay, so it's still negative because we checked to see
+00:03:11.864 --> 00:03:13.520
+it'll have computed the
 
-00:07:27.360 --> 00:07:34.480
- if 4 was less than 5. And it is so that the n is still, so we're going to branch. PC 0x03, branch
+00:03:13.520 --> 00:03:16.984
+5 plus 3. It'll know that this is
+a 5 and it'll add 3 to it and it'll
 
-00:07:34.480 --> 00:07:43.920
- if equal address 0x08. Do one more, this is going to be the increment. PC 0x05, increment x register.
+00:03:16.984 --> 00:03:18.240
+know 8. And so when we're
 
-00:07:43.920 --> 00:07:51.440
- Now we're going to do an absolute jump back up to the top of the loop. PC 0x06, jump to address 1.
+00:03:18.240 --> 00:03:22.484
+narrating this execution, you'll hear
+it talking up, branching to 8 when
 
-00:07:51.440 --> 00:07:57.600
- Okay, here we are. So look, x is now 5. This is a top tested loop. The next thing we're going to do
+00:03:22.484 --> 00:03:23.840
+8 is not really sitting
 
-00:07:57.600 --> 00:08:04.400
- is we're going to compare it and watch the little z flag, happy little z flag turn on. One step. PC
+00:03:23.840 --> 00:03:28.460
+here in the base 2. Okay, so let's
+go ahead and do some steps. I'll take
 
-00:08:04.400 --> 00:08:16.080
- 0x01, compare x register with immediate 0x05. There we go. So the z register is now set and the BEQ
+00:03:28.460 --> 00:03:30.000
+it slow at the beginning
 
-00:08:16.080 --> 00:08:21.760
- is going to read the z, the z flag actually, not register. I think them as like one bit registers.
+00:03:30.000 --> 00:03:35.924
+and then we'll speed it up. PC 0x00
+clear x register. So we cleared the
 
-00:08:21.760 --> 00:08:29.600
- Okay, and so the BEQ is going to jump. And remember, it's going to take this 311 and add it to 5 and
+00:03:35.924 --> 00:03:37.760
+x register, but again,
 
-00:08:29.600 --> 00:08:40.800
- jump to 8. So let's party. PC 0x03, branch if equal address 0x08. And now we're at x08. 0x08,
+00:03:37.760 --> 00:03:40.995
+it already was zero because the
+program was just starting, but the PC
 
-00:08:40.800 --> 00:08:46.560
- break no printed output. So there's no printed output because we didn't store anything in the
+00:03:40.995 --> 00:03:41.840
+has moved up to 1,
 
-00:08:46.560 --> 00:08:53.280
- memory. We were just showing you how loops work. Okay, so I hope this has been helpful in a simple
+00:03:41.840 --> 00:03:45.321
+the zero is set because we cleared
+the x register, we touched the x
 
-00:08:53.280 --> 00:08:57.600
- loop. So this is both a loop and an if test and then we're going to do a couple more that get a
+00:03:45.321 --> 00:03:46.880
+register, we did a calculation
+
+00:03:46.880 --> 00:03:50.375
+which means we set it to zero. Okay,
+and that sets the z flat. The next
+
+00:03:50.375 --> 00:03:51.360
+instruction is going
+
+00:03:51.360 --> 00:03:59.111
+to be compared to 5. PC 0x01, compare
+x register with immediate 0x05.
+
+00:03:59.111 --> 00:04:01.920
+Okay, now the interesting
+
+00:04:01.920 --> 00:04:06.603
+thing is that is not z because it's
+not equal, it does a subtraction. So
+
+00:04:06.603 --> 00:04:07.840
+it takes 0 minus 5,
+
+00:04:07.840 --> 00:04:11.401
+but it didn't store the result of
+that, it just set the flags. And so
+
+00:04:11.401 --> 00:04:12.640
+that compare instruction
+
+00:04:12.640 --> 00:04:17.302
+doesn't change registers, it just
+changes flags. So now we're at the
+
+00:04:17.302 --> 00:04:19.360
+point where z is not set and n
+
+00:04:19.360 --> 00:04:22.431
+is set. And so the fix we're going
+to do is we're going to run this BEQ
+
+00:04:22.431 --> 00:04:23.600
+instruction. And that means
+
+00:04:23.600 --> 00:04:28.917
+if the z is set, we're going to jump
+to end. And end is 3 bytes beyond
+
+00:04:28.917 --> 00:04:31.120
+location 5. But in this first
+
+00:04:31.120 --> 00:04:36.031
+time, we're not going to jump because
+the z flag is not set. So let's do
+
+00:04:36.031 --> 00:04:37.600
+a step, you'll see it's
+
+00:04:37.600 --> 00:04:44.310
+going to just jump over it to
+location 5. PC 0x03, branch if equal
+
+00:04:44.310 --> 00:04:47.360
+address 0x08. So you notice it
+
+00:04:47.360 --> 00:04:53.271
+calculated the 5 plus 3 equals 8.
+But because the z flag is not set, it
+
+00:04:53.271 --> 00:04:55.520
+just went to PC5 and didn't
+
+00:04:55.520 --> 00:04:59.674
+touch the PC. So you can always
+think of a branch or a jump as like a
+
+00:04:59.674 --> 00:05:01.360
+setting of the PC value. But
+
+00:05:01.360 --> 00:05:05.813
+in this case, it computed a relative
+offset of the current PC, which was
+
+00:05:05.813 --> 00:05:07.360
+5, plus 3, and that would
+
+00:05:07.360 --> 00:05:10.404
+have been where we jumped. So the
+next thing we're going to do after we
+
+00:05:10.404 --> 00:05:11.520
+didn't jump is we're going
+
+00:05:11.520 --> 00:05:18.475
+to increment x. PC 0x05, increment
+x register. So now x is 1, it's not
+
+00:05:18.475 --> 00:05:20.960
+negative, and it's not 0.
+
+00:05:20.960 --> 00:05:24.496
+And the next thing we're going to
+do is we're going to jump back up to
+
+00:05:24.496 --> 00:05:25.760
+location 1. So this is an
+
+00:05:25.760 --> 00:05:32.990
+absolute jump to location 1, whereas
+the branch EQ was a positive offset
+
+00:05:32.990 --> 00:05:35.200
+jump. PC 0x06, jump to
+
+00:05:35.200 --> 00:05:39.077
+address 1. So we're back at 1, you
+see the PC is 1, and now the next
+
+00:05:39.077 --> 00:05:40.560
+thing we're doing is going
+
+00:05:40.560 --> 00:05:47.718
+to do the comparison. PC 0x01, compare
+x register with immediate 0x05.
+
+00:05:47.718 --> 00:05:50.480
+Now 1 is less than 5, so we
+
+00:05:50.480 --> 00:05:55.976
+get the n flag, so we're not going
+to file this branch. PC 0x03, branch
+
+00:05:55.976 --> 00:05:57.680
+if equal address 0x08.
+
+00:05:58.960 --> 00:06:04.026
+Didn't branch. Now we're going
+to increment PC 0x05, increment x
+
+00:06:04.026 --> 00:06:06.560
+register. And now we're going to
+
+00:06:06.560 --> 00:06:13.215
+do an absolute jump, like a go-to.
+PC 0x06, jump to address 1. So let's
+
+00:06:13.215 --> 00:06:15.840
+go ahead and just run it for
+
+00:06:15.840 --> 00:06:20.226
+a while. We'll wait, maybe I'll try
+to stop it when x is 3 and then see
+
+00:06:20.226 --> 00:06:22.080
+what's going on. So let's just
+
+00:06:22.080 --> 00:06:32.190
+run it. PC 0x01, compare x register
+with immediate 0x05. PC 0x03, branch
+
+00:06:32.190 --> 00:06:35.280
+if equal address 0x08.
+
+00:06:35.280 --> 00:06:44.749
+PC 0x05, increment x register.
+PC 0x06, jump to address 1. PC 0x01,
+
+00:06:44.749 --> 00:06:48.000
+compare x register with
+
+00:06:48.000 --> 00:06:57.863
+immediate 0x05. PC 0x03, branch
+if equal address 0x08. PC 0x05,
+
+00:06:57.863 --> 00:07:02.560
+increment x register. PC 0x06,
+
+00:07:02.560 --> 00:07:09.060
+jump to address 1. Okay, so now we
+are jumped to address 1. I caught it
+
+00:07:09.060 --> 00:07:10.800
+halfway through it.
+
+00:07:10.800 --> 00:07:14.723
+Okay, did the compare and it fell
+through still because it's not equal.
+
+00:07:14.723 --> 00:07:16.160
+And next time we're coming
+
+00:07:16.160 --> 00:07:19.280
+up, x is going to be 5. So I'm going
+to start stepping at this point.
+
+00:07:19.280 --> 00:07:20.320
+We're going to, I think
+
+00:07:20.320 --> 00:07:24.917
+this is, oh no, I stopped it
+before the BEQ. Okay, so it's still
+
+00:07:24.917 --> 00:07:27.360
+negative because we checked to see
+
+00:07:27.360 --> 00:07:32.551
+if 4 was less than 5. And it is so
+that the n is still, so we're going
+
+00:07:32.551 --> 00:07:34.480
+to branch. PC 0x03, branch
+
+00:07:34.480 --> 00:07:41.088
+if equal address 0x08. Do one more,
+this is going to be the increment.
+
+00:07:41.088 --> 00:07:43.920
+PC 0x05, increment x register.
+
+00:07:43.920 --> 00:07:49.346
+Now we're going to do an absolute
+jump back up to the top of the loop.
+
+00:07:49.346 --> 00:07:51.440
+PC 0x06, jump to address 1.
+
+00:07:51.440 --> 00:07:55.840
+Okay, here we are. So look, x is now
+5. This is a top tested loop. The
+
+00:07:55.840 --> 00:07:57.600
+next thing we're going to do
+
+00:07:57.600 --> 00:08:02.595
+is we're going to compare it and watch
+the little z flag, happy little z
+
+00:08:02.595 --> 00:08:04.400
+flag turn on. One step. PC
+
+00:08:04.400 --> 00:08:12.385
+0x01, compare x register with
+immediate 0x05. There we go. So the z
+
+00:08:12.385 --> 00:08:16.080
+register is now set and the BEQ
+
+00:08:16.080 --> 00:08:20.237
+is going to read the z, the z flag
+actually, not register. I think them
+
+00:08:20.237 --> 00:08:21.760
+as like one bit registers.
+
+00:08:21.760 --> 00:08:27.382
+Okay, and so the BEQ is going to jump.
+And remember, it's going to take
+
+00:08:27.382 --> 00:08:29.600
+this 311 and add it to 5 and
+
+00:08:29.600 --> 00:08:38.000
+jump to 8. So let's party. PC 0x03,
+branch if equal address 0x08. And
+
+00:08:38.000 --> 00:08:40.800
+now we're at x08. 0x08,
+
+00:08:40.800 --> 00:08:45.245
+break no printed output. So there's
+no printed output because we didn't
+
+00:08:45.245 --> 00:08:46.560
+store anything in the
+
+00:08:46.560 --> 00:08:51.617
+memory. We were just showing you how
+loops work. Okay, so I hope this has
+
+00:08:51.617 --> 00:08:53.280
+been helpful in a simple
+
+00:08:53.280 --> 00:08:56.588
+loop. So this is both a loop and an
+if test and then we're going to do a
+
+00:08:56.588 --> 00:08:57.600
+couple more that get a
 
 00:08:57.600 --> 00:09:00.960
- little bit more complicated. So I hope you found this useful.
-
+little bit more complicated.
+So I hope you found this useful.
