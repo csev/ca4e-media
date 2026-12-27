@@ -1,0 +1,456 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.380
+So now that you've learned to program
+a microprocessor from the 1970s,
+
+00:00:04.380 --> 00:00:08.640
+I'd like to take a quick fast forward
+from the 1970s to the present.
+
+00:00:08.640 --> 00:00:15.200
+Lots changed since the 6502 was
+available as a $25 microprocessor.
+
+00:00:15.200 --> 00:00:19.920
+Since the 1970s, there have been
+about 50 distinct CPU families.
+
+00:00:19.920 --> 00:00:24.240
+I've been part of this my whole career,
+lots of research and innovation,
+
+00:00:25.280 --> 00:00:28.640
+adoption, switching computer
+vendors, picking one CPU and then
+
+00:00:28.640 --> 00:00:30.080
+switching to another CPU,
+
+00:00:30.080 --> 00:00:35.010
+generational turnover and overall
+approach from complex instruction
+
+00:00:35.010 --> 00:00:36.160
+sets to simpler
+
+00:00:36.160 --> 00:00:42.260
+risk instruction sets from large
+refrigerator size mainframes to micro
+
+00:00:42.260 --> 00:00:43.360
+small microprocessors,
+
+00:00:43.360 --> 00:00:47.040
+then larger microprocessors,
+faster microprocessors.
+
+00:00:47.040 --> 00:00:51.900
+Interestingly, after all that, things
+have settled down in the modern
+
+00:00:51.900 --> 00:00:52.080
+era.
+
+00:00:52.080 --> 00:00:57.610
+There are two major CPU families in
+use if you think about consumer and
+
+00:00:57.610 --> 00:00:59.520
+server and desktop.
+
+00:00:59.520 --> 00:01:03.580
+If you take computers and phones and
+bring them together, about 90% of
+
+00:01:03.580 --> 00:01:04.480
+the marketplace
+
+00:01:04.480 --> 00:01:09.760
+is ARM-based processors and the
+remaining 10% is Intel processors.
+
+00:01:09.760 --> 00:01:14.320
+ARM is very successful because it
+was focused on low power and as
+
+00:01:14.320 --> 00:01:15.120
+computers have gotten faster
+
+00:01:15.120 --> 00:01:21.310
+and faster, we really care more and
+more about saving power, both for
+
+00:01:21.310 --> 00:01:23.520
+small handheld devices
+
+00:01:23.520 --> 00:01:27.360
+and for desktops and
+then even laptops.
+
+00:01:27.360 --> 00:01:31.440
+So power savings is really important
+and ARM was designed to save power.
+
+00:01:31.440 --> 00:01:37.280
+So let's take a quick case study
+and look at Apple over the years.
+
+00:01:37.920 --> 00:01:45.370
+Apple, the Apple I was one of the early adopters of the 6502 in 1977
+
+00:01:45.370 --> 00:01:48.080
+and the Apple II and the Apple
+
+00:01:48.080 --> 00:01:51.154
+II and its sort of whole family
+were a very successful set of
+
+00:01:51.154 --> 00:01:51.910
+microprocessors
+
+00:01:51.910 --> 00:01:53.440
+for a long time.
+
+00:01:53.440 --> 00:01:59.540
+Apple switched to a different
+processor, the Motorola 68000 from 1984
+
+00:01:59.540 --> 00:02:01.520
+to 1994.
+
+00:02:01.520 --> 00:02:05.840
+During that time, they were playing
+with a project called the Newton,
+
+00:02:05.840 --> 00:02:10.400
+which was a handheld device. It
+wasn't extremely popular, but it was a
+
+00:02:10.400 --> 00:02:11.040
+handheld device,
+
+00:02:11.040 --> 00:02:16.960
+battery-powered handheld sort of
+pocket that was using an ARM processor,
+
+00:02:16.960 --> 00:02:17.920
+an ARM processor.
+
+00:02:17.920 --> 00:02:24.020
+Then they switched from the Motorola
+to the PowerPC in 1994 and again
+
+00:02:24.020 --> 00:02:25.760
+12 more years they
+
+00:02:25.760 --> 00:02:31.666
+used the PowerPC and then the Intel
+x86 in 2006 they switched their
+
+00:02:31.666 --> 00:02:32.460
+Macintosh
+
+00:02:32.460 --> 00:02:33.200
+line from using
+
+00:02:33.200 --> 00:02:37.810
+PowerPC to Intel x86. I was actually
+in the audience when Steve Jobs
+
+00:02:37.810 --> 00:02:39.040
+announced the switch
+
+00:02:39.040 --> 00:02:45.680
+from PowerPC to Intel x86. I was
+amazed. I was sitting, I was working
+
+00:02:45.680 --> 00:02:46.800
+on my laptop which
+
+00:02:46.800 --> 00:02:50.350
+had a PowerPC in it. I had been
+using it for years and at the end he
+
+00:02:50.350 --> 00:02:52.240
+threw the doors open and we ran
+
+00:02:52.240 --> 00:02:56.800
+into some rooms and there were some
+prototype Intel x86 Macintoshes
+
+00:02:56.800 --> 00:02:57.920
+running Mac OS and it was
+
+00:02:58.480 --> 00:03:04.260
+amazing to me that they could switch
+from PowerPC to Intel x86. Then
+
+00:03:04.260 --> 00:03:06.000
+the iPhone came out in 2007
+
+00:03:06.000 --> 00:03:09.650
+and I was also in the audience
+when Steve Jobs announced the first
+
+00:03:09.650 --> 00:03:11.440
+iPhone, this iPhone 1,
+
+00:03:11.440 --> 00:03:16.040
+and I was carrying around at that
+point in time I was carrying around a
+
+00:03:16.040 --> 00:03:17.840
+trio as my main computer
+
+00:03:17.840 --> 00:03:22.410
+and the trio was one of the things
+he put up on the screen when he was
+
+00:03:22.410 --> 00:03:24.240
+talking about the iPhone.
+
+00:03:24.240 --> 00:03:29.450
+But the iPhone had an ARM, a Samsung
+ARM in it and so this is an ARM
+
+00:03:29.450 --> 00:03:30.400
+processor.
+
+00:03:30.400 --> 00:03:38.312
+And then in 2020 the ARM came not
+just to the iPhone but from the
+
+00:03:38.312 --> 00:03:39.530
+Macintosh.
+
+00:03:39.530 --> 00:03:40.000
+ARM is not
+
+00:03:40.000 --> 00:03:45.270
+manufactured by one organization.
+ARM is licensed to many folks to
+
+00:03:45.270 --> 00:03:47.200
+build them and Apple builds its
+
+00:03:47.200 --> 00:03:51.120
+own hardware in the Macintosh
+from 2020 to present. And what's
+
+00:03:51.120 --> 00:03:53.280
+interesting about that is Apple is
+
+00:03:53.280 --> 00:03:56.860
+currently redesigning their CPUs
+continuously. Every year they have a
+
+00:03:56.860 --> 00:03:58.000
+new release they call it
+
+00:03:58.000 --> 00:04:02.620
+the M1, the M2, the M2 Max, M2,
+3 Pro or whatever and what they're
+
+00:04:02.620 --> 00:04:04.560
+doing is they're actually studying
+
+00:04:04.560 --> 00:04:10.360
+what needs to be in their microprocessor
+and they add instructions to
+
+00:04:10.360 --> 00:04:11.680
+their ARM systems
+
+00:04:11.680 --> 00:04:16.250
+based on what they think we need
+we use these for whether it's image
+
+00:04:16.250 --> 00:04:18.080
+processing or audio or video
+
+00:04:18.080 --> 00:04:22.650
+gaming are now increasingly artificial
+intelligence and one of Apple's
+
+00:04:22.650 --> 00:04:24.560
+advantages is because they use
+
+00:04:24.560 --> 00:04:28.300
+the ARM and they license the core
+instructions so the ARM but then they
+
+00:04:28.300 --> 00:04:29.920
+add their own instructions
+
+00:04:29.920 --> 00:04:34.480
+and then manufacture them. Another
+thing about Apple that's kind of
+
+00:04:34.480 --> 00:04:36.160
+interesting is you've been
+
+00:04:36.160 --> 00:04:40.990
+using an emulator, a code that's
+written in JavaScript that makes it
+
+00:04:40.990 --> 00:04:43.040
+look like you can run
+
+00:04:43.040 --> 00:04:49.140
+6502 processors. Well in 2005 as
+Apple was moving from PowerPC to Intel
+
+00:04:49.140 --> 00:04:50.000
+processors
+
+00:04:50.000 --> 00:04:54.560
+they included a technology called
+Rosetta 1 and then when they were
+
+00:04:54.560 --> 00:04:55.840
+moving from Intel to ARM
+
+00:04:55.840 --> 00:04:59.710
+processors in 2020 they included
+technology they called Rosetta 2 and
+
+00:04:59.710 --> 00:05:01.600
+of course that's a reference
+
+00:05:01.600 --> 00:05:05.260
+to the Rosetta Stone, a famous
+stone with the connected multiple
+
+00:05:05.260 --> 00:05:07.280
+languages from sort of antiquity
+
+00:05:07.280 --> 00:05:12.140
+to latin-based languages and so
+what Rosetta did in both cases it
+
+00:05:12.140 --> 00:05:14.800
+translated the machine code
+
+00:05:14.800 --> 00:05:20.330
+from a previous computer to the
+modern one and the interesting thing
+
+00:05:20.330 --> 00:05:22.240
+was is it would often run
+
+00:05:22.240 --> 00:05:25.180
+because then the modern processors
+they were they were choosing whether
+
+00:05:25.180 --> 00:05:26.160
+it be the Intel
+
+00:05:26.160 --> 00:05:30.730
+initially or ARM later they were
+so fast that they could emulate the
+
+00:05:30.730 --> 00:05:32.880
+previous generation processors
+
+00:05:32.880 --> 00:05:36.600
+almost at the same speed as the
+hardware of the previous generation and
+
+00:05:36.600 --> 00:05:37.840
+so this really made it
+
+00:05:37.840 --> 00:05:41.410
+a lot easier for those of us who
+were Apple customers making a
+
+00:05:41.410 --> 00:05:43.440
+transition from architectures
+
+00:05:43.440 --> 00:05:49.900
+which otherwise would have almost
+been impossible to go from from a
+
+00:05:49.900 --> 00:05:53.200
+major one major CPU architecture
+
+00:05:53.200 --> 00:05:59.680
+to another architecture. So fun
+aside there is sort of this indirect
+
+00:05:59.680 --> 00:06:02.320
+connection between the 6502
+
+00:06:02.960 --> 00:06:09.960
+and the ARM and ARM stands for
+Acorn RISC microprocessor and it was
+
+00:06:09.960 --> 00:06:12.560
+built in Cambridge,
+
+00:06:12.560 --> 00:06:18.340
+England by Acorn and if you Acorn
+originally built a thing called the
+
+00:06:18.340 --> 00:06:20.000
+BBC Micro which was a
+
+00:06:20.000 --> 00:06:26.410
+6502 based microcomputer more
+popular in the UK and so they decided
+
+00:06:26.410 --> 00:06:28.720
+they were going to create a
+
+00:06:28.720 --> 00:06:33.550
+new microprocessor so they knew a
+lot about 6502. The goal was not to
+
+00:06:33.550 --> 00:06:35.760
+make a better 6502 but there
+
+00:06:35.760 --> 00:06:42.130
+was a lot of homage to the 6502 in
+the ARM and so they used BBC Micros
+
+00:06:42.130 --> 00:06:43.840
+to build and simulate the
+
+00:06:43.840 --> 00:06:50.670
+ARM design. ARM 1 had 25,000 transistors
+the 6502 had 4,500 transistors
+
+00:06:50.670 --> 00:06:52.640
+and the ARM 1 through
+
+00:06:52.640 --> 00:06:56.900
+whatever there's many generations
+of arms and they are the most widely
+
+00:06:56.900 --> 00:06:58.320
+used processors in the world.
+
+00:06:58.800 --> 00:07:02.160
+And for a good time you can ask
+AI to make this historical leap
+
+00:07:02.160 --> 00:07:04.720
+connection between the 6502
+
+00:07:04.720 --> 00:07:08.640
+ARM and the Raspberry Pi and I have
+a picture of Sophie Wilson one of
+
+00:07:08.640 --> 00:07:08.960
+the
+
+00:07:08.960 --> 00:07:15.850
+architecture designers of the initial
+ARM working at Acorn working on
+
+00:07:15.850 --> 00:07:17.680
+both the BBC Micro
+
+00:07:17.680 --> 00:07:30.000
+and the building of
+the ARM microprocessor.

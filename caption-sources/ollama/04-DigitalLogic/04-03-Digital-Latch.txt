@@ -1,0 +1,183 @@
+So we just got done adding numbers with gates, with carry, but now we're
+going to do something
+a little more difficult, which is storing data with gates. And so that
+basically is a way we
+can create memory systems, whether it's registers inside of the CPU or
+high-speed memory, we can
+create ways to store zeros and ones over time. The key there is over
+time. So it'll take us a while
+to develop this concept. But the key thing here is that we use feedback
+loops. And in this circuit,
+which is called a set-reset latch, it basically has this Q output and a
+Q not output. And you'll
+notice that there is a top NOR gate and a bottom NOR gate. And the top
+output is put as one of the
+inputs to the bottom NOR gate and the bottom output is put as one of
+the inputs to the top NOR gate.
+Now you'll look at the little S, R, Q truth table. And what happens is
+if Q has a value
+and S and R are zero, the value of Q will be maintained. So let's just
+trace that through.
+So let's just assume that R and S are zero and Q is one.
+So the one from Q is the second input to the lower NOR gate. And that
+is a one input. So
+the output of this lower NOR gate is a zero, which is then the input to
+the top NOR gate.
+And as soon as the input, the Q not input to the top NOR gate is zero
+and R is zero as well,
+then that means that Q is one because it's a NOR gate. And Q is one, so
+it goes to the bottom.
+But Q being one and S being zero means that Q not is zero, the zero
+goes back up.
+R being zero and a zero, zero, zero equals one. So what happens is once
+Q is one, it stays one.
+It's sticky. Now you can put in combinations of S and R to set the
+value for Q. If you look at the
+truth table, if you set S to zero and R to one, then the Q becomes a
+zero. And then if you set the
+R back to zero, Q stays zero. And if you set S to one and R to zero,
+then Q becomes a one.
+But then if you set that S back to zero, then Q maintains. So we can
+store either a zero in
+the Q or a one in Q. And then as long as we keep the inputs S and R
+zero, that one just goes round
+and round and round between those two NOR gates. So we're going to
+cover this a little bit more.
+Here's the truth table. Now we're just not going to show those NOR
+gates. We're just going to call
+this an SR latch. Again, that's what we do. We take two gates and make
+a component so we can talk
+about it. When S and R are zero, the latch maintains its internal state.
+That Q output of one says that
+means that we set it to one at some previous time, and now we're just
+putting inputs of zero, zero,
+and the output stays one. So if we have S of one and R of zero, then
+that makes the
+internal storage to one. And then what you've got to do is you've got
+to take that S down to zero,
+but then the output maintains. So two zeros means keep your state. Now
+if we make the S be a zero
+and the R be a one, that's going to set the output to zero. And then
+the next thing you do
+is you set R to zero and then the output stays. Now how we do this is a
+little bit tricky,
+right? And we'll make smarter latches, but this is the simplest latch
+and it's literally two NOR gates,
+okay? That's it. Now we're going to have to build some more logic
+because this is kind of inconvenient
+because that 2-1 situation is kind of a pain in the neck. Now I'll just
+let you know that you can
+try to build an SR latch using two NOR gates in my simulator and it
+won't
+work. Now maybe someday I
+will make the circuit emulation of my DigitalLogic simulator better,
+but the problem is that because
+this is a time-based circuit with feedback, you have to build a circuit
+emulation that understands
+that these two things are happening round and round and round and round.
+And you can build them,
+but it's a lot harder to build them because you have to deal with time
+rather than just zeros and
+ones flowing through a circuit. So my circuit emulator, because I want
+to keep it simple and
+easy to use, it really deals with what we call combinatoric circuits,
+which kind of the ones and
+the zeros move from one side to the other. But the feedback ones, I
+can't
+do it. So what you have to
+do in my circuit emulator is use the SR component, which does work
+because it's not really two NOR
+gates. It's a little component that the software understands. So don't
+yell at me and don't file a
+GitHub issue if you try to build an SR latch and it doesn't work and
+that's under unfortunate.
+Okay, so I mentioned that the SR latch is kind of clunky, right? The SR
+latch is you're not allowed
+to give it one-one as input, okay? And so the latch that is more useful
+is what we call a gated D
+latch. And the gated D latch has basically a clock input and a data
+input. And the way it works is
+as long as the clock is zero, Q stays the same thing, right? So
+whatever it was before.
+And as soon as clock is set to one, that then copies D into the
+internal state. So if you set
+clock to one and D to zero, the internal state becomes zero. And if you
+set clock equals one and
+D equals one, then the internal state is one. And then you set clock
+back to zero and that zero or
+one stays over time. If you look at it, there's several ways to build
+it. But in this case,
+I'm using two NAND gates with the feedback loop. And then you're kind
+of, there's like an S and an
+R in the middle of it. But then there's this, the D and the C are set
+up so that it can never send
+the wrong value into the SR-like latch, right? So you have this bit of
+logic in the beginning that
+says when C is one, copy D into the latch part. And when C is zero,
+ignore what is happening on D.
+So that's another way to look at this. If we start with one in the
+state, in the internal value,
+and we have the clock of zero and the D is zero, that at this point D
+is being ignored because the
+clock is zero, then what we want to do is we want to store a zero in it.
+So we pulse the clock to be
+one and that at that moment copies the zero into the one bit latch. And
+then we can set the clock
+back to zero and then the zero will be remembered. So we don't really
+care what the D value is once
+the clock is back to zero. You can flip the D value back as much as you
+like when the clock is zero.
+So you can set D to one, the clock is still zero and the output is
+still zero. Then you pulse the
+clock by setting it to one and then the one is copied into it, into the
+output. And then when
+we're done copying, we set the clock back to zero and the D is one. But
+then you can set the D to
+zero because while the clock is zero, the D is being ignored. And so
+you can see how you put
+whatever value you want on the D and then you pulse the clock to copy D
+into the latch. That's why they
+called it a gated D latch. The clock acts as the gate when the clock is
+high, it copies its input.
+When the clock is low, it ignores its input. And we're going to do what
+we always do and that is
+combine these things, 3D latches and we're going to make a three bit
+register. And we're going to
+represent in this three bit register numbers from zero through seven.
+So we have three bits, a ones
+bit, a twos bit, and a fours bit. And we're going to have a switch that
+has ones, twos, and fours
+that's going into the D of each of the corresponding ones. And then we
+have a single clock pulse. We're
+going to pulse them all at the same time. So the internal storage of
+the bits is one zero one.
+And so we can take the output of the three bits and feed it into a Nixie
+tube and get it out.
+Once we can build this, we don't need to make three one bit latches. We
+can make a three bit latch.
+And that's what we're going to use going forward. And that's pretty
+much what a register is inside
+of a microprocessor. In that it's a three bit latch and somewhere it's
+getting its operands,
+a ones column, a twos column, and a fours column. And then we pulse the
+clock to copy from those
+inputs into the register. So the register then the clock goes back to
+zero. So the register stores a
+value for a while until we hit the clock button and it copies its
+inputs again. Then we take the
+clock back to zero and then it stays the same. After a while, we'll use
+the convenient stuff.
+Now we have registers and we have Nixie tubes and we can copy the
+output of the register to
+the Nixie tube and we can see what the value is inside of the Nixie
+tube. And so you can see
+that we're slowly but surely, you know, building all the stuff that
+might eventually become a
+microprocessor, right? We're building logic, putting them together. I
+don't know what this
+might be. This might be a half adder for all I know from an old 1970s
+computer. But slowly
+but surely we are deciding what to put on our CPU traces, which is
+wires and gates, transistors,
+to do addition, subtraction, jumping, the kinds of things that
+computers want to do.

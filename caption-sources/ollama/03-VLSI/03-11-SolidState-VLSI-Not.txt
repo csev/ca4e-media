@@ -149,4 +149,4 @@ those items. So there's some help for this that you might find useful.
 Talks a lot about how to do stuff.
 It gives you hints as to how to complete your homework, et cetera.
 So I hope you found this interesting, this walkthrough on the VLSI
-design system for computer architecture for everybody.
+design system for Computer Architecture for Everybody.
