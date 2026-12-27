@@ -1,0 +1,192 @@
+Hello and welcome to another walkthrough for Computer Architecture for
+Everybody.
+We're continuing on our CDC 6504 emulator and now we're going to load
+our most complex sample.
+So let's take a look at its assembly language. Here we have it and let's
+move it over here and let's move it up
+so we see all of the instructions. There we go. We can just barely see
+all the instructions.
+This is our first thing that's so long that we're gonna end up in the
+second column of the instructions.
+So to start at what we've got here, we got a data pseudo operation that
+fills the data memory with the string
+hello, H-E-L-L-O with H being uppercase already and E-L-L-O. When we're
+done, we want all these characters to be uppercase.
+And so we're gonna write a loop that's going to go through from zero
+until it's and it's gonna stop at a zero byte
+and it's gonna load the value, check if it's already uppercase. If it's
+not, it's gonna subtract 20 to it,
+which we did before because that's the mapping between uppercase and
+lowercase and then we're gonna store it back in.
+So when we're done, 48 won't change because that's already uppercase,
+65 will become 45, 6C will become 4C, etc.
+And then it'll stop and it'll print out the uppercase. So this is just
+kind of like an uppercase method in Python or whatever, okay?
+So let's take a look at the code. We have a top of a loop and we have a
+jump to the top of the loop at the bottom.
+We're using X as our iteration variable, X because we have this really
+cool load that says I wanna load from zero offset by the current value
+in X, okay?
+So X is gonna start at zero 'cause we're gonna clear it. And then we're
+gonna slowly but surely add X, so this is like X equals X plus 1 each
+time through the loop.
+So this is the bottom of the loop, kind of the continue area where we're
+saying X plus plus or X equals X plus 1 to advance X through the string
+because we're gonna use X as the array offset as it's going through our
+little array.
+We're gonna load the value offset by X and then we're gonna immediately
+check to see if we got a zero byte and that's how we terminate this
+loop when we hit a zero byte.
+So we only wanna go through memory until we hit a zero byte, okay? So
+we don't wanna run out of memory or blow up or run into something else,
+we stop at a zero byte.
+And then we're gonna check to see if the letter we just got is already
+uppercase, if it is, that means it's less than lowercase a, that's how
+ASCII works, right? So let me go ahead and show you the ASCII stuff.
+The lowercase characters are higher by a factor of 20 hex, so a,
+lowercase
+a is 61 and uppercase a is 41.
+You subtract zero X 20 to get from lowercase to upper and our code is
+going to upper.
+So we're checking to see if we are above or below lowercase a, if we're
+below lowercase a already, we're gonna do a branch minus down here and
+then increment to go to the next one.
+If, on the other hand, we are above the letter a, then we're going to
+subtract 20 and then we're gonna store that using our index again as X.
+So X is really cool, it's just gonna be our counter and so this
+register is kinda like the iteration variable, well it is the iteration
+variable of our loop.
+So let's go ahead and get started.
+So I'll turn on narration of execution, line ourselves up here, take
+our first step, clear the X register.
+So now we're at the top of the loop and we're gonna do a load from
+memory location zero offset by X register.
+The X register is actually part of this instruction, okay.
+So let's go ahead and load that.
+PC zero X zero one, load accumulator from address zero index with X.
+Okay, so now you see that the accumulator is zero X four eight and that
+is the uppercase hello.
+And that load set the Z flag and the N flag and it's neither zero nor
+negative.
+And so let's go ahead and run the if test to see if we're done with the
+loop. PC zero X zero three, branch if equal address zero X one zero.
+Now zero X one zero would have been this exit of the loop but it didn't
+because we're not minus yet.
+And so that's our top tested loop and now what we're gonna do is we're
+gonna say if this is greater than a,
+if it's less than a, we're gonna skip these next two lines and the next
+two lines are a subtract of zero X 20
+and then an indexed store into memory location zero offset by X but X
+is still position zero.
+So this is the letter H and it is already uppercase so we're gonna skip
+around this subtraction calculation.
+PC zero X zero five, compare accumulator with immediate zero X six one.
+And now we're gonna branch because it is N, so we're gonna branch if
+minus and that means we're already uppercase.
+PC zero X zero seven, branch if minus address zero X zero D.
+So it went to zero X zero D which skipped around the subtraction and
+now we're at the kind of continue
+or the loop bottom, the increment part of the loop and we're gonna add
+one to X.
+PC zero X zero D, increment X register PC zero X zero E, jump to
+address one.
+Oh, it went and did it automatically so we went up to the top of the
+loop and I didn't catch it fast enough
+so it already went and X is now one so it's loading memory location one
+into the accumulator.
+Okay and so the accumulator now is non-zero so we're gonna check to see
+if the loop is done.
+PC zero X zero three, branch if equal address zero X one zero.
+And it didn't so now we're gonna check to see the case of our current
+character.
+PC zero X zero five, compare accumulator with immediate zero X six one.
+So that is checking to see if it's above or below A and this one is
+above A
+and so we're gonna have to map it into upper case so you'll notice that
+this BMI
+does not jump to the CONT label, this one falls through.
+PC zero X zero seven, branch if minus address zero X zero D.
+So now we're at zero X zero nine, not zero X zero D and now we're gonna
+do the subtract of 20
+and then we're gonna store it into the memory.
+PC zero X zero nine, subtract with carry immediate zero X two zero.
+And now we're gonna store it.
+PC zero X zero B, store accumulator to address zero index with X.
+So now in location one we took this 45 that was our calculated upper
+case character and now it has been stored in position one.
+And so the next thing we do is add one and then jump to the top of the
+loop. PC zero X zero D, increment X register.
+PC zero X zero E, jump to address one.
+So now we're at the top of the loop,
+we're gonna grab the next character 'cause X is now two
+so we're gonna grab the two offset from our array.
+PC zero X zero one, load the accumulator from address zero index with X.
+So we got 60, so I'm gonna just run this a bit, okay?
+And I'll try to stop it so I can show you kind of the last iteration of
+the loop.
+So we'll watch X, I'll probably try to catch it while X sub the fourth
+iteration, well the fifth iteration but sub four is running.
+Let's see if I can start it and then catch it.
+PC zero X zero three, branch if equal address zero X one zero.
+PC zero X zero five, compare accumulator with immediate zero X six one.
+PC zero X zero seven, branch if minus address zero X zero D.
+We're on a series of things that have to be converted to uppercase now.
+PC zero X zero B, store accumulator to address zero index with X.
+PC zero X zero D, increment X register.
+PC zero X zero E, jump to address one.
+PC zero X zero one, load the accumulator from address zero index with X.
+PC zero X zero three, branch if equal address zero X one zero.
+PC zero X zero five, compare accumulator with immediate zero X six one.
+PC zero X zero seven, branch if minus address zero X zero D.
+PC zero X zero nine, subtract with carry immediate zero X to zero.
+PC zero X zero B, store accumulator to address zero index with X.
+PC zero X zero D, increment X register.
+PC zero X zero E, jump to address one.
+PC zero X zero one, load the accumulator from address zero index with X.
+PC zero X zero three, branch if equal address zero X one zero.
+PC zero X zero five, compare accumulator with immediate zero X six one.
+PC zero X zero seven, branch if minus address zero X zero D.
+PC zero X zero.
+Okay, so I kind of stopped it.
+So where are we at here?
+We're about to store this last character.
+We got it subtracted, so it's now uppercase and we're about to store it
+into position offset by X.
+Our iteration variable is four.
+PC zero X zero B, store accumulator to address zero index with X.
+The next thing we're going to do is increment X.
+So X is going to become five.
+PC zero X zero D, increment X register.
+And now we're going to jump to the top of the loop.
+PC zero X zero E, jump to address one.
+So now we're at the top of the loop.
+So X is five and we're going to load the character at offset five.
+And so now you'll notice as soon as we do this,
+accumulator is going to be zero and the Z flag is going to be set.
+PC zero X zero one, load the accumulator from address zero index with X.
+So see you got a accumulator of zero and we got Z.
+So now we are going to do a BEQ to done.
+So we're going to jump right out of this loop
+because now we've hit the zero byte in our character array.
+PC zero X zero three, branch if equal address zero X one zero.
+One more.
+PC zero X one zero, break printed output, hello.
+So it finished, it finished.
+And look, it printed out an uppercase version of the word hello.
+So I recommend that you go in and you play with this and you load this
+and you control the reset, the narrate, the stepping.
+You kind of see how I'm doing it.
+I'll tell you, I know what I'm doing and it's really hard to read these
+things and that's why I kind of think of this from an assembly language
+perspective. I'm trying to figure out.
+It doesn't hurt to sort of hover over and say,
+oh, that's the compare instruction and that is the letter A
+and you can hover over these things.
+And learn some stuff about what each of the locations is.
+So this is a nice little bit of code that is a loop with an F test.
+It's got increments, it's got a continue in it.
+And so it is, you know, kind of a non-trivial piece of code.
+The smallest non-trivial piece of code that I could fit
+into this particular emulator on a screen that's small enough
+that maybe that you can see this on a mobile device.
+So I hope you found this useful. Cheers!

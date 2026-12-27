@@ -1,0 +1,375 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.760
+Hello everybody, and welcome to another
+walkthrough, and this time we're
+
+00:00:03.760 --> 00:00:10.000
+going to do some walkthrough in the
+CDC 6504 machine language emulator.
+
+00:00:10.000 --> 00:00:14.300
+So let's first just talk a little
+bit about all the things that we can
+
+00:00:14.300 --> 00:00:17.500
+do here. So this is kind of
+our machine language emulator.
+
+00:00:17.500 --> 00:00:21.020
+We have a series of instructions. It
+starts out all zeros. We have data
+
+00:00:21.020 --> 00:00:25.000
+memory. We have 256 instructions.
+We have 256 data memories.
+
+00:00:25.000 --> 00:00:28.710
+We have an accumulator register, an
+X register, and a Y register taken
+
+00:00:28.710 --> 00:00:30.000
+from the 6502.
+
+00:00:30.000 --> 00:00:33.010
+And then we have the program counter,
+which points to where we're at.
+
+00:00:33.010 --> 00:00:36.570
+Our program counter currently says
+zero, pointing at instruction memory
+
+00:00:36.570 --> 00:00:37.000
+zero.
+
+00:00:37.000 --> 00:00:40.460
+The Z is a flag that once we do a
+calculation or store some stuff and
+
+00:00:40.460 --> 00:00:44.100
+the result of that is a zero,
+the Z will check, and N stands for
+
+00:00:44.100 --> 00:00:45.000
+negative.
+
+00:00:45.000 --> 00:00:48.460
+We can branch if negative, branch
+if positive, branch if zero. And so
+
+00:00:48.460 --> 00:00:52.000
+these are used to do a pattern
+of compare, then branch.
+
+00:00:52.000 --> 00:00:57.170
+We can load a program from here.
+Let's just load a simple sample so you
+
+00:00:57.170 --> 00:01:01.000
+can see it. You can also
+view the assembly language.
+
+00:01:01.000 --> 00:01:05.090
+And so what I'll tend to do is I'll
+tend to put the assembly language
+
+00:01:05.090 --> 00:01:08.000
+over here. And I've got
+this narrate execution.
+
+00:01:08.000 --> 00:01:12.300
+You can hover over each of the memory
+locations and it tells you, for
+
+00:01:12.300 --> 00:01:18.180
+example, that this 0x00 location
+is a E2 in hex and it is a clear
+
+00:01:18.180 --> 00:01:19.000
+instruction.
+
+00:01:19.000 --> 00:01:22.120
+Now sometimes this is instruction,
+sometimes it's data when we're doing
+
+00:01:22.120 --> 00:01:23.000
+load immediates.
+
+00:01:23.000 --> 00:01:26.150
+It tells you, you know, if it's
+ASCII, it'll tell you what the ASCII
+
+00:01:26.150 --> 00:01:28.000
+character is.
+And so it has to interpret this.
+
+00:01:28.000 --> 00:01:31.180
+But this is just zeros and ones
+in the computer memory, and it's
+
+00:01:31.180 --> 00:01:33.000
+contextualized what's going on.
+
+00:01:33.000 --> 00:01:35.830
+So this is just a clear instruction,
+an increment instruction, and an
+
+00:01:35.830 --> 00:01:39.220
+increment instruction, and then a
+break, which is just a zero, which
+
+00:01:39.220 --> 00:01:40.000
+stops the thing from running.
+
+00:01:40.000 --> 00:01:44.510
+And we can see the same thing right
+here in the assembly. It's clear,
+
+00:01:44.510 --> 00:01:46.000
+increment, increment, break.
+
+00:01:46.000 --> 00:01:49.460
+Eventually, we're going to want to
+just look at the assembly. It just
+
+00:01:49.460 --> 00:01:53.000
+makes our lives a lot simpler
+to watch what's going on.
+
+00:01:53.000 --> 00:01:57.330
+But reality, it's zeros and ones.
+And so we have a couple of options
+
+00:01:57.330 --> 00:02:02.000
+here. We can start the application.
+We can run it a single step.
+
+00:02:02.000 --> 00:02:04.480
+We can reset it, but that clears
+everything and we've got to load a new
+
+00:02:04.480 --> 00:02:05.000
+program.
+
+00:02:05.000 --> 00:02:09.050
+But we have this cool feature called
+narrate execution, and it slows it
+
+00:02:09.050 --> 00:02:12.000
+down and describes
+everything that's going on.
+
+00:02:12.000 --> 00:02:14.660
+And so I'm going to tell you in
+advance what's going to happen. It's
+
+00:02:14.660 --> 00:02:17.900
+going to clear the X register, and
+you've got to watch the X register
+
+00:02:17.900 --> 00:02:18.000
+here.
+
+00:02:18.000 --> 00:02:21.140
+And it's going to add one to the X
+register, watch the X register, and
+
+00:02:21.140 --> 00:02:23.000
+then add one again
+to the X register.
+
+00:02:23.000 --> 00:02:26.310
+And when it's all said and done,
+it'll stop and nothing else will have
+
+00:02:26.310 --> 00:02:29.000
+changed except the X register
+will have a two in it.
+
+00:02:29.000 --> 00:02:33.790
+So I'm going to move this over here
+and you can kind of watch as the
+
+00:02:33.790 --> 00:02:38.010
+program counter moves along and just
+kind of that assembly is there for
+
+00:02:38.010 --> 00:02:39.000
+you to remember.
+
+00:02:39.000 --> 00:02:43.000
+Later, you can write assembly and
+get it assembled. So let me go ahead.
+
+00:02:43.000 --> 00:02:46.000
+It's got narrate execution
+turned on and let me start it.
+
+00:03:04.000 --> 00:03:09.120
+OK, so you saw what happened there.
+Let me go and do this a little more
+
+00:03:09.120 --> 00:03:11.000
+slowly. Let me reload it.
+
+00:03:11.000 --> 00:03:15.760
+Load simple sample. And I'm going to
+instead when we narrate execution,
+
+00:03:15.760 --> 00:03:17.000
+I'm going to hit step.
+
+00:03:17.000 --> 00:03:20.280
+So you saw it run automatically.
+And so I'm going to do step. It's
+
+00:03:20.280 --> 00:03:24.000
+going to run one instruction and
+narrate it when I press step.
+
+00:03:28.000 --> 00:03:32.400
+OK, so notice that the Z flag, it's
+a one byte instruction. So the PC
+
+00:03:32.400 --> 00:03:35.000
+went up by one.
+The Z flag is now set.
+
+00:03:35.000 --> 00:03:38.140
+It's not a negative number because
+the X register is a zero, which is
+
+00:03:38.140 --> 00:03:39.000
+not negative.
+
+00:03:39.000 --> 00:03:43.150
+And that is the result of that
+particular instruction. So let's step
+
+00:03:43.150 --> 00:03:44.000
+again.
+
+00:03:49.000 --> 00:03:53.920
+So we incremented X. So if we look
+at X, X is now gone from zero to one.
+
+00:03:53.920 --> 00:03:58.480
+The program counters ready for the
+next instruction. But because X is
+
+00:03:58.480 --> 00:04:00.000
+now one, neither the Z
+nor the N flag is set.
+
+00:04:00.000 --> 00:04:07.000
+So let's step one more time. PC zero
+X zero two increment X register.
+
+00:04:07.000 --> 00:04:10.610
+OK, so now the next instruction is
+going to be zero X zero three and
+
+00:04:10.610 --> 00:04:14.000
+the X register is two. The Z and
+the N flags are set accordingly.
+
+00:04:14.000 --> 00:04:18.300
+When we step again, we're going to
+hit this break, which is a stop, and
+
+00:04:18.300 --> 00:04:24.000
+then the program executions zero X
+zero three break no printed output.
+
+00:04:24.000 --> 00:04:27.170
+And what it's talking about, no
+printed output is in future ones. We
+
+00:04:27.170 --> 00:04:31.180
+put some data when we put data in
+here, the printed output comes out of
+
+00:04:31.180 --> 00:04:34.000
+the first few up to a
+zero byte in the memory.
+
+00:04:34.000 --> 00:04:38.780
+But this one has no particular memory.
+OK, so let's just take a look at
+
+00:04:38.780 --> 00:04:41.000
+a couple of other
+things that we have.
+
+00:04:41.000 --> 00:04:45.310
+It has a bunch of documentation.
+It's pretty cool. It's probably more
+
+00:04:45.310 --> 00:04:49.000
+you can read this,
+AI can read this. It's pretty cool.
+
+00:04:49.000 --> 00:04:53.300
+That's just a URL that you can go
+paste into AI if you want. And you
+
+00:04:53.300 --> 00:04:55.000
+can ask AI for help
+writing this code.
+
+00:04:55.000 --> 00:04:58.460
+We'll see how well AI does with this,
+but it has documentation. We also
+
+00:04:58.460 --> 00:05:00.000
+need an ASCII chart, right?
+
+00:05:00.000 --> 00:05:04.910
+This is not a text one. So but we
+have a little ASCII chart that tells
+
+00:05:04.910 --> 00:05:11.000
+that the space is 32 decimal. It's
+20 hex and zero zero one zero zero.
+
+00:05:11.000 --> 00:05:15.380
+And remember that hex, you can do
+a four bit to one column hex to
+
+00:05:15.380 --> 00:05:16.000
+binary conversion.
+
+00:05:16.000 --> 00:05:20.000
+And for me, I start seeing things
+like I'll look at like this one here.
+
+00:05:20.000 --> 00:05:23.930
+I know that's a seven, so that's 27.
+I'll see this one one one and I'll
+
+00:05:23.930 --> 00:05:25.000
+see that as an F.
+
+00:05:25.000 --> 00:05:28.120
+So you'll start to see hopefully
+after a while, you'll kind of have a
+
+00:05:28.120 --> 00:05:32.000
+hex to binary conversion in your
+mind. Decimal is a pain in the neck.
+
+00:05:32.000 --> 00:05:35.950
+I just got a hand convert both decimal
+to hex and binary. And so that's
+
+00:05:35.950 --> 00:05:40.000
+pretty much all of the
+features of the application.
+
+00:05:40.000 --> 00:05:43.760
+And so next we're going to go through
+some of these things in a little
+
+00:05:43.760 --> 00:05:47.000
+bit more detail.
+And so come to those in a bit.

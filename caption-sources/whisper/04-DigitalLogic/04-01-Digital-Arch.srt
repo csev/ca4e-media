@@ -1,0 +1,730 @@
+1
+00:00:00,000 --> 00:00:04,360
+Hello and welcome to our lecture on
+computer architecture. Now to some
+
+2
+00:00:04,360 --> 00:00:04,400
+degree
+
+3
+00:00:04,400 --> 00:00:07,810
+that might seem like a contradiction
+in terms because the whole name of
+
+4
+00:00:07,810 --> 00:00:08,080
+the
+
+5
+00:00:08,080 --> 00:00:11,280
+course is computer architecture,
+but we're kind of at the point where
+
+6
+00:00:11,280 --> 00:00:11,680
+we have
+
+7
+00:00:11,680 --> 00:00:16,100
+gotten to the level where we've
+built up enough basic stuff to really
+
+8
+00:00:16,100 --> 00:00:16,560
+start
+
+9
+00:00:16,560 --> 00:00:20,500
+talking about computer architecture.
+Like what's a central processing
+
+10
+00:00:20,500 --> 00:00:21,480
+unit? We know
+
+11
+00:00:21,480 --> 00:00:24,110
+what gates are. We're going to start
+with the gates, we're not going to
+
+12
+00:00:24,110 --> 00:00:24,360
+worry about
+
+13
+00:00:24,360 --> 00:00:26,230
+transistors, we're not going to
+worry about tubes, we're not going to
+
+14
+00:00:26,230 --> 00:00:26,960
+worry about slide
+
+15
+00:00:26,960 --> 00:00:30,950
+rules, and then we're going to just
+go from there. Actually for me,
+
+16
+00:00:30,950 --> 00:00:32,320
+this phase is
+
+17
+00:00:32,320 --> 00:00:36,040
+a little more comfortable. I was never
+a computer engineer or electrical
+
+18
+00:00:36,040 --> 00:00:40,020
+engineer and I kind of understand
+transistors, and so that first half
+
+19
+00:00:40,020 --> 00:00:40,320
+was
+
+20
+00:00:40,320 --> 00:00:43,280
+kind of fun for me to do a bunch of
+research for you and share with you
+
+21
+00:00:43,280 --> 00:00:44,040
+what
+
+22
+00:00:44,040 --> 00:00:47,880
+I thought was important about
+transistors and tubes, etc. But now we're
+
+23
+00:00:47,880 --> 00:00:51,820
+going to start with gates. What can
+we do with an AND gate, an OR gate,
+
+24
+00:00:51,820 --> 00:00:52,520
+NOT gate,
+
+25
+00:00:52,520 --> 00:00:56,030
+exclusive OR, etc. First we're
+going to learn how to start adding
+
+26
+00:00:56,030 --> 00:00:56,600
+numbers because
+
+27
+00:00:56,600 --> 00:00:59,470
+calculation and multiplication and
+addition are important. We're going
+
+28
+00:00:59,470 --> 00:01:00,480
+to learn about full adders
+
+29
+00:01:00,480 --> 00:01:03,780
+and half adders. We have to learn
+about number representation. How do
+
+30
+00:01:03,780 --> 00:01:04,280
+computers
+
+31
+00:01:04,280 --> 00:01:09,440
+represent numbers? Base 2, base 10,
+and hexadecimal. Then we're going
+
+32
+00:01:09,440 --> 00:01:09,760
+to figure
+
+33
+00:01:09,760 --> 00:01:14,000
+out how we actually store data using
+gates to store data. We'll learn
+
+34
+00:01:14,000 --> 00:01:18,060
+about latches and flip-flops, and
+once we start getting larger and more
+
+35
+00:01:18,060 --> 00:01:18,600
+complicated
+
+36
+00:01:18,600 --> 00:01:22,780
+circuits, we're starting to talk
+about delay and speed and clock rate
+
+37
+00:01:22,780 --> 00:01:23,160
+and all
+
+38
+00:01:23,160 --> 00:01:27,210
+those kinds of things. And then
+we'll start thinking about how you
+
+39
+00:01:27,210 --> 00:01:27,720
+build a
+
+40
+00:01:27,720 --> 00:01:32,240
+computer that can execute programs,
+machine code, where you write
+
+41
+00:01:32,240 --> 00:01:33,280
+software in
+
+42
+00:01:33,280 --> 00:01:38,670
+zeros and ones. And then ultimately
+we'll take a look at how CPUs are
+
+43
+00:01:38,670 --> 00:01:39,080
+put together,
+
+44
+00:01:39,080 --> 00:01:44,470
+the architecture of CPUs. So we often
+start with computer architecture
+
+45
+00:01:44,470 --> 00:01:48,720
+to talk about the whole computer.
+Like there's things like motherboards.
+
+46
+00:01:48,720 --> 00:01:52,440
+Let me give you a close-up view of
+a motherboard. But actually this
+
+47
+00:01:52,440 --> 00:01:55,330
+really isn't just any old
+motherboard. When I started teaching
+
+48
+00:01:55,330 --> 00:01:56,240
+programming back
+
+49
+00:01:56,240 --> 00:02:01,000
+in 2008, this was the motherboard
+that I would pass around the class.
+
+50
+00:02:01,000 --> 00:02:01,320
+This is from
+
+51
+00:02:01,320 --> 00:02:06,520
+a desktop computer. I think it's
+probably like a 300 megahertz computer,
+
+52
+00:02:06,520 --> 00:02:11,760
+which is really slow. I also passed
+around the CPU that went to this. So
+
+53
+00:02:11,760 --> 00:02:17,160
+there's the CPU that went to this
+particular computer. And I passed it
+
+54
+00:02:17,160 --> 00:02:22,360
+around the class because I wanted
+people to feel. I wanted them to feel
+
+55
+00:02:22,360 --> 00:02:22,720
+the
+
+56
+00:02:22,720 --> 00:02:26,440
+wires that come out of these things
+to get a sense of this is all very
+
+57
+00:02:26,440 --> 00:02:29,240
+electrical. And I've been talking
+from the beginning of the course to
+
+58
+00:02:29,240 --> 00:02:29,720
+the level
+
+59
+00:02:29,720 --> 00:02:32,520
+of this is all very electrical.
+So if you look at the back of this,
+
+60
+00:02:32,520 --> 00:02:33,360
+there are little
+
+61
+00:02:33,360 --> 00:02:37,880
+tiny wires, many of them going on
+like little streets and chips are like
+
+62
+00:02:37,880 --> 00:02:42,520
+buildings that are in a neighborhood
+and the wires go between them. And
+
+63
+00:02:42,520 --> 00:02:43,160
+the
+
+64
+00:02:43,160 --> 00:02:46,540
+other thing I wanted people to do
+is like pass this around it because
+
+65
+00:02:46,540 --> 00:02:47,120
+you can't
+
+66
+00:02:47,120 --> 00:02:51,300
+feel it here. But these are kind
+of pointy little things where the
+
+67
+00:02:51,300 --> 00:02:51,960
+chips and
+
+68
+00:02:51,960 --> 00:02:54,770
+connectors come through the board
+and they're soldered together. And
+
+69
+00:02:54,770 --> 00:02:54,960
+that's
+
+70
+00:02:54,960 --> 00:03:00,440
+where these connectors are connecting
+to these wires. And so I just
+
+71
+00:03:00,440 --> 00:03:01,080
+wanted people
+
+72
+00:03:01,080 --> 00:03:05,750
+to get a sense that inside of a
+computer there was something. And it
+
+73
+00:03:05,750 --> 00:03:06,800
+was physical.
+
+74
+00:03:06,800 --> 00:03:13,640
+And it was a thing. And like a CPU.
+The CPU has little pins on it and I
+
+75
+00:03:13,640 --> 00:03:13,880
+wanted
+
+76
+00:03:13,880 --> 00:03:17,080
+people to touch the pins. You can
+see many people over the years have
+
+77
+00:03:17,080 --> 00:03:17,320
+touched
+
+78
+00:03:17,320 --> 00:03:21,880
+these pins and they're all bent up.
+And so here I used to pass around
+
+79
+00:03:21,880 --> 00:03:22,200
+this
+
+80
+00:03:22,200 --> 00:03:28,280
+memory chip. And again this is all
+from 2008 so that people could get a
+
+81
+00:03:28,280 --> 00:03:28,880
+physical
+
+82
+00:03:28,880 --> 00:03:34,410
+feeling of what was inside of
+computers doing all of this work. So
+
+83
+00:03:34,410 --> 00:03:35,360
+generally if
+
+84
+00:03:35,360 --> 00:03:39,600
+you think about all those wires they
+generally are taking a zero or one
+
+85
+00:03:39,600 --> 00:03:39,840
+back
+
+86
+00:03:39,840 --> 00:03:44,900
+and forth. And that's the what we
+like about gates. And gates simplify
+
+87
+00:03:44,900 --> 00:03:49,260
+the analogness of all circuits and
+make it so that we can think of them
+
+88
+00:03:49,260 --> 00:03:50,200
+digitally.
+
+89
+00:03:50,200 --> 00:03:57,020
+And so this is a slide from a lecture
+that I created in 2008 where I
+
+90
+00:03:57,020 --> 00:03:57,360
+basically
+
+91
+00:03:57,360 --> 00:04:01,300
+said this is what a computer does.
+It has a central processing unit
+
+92
+00:04:01,300 --> 00:04:05,420
+which processes instructions. It
+has main memory which is where the
+
+93
+00:04:05,420 --> 00:04:05,680
+instructions
+
+94
+00:04:05,680 --> 00:04:11,280
+and data are stored. It has secondary
+memory which is like disk drives
+
+95
+00:04:11,280 --> 00:04:11,680
+where
+
+96
+00:04:11,680 --> 00:04:16,130
+you save files and load data etc.
+And databases live on disk drives.
+
+97
+00:04:16,130 --> 00:04:16,520
+And then
+
+98
+00:04:16,520 --> 00:04:21,910
+put output devices like keyboards
+and mice and things like that. And so
+
+99
+00:04:21,910 --> 00:04:22,380
+the
+
+100
+00:04:22,380 --> 00:04:26,320
+definitions that I used back then
+were a central processing unit runs
+
+101
+00:04:26,320 --> 00:04:26,800
+the program.
+
+102
+00:04:26,800 --> 00:04:31,670
+The CPU is programmed physically
+to wonder what to do next. It's not
+
+103
+00:04:31,670 --> 00:04:32,240
+really
+
+104
+00:04:32,240 --> 00:04:37,674
+smart but it is very very fast and
+we program it to be smart right.
+
+105
+00:04:37,674 --> 00:04:38,080
+Input
+
+106
+00:04:38,080 --> 00:04:41,520
+devices like keyboard mouse and
+touchscreen. Output devices like the
+
+107
+00:04:41,520 --> 00:04:46,290
+screen, speakers, printer, DVD burner
+or whatever. Main memory is small
+
+108
+00:04:46,290 --> 00:04:50,580
+fast temporary storage and secondary
+memory is the larger more permanent
+
+109
+00:04:50,580 --> 00:04:51,240
+storage that
+
+110
+00:04:51,240 --> 00:04:55,540
+you can power cycle and not come
+off. And so this notion that central
+
+111
+00:04:55,540 --> 00:04:56,360
+processing
+
+112
+00:04:56,360 --> 00:05:01,840
+units are built to think about what
+next means that we are inside the
+
+113
+00:05:01,840 --> 00:05:01,960
+computer.
+
+114
+00:05:01,960 --> 00:05:05,900
+When we write software we live in
+the main memory of the computer and
+
+115
+00:05:05,900 --> 00:05:10,920
+our instructions feed the what next
+that the CPU will see toward the end
+
+116
+00:05:10,920 --> 00:05:14,980
+will understand with a fetch execute
+cycle which is fetch what is it I'm
+
+117
+00:05:14,980 --> 00:05:15,080
+supposed
+
+118
+00:05:15,080 --> 00:05:19,300
+to do next. I did that now grab the
+next one. That's the fetch execute
+
+119
+00:05:19,300 --> 00:05:19,960
+cycle. Now
+
+120
+00:05:19,960 --> 00:05:24,160
+we can program this in something
+like say Python but really it's not.
+
+121
+00:05:24,160 --> 00:05:24,320
+It's
+
+122
+00:05:24,320 --> 00:05:28,500
+really programmed in machine language
+which is zeros and ones and by
+
+123
+00:05:28,500 --> 00:05:31,810
+the end of this lecture in the
+beginning of next lecture you will be
+
+124
+00:05:31,810 --> 00:05:33,000
+programming in zeros
+
+125
+00:05:33,000 --> 00:05:36,350
+and ones. Believe me this this
+one's a little this one is a little
+
+126
+00:05:36,350 --> 00:05:37,080
+difficult so
+
+127
+00:05:37,080 --> 00:05:42,640
+you just take your time and follow
+along with how this goes. And so
+
+128
+00:05:42,640 --> 00:05:43,680
+from the last
+
+129
+00:05:43,680 --> 00:05:48,107
+lecture we really saw the growth
+of transistors where we had 16
+
+130
+00:05:48,107 --> 00:05:48,880
+transistors
+
+131
+00:05:48,880 --> 00:05:52,910
+on a little tiny circuit to laying
+out hundreds and millions and
+
+132
+00:05:52,910 --> 00:05:53,720
+billions of
+
+133
+00:05:53,720 --> 00:05:58,000
+transistors on little tiny chips
+and so with that we can create
+
+134
+00:05:58,000 --> 00:05:58,880
+increasingly
+
+135
+00:05:58,880 --> 00:06:03,340
+complicated processes. Now the way
+this design process usually works
+
+136
+00:06:03,340 --> 00:06:03,960
+and we did
+
+137
+00:06:03,960 --> 00:06:10,530
+VLSI layout in the previous lectures
+we tend not to do VLSI layout for
+
+138
+00:06:10,530 --> 00:06:10,840
+modern
+
+139
+00:06:10,840 --> 00:06:15,320
+computers we tend to build reusable
+components like an adder or a latch
+
+140
+00:06:15,320 --> 00:06:19,320
+or something like that and then we
+wire those all together and then
+
+141
+00:06:19,320 --> 00:06:19,640
+software
+
+142
+00:06:19,640 --> 00:06:24,210
+takes our abstract design of gates
+and latches that that think in terms
+
+143
+00:06:24,210 --> 00:06:28,380
+of zeros and ones and components like
+adders and multipliers and ripple
+
+144
+00:06:28,380 --> 00:06:28,600
+carry
+
+145
+00:06:28,600 --> 00:06:34,160
+adders etc and then turn that into
+a transistor layout and some of the
+
+146
+00:06:34,160 --> 00:06:34,400
+things
+
+147
+00:06:34,400 --> 00:06:39,820
+that computer CPUs do are so important
+like adding and multiplying and
+
+148
+00:06:39,820 --> 00:06:39,980
+like
+
+149
+00:06:39,980 --> 00:06:44,480
+little caches and registers that we
+might tune the hardware layout and
+
+150
+00:06:44,480 --> 00:06:44,560
+the
+
+151
+00:06:44,560 --> 00:06:48,500
+transistors a little bit but in
+general software does all of the work
+
+152
+00:06:48,500 --> 00:06:49,020
+and takes
+
+153
+00:06:49,020 --> 00:06:52,960
+our abstract design and turns it
+into an optimal layout for our chip
+
+154
+00:06:52,960 --> 00:06:53,400
+and then of
+
+155
+00:06:53,400 --> 00:06:58,520
+course we use photolithography.
+So up next we're going to talk about
+
+156
+00:06:58,520 --> 00:06:59,520
+how we
+
+157
+00:06:59,520 --> 00:07:04,510
+use gates to add numbers again going
+to the point where we have gates
+
+158
+00:07:04,510 --> 00:07:05,160
+now how
+
+159
+00:07:05,160 --> 00:07:09,920
+can we construct multiple gate
+circuits that accomplish the kinds of
+
+160
+00:07:09,920 --> 00:07:24,480
+things that
+microprocessors want to do

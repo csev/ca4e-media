@@ -1,0 +1,695 @@
+1
+00:00:00,000 --> 00:00:06,200
+The Babbage Difference Engine was
+an example of mechanical iteration,
+
+2
+00:00:06,200 --> 00:00:10,000
+where you make a motor or a crank
+or something to do something.
+
+3
+00:00:10,000 --> 00:00:14,590
+One of the earliest and most powerful
+mechanical computers ever built
+
+4
+00:00:14,590 --> 00:00:16,000
+was called the Bomba.
+
+5
+00:00:16,000 --> 00:00:20,340
+And it was used to crack encrypted
+communications in World War II with
+
+6
+00:00:20,340 --> 00:00:24,400
+the Germans and Japanese that used a
+device called the Enigma to encrypt
+
+7
+00:00:24,400 --> 00:00:27,000
+these messages and send them
+using Morse code and radio.
+
+8
+00:00:27,000 --> 00:00:31,100
+And the Bomba was a British, Polish
+device that repeatedly tried to
+
+9
+00:00:31,100 --> 00:00:35,010
+guess these settings for a day, like
+guessing a password based only on
+
+10
+00:00:35,010 --> 00:00:36,000
+the encrypted text.
+
+11
+00:00:36,000 --> 00:00:47,080
+And so, when you listen to a Bomba
+moving, it is lots of clicking, lots
+
+12
+00:00:47,080 --> 00:00:57,810
+of spinning, and lots of rotation,
+because the iteration is kind of
+
+13
+00:00:57,810 --> 00:01:00,000
+rotation.
+
+14
+00:01:06,000 --> 00:01:14,920
+So we think of a for loop as iteration,
+but in a physical computer, a
+
+15
+00:01:14,920 --> 00:01:19,000
+for loop is often rotation.
+
+16
+00:01:19,000 --> 00:01:23,860
+Another device that kind of approximates
+this same kind of computation
+
+17
+00:01:23,860 --> 00:01:27,000
+with a little less high
+end is a pinball machine.
+
+18
+00:01:27,000 --> 00:01:34,260
+So the Bomba was a very fast
+electromechanical computer in the '30s and
+
+19
+00:01:34,260 --> 00:01:38,000
+the '40s. The pinball machine is
+kind of like the '50s and the '60s.
+
+20
+00:01:38,000 --> 00:01:41,890
+And it's kind of a good example
+of how state-of-the-art military
+
+21
+00:01:41,890 --> 00:01:44,000
+technology becomes games later.
+
+22
+00:01:44,000 --> 00:01:48,860
+Because a pinball machine uses switches
+and relays and physical storage
+
+23
+00:01:48,860 --> 00:01:53,030
+like piles of balls to track a score,
+award free games and count the
+
+24
+00:01:53,030 --> 00:01:57,670
+number of balls, start the games,
+stop the games, take your money and
+
+25
+00:01:57,670 --> 00:01:59,000
+give you credits.
+
+26
+00:01:59,000 --> 00:02:04,200
+And these are all built by using
+relays and wiring and knowing things
+
+27
+00:02:04,200 --> 00:02:09,430
+like the response time of a relay
+when it's switching from sort of off
+
+28
+00:02:09,430 --> 00:02:27,000
+to on. And then relay feedback that
+once relay goes to on, it stays on.
+
+29
+00:02:27,000 --> 00:02:30,810
+And in many ways, it's a throwback
+to the kind of technology that the
+
+30
+00:02:30,810 --> 00:02:35,000
+electromechanical computational
+technology similar to the Bomba.
+
+31
+00:02:35,000 --> 00:02:43,350
+But the problem is that the pure
+mechanical computations were just too
+
+32
+00:02:43,350 --> 00:02:44,000
+slow.
+
+33
+00:02:44,000 --> 00:02:53,670
+And if you take a machine like the
+Babbage Engine and you just make it
+
+34
+00:02:53,670 --> 00:02:58,705
+go 20 times faster, it's going to
+fall apart in like less than a minute.
+
+35
+00:02:58,705 --> 00:03:03,391
+It might take you years to build.
+You go too fast in it and all the
+
+36
+00:03:03,391 --> 00:03:05,000
+pieces come flying off.
+
+37
+00:03:05,000 --> 00:03:10,710
+It's a changing state. Again, going
+back to this. The changing of the
+
+38
+00:03:10,710 --> 00:03:14,560
+state is me pushing on the thumb
+thing. But if I all of a sudden made a
+
+39
+00:03:14,560 --> 00:03:18,070
+really fast engine that would push
+this thing a thousand times a second,
+
+40
+00:03:18,070 --> 00:03:19,000
+it would probably break.
+
+41
+00:03:19,000 --> 00:03:24,790
+It couldn't take the stress. And
+so the problem is that physical and
+
+42
+00:03:24,790 --> 00:03:31,300
+electromechanical computing had just
+a limit. There's like inertia, you
+
+43
+00:03:31,300 --> 00:03:35,790
+know, physical problems like inertia.
+And so you have to limit the
+
+44
+00:03:35,790 --> 00:03:40,560
+speed of like the difference engine
+or the Bomba so you don't just
+
+45
+00:03:40,560 --> 00:03:42,000
+physically damage the machine.
+
+46
+00:03:42,000 --> 00:03:45,840
+If you go to the maximum speed
+and double it, you will break the
+
+47
+00:03:45,840 --> 00:03:48,000
+machine very, very quickly.
+
+48
+00:03:48,000 --> 00:03:54,640
+So what happened was is instead of
+storing data and storing the zero or
+
+49
+00:03:54,640 --> 00:04:00,820
+the one in something mechanical like
+a relay, they started using, again
+
+50
+00:04:00,820 --> 00:04:06,000
+in World War II at Bletchley Park,
+electronic switching using tubes.
+
+51
+00:04:06,000 --> 00:04:11,760
+Now tubes are interesting devices.
+They are generally have a vacuum in
+
+52
+00:04:11,760 --> 00:04:17,340
+them. And let me show you, let me
+show you this a little bit more close
+
+53
+00:04:17,340 --> 00:04:19,000
+up. So here's a tube.
+
+54
+00:04:19,000 --> 00:04:23,980
+Okay. And this is a glass. It has a
+vacuum in it. And there are little
+
+55
+00:04:23,980 --> 00:04:28,410
+plates in this tube that are heated
+up and glow and electrons flow
+
+56
+00:04:28,410 --> 00:04:33,320
+between the plates. There's a base
+and an emitter and then a grid that
+
+57
+00:04:33,320 --> 00:04:36,000
+speeds or slows up the electrons.
+
+58
+00:04:36,000 --> 00:04:41,500
+And, you know, there's electric,
+electric is sent in. Sometimes it's
+
+59
+00:04:41,500 --> 00:04:47,130
+heating. Sometimes it's sort of just
+a positive or negative. Sometimes
+
+60
+00:04:47,130 --> 00:04:52,500
+it's to control it. Now the original
+idea of tubes was to take sound
+
+61
+00:04:52,500 --> 00:04:58,920
+waves from say a microphone and
+amplify them to be louder to go to a
+
+62
+00:04:58,920 --> 00:05:02,000
+speaker.
+
+63
+00:05:02,000 --> 00:05:07,450
+And so tubes are analog and continuous
+amplifiers, meaning whatever you
+
+64
+00:05:07,450 --> 00:05:12,330
+put in, whatever signal you put in
+could be a sort of a flat signal or
+
+65
+00:05:12,330 --> 00:05:17,000
+a moving signal. It's going
+to come out louder, increased.
+
+66
+00:05:17,000 --> 00:05:22,160
+What happens is they can do some
+feedback in these tubes and sort of
+
+67
+00:05:22,160 --> 00:05:27,190
+tune them in such a way that you
+can have a certain level of voltage
+
+68
+00:05:27,190 --> 00:05:32,210
+that is the zero and a certain level
+of voltage is the one. And then
+
+69
+00:05:32,210 --> 00:05:36,000
+with a little feedback you can
+make the zero and the one sticky.
+
+70
+00:05:36,000 --> 00:05:40,880
+And so it takes power and they
+generate heat, but they have no moving
+
+71
+00:05:40,880 --> 00:05:45,490
+parts. So they can switch way
+faster than any kind of a physical
+
+72
+00:05:45,490 --> 00:05:50,540
+storage device. So one of the first
+tube based electronic computers was
+
+73
+00:05:50,540 --> 00:05:52,000
+called the Colossus.
+
+74
+00:05:52,000 --> 00:05:56,960
+Also at Bletchley Park, currently
+at the National Museum of Computing
+
+75
+00:05:56,960 --> 00:06:01,820
+History at Bletchley Park, but it
+could do the other computations way
+
+76
+00:06:01,820 --> 00:06:07,000
+faster than the other electromechanical
+computer called the Bomba.
+
+77
+00:06:07,000 --> 00:06:11,860
+But they're, they're pretty hot.
+If you stand by this thing, you can
+
+78
+00:06:11,860 --> 00:06:16,030
+feel heat coming off of it. Power
+consumption and heat dissipation for
+
+79
+00:06:16,030 --> 00:06:19,220
+tube based computers, even though
+they're much faster, are still a
+
+80
+00:06:19,220 --> 00:06:20,000
+challenge.
+
+81
+00:06:20,000 --> 00:06:23,750
+This is an electronic computer,
+the world's first computer for many
+
+82
+00:06:23,750 --> 00:06:27,680
+years because of the secrecy, and you
+can assume that the American ENIAC
+
+83
+00:06:27,680 --> 00:06:31,000
+computer was the world's
+first computer, very check.
+
+84
+00:06:31,000 --> 00:06:35,220
+In fact, this computer was there
+from this colleague of mine. This
+
+85
+00:06:35,220 --> 00:06:38,000
+computer predated it by three years,
+but nobody knew that.
+
+86
+00:06:38,000 --> 00:06:50,430
+So, this man has designed and
+built the world's first electronic
+
+87
+00:06:50,430 --> 00:06:51,583
+computer. No one ever heard of them.
+I'm designing telephone exchange,
+
+88
+00:06:51,583 --> 00:06:52,719
+which was a real surprise to me.
+Many years later, I was just walking
+
+89
+00:06:52,719 --> 00:06:53,000
+by, very quietly.
+
+90
+00:06:53,000 --> 00:06:55,810
+I'd always wanted to build one of
+these things, but I don't need to
+
+91
+00:06:55,810 --> 00:06:59,500
+build something, but there were
+no records. Well, not quite, Tommy
+
+92
+00:06:59,500 --> 00:07:03,000
+Flowers was put alive,
+and he offered to help.
+
+93
+00:07:03,000 --> 00:07:08,000
+So, we're still 89 black
+and white sonograph.
+
+94
+00:07:08,000 --> 00:07:11,560
+I managed to find some of the
+engineers who are still alive. I was
+
+95
+00:07:11,560 --> 00:07:15,000
+surprised, surprised that
+he had kept notebooks.
+
+96
+00:07:15,000 --> 00:07:18,940
+That second fragment up there had
+been kept. They managed to get them
+
+97
+00:07:18,940 --> 00:07:22,030
+all together in a sterile industrial
+modern computer design package.
+
+98
+00:07:22,030 --> 00:07:25,000
+They redesigned the closet
+floor too, from the ground up.
+
+99
+00:07:25,000 --> 00:07:28,000
+Having redesigned it,
+I hope I'm not making any mistakes.
+
+100
+00:07:28,000 --> 00:07:33,080
+Having designed the closet from the
+ground up, of course, they had to
+
+101
+00:07:33,080 --> 00:07:36,840
+build it. This gentleman was
+clevered up. They liked the telephone
+
+102
+00:07:36,840 --> 00:07:39,560
+exchange and were decommissioning
+all their own exchanges. They took a
+
+103
+00:07:39,560 --> 00:07:43,160
+lorry, went to the back door and
+said, "I'll get rid of all that old
+
+104
+00:07:43,160 --> 00:07:44,000
+crap for free."
+
+105
+00:07:44,000 --> 00:07:59,480
+Acquired the stock of valves. I
+believe they started with the metal
+
+106
+00:07:59,480 --> 00:08:00,590
+work, the ground up, and a mere 14
+years, 15 years of it. 16 years I
+
+107
+00:08:00,590 --> 00:08:01,470
+had a working machine. But to prove
+this is a rebuild, it's a lot of
+
+108
+00:08:01,470 --> 00:08:03,820
+model or a simulation, you need to
+make it do what it was designed to
+
+109
+00:08:03,820 --> 00:08:07,000
+do, work out the brake to
+Lorenz type of machine.
+
+110
+00:08:07,000 --> 00:08:10,560
+Now we had here a Lorenz machine.
+They were captured in the end of the
+
+111
+00:08:10,560 --> 00:08:14,580
+war by the Gilmarchal tessering, from
+Gilmarchal tessering. The machine
+
+112
+00:08:14,580 --> 00:08:18,130
+was sent to the Heinz Nixdorf computing museum in Germany. It
+
+113
+00:08:18,130 --> 00:08:21,000
+generated a test message,
+intercepted it here.
+
+114
+00:08:21,000 --> 00:08:35,220
+Put the tape on the chain, three and
+a half hours later, via decrypted
+
+115
+00:08:35,220 --> 00:08:38,000
+finesses.
+
+116
+00:08:51,000 --> 00:09:11,350
+Now, going back to programming, a
+big subplot in the "Hidden Figures"
+
+117
+00:09:11,350 --> 00:09:16,730
+movie is the transition from doing
+complex calculations manually by
+
+118
+00:09:16,730 --> 00:09:18,744
+humans in a room with adding machines,
+to doing them by writing Fortran
+
+119
+00:09:18,744 --> 00:09:19,000
+programs.
+
+120
+00:09:19,000 --> 00:09:24,000
+And doing them by writing Fortran
+programs on IBM 7090. This was NASA.
+
+121
+00:09:24,000 --> 00:09:27,590
+The interesting thing is there's
+such a natural parallel to writing
+
+122
+00:09:27,590 --> 00:09:32,450
+Fortran instructions, to following
+some written instructions by doing
+
+123
+00:09:32,450 --> 00:09:34,000
+all the calculations.
+
+124
+00:09:34,000 --> 00:09:37,920
+And it was very natural for these
+people who had years of experience
+
+125
+00:09:37,920 --> 00:09:42,050
+following instructions precisely
+to then start writing Fortran code
+
+126
+00:09:42,050 --> 00:09:44,000
+that a computer would follow.
+
+127
+00:09:44,000 --> 00:09:47,940
+And so being a human computer was
+a natural training ground for the
+
+128
+00:09:47,940 --> 00:09:50,000
+emerging programming field.
+
+129
+00:09:50,000 --> 00:09:53,710
+The basic idea of this first phase
+is kind of fun. We have built
+
+130
+00:09:53,710 --> 00:09:57,390
+endless physical devices over time
+to help us better understand our
+
+131
+00:09:57,390 --> 00:09:58,000
+world.
+
+132
+00:09:58,000 --> 00:10:04,640
+Things like the passage of time,
+things like the solar systems, stars
+
+133
+00:10:04,640 --> 00:10:11,160
+in the night sky, things like how
+fast you can go through air, whether
+
+134
+00:10:11,160 --> 00:10:14,000
+it's a boat or an airplane. We've
+always been interested in money.
+
+135
+00:10:14,000 --> 00:10:17,190
+Things like curved motion under the
+effect of gravity, a spacecraft,
+
+136
+00:10:17,190 --> 00:10:20,860
+like in the movie "Hidden Figures."
+There was a lot of calculations
+
+137
+00:10:20,860 --> 00:10:22,000
+that happened.
+
+138
+00:10:22,000 --> 00:10:27,052
+And by the way, the IBM 7090 in
+"Hidden Figures" was built using
+
+139
+00:10:27,052 --> 00:10:28,000
+transistors,
+
+140
+00:10:28,000 --> 00:10:31,000
+solid state electronics that greatly
+reduced heat and power consumption
+
+141
+00:10:31,000 --> 00:10:33,000
+and increased speed.
+
+142
+00:10:33,000 --> 00:10:38,000
+And they could do basically
+24,000 multiplications per second.
+
+143
+00:10:38,000 --> 00:10:43,260
+So in upcoming lectures, we're going
+to start exploring how we go from
+
+144
+00:10:43,260 --> 00:10:47,000
+relays and motors to
+solid state computation.
+
+145
+00:10:52,000 --> 00:10:58,000
+[MUSIC PLAYING]

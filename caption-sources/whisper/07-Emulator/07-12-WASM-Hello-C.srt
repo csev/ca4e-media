@@ -1,0 +1,551 @@
+1
+00:00:00,000 --> 00:00:05,220
+Hello, and welcome to another
+walkthrough for Computer Architecture for
+
+2
+00:00:05,220 --> 00:00:06,000
+Everybody.
+
+3
+00:00:06,000 --> 00:00:10,480
+In the previous walkthrough, we went
+through a simple sort of WAT/WASM
+
+4
+00:00:10,480 --> 00:00:11,680
+situation where we're
+
+5
+00:00:11,680 --> 00:00:15,800
+talking to JavaScript. This is not
+really C code. It's Hello World, but
+
+6
+00:00:15,800 --> 00:00:17,200
+it's not C code. This is
+
+7
+00:00:17,200 --> 00:00:22,550
+WASM plus being run in a JavaScript
+context, and Hello World is coming
+
+8
+00:00:22,550 --> 00:00:24,240
+out of a console log
+
+9
+00:00:24,240 --> 00:00:29,170
+function in JavaScript. I want to
+shift gears a little bit, focusing
+
+10
+00:00:29,170 --> 00:00:30,960
+still again on Hello World,
+
+11
+00:00:30,960 --> 00:00:35,200
+and show you something for another
+one of my classes, C programming for
+
+12
+00:00:35,200 --> 00:00:36,080
+everybody,
+
+13
+00:00:36,080 --> 00:00:41,010
+under the Write C option. So in
+this course, I have a C auto grader.
+
+14
+00:00:41,010 --> 00:00:41,680
+Right now I'm just using
+
+15
+00:00:41,680 --> 00:00:45,730
+the playground. You can write C
+programs and then compile them. So let's
+
+16
+00:00:45,730 --> 00:00:47,520
+go ahead and write our C
+
+17
+00:00:47,520 --> 00:00:50,850
+program. Now I'm going to hit the
+run code here, and you'll see a
+
+18
+00:00:50,850 --> 00:00:52,400
+little spinner going on, and
+
+19
+00:00:52,400 --> 00:00:56,060
+there's a bunch of work. And if you
+do the view source and you watch
+
+20
+00:00:56,060 --> 00:00:57,200
+the network, I'm not going
+
+21
+00:00:57,200 --> 00:01:04,190
+to show you the whole network. What
+you'll see is this C code is being
+
+22
+00:01:04,190 --> 00:01:06,880
+sent up to the CC4E server
+
+23
+00:01:06,880 --> 00:01:14,020
+using a piece of software called
+MScriptum, which compiles C code and
+
+24
+00:01:14,020 --> 00:01:18,320
+other things into WASM. Then
+
+25
+00:01:20,080 --> 00:01:23,570
+this environment will download the
+WASM, and I've got it watching for a
+
+26
+00:01:23,570 --> 00:01:24,800
+string WASM in the
+
+27
+00:01:24,800 --> 00:01:28,850
+network request, and it will
+download that WASM, and then it will
+
+28
+00:01:28,850 --> 00:01:29,920
+execute the WASM,
+
+29
+00:01:29,920 --> 00:01:32,640
+and it will put the output here.
+I mean, I already executed it, but I
+
+30
+00:01:32,640 --> 00:01:33,600
+made a change,
+
+31
+00:01:33,600 --> 00:01:37,650
+Hello World exclamation. So in the
+next click, it is going to compile
+
+32
+00:01:37,650 --> 00:01:40,480
+it, compile to WASM
+
+33
+00:01:40,480 --> 00:01:45,760
+inside the server, download the
+WASM back into the browser, and then
+
+34
+00:01:45,760 --> 00:01:48,240
+execute the WASM in JavaScript.
+
+35
+00:01:48,240 --> 00:01:52,560
+So it's going to be sort of boring.
+It's just going to work. But watch
+
+36
+00:01:52,560 --> 00:01:53,440
+for the spinner in the
+
+37
+00:01:53,440 --> 00:01:57,520
+middle here. There goes. Let's see.
+The spinner was there for just like
+
+38
+00:01:57,520 --> 00:01:58,880
+a quarter of a second.
+
+39
+00:01:58,880 --> 00:02:04,320
+I ought to slow it down. But it did
+that, and there is this a.out WASM.
+
+40
+00:02:04,320 --> 00:02:05,920
+And if we take a look
+
+41
+00:02:05,920 --> 00:02:09,970
+at the response, yeah, it's not
+going to show it to us because it's
+
+42
+00:02:09,970 --> 00:02:11,920
+kind of binary stuff. Okay,
+
+43
+00:02:11,920 --> 00:02:16,300
+so that was the WASM that came back.
+Now, that WASM executed with a
+
+44
+00:02:16,300 --> 00:02:18,320
+JavaScript framework to start
+
+45
+00:02:18,320 --> 00:02:24,740
+that WASM up, and then it printed
+Hello World. Now, standard io.h is in
+
+46
+00:02:24,740 --> 00:02:26,720
+C. Printf is in the C
+
+47
+00:02:26,720 --> 00:02:32,900
+standard library. So what has
+Inscriptium done? Well, what Inscriptium
+
+48
+00:02:32,900 --> 00:02:34,720
+has done is it has compiled
+
+49
+00:02:35,760 --> 00:02:40,690
+all of the standard libraries into
+WASM. It has compiled our code into
+
+50
+00:02:40,690 --> 00:02:42,160
+WASM. It's linked it all
+
+51
+00:02:42,160 --> 00:02:47,090
+together and sent down a really big
+WASM because this #include, if you
+
+52
+00:02:47,090 --> 00:02:49,280
+know C, it just pulls a
+
+53
+00:02:49,280 --> 00:02:53,800
+file in. And so that got compiled
+into WASM too. So let's take a look
+
+54
+00:02:53,800 --> 00:02:56,880
+at how much WASM really came
+
+55
+00:02:56,880 --> 00:03:01,830
+down. So let's take a look here.
+This is a dump of the WASM for Hello
+
+56
+00:03:01,830 --> 00:03:04,080
+World. And there's a lot here,
+
+57
+00:03:04,720 --> 00:03:12,210
+but it's not that much, right?
+We got, let's see, 3C00 hex. I don't
+
+58
+00:03:12,210 --> 00:03:14,080
+know how big that is,
+
+59
+00:03:14,080 --> 00:03:17,890
+but I just scrolled through the
+whole thing. But this is not just my
+
+60
+00:03:17,890 --> 00:03:19,120
+Hello World code.
+
+61
+00:03:19,120 --> 00:03:23,600
+This is Hello World plus some of
+the standard library and some of the
+
+62
+00:03:23,600 --> 00:03:25,680
+standard io.h, all compiled
+
+63
+00:03:25,680 --> 00:03:31,970
+into WASM. Now, this now is
+self-contained as WASM code ready to run
+
+64
+00:03:31,970 --> 00:03:34,320
+inside of the browser. And
+
+65
+00:03:34,320 --> 00:03:38,730
+that's of course what happened when
+it ran in the browser and out came
+
+66
+00:03:38,730 --> 00:03:40,400
+Hello World. But there's a
+
+67
+00:03:40,400 --> 00:03:43,940
+lot to it because we're pulling in
+the C libraries and converting them
+
+68
+00:03:43,940 --> 00:03:45,440
+to WASM as well. So this is
+
+69
+00:03:45,440 --> 00:03:50,370
+kind of an ugly version of it. We
+can take a look at a little prettier
+
+70
+00:03:50,370 --> 00:03:52,320
+version of it by looking at,
+
+71
+00:03:52,320 --> 00:03:57,280
+not much prettier, we can look at
+the Watt. And so we're looking at the
+
+72
+00:03:57,280 --> 00:03:59,920
+Watt here. This was written
+
+73
+00:03:59,920 --> 00:04:04,000
+to be readable. This is the Watt code
+editor for the Hello World. That's
+
+74
+00:04:04,000 --> 00:04:05,360
+a pure WASM JavaScript
+
+75
+00:04:05,360 --> 00:04:09,052
+example. And you can kind of read
+it and you'll change it in your
+
+76
+00:04:09,052 --> 00:04:09,620
+autograder
+
+77
+00:04:09,620 --> 00:04:11,040
+in a bit. This is
+
+78
+00:04:11,040 --> 00:04:15,750
+more like what WASM does because
+it ran the inscription compiler and
+
+79
+00:04:15,750 --> 00:04:17,040
+produced the WASM.
+
+80
+00:04:17,040 --> 00:04:20,790
+And then I converted the WASM to Watt
+so that we could see it. And we're
+
+81
+00:04:20,790 --> 00:04:22,640
+not going to change this.
+
+82
+00:04:22,640 --> 00:04:26,300
+There's all kinds of stuff. FD write,
+FD close, FD seek. That's part of
+
+83
+00:04:26,300 --> 00:04:27,760
+the standard library. And
+
+84
+00:04:27,760 --> 00:04:33,940
+you see it's really like busy stuff.
+It's calling things and setting
+
+85
+00:04:33,940 --> 00:04:35,200
+parameters and
+
+86
+00:04:35,200 --> 00:04:40,130
+pushing them on the stack and calling
+them and making functions. And do
+
+87
+00:04:40,130 --> 00:04:41,200
+we have any loops here?
+
+88
+00:04:41,200 --> 00:04:44,690
+Let's see if we can get to a loop.
+There's a block, right? There's some
+
+89
+00:04:44,690 --> 00:04:46,240
+blocks. There's some loops,
+
+90
+00:04:46,240 --> 00:04:53,230
+right? And jumps and all kinds
+of stuff. This is the output of a
+
+91
+00:04:53,230 --> 00:04:56,080
+compiler that is writing to a
+
+92
+00:04:56,080 --> 00:05:01,530
+pseudo machine language in Watt. So
+I'll just scroll through this. That
+
+93
+00:05:01,530 --> 00:05:04,000
+is a lot of Watt.
+
+94
+00:05:04,000 --> 00:05:12,770
+Okay. And it's not very easy to see,
+but it's pretty yummy and
+
+95
+00:05:12,770 --> 00:05:14,000
+delicious
+
+96
+00:05:14,000 --> 00:05:19,960
+to the runtime environment in
+JavaScript who has built an interpreter
+
+97
+00:05:19,960 --> 00:05:20,720
+much like the interpreter
+
+98
+00:05:20,720 --> 00:05:26,900
+we built for the CDC 6504. And it
+runs that as the interpreter. Okay.
+
+99
+00:05:26,900 --> 00:05:28,080
+So the key thing is,
+
+100
+00:05:28,080 --> 00:05:32,160
+is that I'm not going to spend a
+lot of time having you kind of learn
+
+101
+00:05:32,160 --> 00:05:33,840
+to code Watt. It's not
+
+102
+00:05:33,840 --> 00:05:37,920
+intended for you to code it. It's
+intended for compilers to produce it.
+
+103
+00:05:37,920 --> 00:05:39,920
+So just imagine that
+
+104
+00:05:39,920 --> 00:05:43,250
+this C program that we're writing
+is really like a high performance,
+
+105
+00:05:43,250 --> 00:05:46,160
+maybe a video game shading
+
+106
+00:05:46,160 --> 00:05:51,420
+library or something that would get
+compiled into Wasm, which would be
+
+107
+00:05:51,420 --> 00:05:53,280
+super high performance.
+
+108
+00:05:53,280 --> 00:05:58,810
+And then that Wasm might be recompiled
+into raw machine language by my
+
+109
+00:05:58,810 --> 00:06:00,720
+browser. And then it'd be
+
+110
+00:06:00,720 --> 00:06:04,280
+like super fast in the browser. And
+that's the whole, that's literally
+
+111
+00:06:04,280 --> 00:06:06,000
+the whole point of Wasm.
+
+112
+00:06:06,000 --> 00:06:10,930
+The Wasm is to make it so you can
+write approaching machine code speed
+
+113
+00:06:10,930 --> 00:06:12,080
+code in a portable,
+
+114
+00:06:12,640 --> 00:06:17,570
+safe, sandboxed way, running in
+the browser under the rules of
+
+115
+00:06:17,570 --> 00:06:20,480
+JavaScript. And inside that browser,
+
+116
+00:06:20,480 --> 00:06:25,765
+you can mix code from many sources
+and many trust domains, and they
+
+117
+00:06:25,765 --> 00:06:26,160
+can't
+
+118
+00:06:26,160 --> 00:06:26,880
+harm each other
+
+119
+00:06:26,880 --> 00:06:30,540
+because they're all running in
+individualized sandboxes. Okay. So I
+
+120
+00:06:30,540 --> 00:06:32,320
+hope that was a bit
+
+121
+00:06:32,320 --> 00:06:37,060
+interesting about how we connect C
+programming and Wasm and how I use
+
+122
+00:06:37,060 --> 00:06:38,720
+it in my C programming
+
+123
+00:06:38,720 --> 00:06:48,560
+for everybody course. Cheers.

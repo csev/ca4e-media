@@ -1,0 +1,98 @@
+1
+00:00:00,000 --> 00:00:07,990
+So hello everybody, I'm coming to
+you from Firewell Lake. I just got
+
+2
+00:00:07,990 --> 00:00:09,840
+the boat out of
+
+3
+00:00:09,840 --> 00:00:15,390
+storage and taking it. So the next
+section you're working on is about
+
+4
+00:00:15,390 --> 00:00:17,120
+clocks, about circuits
+
+5
+00:00:17,120 --> 00:00:20,540
+that are clocked. It's about timing.
+And timing is it spring? It's time
+
+6
+00:00:20,540 --> 00:00:22,560
+to get the boat out.
+
+7
+00:00:22,560 --> 00:00:25,650
+Clock stuff may seem a little bit
+weird to you. It has to do with as
+
+8
+00:00:25,650 --> 00:00:26,720
+circuits get longer
+
+9
+00:00:26,720 --> 00:00:31,530
+and more complex, we, to predict the
+output, to make sure we don't have
+
+10
+00:00:31,530 --> 00:00:33,600
+tiny errors creeping in,
+
+11
+00:00:33,600 --> 00:00:37,140
+we have to wait until the circuit
+stabilizes. And everything you've
+
+12
+00:00:37,140 --> 00:00:38,240
+seen so far, everything
+
+13
+00:00:38,240 --> 00:00:42,500
+seems instant, but nothing is really
+instant. And so clocks has to do
+
+14
+00:00:42,500 --> 00:00:43,680
+with measuring sort
+
+15
+00:00:43,680 --> 00:00:47,270
+of the worst case propagation delay
+and setting a clock rate and using
+
+16
+00:00:47,270 --> 00:00:48,640
+the clock rate for
+
+17
+00:00:48,640 --> 00:00:52,600
+certain values to stabilize to a
+zero or a one. And then we grab them,
+
+18
+00:00:52,600 --> 00:00:55,280
+okay? So this section is a
+
+19
+00:00:55,280 --> 00:00:59,500
+little weird, but it's an essential
+part of computers, an essential
+
+20
+00:00:59,500 --> 00:01:00,960
+part of the fetch execute
+
+21
+00:01:00,960 --> 00:01:04,270
+cycle. And then we're going to after
+this, we're going to work into the
+
+22
+00:01:04,270 --> 00:01:10,480
+fetch execute cycle. Cheers.

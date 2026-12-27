@@ -1,0 +1,76 @@
+- Hello, and welcome to another walkthrough for computer architecture
+for everybody.
+So in this walkthrough, we are going to walk through the assignment of
+building a half adder.
+So in the instructions for this half adder, we are seeing the reference
+diagram.
+So it's really nothing more than an exclusive OR at the top and an AND
+at the bottom
+with the input of A and B and a SUM and CARRY as the output.
+The output of the exclusive OR is the SUM
+and the output of the AND is the CARRY.
+And we just run the inputs to both of the gates and away we go.
+So I can just leave this up.
+And so let's just go ahead and start putting this in.
+Input, place an input, place another input.
+Let's place an exclusive OR.
+And again, remember these are just transistors.
+They're just kind of in functional block diagrams that are useful to us.
+And then let's do an AND, place an AND.
+And then wire up the inputs to the two inputs of the exclusive OR.
+Oops, there we go.
+That input goes to the other input to the exclusive OR.
+Then the input to the AND.
+Both of them go to the AND.
+I mean, and really what we're doing is we're just making the truth
+table work. Then we need an output.
+The SUM output is the exclusive OR.
+And then the CARRY OUT output.
+CARRY OUT output is the AND.
+So both are true.
+So one plus one equals two.
+So that's a zero one. That's two.
+So let's go ahead and tag these correctly.
+Let's tag the top one SUM.
+Let's tag the bottom one CARRY.
+Oh, wait a sec.
+Are we supposed to call it CARRY or CARRY OUT?
+COUT.
+So we're supposed to call that one COUT.
+So the reference diagram is not quite right.
+That's okay. C-O-U-T.
+That reference diagram was just from the lecture.
+So we got COUT.
+And then we have, let's go back to the specs.
+Got inputs of A and B.
+Let's tag the input of A.
+Tag the input of B.
+Okay, so we have one plus one equals zero CARRY the one.
+Zero plus zero is zero CARRY the zero.
+Zero plus one is one CARRY the zero.
+So this looks like it's working pretty well.
+You can take a look at the truth table, right?
+So this truth table is zero of A and a one of B.
+And the sum should be one and the carry out should be one.
+And so it looks good.
+So you can sort of verify this.
+You can manually manipulate the one and the zero.
+It's a good way to remember how half adders work.
+So let's go ahead and start the grading.
+It says we got all required components
+that are properly labeled.
+We got a A and a B and a sum and a COUT.
+And then we got an XOR and an AND gate.
+That's good.
+And now it's gonna do all the four truth tables.
+Zero zero turns into A of zero, B of zero
+turns into sum of zero COUT of zero.
+A of zero, B of one turns into a sum of one
+and a COUT of zero.
+A of one and B of zero is sum of one, COUT is zero.
+And then we finish and away we go.
+So I hope this little walkthrough of how to do
+a half adder assignment in the gates layout tool
+for computer architecture for everybody
+has been helpful to you.
+(upbeat music)

@@ -1,0 +1,233 @@
+1
+00:00:00,000 --> 00:00:05,320
+Welcome to another walkthrough for
+Computer Architecture for Everybody.
+
+2
+00:00:05,320 --> 00:00:07,880
+In this, I want to do an assignment.
+
+3
+00:00:07,880 --> 00:00:12,160
+And so, sometimes when you launch
+this, you will have an assignment.
+
+4
+00:00:12,160 --> 00:00:14,120
+And that assignment
+will be auto-graded.
+
+5
+00:00:14,120 --> 00:00:18,310
+So we're going to build a simple
+AND gate circuit with two inputs and
+
+6
+00:00:18,310 --> 00:00:19,480
+one output.
+
+7
+00:00:19,480 --> 00:00:23,240
+So let's go ahead and do that.
+Let's place an AND gate.
+
+8
+00:00:23,240 --> 00:00:29,480
+Oh, no. Let's turn on the command
+and let's use, let's say, place AND.
+
+9
+00:00:29,480 --> 00:00:38,440
+And then say place INPUT,
+place INPUT.
+
+10
+00:00:38,440 --> 00:00:40,400
+So we got some inputs.
+
+11
+00:00:40,400 --> 00:00:42,920
+I don't remember the
+syntax to connect them.
+
+12
+00:00:42,920 --> 00:00:46,260
+So we got, I'm going to move them
+around and make them line up a little
+
+13
+00:00:46,260 --> 00:00:50,560
+bit. I'm going to connect the inputs
+to the two inputs to the AND gate.
+
+14
+00:00:50,560 --> 00:00:53,920
+And then I'm going
+to place an output.
+
+15
+00:00:53,920 --> 00:00:57,480
+Put the output here.
+
+16
+00:00:57,480 --> 00:01:02,880
+And then we'll test to see...
+
+17
+00:01:02,880 --> 00:01:06,800
+Oh, come on. Connect.
+
+18
+00:01:06,800 --> 00:01:10,160
+There we go. Now it's connected.
+
+19
+00:01:10,160 --> 00:01:12,440
+Okay, so we've got
+our AND gate working.
+
+20
+00:01:12,440 --> 00:01:16,720
+01, 10, 11, and it's a 1. Okay?
+
+21
+00:01:16,720 --> 00:01:19,880
+So let's go ahead and
+do the auto-grader.
+
+22
+00:01:19,880 --> 00:01:22,040
+So we haven't done everything yet.
+
+23
+00:01:22,040 --> 00:01:23,120
+It gives you a truth table.
+
+24
+00:01:23,120 --> 00:01:25,160
+So we can say start grading.
+
+25
+00:01:25,160 --> 00:01:28,120
+And it's going to say, oh,
+it's looking for input labeled A.
+
+26
+00:01:28,120 --> 00:01:30,120
+I found inputs 1 and input 2.
+
+27
+00:01:30,120 --> 00:01:33,240
+Please use the tag tool
+to label your inputs.
+
+28
+00:01:33,240 --> 00:01:36,560
+Okay. And so we are
+going to do that.
+
+29
+00:01:36,560 --> 00:01:41,800
+We're going to use the tag tool
+to call this one input A. Okay.
+
+30
+00:01:41,800 --> 00:01:45,160
+And we're going to use the tag
+tool to mention this one is B.
+
+31
+00:01:45,160 --> 00:01:47,120
+This is a pretty simple assignment.
+
+32
+00:01:47,120 --> 00:01:48,240
+And let's still make a mistake.
+
+33
+00:01:48,240 --> 00:01:52,170
+We got to connect the output to Q,
+but let's just let's start the
+
+34
+00:01:52,170 --> 00:01:55,480
+grading. Missing
+output label Q. Fix it.
+
+35
+00:01:55,480 --> 00:01:56,960
+Fix it with the tag tool.
+
+36
+00:01:56,960 --> 00:02:00,960
+So we'll go ahead and call this Q.
+
+37
+00:02:00,960 --> 00:02:03,240
+And then you can see
+it's going to auto-grade.
+
+38
+00:02:03,240 --> 00:02:05,680
+And this time it's
+going to hopefully work.
+
+39
+00:02:05,680 --> 00:02:09,160
+So it says, okay, we found
+all the required components.
+
+40
+00:02:09,160 --> 00:02:12,640
+All required components are
+properly labeled A, B, and Q.
+
+41
+00:02:12,640 --> 00:02:13,800
+Then it says it's got it.
+
+42
+00:02:13,800 --> 00:02:15,880
+We got an AND gate. That's cool.
+
+43
+00:02:15,880 --> 00:02:21,240
+So let's just see if A of 0,
+B of 0 results in an output of 0.
+
+44
+00:02:21,240 --> 00:02:22,360
+And it does.
+
+45
+00:02:22,360 --> 00:02:24,480
+Let's try an A of 0 and B of 1.
+
+46
+00:02:24,480 --> 00:02:27,160
+Does it, an output,
+does it cruise an output of 0?
+
+47
+00:02:27,160 --> 00:02:28,600
+Yes, it does.
+
+48
+00:02:28,600 --> 00:02:32,680
+And does it, an A of 1 and B
+of 0 produce a 0? Yes, it does.
+
+49
+00:02:32,680 --> 00:02:36,080
+And the last test
+is the 1 and the 1.
+
+50
+00:02:36,080 --> 00:02:40,160
+And it gives us an AND and sends
+grade back to the learning management
+
+51
+00:02:40,160 --> 00:02:44,120
+system. So I hope you
+found this useful. Cheers.

@@ -1,0 +1,292 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.998
+Hello and welcome to another
+Computer Architecture CPU emulator
+
+00:00:03.998 --> 00:00:04.760
+walkthrough.
+
+00:00:04.760 --> 00:00:08.360
+And so in this one we are going
+to go through a number of simple
+
+00:00:08.360 --> 00:00:09.080
+samples.
+
+00:00:09.080 --> 00:00:12.820
+And I will turn on the viewing of
+the assembly language down here so we
+
+00:00:12.820 --> 00:00:13.640
+can see that.
+
+00:00:13.640 --> 00:00:17.340
+This one here is really simple. It
+is going to load a constant into the
+
+00:00:17.340 --> 00:00:20.360
+A register, 27, that's a decimal 27.
+
+00:00:20.360 --> 00:00:23.600
+And then we're going to add 15,
+so this is going to be 27 plus 15.
+
+00:00:23.600 --> 00:00:27.200
+And then we're going to store it into
+memory location 00, and then we're
+
+00:00:27.200 --> 00:00:30.200
+going to stop. So this is going
+to cause a little bit of output.
+
+00:00:30.200 --> 00:00:36.160
+So let's go ahead and narrate the
+execution and then start it running.
+
+00:00:36.160 --> 00:00:39.280
+I'll put this in a place where we
+don't want to hide the memory because
+
+00:00:39.280 --> 00:00:41.160
+the action is going to
+happen here in the memory.
+
+00:00:41.160 --> 00:00:42.320
+So here we go.
+
+00:00:42.320 --> 00:00:52.090
+PC 0X00, load the accumulator
+immediate 0X1B, PC 0X02, add will carry
+
+00:00:52.090 --> 00:00:56.400
+immediate 0X0F, PC 0X04,
+
+00:00:56.400 --> 00:01:04.520
+store accumulator to address 0, PC
+0X06, break printed output asterisk.
+
+00:01:04.520 --> 00:01:08.240
+So this time we stored something
+in the memory, so the program will
+
+00:01:08.240 --> 00:01:12.080
+dump the memory up to a 0 byte,
+kind of like C, right?
+
+00:01:12.080 --> 00:01:16.960
+It'll dump the memory up to a 0 byte
+and 0X2A, let's go look at our ASCII
+
+00:01:16.960 --> 00:01:25.000
+chart. 0X2A, 0X2A, 0X2A,
+there we go, is a 42 decimal.
+
+00:01:25.000 --> 00:01:27.640
+Interesting choice of
+number and it's an asterisk.
+
+00:01:27.640 --> 00:01:30.560
+And so it's a 0X2A,
+you can see it in the memory.
+
+00:01:30.560 --> 00:01:34.560
+And when the program stops,
+it prints it out.
+
+00:01:34.560 --> 00:01:38.880
+OK, so then let's take a look
+at another simple example.
+
+00:01:38.880 --> 00:01:41.960
+Let's take a look at the
+assembly language for it.
+
+00:01:41.960 --> 00:01:47.200
+So this is going to basically stick
+that letter H into the accumulator
+
+00:01:47.200 --> 00:01:49.080
+and store it in memory location 0
+
+00:01:49.080 --> 00:01:53.480
+and then put a I in the accumulator
+and store that in memory location 1.
+
+00:01:53.480 --> 00:01:56.080
+So let's go ahead and step that.
+
+00:01:56.080 --> 00:02:04.400
+PC 0X00, load accumulator
+immediately at 0X48.
+
+00:02:04.400 --> 00:02:07.400
+I'll go to the next instruction,
+which is going to store that one.
+
+00:02:07.400 --> 00:02:12.520
+PC 0X02, store
+accumulator to address 0.
+
+00:02:12.520 --> 00:02:16.230
+So we took what was in the
+accumulator and stored it into memory
+
+00:02:16.230 --> 00:02:19.640
+address 0. And now we're
+going to load the I.
+
+00:02:19.640 --> 00:02:26.120
+PC 0X04, load accumulator
+immediately at 0X69.
+
+00:02:26.120 --> 00:02:29.280
+So 0X69 is the letter I,
+and now we're going to store it.
+
+00:02:29.280 --> 00:02:34.360
+PC 0X06, store
+accumulator to address 1.
+
+00:02:34.360 --> 00:02:37.640
+We just put some data
+into memory location 1.
+
+00:02:37.640 --> 00:02:39.980
+We're going to step one more and
+it's going to stop and it's going to
+
+00:02:39.980 --> 00:02:42.960
+print out what is here in ASCII.
+
+00:02:42.960 --> 00:02:48.520
+PC 0X08, break printed output I.
+
+00:02:48.520 --> 00:02:50.360
+So it said hi.
+
+00:02:50.360 --> 00:02:53.960
+OK, and so let's do
+one more simple one.
+
+00:02:53.960 --> 00:02:55.640
+And this one's kind of weird.
+
+00:02:55.640 --> 00:02:59.920
+So I have a single instruction,
+which is break, which is stop.
+
+00:02:59.920 --> 00:03:02.400
+And you'll notice it says 0,
+0, 0 right away.
+
+00:03:02.400 --> 00:03:05.480
+But I use the assembly
+language data sudoop.
+
+00:03:05.480 --> 00:03:09.780
+We call these sudoops and it preloads
+the data and it says, and this is
+
+00:03:09.780 --> 00:03:15.280
+hello world. So you can see it's hello
+world in ASCII 0X20 is the space.
+
+00:03:15.280 --> 00:03:18.840
+So we're just going to run this,
+but it's going to immediately stop.
+
+00:03:18.840 --> 00:03:22.360
+But it's going to dump the memory
+because we preloaded data into memory.
+
+00:03:22.360 --> 00:03:25.730
+And so this is really showing you
+more about how this data sudooperation
+
+00:03:25.730 --> 00:03:32.920
+works. PC 0X00,
+break printed output, hello world.
+
+00:03:32.920 --> 00:03:37.040
+OK, and so let me then show
+you one more thing in this.
+
+00:03:37.040 --> 00:03:42.720
+I want to, you can write
+code in the assembler, OK?
+
+00:03:42.720 --> 00:03:44.640
+This is a little text editor.
+
+00:03:44.640 --> 00:03:45.920
+You read the assembly language.
+
+00:03:45.920 --> 00:03:48.000
+You go into the documentation,
+read the assembly language.
+
+00:03:48.000 --> 00:03:51.680
+And then you can say,
+take this code and assemble it.
+
+00:03:51.680 --> 00:03:53.360
+So it assembled it.
+
+00:03:53.360 --> 00:03:57.560
+And so now it says, hello, CA for E.
+
+00:03:57.560 --> 00:04:02.840
+So there's the, so on location five
+is the space and then C is the 43.
+
+00:04:02.840 --> 00:04:07.700
+Let's go ahead and bring up a ASCII
+chart so we can figure out what
+
+00:04:07.700 --> 00:04:13.600
+this memory location six is,
+it's a 0X43 and that's C.
+
+00:04:13.600 --> 00:04:17.040
+And then 41 is the A, right?
+
+00:04:17.040 --> 00:04:18.160
+So you can kind of see this.
+
+00:04:18.160 --> 00:04:19.720
+And now we're going to run it.
+
+00:04:19.720 --> 00:04:22.080
+It's only got one instruction,
+which is a stop instruction.
+
+00:04:22.080 --> 00:04:23.760
+But then it's going to print out it.
+
+00:04:23.760 --> 00:04:30.080
+PC 0X00, break printed output,
+hello CA for E.
+
+00:04:30.080 --> 00:04:32.600
+That's just really showing
+you the data thing.
+
+00:04:32.600 --> 00:04:36.560
+So later we will use this to
+preload data and then write code
+
+00:04:36.560 --> 00:04:39.800
+that reads from memory and
+does something to that memory.
+
+00:04:39.800 --> 00:04:42.680
+But for now,
+I hope you found this walkthrough
+
+00:04:42.680 --> 00:04:44.640
+with a couple of
+simple examples useful.
+
+00:04:44.640 --> 00:04:46.200
+Cheers.

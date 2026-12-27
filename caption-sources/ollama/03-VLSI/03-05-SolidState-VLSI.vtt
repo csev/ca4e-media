@@ -1,0 +1,829 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.160
+Welcome to our lecture on VLSI,
+very large-scale integration.
+
+00:00:04.160 --> 00:00:07.760
+We're gonna lay out some circuits
+using basically a paint program
+
+00:00:07.760 --> 00:00:12.080
+to build millions of transistors
+and use photolithography.
+
+00:00:12.080 --> 00:00:15.600
+So when I was in master's
+degree a long time ago,
+
+00:00:15.600 --> 00:00:17.480
+I used a tool called MAGIC.
+
+00:00:17.480 --> 00:00:20.220
+This was an open-source
+VLSI layout tool
+
+00:00:20.220 --> 00:00:22.800
+that was created at
+Berkeley in 1983,
+
+00:00:22.800 --> 00:00:25.560
+and it's very,
+very popular because it's free.
+
+00:00:25.560 --> 00:00:30.120
+And if you Google things like
+how to build a VLSI NAND gate,
+
+00:00:30.120 --> 00:00:35.120
+you will see lots and lots of
+MAGIC demonstrations on YouTube.
+
+00:00:35.120 --> 00:00:38.560
+I decided not to have you use MAGIC.
+
+00:00:38.560 --> 00:00:39.840
+It's just a little too much.
+
+00:00:39.840 --> 00:00:42.720
+It's really a powerful
+and sophisticated tool.
+
+00:00:42.720 --> 00:00:46.860
+So what I did was build little
+simple circuit layout tools.
+
+00:00:46.860 --> 00:00:50.160
+So all my tools are
+built for this course.
+
+00:00:50.160 --> 00:00:51.920
+They're not real layout tools.
+
+00:00:51.920 --> 00:00:53.620
+You can't really do
+layout with them.
+
+00:00:53.620 --> 00:00:56.120
+All I care about is the learning
+objectives in this course.
+
+00:00:56.120 --> 00:00:58.900
+They run in the browser,
+don't require any installation,
+
+00:00:58.900 --> 00:01:01.460
+but don't push them too hard.
+
+00:01:01.460 --> 00:01:03.280
+If you build super complex circuits
+
+00:01:03.280 --> 00:01:07.480
+that might be valid circuits,
+my emulators will fall apart.
+
+00:01:07.480 --> 00:01:10.480
+Just do the homework in 'em,
+play in 'em, have a good time,
+
+00:01:10.480 --> 00:01:12.880
+but don't try to get
+too sophisticated.
+
+00:01:12.880 --> 00:01:15.960
+If you really wanna install
+more sophisticated emulators,
+
+00:01:15.960 --> 00:01:18.160
+either on your computer or online,
+
+00:01:18.160 --> 00:01:19.660
+well, you have fun with that.
+
+00:01:19.660 --> 00:01:22.060
+This is just to get you started.
+
+00:01:22.060 --> 00:01:24.720
+So the first thing
+we're gonna talk about
+
+00:01:24.720 --> 00:01:29.720
+is how to map the VLSI CMOS NOT.
+
+00:01:29.720 --> 00:01:32.080
+So we have a NOT gate,
+the abstraction.
+
+00:01:32.080 --> 00:01:34.200
+Zero goes to one, one goes to zero.
+
+00:01:34.200 --> 00:01:36.300
+And we have a CMOS layout,
+
+00:01:36.300 --> 00:01:39.000
+where we have a PMOS
+transistor at the top
+
+00:01:39.000 --> 00:01:40.560
+and an NMOS transistor
+at the bottom.
+
+00:01:40.560 --> 00:01:42.520
+We've gone through
+that in some detail.
+
+00:01:42.520 --> 00:01:47.240
+And on the right is the
+VLSI layout for that.
+
+00:01:47.240 --> 00:01:48.680
+So let's talk a little bit
+
+00:01:48.680 --> 00:01:52.280
+about what it takes
+to do VLSI layout.
+
+00:01:52.280 --> 00:01:55.680
+So the Mystic program
+that I wrote for you
+
+00:01:55.680 --> 00:01:59.160
+does painting on a grid.
+
+00:01:59.160 --> 00:02:01.000
+And you can paint various things.
+
+00:02:01.000 --> 00:02:04.200
+You can paint multiple things
+in one little grid cell,
+
+00:02:04.200 --> 00:02:06.380
+like the blue, light blue,
+
+00:02:06.380 --> 00:02:10.060
+in this case going
+across the top, is metal.
+
+00:02:10.060 --> 00:02:13.640
+And the pink is polysilicon.
+
+00:02:13.640 --> 00:02:16.600
+And the green is N-doped silicon.
+
+00:02:16.600 --> 00:02:19.080
+And the orange is P-doped silicon.
+
+00:02:19.080 --> 00:02:21.240
+And you lay these out
+by simply drawing them.
+
+00:02:21.240 --> 00:02:24.040
+And you'll see that there's
+also a voltage source
+
+00:02:24.040 --> 00:02:26.640
+on the metal in the top example.
+
+00:02:26.640 --> 00:02:29.840
+Now, these are not
+necessarily connected.
+
+00:02:29.840 --> 00:02:31.400
+They can pass by each other.
+
+00:02:31.400 --> 00:02:35.040
+And in particular, metal passes by
+everything, unless you connect it.
+
+00:02:35.040 --> 00:02:37.780
+And you connect it by
+punching a little hole in it
+
+00:02:37.780 --> 00:02:39.440
+using what's called a via.
+
+00:02:39.440 --> 00:02:42.200
+And it's a vertical
+connector between the layers.
+
+00:02:42.200 --> 00:02:44.560
+So you can see in the top diagram
+
+00:02:44.560 --> 00:02:47.960
+that the polysilicon,
+N-doped silicon, and P-doped silicon
+
+00:02:47.960 --> 00:02:49.800
+does not have any positive charge.
+
+00:02:49.800 --> 00:02:52.220
+That's 'cause they're not
+really connected to the metal.
+
+00:02:52.220 --> 00:02:54.720
+But if you put vias at
+each of the connections,
+
+00:02:54.720 --> 00:02:57.120
+then the positive charge
+moves from the metal
+
+00:02:57.120 --> 00:03:01.480
+to the polysilicon, N-doped silicon,
+and P-doped silicon.
+
+00:03:01.480 --> 00:03:05.000
+Now, to make a transistor,
+
+00:03:05.000 --> 00:03:09.480
+it takes polysilicon plus
+N-doped or P-doped silicon.
+
+00:03:09.480 --> 00:03:11.440
+And you create the transistor,
+
+00:03:11.440 --> 00:03:14.680
+whether it's an NMOS
+transistor or PMOS transistor.
+
+00:03:14.680 --> 00:03:18.920
+When you cross,
+polysilicon crosses N-doped.
+
+00:03:18.920 --> 00:03:20.960
+It makes an NMOS transistor.
+
+00:03:20.960 --> 00:03:23.680
+And when a polysilicon
+crosses P-doped,
+
+00:03:23.680 --> 00:03:26.360
+it produces a PMOS transistor.
+
+00:03:26.360 --> 00:03:29.680
+So if we look,
+we see metal across the top.
+
+00:03:29.680 --> 00:03:32.320
+We see a vertical N-doped
+and a vertical P-doped
+
+00:03:32.320 --> 00:03:34.080
+coming down with a via.
+
+00:03:34.080 --> 00:03:37.360
+And then we have a
+horizontal polysilicon
+
+00:03:37.360 --> 00:03:39.440
+with a plus charge on it.
+
+00:03:39.440 --> 00:03:43.000
+And at the moment that
+it's crossing the green,
+
+00:03:43.000 --> 00:03:47.120
+or the N-doped,
+it causes a transistor.
+
+00:03:47.120 --> 00:03:50.760
+And given that that
+is an NMOS transistor,
+
+00:03:50.760 --> 00:03:54.020
+when positive voltage is
+transmitted through it,
+
+00:03:54.020 --> 00:03:56.720
+then it copies the
+voltage through it.
+
+00:03:56.720 --> 00:03:58.760
+The PMOS, on the other hand,
+
+00:03:58.760 --> 00:04:01.840
+when it's presented with a one,
+basically, it blocks.
+
+00:04:01.840 --> 00:04:03.960
+And so you can see
+the positive voltage
+
+00:04:03.960 --> 00:04:08.160
+flowing down the PMOS,
+but stopping at the transistor.
+
+00:04:08.160 --> 00:04:12.280
+And so these overlaps between
+the N-doped and P-doped
+
+00:04:12.280 --> 00:04:15.040
+and the polysilicon
+are the transistors.
+
+00:04:15.040 --> 00:04:16.440
+And if you look at the bottom one,
+
+00:04:16.440 --> 00:04:18.000
+you see the exact same circuit
+
+00:04:18.000 --> 00:04:20.080
+that has a zero or negative on it.
+
+00:04:20.080 --> 00:04:23.640
+And you see that the NMOS
+transistor is blocking
+
+00:04:23.640 --> 00:04:26.680
+and the PMOS transistor
+is conducting.
+
+00:04:26.680 --> 00:04:30.520
+Now the layout here, my little
+layout is greatly simplified.
+
+00:04:30.520 --> 00:04:33.040
+And my circuit emulation
+is greatly simplified.
+
+00:04:33.040 --> 00:04:36.000
+It's good enough to do
+not gates and NAND gates
+
+00:04:36.000 --> 00:04:37.320
+and NOR gates.
+
+00:04:37.320 --> 00:04:38.920
+And if you're really interested,
+
+00:04:38.920 --> 00:04:40.680
+you can ask AI to
+explain the differences
+
+00:04:40.680 --> 00:04:45.480
+between VLSI layout and
+actual manufacturing layout,
+
+00:04:45.480 --> 00:04:47.580
+'cause there's actual
+differences in the construction.
+
+00:04:47.580 --> 00:04:50.720
+For example,
+you can draw it on my system,
+
+00:04:50.720 --> 00:04:54.960
+but you're not supposed to
+overlap N and P-doped silicon
+
+00:04:54.960 --> 00:04:57.800
+due to manufacturing,
+but if you want to connect them,
+
+00:04:57.800 --> 00:05:00.000
+you throw a little piece of
+metal and a couple of vias,
+
+00:05:00.000 --> 00:05:02.400
+and then you can connect them.
+
+00:05:02.400 --> 00:05:06.380
+So if you're using the
+circuit simulation software,
+
+00:05:06.380 --> 00:05:08.320
+you can turn on this layer mode
+
+00:05:08.320 --> 00:05:09.760
+where you point at a layer
+
+00:05:09.760 --> 00:05:12.200
+and it shows the layers
+from top to bottom.
+
+00:05:12.200 --> 00:05:14.720
+And again, this isn't
+perfectly right,
+
+00:05:14.720 --> 00:05:16.800
+but you can see like on the left,
+
+00:05:16.800 --> 00:05:21.800
+you can see a polysilicon
+and a P-doped silicon,
+
+00:05:21.800 --> 00:05:23.460
+and you see them connect,
+
+00:05:23.460 --> 00:05:26.520
+and that makes a PMOS transistor.
+
+00:05:26.520 --> 00:05:28.800
+You can see that on the layer chart
+
+00:05:28.800 --> 00:05:30.600
+where the P and the
+poly are touching,
+
+00:05:30.600 --> 00:05:33.160
+and that's where the
+transistor is being created.
+
+00:05:33.160 --> 00:05:34.480
+And then if you look on the right,
+
+00:05:34.480 --> 00:05:38.120
+where you have the metal
+and the P-doped silicon,
+
+00:05:38.120 --> 00:05:39.680
+they are connected via a via,
+
+00:05:39.680 --> 00:05:42.120
+and you can think of
+the via as a little hole
+
+00:05:42.120 --> 00:05:43.520
+that's drilled
+through all the layers
+
+00:05:43.520 --> 00:05:45.880
+with a little kind of
+bit of metal poured in,
+
+00:05:45.880 --> 00:05:47.880
+so they're all actually connected.
+
+00:05:47.880 --> 00:05:50.880
+And so that via is how
+the positive charge
+
+00:05:50.880 --> 00:05:52.800
+goes from the metal at the top
+
+00:05:52.800 --> 00:05:57.080
+to the P-doped silicon
+going down vertically.
+
+00:05:57.080 --> 00:05:58.840
+So here is a CMOS NOT,
+
+00:05:58.840 --> 00:06:03.840
+and you can see that it creates
+a PMOS transistor at the top,
+
+00:06:04.760 --> 00:06:06.920
+and an NMOS transistor
+at the bottom.
+
+00:06:06.920 --> 00:06:10.640
+It uses metal to move
+the voltages around,
+
+00:06:10.640 --> 00:06:13.680
+and vias to connect the
+various silicon layers
+
+00:06:13.680 --> 00:06:15.160
+at the right point.
+
+00:06:15.160 --> 00:06:19.240
+And so you see the input
+on the left side is a zero,
+
+00:06:19.240 --> 00:06:21.440
+and then goes to
+the two transistors,
+
+00:06:21.440 --> 00:06:24.240
+the PMOS at the top and
+the NMOS at the bottom.
+
+00:06:24.240 --> 00:06:26.400
+And you can see one of them,
+
+00:06:26.400 --> 00:06:28.320
+in the case of the input zero,
+
+00:06:28.320 --> 00:06:31.960
+the NMOS at the bottom
+is non-conducting,
+
+00:06:31.960 --> 00:06:35.320
+and so the ground is
+not going to output,
+
+00:06:35.320 --> 00:06:38.160
+but the top PMOS
+transistor is conducting,
+
+00:06:38.160 --> 00:06:40.880
+so the positive is then
+copied to the output,
+
+00:06:40.880 --> 00:06:43.200
+just like in the circuits
+we were looking at before.
+
+00:06:43.200 --> 00:06:45.460
+And if you switch the input to one,
+
+00:06:45.460 --> 00:06:48.840
+then the PMOS transistor at
+the top stops conducting,
+
+00:06:48.840 --> 00:06:52.160
+and the NMOS transistor at
+the bottom starts conducting,
+
+00:06:52.160 --> 00:06:54.280
+and so the negative, the ground,
+
+00:06:54.280 --> 00:06:55.840
+that's coming up from the bottom,
+
+00:06:55.840 --> 00:06:59.640
+is conducted through the NMOS
+transistor to the output.
+
+00:06:59.640 --> 00:07:01.520
+And so now we have a NOT.
+
+00:07:02.200 --> 00:07:04.880
+And I won't go through
+everything about this,
+
+00:07:04.880 --> 00:07:06.720
+but you can then extend this
+
+00:07:06.720 --> 00:07:09.440
+to make things more complex than NOT.
+
+00:07:09.440 --> 00:07:11.840
+And so we talked a little
+bit about NAND gates.
+
+00:07:11.840 --> 00:07:16.840
+NAND gates have two PMOS
+transistors at the top
+
+00:07:16.840 --> 00:07:20.200
+and two NMOS transistors
+at the bottom.
+
+00:07:20.200 --> 00:07:23.400
+It's kind of like a
+kind of half parallel,
+
+00:07:23.400 --> 00:07:26.360
+half in series NOT gate.
+
+00:07:26.360 --> 00:07:28.880
+And if you trace the little picture,
+
+00:07:28.880 --> 00:07:30.960
+you can see that I've created that.
+
+00:07:30.960 --> 00:07:32.840
+You can see there's
+four transistors.
+
+00:07:32.840 --> 00:07:34.440
+And I will do a demonstration
+
+00:07:34.440 --> 00:07:35.860
+where it actually reads
+the whole circuit,
+
+00:07:35.860 --> 00:07:37.880
+so you can watch it in slow motion.
+
+00:07:37.880 --> 00:07:40.520
+But you can see the
+voltage at the top,
+
+00:07:40.520 --> 00:07:43.000
+that's the voltage in
+the ground at the bottom.
+
+00:07:43.000 --> 00:07:46.700
+And you can see the voltage
+coming down through some vias
+
+00:07:46.700 --> 00:07:49.000
+to some P-doped silicon.
+
+00:07:49.000 --> 00:07:51.640
+You can see the two inputs,
+
+00:07:51.640 --> 00:07:54.640
+and you can see them,
+in this case, they're both one,
+
+00:07:54.640 --> 00:07:57.560
+and they are in effect
+being transported.
+
+00:07:57.560 --> 00:08:00.960
+You see a place where
+the second input
+
+00:08:00.960 --> 00:08:03.580
+is being connected to polysilicon,
+
+00:08:03.580 --> 00:08:06.400
+then it's going over top
+of a different polysilicon,
+
+00:08:06.400 --> 00:08:10.360
+then it is going on top
+of a P-doped silicon,
+
+00:08:10.360 --> 00:08:15.360
+and then it is connecting
+to a horizontal polysilicon,
+
+00:08:15.360 --> 00:08:17.280
+so that it can make a transistor
+
+00:08:17.280 --> 00:08:19.760
+for the other of
+the PMOS transistors
+
+00:08:19.760 --> 00:08:22.000
+that make the NAND gate up.
+Now, if we look at the bottom,
+
+00:08:22.000 --> 00:08:24.080
+the bottom is the thing
+where we're deciding
+
+00:08:24.080 --> 00:08:25.880
+whether negative is
+going out or not.
+
+00:08:25.880 --> 00:08:28.160
+And in this case,
+because they're both positive
+
+00:08:28.160 --> 00:08:29.680
+and there's two NMOS transistors,
+
+00:08:29.680 --> 00:08:34.120
+you can see the green
+N-doped silicon going up,
+
+00:08:34.120 --> 00:08:36.960
+and because both
+inputs are positive,
+
+00:08:36.960 --> 00:08:40.240
+both of those transistors
+are transmitting,
+
+00:08:40.240 --> 00:08:42.420
+and so what's being copied to output
+
+00:08:42.420 --> 00:08:44.320
+is the negative from ground.
+
+00:08:44.320 --> 00:08:46.900
+So if we switch to a different
+row in the truth table,
+
+00:08:46.900 --> 00:08:48.960
+A of zero and B of one,
+
+00:08:48.960 --> 00:08:52.600
+we can see how the NAND gate
+changes a little bit, right?
+
+00:08:52.600 --> 00:08:57.600
+So the zero goes and makes
+it so that the P plus
+
+00:08:57.600 --> 00:09:01.440
+is conducting at the top,
+that's conducting a plus down,
+
+00:09:01.440 --> 00:09:03.880
+then that is gonna make
+the output be plus,
+
+00:09:03.880 --> 00:09:06.880
+and then you watch that same ground,
+
+00:09:06.880 --> 00:09:10.720
+that same zero go down to
+the top NMOS transistor,
+
+00:09:10.720 --> 00:09:14.320
+and then that blocks
+that NMOS transistor
+
+00:09:14.320 --> 00:09:16.480
+that keeps ground from flowing out.
+
+00:09:16.480 --> 00:09:20.280
+And so you can trace
+all of the traces
+
+00:09:20.280 --> 00:09:22.000
+and all the connections
+and all the vias
+
+00:09:22.000 --> 00:09:24.640
+and see there's transistors
+and connections,
+
+00:09:24.640 --> 00:09:29.640
+and they basically implement
+the circuit diagram of the NAND.
+
+00:09:29.640 --> 00:09:32.320
+This has been a long
+series of lectures
+
+00:09:32.320 --> 00:09:33.920
+talking about semiconductors.
+
+00:09:33.920 --> 00:09:37.680
+We started about tubes and
+how do tubes and transistors
+
+00:09:37.680 --> 00:09:40.000
+need to be tuned for
+digital applications
+
+00:09:40.000 --> 00:09:42.760
+where they have sort
+of the quick transition
+
+00:09:42.760 --> 00:09:45.000
+at the one third point
+for digital applications.
+
+00:09:45.000 --> 00:09:47.580
+Again, these are analog devices,
+
+00:09:47.580 --> 00:09:50.200
+although we wanna treat them
+and think of them as digital.
+
+00:09:50.200 --> 00:09:52.560
+Then we go from
+transistors to gates,
+
+00:09:52.560 --> 00:09:55.920
+which makes it so that
+we can think digital
+
+00:09:55.920 --> 00:10:00.820
+even though the underlying
+thing is an analog transistor.
+
+00:10:00.820 --> 00:10:03.320
+Then we watch the evolution
+of transistor technology
+
+00:10:03.320 --> 00:10:06.600
+from PMOS to NMOS and
+then currently CMOS,
+
+00:10:06.600 --> 00:10:09.360
+and how photolithography makes it
+
+00:10:09.360 --> 00:10:12.480
+so we can put more and more
+transistors on the chip over time
+
+00:10:12.480 --> 00:10:14.960
+and manufacturing has
+gotten better over time.
+
+00:10:14.960 --> 00:10:16.680
+And we did a really
+brief introduction
+
+00:10:16.680 --> 00:10:21.680
+to how to design VLSI chips
+using VLSI layout tools.
+
+00:10:21.680 --> 00:10:24.320
+So I hope you found
+that interesting.
+
+00:10:24.320 --> 00:10:27.800
+Up next, we're gonna
+switch from transistors
+
+00:10:27.800 --> 00:10:30.560
+to pure digital logic and
+design much more sophisticated
+
+00:10:30.560 --> 00:10:34.360
+circuits using exclusively
+digital logic and gates.
+
+00:10:34.360 --> 00:10:36.940
+(upbeat music)
