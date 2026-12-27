@@ -1,232 +1,245 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.690
-Hello and welcome to another walkthrough
-for Computer Architecture for
+00:00:00.000 --> 00:00:03.257
+Hello, and welcome to another
+walkthrough for Computer Architecture for
 
-00:00:04.690 --> 00:00:05.360
-Everybody.
+00:00:03.257 --> 00:00:03.670
+Everybody
 
-00:00:05.360 --> 00:00:08.890
-So in this walkthrough, we are going
-to walk through the assignment of
+00:00:03.670 --> 00:00:06.330
+. So in this walkthrough,
 
-00:00:08.890 --> 00:00:10.000
+00:00:06.330 --> 00:00:08.510
+we are going to walk
+through the assignment of
+
+00:00:08.510 --> 00:00:11.030
 building a half adder.
+So in the instructions for
 
-00:00:10.000 --> 00:00:13.307
-So in the instructions for this half
-adder, we are seeing the reference
+00:00:11.030 --> 00:00:13.330
+this half adder,
+we are seeing the reference diagram.
 
-00:00:13.307 --> 00:00:13.680
-diagram.
+00:00:13.330 --> 00:00:15.710
+So it's really nothing more
+than an exclusive or at
 
-00:00:13.680 --> 00:00:17.008
-So it's really nothing more than
-exclusive or at the top and an and at
+00:00:15.710 --> 00:00:17.970
+the top and an and at the
+bottom with the input of a
 
-00:00:17.008 --> 00:00:18.720
-the bottom with the input of A and B
+00:00:17.970 --> 00:00:21.150
+and b and a sum and carry
+as the output. The output of
 
-00:00:18.720 --> 00:00:20.560
-and a sum and carry as the output.
+00:00:21.150 --> 00:00:24.150
+the exclusive or is the sum
+and the output of the and
 
-00:00:20.560 --> 00:00:24.480
-The output of the exclusive or is
-the sum and the output of the and is
+00:00:24.150 --> 00:00:27.190
+is the carry. And we just
+run the inputs to both of
 
-00:00:24.480 --> 00:00:25.040
-the carry.
+00:00:27.190 --> 00:00:29.870
+the gates and away we go.
+So I can just leave this up
 
-00:00:25.040 --> 00:00:28.480
-And we just run the inputs to
-both of the gates and away we go.
+00:00:29.870 --> 00:00:32.190
+And so let's just go
+ahead and start putting
 
-00:00:28.480 --> 00:00:30.320
-So I can just leave this up.
+00:00:32.190 --> 00:00:35.710
+this in, input,
+place an input, place
 
-00:00:30.320 --> 00:00:33.200
-And so let's just go ahead
-and start putting this in.
+00:00:35.710 --> 00:00:39.010
+another input,
+let's place an exclusive OR.
 
-00:00:33.200 --> 00:00:37.040
-Input, place an input,
-place another input.
-
-00:00:37.040 --> 00:00:40.080
-Let's place an exclusive or.
-
-00:00:40.080 --> 00:00:42.360
+00:00:39.560 --> 00:00:42.340
 And again, remember,
-these are just transistors.
+these are just transistors,
 
-00:00:42.360 --> 00:00:45.880
-They're just kind of in functional
-block diagrams that are useful to us.
+00:00:42.340 --> 00:00:44.690
+they're just kind of in
+functional block diagrams
 
-00:00:45.880 --> 00:00:49.480
-And then let's do an and,
-place an and.
+00:00:44.690 --> 00:00:47.450
+that are useful to us.
+And then let's do an AND,
 
-00:00:49.480 --> 00:00:55.400
+00:00:47.990 --> 00:00:49.110
+place an AND.
+
+00:00:49.110 --> 00:00:52.450
 And then wire up the inputs to the
-two inputs of the exclusive or.
 
-00:00:55.400 --> 00:00:59.560
-There we go, that input goes to the
-other input to the exclusive or.
+00:00:52.450 --> 00:00:56.110
+two inputs of the exclusive OR.
+Oops, there we go.
 
-00:00:59.560 --> 00:01:03.040
-Then the input to the and,
-both of them go to the and.
+00:00:56.410 --> 00:00:58.810
+that input goes to
+the other input to
 
-00:01:03.040 --> 00:01:05.882
-I mean, and really what we're doing
-is we're just making the truth table
+00:00:58.810 --> 00:01:00.730
+the exclusive or, then the input to
 
-00:01:05.882 --> 00:01:09.760
-work. Then we need an output.
+00:01:00.730 --> 00:01:02.610
+the and, both of them go to the and.
 
-00:01:09.760 --> 00:01:13.880
-The sum output is the exclusive or.
+00:01:02.750 --> 00:01:04.650
+I mean, and really what
+we're doing is we're just
 
-00:01:13.880 --> 00:01:21.360
-And then the carry out output,
-carry out output is the and.
+00:01:04.650 --> 00:01:06.950
+making the truth table work.
+Then we need an
 
-00:01:21.360 --> 00:01:22.360
-So both are true.
+00:01:06.950 --> 00:01:14.010
+output, the sum output
+is the exclusive or, and
 
-00:01:22.360 --> 00:01:27.280
-So one plus one equals two,
-so that's a zero one, that's two.
+00:01:14.010 --> 00:01:22.090
+then the carryout output
+is the and. So both are
 
-00:01:27.280 --> 00:01:29.240
-So let's go ahead and
-tag these correctly.
+00:01:22.090 --> 00:01:26.830
+true. So 1 plus 1 equals 2.
+So that's a 0, 1. That's
 
-00:01:29.240 --> 00:01:32.400
-Let's tag the top one sum.
+00:01:26.830 --> 00:01:29.310
+2. So let's go ahead
+and tag these correctly.
 
-00:01:32.400 --> 00:01:34.800
-Let's tag the bottom one carry.
+00:01:30.430 --> 00:01:32.430
+Let's tag the top one, sum.
 
-00:01:34.800 --> 00:01:40.640
-Wait a sec, are we supposed
+00:01:32.430 --> 00:01:34.810
+Let's tag the bottom one, carry.
+
+00:01:36.910 --> 00:01:38.370
+Oh, wait a sec. Are we supposed
+
+00:01:38.370 --> 00:01:40.070
 to call it carry or carry out?
 
-00:01:40.640 --> 00:01:41.720
-C out.
+00:01:40.450 --> 00:01:43.730
+Cout. So we're supposed
+to call that one Cout. So
 
-00:01:41.720 --> 00:01:43.560
-So we're supposed to
-call that one C out.
+00:01:43.730 --> 00:01:47.050
+the reference diagram is not
+quite right. That's okay.
 
-00:01:43.560 --> 00:01:46.320
-So the reference diagram
-is not quite right.
+00:01:47.490 --> 00:01:50.130
+C-O-U-T. That reference
+diagram was just
 
-00:01:46.320 --> 00:01:48.880
-That's okay, C, O, U, T.
+00:01:50.130 --> 00:01:52.430
+from the lecture.
+So we got C out. And
 
-00:01:48.880 --> 00:01:50.880
-That reference diagram
-was just from the lecture.
-
-00:01:50.880 --> 00:01:55.200
-So we got C out, and then we have,
+00:01:52.430 --> 00:01:54.430
+then we have,
 let's go back to the specs.
 
-00:01:55.200 --> 00:01:56.720
+00:01:54.870 --> 00:01:59.010
 Got inputs of A and B.
+Let's tag the input of A.
 
-00:01:56.720 --> 00:02:03.200
-Let's tag the input of A,
-tag the input of B.
+00:01:59.290 --> 00:02:01.410
+Tag the input of B.
 
-00:02:03.200 --> 00:02:07.160
-Okay, so we have one plus one
-equals zero carry the one.
+00:02:02.690 --> 00:02:06.130
+Okay, so we have 1 plus 1 equals 0
 
-00:02:07.160 --> 00:02:10.240
-Zero plus zero is
-zero carry the zero.
+00:02:06.130 --> 00:02:09.850
+carry the 1.
+0 plus 0 is 0 carry the 0.
 
-00:02:10.240 --> 00:02:13.120
-Zero plus one is one carry the zero.
+00:02:09.970 --> 00:02:14.050
+0 plus 1 is 1 carry the 0.
+So this looks
 
-00:02:13.120 --> 00:02:16.160
-So this looks like it's
-working pretty well.
+00:02:14.050 --> 00:02:16.470
+like it's working
+pretty well. You can
 
-00:02:16.160 --> 00:02:18.640
-You can take a look at
-the truth table, right?
+00:02:16.470 --> 00:02:18.390
+take a look at the
+truth table, right?
 
-00:02:18.640 --> 00:02:23.912
-So this truth table is zero of A and
-a one of B, and the sum should be
+00:02:18.390 --> 00:02:23.490
+So this truth table is
+0 of A and a 1 of B, and
 
-00:02:23.912 --> 00:02:26.880
-one and the carry out should be one,
+00:02:23.490 --> 00:02:25.470
+the sum should be 1 and
+the carryout should be 1,
+
+00:02:25.470 --> 00:02:27.890
 and so it looks good.
+So you can sort of verify
 
-00:02:26.880 --> 00:02:28.240
-So you can sort of verify this.
+00:02:27.890 --> 00:02:30.590
+this. You can manually
+manipulate the 1 and the 0.
 
-00:02:28.240 --> 00:02:30.840
-You can manually manipulate
-the one and the zero.
-
-00:02:30.840 --> 00:02:33.160
+00:02:30.590 --> 00:02:33.190
 It's a good way to remember
 how half adders work.
 
-00:02:33.160 --> 00:02:34.840
+00:02:33.190 --> 00:02:35.290
 So let's go ahead and
-start the grading.
+start the grading. It says
 
-00:02:34.840 --> 00:02:37.800
-It says we got all required
-components are properly labeled.
+00:02:35.290 --> 00:02:37.260
+we got all required
+components that are properly
 
-00:02:37.800 --> 00:02:40.680
-We got an A and a B
-and a sum and a C out.
+00:02:37.260 --> 00:02:40.290
+labeled. We got an A and
+a B and a sum and a Cout.
 
-00:02:40.680 --> 00:02:44.000
-And then we got an XOR and
-an AND gate, that's good.
+00:02:40.290 --> 00:02:43.210
+And then we got an XOR
+and an AND gate. that's
 
-00:02:44.000 --> 00:02:47.640
-And now it's going to do all the
-four truth tables, zero, zero.
+00:02:43.210 --> 00:02:46.130
+good and now it's going
+to do all the four truth
 
-00:02:47.640 --> 00:02:51.325
-Turns into A of zero, B of zero,
-turns into a sum of zero, C out of
+00:02:46.130 --> 00:02:49.790
+tables zero zero turns into
+a of zero b of zero turns
 
-00:02:51.325 --> 00:02:55.280
-zero. A of zero, B of one, turns into
-a sum of one and a C out of zero.
+00:02:49.790 --> 00:02:52.470
+into sum of zero c out
+of zero a of zero b of
 
-00:02:55.280 --> 00:03:01.125
-A of one and B of zero is sum is one,
-C out is zero, and then we finish
+00:02:52.470 --> 00:02:55.450
+one turns into a sum of
+one and a c out of zero a
 
-00:03:01.125 --> 00:03:02.360
-and away we go.
+00:02:55.450 --> 00:02:58.710
+of one and b of zero is
+sum is one c out is zero
 
-00:03:02.360 --> 00:03:06.846
-So I hope this little walkthrough of
-how to do a half adder assignment in
+00:02:59.030 --> 00:03:02.810
+and then we finish and
+away we go so I hope this
 
-00:03:06.846 --> 00:03:07.400
-the gates
+00:03:02.810 --> 00:03:05.610
+little walk through of
+how to do a half adder
 
-00:03:07.400 --> 00:03:10.883
-layout tool for Computer Architecture
-for Everybody has been helpful to
+00:03:05.610 --> 00:03:08.850
+assignment in the gates
+layout tool for Computer
 
-00:03:10.883 --> 00:03:19.080
-you. [MUSIC]
+00:03:08.850 --> 00:03:11.350
+architecture for everybody
+has been helpful to you.

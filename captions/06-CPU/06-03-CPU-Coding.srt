@@ -1,918 +1,1002 @@
 1
-00:00:00,000 --> 00:00:03,680
-so in this section we're going to
-talk about like what is programming
+00:00:00,000 --> 00:00:02,880
+So in this section,
+we're going to talk about what is
 
 2
-00:00:03,680 --> 00:00:05,120
-and we're going to do so by
+00:00:02,890 --> 00:00:05,790
+programming. And we're
+going to do so by reviewing
 
 3
-00:00:05,120 --> 00:00:11,052
-reviewing things like Python and C
-and the reason we take a look at this
+00:00:06,280 --> 00:00:09,550
+things like Python and C.
+And the reason we take a
 
 4
-00:00:11,052 --> 00:00:13,360
-is that when we write Python
+00:00:09,550 --> 00:00:14,550
+look at this is that when
+we write Python or C, that
 
 5
-00:00:13,360 --> 00:00:18,470
-or C that code has to execute
-eventually in machine language so in the
+00:00:14,550 --> 00:00:18,430
+code has to execute eventually
+in machine language. So
 
 6
-00:00:18,470 --> 00:00:20,880
-end any program that we can write
+00:00:18,430 --> 00:00:21,710
+in the end, any program
+that we can write must also
 
 7
-00:00:20,880 --> 00:00:25,452
-must also be representable in machine
-language so if we look at patterns
+00:00:21,710 --> 00:00:25,010
+be representable in machine
+language. So if we look
 
 8
-00:00:25,452 --> 00:00:27,040
-in high level programming
+00:00:25,010 --> 00:00:27,730
+at patterns in high level
+programming, we need to be
 
 9
-00:00:27,040 --> 00:00:31,397
-we need to be able to replicate
-those patterns in machine language so
+00:00:27,730 --> 00:00:31,030
+able to replicate those
+patterns in machine language.
 
 10
-00:00:31,397 --> 00:00:33,040
-I'm going to take you back
+00:00:31,350 --> 00:00:35,810
+So I'm going to take you
+back in time to 2008 when I
 
 11
-00:00:33,040 --> 00:00:37,893
-in time to 2008 when I first was
-teaching the course that would become
+00:00:35,810 --> 00:00:38,630
+first was teaching the course
+that would become Python
 
 12
-00:00:37,893 --> 00:00:39,280
-Python for Everybody
+00:00:38,630 --> 00:00:41,410
+for Everybody on campus at
+the University of Michigan.
 
 13
-00:00:39,280 --> 00:00:45,580
-on campus at the University of Michigan
-this was chapter one slide 19 so
+00:00:41,490 --> 00:00:44,850
+This was Chapter 1, Slide 19.
 
 14
-00:00:45,580 --> 00:00:47,680
-this is for people who'd
+00:00:44,930 --> 00:00:48,230
+So this is for people
+who had never seen
 
 15
-00:00:47,680 --> 00:00:50,625
-never seen a computer never I mean
-never you programmed a computer never
+00:00:48,230 --> 00:00:50,830
+a computer, never
+programmed a computer,
 
 16
-00:00:50,625 --> 00:00:51,280
-didn't know what
+00:00:50,830 --> 00:00:52,330
+didn't know what programming was.
 
 17
-00:00:51,280 --> 00:00:57,394
-programming was and I introduced
-computer architecture in slide 19 and
+00:00:52,330 --> 00:00:56,630
+And I introduced computer
+architecture in Slide 19.
 
 18
-00:00:57,394 --> 00:00:58,880
-why was that well
+00:00:56,630 --> 00:01:01,610
+And why was that? Well my goal
+at that point was to teach
 
 19
-00:00:58,880 --> 00:01:04,106
-my goal at that point was to teach
-people that to become a programmer
+00:01:01,610 --> 00:01:05,710
+people that to become a
+programmer you kind of move
 
 20
-00:01:04,106 --> 00:01:06,000
-you kind of move into the
+00:01:05,710 --> 00:01:08,350
+into the machine.
+Your code moves into the machine
 
 21
-00:01:06,000 --> 00:01:09,673
-machine your code moves into
-the machine and it provides the
+00:01:08,350 --> 00:01:11,930
+and it provides the instructions
+to the central processing
 
 22
-00:01:09,673 --> 00:01:12,000
-instructions to the
-central processing
+00:01:11,930 --> 00:01:15,790
+unit. And so your goal to
+becoming a programmer is
 
 23
-00:01:12,000 --> 00:01:16,977
-unit and so your goal to becoming a
-programmer is to be able to provide
+00:01:15,790 --> 00:01:18,910
+to be able to provide those
+instructions so you can
 
 24
-00:01:16,977 --> 00:01:18,240
-those instructions
+00:01:18,910 --> 00:01:23,130
+have the overall machine do
+the thing that you want to
 
 25
-00:01:18,240 --> 00:01:23,929
-so you can have the overall machine
-do the thing that you want to do now
+00:01:23,130 --> 00:01:27,310
+do. Now the key is,
+those instructions, and I said
 
 26
-00:01:23,929 --> 00:01:24,720
-the key is
+00:01:27,310 --> 00:01:32,190
+this in chapter 1, slide 19,
+those instructions are 0s
 
 27
-00:01:24,720 --> 00:01:30,325
-those instructions and I said
-this in chapter one slide 19 those
+00:01:32,190 --> 00:01:36,230
+and 1s, and they are what
+is called machine language.
 
 28
-00:01:30,325 --> 00:01:33,040
-instructions are zeros and ones
+00:01:36,230 --> 00:01:39,310
+And those instructions
+are moved from the main
 
 29
-00:01:33,040 --> 00:01:38,017
-and they are what is called machine
-language and those instructions are
+00:01:39,310 --> 00:01:43,790
+memory to the central
+processing unit using wires.
 
 30
-00:01:38,017 --> 00:01:39,840
-moved from the main memory
+00:01:44,310 --> 00:01:48,470
+And that was like the
+first half hour of the
 
 31
-00:01:39,840 --> 00:01:46,548
-to the central processing unit using
-wires and that was like the first
+00:01:48,470 --> 00:01:52,750
+first day of programming.
+And now some of you
 
 32
-00:01:46,548 --> 00:01:49,040
-half hour of the first day
+00:01:52,750 --> 00:01:54,670
+have been with me for some time,
+and now we're
 
 33
-00:01:49,040 --> 00:01:53,666
-of programming and now some of you
-have been with me for some time and
+00:01:54,670 --> 00:01:57,330
+at the point where we're
+going to understand
 
 34
-00:01:53,666 --> 00:01:55,120
-now we're at the point
+00:01:57,930 --> 00:02:01,130
+what exactly a central
+processing unit is.
 
 35
-00:01:55,120 --> 00:02:01,353
-where we're going to understand what
-exactly a central processing unit is
+00:02:01,430 --> 00:02:05,730
+Okay, so let me show you
+some of the artifacts that
 
 36
-00:02:01,353 --> 00:02:04,000
-okay so let me show you some of
+00:02:05,730 --> 00:02:10,570
+I used when teaching that class.
+So let's start with
 
 37
-00:02:04,000 --> 00:02:09,661
-the artifacts that I used when
-teaching that class so let's start with
+00:02:10,570 --> 00:02:12,930
+a central processor.
+I've shown you this AMD central
 
 38
-00:02:09,661 --> 00:02:11,360
-the central processor
+00:02:12,930 --> 00:02:16,130
+processor before.
+We now know how to build this chip.
 
 39
-00:02:11,360 --> 00:02:15,212
-I've shown you this AMD central
-processor before we now know how to
+00:02:16,130 --> 00:02:18,530
+We understand that
+instructions will come into
 
 40
-00:02:15,212 --> 00:02:16,880
-build this chip we understand
+00:02:18,530 --> 00:02:23,170
+these wires, right?
+So like if there is eight of them,
 
 41
-00:02:16,880 --> 00:02:21,640
-that instructions will come into
-these wires right so like if there is
+00:02:23,170 --> 00:02:25,350
+we can represent those
+eight wires as a hexadecimal
 
 42
-00:02:21,640 --> 00:02:23,680
-eight of them we can represent
+00:02:25,350 --> 00:02:27,230
+digit because we just learned
+how to do hexadecimal.
 
 43
-00:02:23,680 --> 00:02:27,696
-those eight wires as a hexadecimal
-digit because we just learned how to
+00:02:27,670 --> 00:02:30,730
+Now, the place that
+these instructions come
 
 44
-00:02:27,696 --> 00:02:29,280
-do hexadecimal now the place
+00:02:30,730 --> 00:02:34,090
+from in that same
+picture is the memory.
 
 45
-00:02:29,280 --> 00:02:34,153
-that these instructions come from in
-that same picture is the memory and
+00:02:34,150 --> 00:02:36,110
+And so again, you've got wires.
 
 46
-00:02:34,153 --> 00:02:35,440
-so again you've got
+00:02:36,110 --> 00:02:40,090
+And four of these wires
+equals one hexadecimal digit,
 
 47
-00:02:35,440 --> 00:02:41,272
-wires and for these wires equals
-one hexadecimal digit right lots of
+00:02:40,250 --> 00:02:44,110
+right? Lots of wires.
+We've got chips that store, but
 
 48
-00:02:41,272 --> 00:02:43,760
-wires we got chips that store
+00:02:44,110 --> 00:02:48,430
+we've also learned how
+to build latches that are
 
 49
-00:02:43,760 --> 00:02:48,545
-but we've also learned how to build
-latches that are ways to store
+00:02:48,430 --> 00:02:50,850
+ways to store memory
+electronically and then
 
 50
-00:02:48,545 --> 00:02:50,720
-memory electronically and then
+00:02:50,850 --> 00:02:53,010
+retrieve that memory.
+But then we have to come
 
 51
-00:02:50,720 --> 00:02:54,966
-retrieve that memory but then we
-have to come up with a way to connect
+00:02:53,010 --> 00:02:56,470
+up with a way to connect
+these things together.
 
 52
-00:02:54,966 --> 00:02:56,240
-these things together
+00:02:57,280 --> 00:03:00,510
+And that's what's called
+a motherboard, right?
 
 53
-00:02:57,840 --> 00:03:04,117
-and that's what's called a motherboard
-right and so the cpu plugs in to
+00:03:00,510 --> 00:03:06,210
+And so the CPU plugs into the,
+oops, there we go, CPU
 
 54
-00:03:04,117 --> 00:03:06,240
-the oops there we go cpu
+00:03:06,210 --> 00:03:11,050
+plugs into the CPU slot,
+the memory plugs into a memory
 
 55
-00:03:06,240 --> 00:03:12,942
-plugs into the cpu slot the memory
-plugs into a memory slot and there
+00:03:11,050 --> 00:03:16,010
+slot. and there are wires
+on this motherboard that
 
 56
-00:03:12,942 --> 00:03:15,760
-are wires on this motherboard
+00:03:16,010 --> 00:03:19,690
+are laid out to pull so that
+the CPU can ask the memory
 
 57
-00:03:15,760 --> 00:03:20,555
-that are laid out to pull so that
-the cpu can ask the memory for some
+00:03:19,690 --> 00:03:23,810
+for some data instructions
+and it comes here and we
 
 58
-00:03:20,555 --> 00:03:22,640
-data instructions and it comes
+00:03:23,810 --> 00:03:27,510
+also load and store the you
+know the things we're going
 
 59
-00:03:22,640 --> 00:03:27,441
-here and we also load and store the
-you know the the things we're going
+00:03:27,510 --> 00:03:30,630
+to compute from the memory
+as well and so if you look
 
 60
-00:03:27,441 --> 00:03:29,200
-to compute from the memory
+00:03:30,630 --> 00:03:34,430
+at this it's got like big
+and small wires it's mostly
 
 61
-00:03:29,200 --> 00:03:33,280
-as well and so if you look at this
-it's got like big and small wires
+00:03:34,430 --> 00:03:36,590
+wires with these little
+through holes that are soldered
 
 62
-00:03:33,280 --> 00:03:34,960
-it's mostly wires with these
+00:03:36,590 --> 00:03:40,450
+into the wires you can
+see kind of big things
 
 63
-00:03:34,960 --> 00:03:39,393
-little through holes that are soldered
-into the wires you can see kind
+00:03:40,450 --> 00:03:44,670
+they're like roads and lakes
+but these wires go and so
 
 64
-00:03:39,393 --> 00:03:41,040
-of big things they're like
+00:03:44,670 --> 00:03:47,810
+again I'm gonna sorry I'm
+gonna get all stuck on this
 
 65
-00:03:41,040 --> 00:03:45,520
-roads and lakes but these wires go
-and so again i'm going to sorry i'm
+00:03:48,180 --> 00:03:52,290
+four of these little pins I
+mean eight of these little
 
 66
-00:03:45,520 --> 00:03:47,440
-going to get all stuck on this
+00:03:52,290 --> 00:03:55,330
+pins are two hex digits so
+we can represent all these
 
 67
-00:03:48,640 --> 00:03:53,148
-four of these little pins i mean
-eight of these little pins are two hex
+00:03:55,330 --> 00:03:58,830
+pins perhaps with a big long
+hex string and that's kind
 
 68
-00:03:53,148 --> 00:03:54,800
-digits so we can represent
+00:03:58,830 --> 00:04:02,290
+of why we're so obsessed
+with hexadecimal I'm clearly
 
 69
-00:03:54,800 --> 00:03:58,966
-all these pins perhaps with a big
-long hex string and that's kind of why
+00:04:02,290 --> 00:04:05,850
+obsessed with hexadecimal
+and the other thing that I
 
 70
-00:03:58,966 --> 00:04:00,240
-we're so obsessed with
+00:04:05,850 --> 00:04:09,190
+showed students in the very
+beginning was this disk
 
 71
-00:04:00,240 --> 00:04:04,971
-hexadecimal i'm clearly obsessed
-with hexadecimal and the other thing
+00:04:09,190 --> 00:04:13,010
+drive now modern computers
+don't have disk drives that
 
 72
-00:04:04,971 --> 00:04:06,960
-that i showed students in the
+00:04:13,010 --> 00:04:15,710
+actually have any physical
+spinning but basically this
 
 73
-00:04:06,960 --> 00:04:11,828
-very beginning was this disk drive
-now modern computers don't have disk
+00:04:15,710 --> 00:04:18,970
+was magnetic material and
+this head would go in and
 
 74
-00:04:11,828 --> 00:04:13,200
-drives that actually
+00:04:18,970 --> 00:04:21,850
+out I think this is now
+broken but the head would go
 
 75
-00:04:13,200 --> 00:04:17,403
-have any physical spinning but
-basically this was magnetic material and
+00:04:21,850 --> 00:04:25,000
+in and out and the data would
+be stored on cylinders up
 
 76
-00:04:17,403 --> 00:04:19,120
-this head would go in and out
+00:04:25,000 --> 00:04:27,310
+and down and so this head
+would move in and out and
 
 77
-00:04:19,120 --> 00:04:22,864
-i think this is now broken but the
-head would go in and out and the data
+00:04:27,310 --> 00:04:30,190
+if you're old enough you
+would remember your computer
 
 78
-00:04:22,864 --> 00:04:24,320
-would be stored on cylinders
+00:04:30,190 --> 00:04:33,030
+while you're reading disk,
+it would go grunt, grunt,
 
 79
-00:04:24,320 --> 00:04:27,946
-up and down and so this head would
-move in and out and if you're old
+00:04:33,030 --> 00:04:35,430
+grunt, grunt. Well that grunt
+is this stuff moving back
 
 80
-00:04:27,946 --> 00:04:29,280
-enough you would remember
+00:04:35,430 --> 00:04:39,160
+and forth and it seems as
+though I have had this over
 
 81
-00:04:29,280 --> 00:04:32,997
-your computer while you're reading
-disk it would go grunt grunt grunt
+00:04:39,160 --> 00:04:42,510
+10 years and I've scratched
+it and I've broken it, but
 
 82
-00:04:32,997 --> 00:04:34,560
-grunt well that grunt is this
+00:04:42,510 --> 00:04:45,330
+you get the idea that this
+was long-term storage and
 
 83
-00:04:34,560 --> 00:04:39,196
-stuff moving back and forth and it
-seems as though i have had this over
+00:04:45,330 --> 00:04:48,510
+you could store a lot more
+data than you can in RAM.
 
 84
-00:04:39,196 --> 00:04:40,960
-10 years and i've scratched
+00:04:48,630 --> 00:04:52,310
+The memory is fast and
+efficient but limited
 
 85
-00:04:40,960 --> 00:04:44,461
-it and i've broken it but you get
-the idea that this was long-term
+00:04:52,310 --> 00:04:55,110
+and disk drives are
+much larger in terms of
 
 86
-00:04:44,461 --> 00:04:46,000
-storage and you could store a
+00:04:55,110 --> 00:04:57,210
+the amount of data they
+can store and once stored
 
 87
-00:04:46,000 --> 00:04:51,585
-lot more data than you can in ram
-there the memory is fast and efficient
+00:04:57,210 --> 00:04:59,280
+it stays there and
+doesn't require power.
 
 88
-00:04:51,585 --> 00:04:53,680
-but limited and disk drives
+00:05:00,390 --> 00:05:04,730
+Now, the other thing
+that I showed my students
 
 89
-00:04:53,680 --> 00:04:56,745
-are much larger in terms of the
-amount of data they can store and once
+00:05:08,000 --> 00:05:10,630
+is something a little
+bit more modern,
 
 90
-00:04:56,745 --> 00:04:57,840
-stored it stays there and
+00:05:10,630 --> 00:05:13,030
+which is a little more
+like what's in your
 
 91
-00:04:57,840 --> 00:05:05,413
-doesn't require power now the other
-thing that i showed my students the
+00:05:13,030 --> 00:05:16,150
+cell phone, etc.
+And this is a Raspberry Pi.
 
 92
-00:05:05,413 --> 00:05:08,080
-other thing that i showed
+00:05:16,290 --> 00:05:18,730
+And what's happened is
+as they can manufacture
 
 93
-00:05:08,080 --> 00:05:11,920
-my students is something a little bit
-more modern which is a little more
+00:05:18,730 --> 00:05:20,790
+more and more stuff
+on a single chip,
 
 94
-00:05:11,920 --> 00:05:13,200
-like what's in your cell
+00:05:20,790 --> 00:05:23,030
+you can get to what's
+called a single chip
 
 95
-00:05:13,200 --> 00:05:17,815
-phone etc and this is a raspberry pi
-and what's happened is as they can
+00:05:23,030 --> 00:05:25,790
+computer. So in this,
+it's got the CPU,
 
 96
-00:05:17,815 --> 00:05:19,440
-manufacture more and more
+00:05:25,910 --> 00:05:29,230
+it's got some long-term storage,
+it's got the RAM,
 
 97
-00:05:19,440 --> 00:05:23,354
-stuff on a single chip you can
-get to what's called a single chip
+00:05:29,540 --> 00:05:33,770
+etc, etc. And so this has
+got everything in it because
 
 98
-00:05:23,354 --> 00:05:24,800
-computer so in this it's
+00:05:33,770 --> 00:05:36,550
+it's really just electronic stuff.
+And as the manufacturing
 
 99
-00:05:24,800 --> 00:05:31,094
-got the cpu it's got some long-term
-storage it's got the ram etc etc and
+00:05:36,550 --> 00:05:39,110
+capability got better
+and better, this is an
 
 100
-00:05:31,094 --> 00:05:33,280
-so this is got everything
+00:05:39,110 --> 00:05:42,190
+ARM processor, which we'll
+talk about later, and some
 
 101
-00:05:33,280 --> 00:05:36,686
-in it because it's really just
-electronic stuff and as the manufacturing
+00:05:42,190 --> 00:05:45,230
+RAM, etc. And this is one
+of the early Raspberry Pis.
 
 102
-00:05:36,686 --> 00:05:37,680
-capability got better
+00:05:46,490 --> 00:05:49,930
+So 15 years ago,
+it was a little easier to show
 
 103
-00:05:37,680 --> 00:05:41,646
-and better this is an arm processor
-which we'll talk about later and
+00:05:49,930 --> 00:05:53,270
+computer architecture by
+showing the components that made
 
 104
-00:05:41,646 --> 00:05:43,280
-some ram etc and this is one
+00:05:53,270 --> 00:05:55,650
+up computer architecture.
+It's not just a picture.
 
 105
-00:05:43,280 --> 00:05:49,032
-of the early raspberry pies so 15
-years ago it was a little easier to
+00:05:55,650 --> 00:05:58,130
+It was physical devices that
 
 106
-00:05:49,032 --> 00:05:51,200
-show computer architecture
+00:05:58,130 --> 00:06:00,050
+implemented the
+computer architecture.
 
 107
-00:05:51,200 --> 00:05:55,186
-by showing the components that made
-up computer architecture it's not
+00:06:00,110 --> 00:06:02,590
+The instructions were stored
+in the memory. The whole
 
 108
-00:05:55,186 --> 00:05:56,400
-just a picture it was
+00:06:02,590 --> 00:06:04,610
+program, when the computer
+was off, was stored
 
 109
-00:05:56,400 --> 00:05:59,992
-physical devices that implemented
-the computer architecture the
+00:06:04,610 --> 00:06:07,330
+on the hard drive,
+loaded into memory, etc. And the
 
 110
-00:05:59,992 --> 00:06:01,760
-instructions were stored in the
+00:06:07,330 --> 00:06:10,210
+motherboard connected all
+of these pieces together.
 
 111
-00:06:01,760 --> 00:06:05,124
-memory the whole program when the
-computer was off was stored on the
+00:06:10,770 --> 00:06:13,070
+So the next thing
+that I describe to my
 
 112
-00:06:05,124 --> 00:06:06,560
-hard drive loaded into memory
+00:06:13,070 --> 00:06:16,290
+students in SI502,
+Python for Everybody,
 
 113
-00:06:06,560 --> 00:06:10,930
-etc and the motherboard connected
-all of these pieces together so the
+00:06:16,850 --> 00:06:20,330
+is how we construct programs.
 
 114
-00:06:10,930 --> 00:06:12,640
-next thing that i described
+00:06:20,350 --> 00:06:22,770
+And these are the essential things.
 
 115
-00:06:12,640 --> 00:06:19,011
-to my students in si502 python
-for everybody is how we construct
+00:06:22,890 --> 00:06:25,630
+Like a recipe or an
+installation instructions, a
 
 116
-00:06:19,011 --> 00:06:21,600
-programs and these are the
+00:06:25,630 --> 00:06:28,310
+program is a sequence of
+steps to be done in order.
 
 117
-00:06:21,600 --> 00:06:25,816
-essential things like a recipe or an
-installation instructions a program
+00:06:28,310 --> 00:06:29,690
+Like the Macarena.
 
 118
-00:06:25,816 --> 00:06:27,280
-is a sequence of steps to
+00:06:29,770 --> 00:06:31,610
+Some steps are conditional.
 
 119
-00:06:27,280 --> 00:06:32,296
-be done in order like the macarena
-some steps are conditional they may
+00:06:31,610 --> 00:06:32,690
+They may be skipped.
 
 120
-00:06:32,296 --> 00:06:34,160
-be skipped and another way
+00:06:32,910 --> 00:06:36,150
+And another way,
+you have a group of steps that may
 
 121
-00:06:34,160 --> 00:06:38,018
-you have a group of steps that may
-want to be repeated and the fourth
+00:06:36,150 --> 00:06:39,110
+want to be repeated. And the
+fourth way is like functions.
 
 122
-00:06:38,018 --> 00:06:39,360
-way is like functions we
+00:06:39,110 --> 00:06:42,530
+We store and retrieve a
+set of steps. We are going
 
 123
-00:06:39,360 --> 00:06:44,179
-store and retrieve a set of steps we
-are going to cover the first three
+00:06:42,530 --> 00:06:45,930
+to cover the first three of
+these in machine language
 
 124
-00:06:44,179 --> 00:06:46,080
-of these in machine language
+00:06:45,930 --> 00:06:49,290
+to sort of prove to you
+that machine language can do
 
 125
-00:06:46,080 --> 00:06:50,194
-to sort of prove to you that machine
-language can do exactly what high
+00:06:49,290 --> 00:06:52,030
+exactly what high-level
+languages do, just with a
 
 126
-00:06:50,194 --> 00:06:51,840
-level languages do just with
+00:06:52,030 --> 00:06:55,210
+different syntax and a
+different level of detail, that
 
 127
-00:06:51,840 --> 00:06:55,595
-a different syntax and a different
-level of detail that you you're
+00:06:55,210 --> 00:06:58,190
+you're limited with what you
+can do in machine language.
 
 128
-00:06:55,595 --> 00:06:57,360
-limited with what you can do in
+00:06:58,190 --> 00:07:00,610
+Some people feel like machine
+language's limitations
 
 129
-00:06:57,360 --> 00:07:01,178
-machine language some people feel
-like machine language's limitations is
+00:07:00,610 --> 00:07:03,650
+is kind of wonderful until
+you start writing really
 
 130
-00:07:01,178 --> 00:07:02,080
-kind of wonderful
+00:07:03,650 --> 00:07:06,790
+complex programs, okay?
+But the first view of machine
 
 131
-00:07:02,080 --> 00:07:05,933
-until you start writing really complex
-programs okay but the first few
+00:07:06,790 --> 00:07:09,230
+language, you're going to think,
+wow, this is kind of nice.
 
 132
-00:07:05,933 --> 00:07:07,200
-machine language you're
+00:07:09,230 --> 00:07:11,090
+Maybe I should have learned
+this at the beginning.
 
 133
-00:07:07,200 --> 00:07:11,630
-going wow this is kind of nice maybe
-i should have learned this at the
+00:07:11,270 --> 00:07:13,770
+So now into some Python.
 
 134
-00:07:11,630 --> 00:07:12,960
-beginning so now into
+00:07:14,030 --> 00:07:16,950
+We have first sequential
+steps. You just
 
 135
-00:07:12,960 --> 00:07:18,198
-some python we have first sequential
-steps you just write lines of code
+00:07:16,950 --> 00:07:19,850
+write lines of code
+one after the other.
 
 136
-00:07:18,198 --> 00:07:19,600
-one after the other
+00:07:20,010 --> 00:07:23,230
+And like x equals 2,
+print x, that prints out the
 
 137
-00:07:19,600 --> 00:07:24,444
-and like x equals two print x that
-prints out the two x equals x plus
+00:07:23,230 --> 00:07:26,790
+2, x equals x plus 2,
+we just added to 2 to x, and
 
 138
-00:07:24,444 --> 00:07:26,480
-two we just added to two to x
+00:07:26,790 --> 00:07:30,430
+then print x. So what next?
+What next? The CPU,
 
 139
-00:07:26,480 --> 00:07:31,347
-and then print x so what next what
-next the cpu through its program
+00:07:30,430 --> 00:07:33,930
+through its program counter,
+is advancing through the
 
 140
-00:07:31,347 --> 00:07:32,800
-counter is advancing
+00:07:33,930 --> 00:07:37,010
+instructions and doing whatever
+it is until it executes
 
 141
-00:07:32,800 --> 00:07:37,011
-through the instructions and doing
-whatever it is until it executes a
+00:07:37,010 --> 00:07:39,570
+a halt instruction,
+which means, okay, we're
 
 142
-00:07:37,011 --> 00:07:38,720
-halt instruction which means
+00:07:39,570 --> 00:07:42,150
+now done. You, the programmer,
+have said we're done.
 
 143
-00:07:38,720 --> 00:07:43,667
-okay we're now done you the programmer
-has said we're done there's also
+00:07:42,490 --> 00:07:46,530
+There's also conditional steps,
+like, you know, x
 
 144
-00:07:43,667 --> 00:07:45,200
-conditional steps like
+00:07:46,530 --> 00:07:49,650
+equals 5. If x is less than 10,
+print smaller. If
 
 145
-00:07:45,200 --> 00:07:49,479
-you know x equals five if x is
-less than 10 print smaller if x is
+00:07:49,650 --> 00:07:52,510
+x is greater than 20,
+print bigger or print finie.
 
 146
-00:07:49,479 --> 00:07:51,520
-greater than 20 print bigger or
+00:07:52,690 --> 00:07:57,170
+And so this is things like
+the print smaller is going
 
 147
-00:07:51,520 --> 00:07:56,855
-print funny and so this is things
-like the print smaller is going to run
+00:07:57,170 --> 00:08:00,170
+to run, but the print bigger
+is not going to run. And
 
 148
-00:07:56,855 --> 00:07:58,560
-but the print bigger is
+00:08:00,170 --> 00:08:03,890
+we represent these on
+the left-hand side with a
 
 149
-00:07:58,560 --> 00:08:04,448
-not going to run and we represent
-these on the left hand side with a
+00:08:03,960 --> 00:08:08,110
+flowchart. And so I have been
+teaching with flowcharts. A
 
 150
-00:08:04,448 --> 00:08:06,960
-flow chart and so i have been
+00:08:08,110 --> 00:08:10,510
+lot of people think flowcharts
+are uncool. But in the
 
 151
-00:08:06,960 --> 00:08:10,261
-teaching with flow charts a lot of
-people think flow charts are uncool
+00:08:10,510 --> 00:08:12,750
+next couple of lectures,
+you're going to appreciate
 
 152
-00:08:10,261 --> 00:08:11,440
-but in the next couple of
+00:08:12,750 --> 00:08:17,090
+flowcharts. Because in a sense,
+we are guiding the what
 
 153
-00:08:11,440 --> 00:08:15,902
-lectures you're going to appreciate
-flow charts because in a sense we
+00:08:17,090 --> 00:08:20,850
+next bit to either do
+something or skip something.
 
 154
-00:08:15,902 --> 00:08:17,520
-are guiding the what next
+00:08:20,910 --> 00:08:25,150
+And so logically, they're beautiful.
 
 155
-00:08:17,520 --> 00:08:23,862
-bit to either do something or skip
-something and so logically they're
+00:08:25,150 --> 00:08:27,710
+The code in Python is beautiful.
+There are these
 
 156
-00:08:23,862 --> 00:08:26,160
-beautiful the the code in
+00:08:27,710 --> 00:08:30,210
+blocks that either run or don't run.
+But really what
 
 157
-00:08:26,160 --> 00:08:29,308
-python is beautiful there are these
-blocks they either run or don't run
+00:08:30,210 --> 00:08:33,630
+we're doing at a lower level
+is we're manipulating where
 
 158
-00:08:29,308 --> 00:08:30,240
-but really what we're
+00:08:33,630 --> 00:08:36,690
+the computer is picking
+its next instruction from.
 
 159
-00:08:30,240 --> 00:08:34,400
-doing at a lower level is we're
-manipulating where the computer is
+00:08:37,050 --> 00:08:39,130
+And this all will come together.
 
 160
-00:08:34,400 --> 00:08:36,480
-picking its next instruction from
+00:08:39,150 --> 00:08:40,430
+in a little bit.
 
 161
-00:08:36,480 --> 00:08:41,597
-and this all will come together in
-a little bit and it gets even more
-
-162
-00:08:41,597 --> 00:08:43,600
+00:08:40,750 --> 00:08:43,630
+And it gets even more
 complex when we do repeated
 
+162
+00:08:43,630 --> 00:08:46,890
+steps, right?
+Where we have an iteration variable,
+
 163
-00:08:43,600 --> 00:08:48,731
-steps right where we have an
-iteration variable we have a loop so n
+00:08:47,110 --> 00:08:50,810
+we have a loop,
+so n equals 5, well n greater
 
 164
-00:08:48,731 --> 00:08:50,800
-equals five while n greater
+00:08:50,810 --> 00:08:53,350
+than 0, that's a top
+-tested loop with a question
 
 165
-00:08:50,800 --> 00:08:54,447
-than zero that's a top tested loop
-with a question mark and if n is
+00:08:53,350 --> 00:08:56,170
+mark. And if n is still
+greater than 0, we run
 
 166
-00:08:54,447 --> 00:08:56,080
-still greater than zero we run
+00:08:56,170 --> 00:08:58,310
+the body of the loop,
+print it, and then subtract
 
 167
-00:08:56,080 --> 00:09:00,384
-the body of the loop print it and
-then subtract one from it and now then
-
-168
-00:09:00,384 --> 00:09:01,760
+00:08:58,310 --> 00:09:01,670
+1 from it, and now then
 we know that we go back
 
+168
+00:09:01,670 --> 00:09:04,430
+up to the top of the loop.
+And the first thing
+
 169
-00:09:01,760 --> 00:09:05,010
-up to the top of the loop and the
-first thing we do at the top of the
+00:09:05,030 --> 00:09:10,010
+tested again is n as
+changed is n still greater
 
 170
-00:09:05,010 --> 00:09:06,000
-loop is test it again
+00:09:10,010 --> 00:09:11,890
+than zero. I mean if it's
+not greater than zero
 
 171
-00:09:06,000 --> 00:09:11,257
-is n as changed is n still greater
-than zero i mean if it's not getting
+00:09:11,890 --> 00:09:14,230
+we skip and finish and
+print blast off and if
 
 172
-00:09:11,257 --> 00:09:12,960
-zero we skip and finish
+00:09:14,230 --> 00:09:16,190
+it is still greater
+than zero we run the
 
 173
-00:09:12,960 --> 00:09:15,931
-and print blast off and if it is
-still greater than zero we run the
+00:09:16,190 --> 00:09:18,190
+iteration again and again.
+You course can create
 
 174
-00:09:15,931 --> 00:09:17,040
-iteration again and again
+00:09:18,190 --> 00:09:20,910
+infinite loops with this
+if you don't change the
 
 175
-00:09:17,040 --> 00:09:20,982
-you of course can create infinite
-loops with this if you don't change
+00:09:20,910 --> 00:09:23,930
+iteration variable each
+time through the loop.
 
 176
-00:09:20,982 --> 00:09:22,240
-the iteration variable
+00:09:24,470 --> 00:09:26,390
+And that brings us to variables.
 
 177
-00:09:22,240 --> 00:09:27,882
-each time through the loop and that
-brings us to variables so a variable
+00:09:27,470 --> 00:09:30,210
+So a variable is a
+place in memory where a
 
 178
-00:09:27,882 --> 00:09:29,920
-is a place in memory where
+00:09:30,210 --> 00:09:32,330
+programmer can store data
+and then later retrieve
 
 179
-00:09:29,920 --> 00:09:34,180
-a programmer can store data and then
-later retrieve it using a variable
+00:09:32,330 --> 00:09:35,470
+it using a variable
+name like x equals 12.2
 
 180
-00:09:34,180 --> 00:09:35,680
-name like x equals 12.2 y
+00:09:35,470 --> 00:09:39,410
+y equals 14 and then x
+equals 100 replaces it.
 
 181
-00:09:35,680 --> 00:09:42,568
-equals 14 and then x equals 100
-replaces it now for some of you who took
+00:09:40,310 --> 00:09:43,970
+Now for some of you
+who took my Django
 
 182
-00:09:42,568 --> 00:09:44,960
-my jango course i finally
+00:09:43,970 --> 00:09:46,850
+course, I finally
+admit that x is not
 
 183
-00:09:44,960 --> 00:09:51,893
-admit that x is not just a drawer
-that's got a label on it x is a
+00:09:46,850 --> 00:09:49,730
+just a drawer that's
+got a label on it.
 
 184
-00:09:51,893 --> 00:09:54,560
-pointer to an object so x
+00:09:49,730 --> 00:09:55,830
+x is a pointer to an object.
+So x equals 12.2 means
 
 185
-00:09:54,560 --> 00:09:59,283
-equals 12.2 means 12.2 is an object
-and x refers to that object when we
+00:09:55,830 --> 00:09:59,770
+12.2 is an object and x
+refers to that object. When we
 
 186
-00:09:59,283 --> 00:10:00,880
+00:09:59,770 --> 00:10:02,470
 say x equals 100 there's
+another object called 100
 
 187
-00:10:00,880 --> 00:10:05,153
-another object called 100 and x has
-changed a point to that so if you've
+00:10:02,470 --> 00:10:05,430
+and x has changed a point to that.
+So if you've taken
 
 188
-00:10:05,153 --> 00:10:06,400
-taken my c class then
+00:10:05,430 --> 00:10:09,550
+my C class then you realize
+that with pointers that
 
 189
-00:10:06,400 --> 00:10:12,218
-you realize that with pointers that
-this is exactly true a variable is a
+00:10:09,550 --> 00:10:13,770
+this is exactly true.
+A variable is a place where you
 
 190
-00:10:12,218 --> 00:10:14,400
-place where you can put one
+00:10:13,770 --> 00:10:16,770
+can put one in exactly one
+value and when you reassign
 
 191
-00:10:14,400 --> 00:10:18,510
-in exactly one value and when you
-reassign it that value is replaced
+00:10:16,770 --> 00:10:20,110
+it that value is replaced
+just like this picture.
 
 192
-00:10:18,510 --> 00:10:19,840
-just like this picture
+00:10:20,890 --> 00:10:24,050
+Up next we're going to
+learn about how variables
 
 193
-00:10:19,840 --> 00:10:24,299
-up next we're going to learn about
-how variables work in machine
+00:10:24,050 --> 00:10:26,430
+work in machine language
+and it will probably
 
 194
-00:10:24,299 --> 00:10:26,320
-language and it will probably
+00:10:26,430 --> 00:10:29,560
+come as no surprise to
+you that they work exactly
 
 195
-00:10:26,320 --> 00:10:30,775
-come as no surprise to you that they
-work exactly like how c thinks about
+00:10:29,560 --> 00:10:32,110
+like how C thinks
+about them because C is
 
 196
-00:10:30,775 --> 00:10:32,240
-them because c is one of
+00:10:32,110 --> 00:10:33,910
+one of the lowest level
+programming languages
 
 197
-00:10:32,240 --> 00:10:37,719
-the lowest level programming languages
-which is just a tiny step above
+00:10:33,910 --> 00:10:38,430
+which is just a tiny step
+above machine language.
 
 198
-00:10:37,719 --> 00:10:39,520
-machine language and so
+00:10:38,810 --> 00:10:41,530
+And so instead of being
+Python with all its object
 
 199
-00:10:39,520 --> 00:10:42,928
-instead of being python with all its
-object orientation eventually that
+00:10:41,530 --> 00:10:43,870
+orientation,
+eventually that whole Python object
 
 200
-00:10:42,928 --> 00:10:43,840
-whole python object
+00:10:43,870 --> 00:10:47,030
+orientation turns into
+machine language, but
 
 201
-00:10:43,840 --> 00:10:49,732
-orientation turns into machine language
-but variables don't exactly work
+00:10:47,030 --> 00:10:51,870
+variables don't exactly work
+like this slide tells us.
 
 202
-00:10:49,732 --> 00:10:50,960
-like this slide
+00:10:52,130 --> 00:10:55,630
+But in machine language this
 
 203
-00:10:50,960 --> 00:11:06,216
-tells us but in machine language this
-slide is exactly correct so let's
+00:10:55,630 --> 00:10:58,010
+slide is exactly correct.
 
 204
-00:11:06,216 --> 00:11:09,440
-get to that now
+00:10:58,130 --> 00:10:59,470
+So let's get to that now.

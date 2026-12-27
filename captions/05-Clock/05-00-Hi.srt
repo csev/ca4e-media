@@ -1,103 +1,106 @@
 1
-00:00:00,000 --> 00:00:08,082
-So, hello everybody. I'm coming to
-you from Firewell Lake. I just got
+00:00:04,310 --> 00:00:07,350
+So hello everybody.
+I'm coming to you from Farwell
 
 2
-00:00:08,082 --> 00:00:09,840
-the boat out of
+00:00:07,350 --> 00:00:11,810
+Lake. I just got the boat out
+of storage. I'm taking it.
 
 3
-00:00:09,840 --> 00:00:15,397
-storage. I'm taking it. So, the next
-section you're working on is about
+00:00:12,390 --> 00:00:14,310
+So the next section you're
 
 4
-00:00:15,397 --> 00:00:17,120
-clocks, about circuits
+00:00:14,310 --> 00:00:15,990
+working on is about clocks,
 
 5
-00:00:17,120 --> 00:00:20,632
-that are clocked. It's about timing.
-When timing is at spring, it's time
+00:00:16,110 --> 00:00:18,810
+about circuits that are clocked.
+It's about timing.
 
 6
-00:00:20,632 --> 00:00:21,120
-to get the
+00:00:18,810 --> 00:00:21,790
+And timing is it spring?
+It's time to get the boat out.
 
 7
-00:00:21,120 --> 00:00:25,096
-boat out. The clock stuff may seem
-a little bit weird to you. It has to
+00:00:22,230 --> 00:00:24,170
+The clock stuff may
+seem a little bit
 
 8
-00:00:25,096 --> 00:00:26,160
-do with as circuits
+00:00:24,170 --> 00:00:25,810
+weird to you. It has to do with as
 
 9
-00:00:26,160 --> 00:00:31,245
-get longer and more complex, we, to
-predict the output, to make sure we
+00:00:25,810 --> 00:00:28,050
+circuits get longer
+and more complex,
 
 10
-00:00:31,245 --> 00:00:32,320
-don't have tiny
+00:00:28,730 --> 00:00:31,470
+To predict the output,
+to make sure we
 
 11
-00:00:32,320 --> 00:00:36,235
-errors creeping in, we have to wait
-until the circuit stabilizes. And
+00:00:31,470 --> 00:00:33,990
+don't have tiny errors
+creeping in, we have
 
 12
-00:00:36,235 --> 00:00:37,200
-everything you've
+00:00:33,990 --> 00:00:36,210
+to wait until the
+circuit stabilizes.
 
 13
-00:00:37,200 --> 00:00:41,179
-seen so far, everything seems instant,
-but nothing is really instant.
+00:00:36,470 --> 00:00:38,250
+And everything you've
+seen so far, everything
 
 14
-00:00:41,179 --> 00:00:42,160
-And so clocks has
+00:00:38,250 --> 00:00:41,010
+seems instant,
+but nothing is really instant.
 
 15
-00:00:42,160 --> 00:00:45,952
-to do with measuring sort of the
-worst case propagation delay and
+00:00:41,030 --> 00:00:44,030
+And so clocks has to do
+with measuring sort of the
 
 16
-00:00:45,952 --> 00:00:47,120
-setting a clock rate
+00:00:44,030 --> 00:00:47,150
+worst case propagation delay
+and setting a clock rate
 
 17
-00:00:47,120 --> 00:00:51,380
-and using the clock rate for certain
-values to stabilize to a zero or a
+00:00:47,150 --> 00:00:50,090
+and using the clock rate for
+certain values to stabilize
 
 18
-00:00:51,380 --> 00:00:52,160
-one, and then
+00:00:50,090 --> 00:00:54,130
+to a zero or a one,
+and then we grab them. Okay, so
 
 19
-00:00:52,160 --> 00:00:57,137
-we grab them, okay? So, this section
-is a little weird, but it's an
+00:00:54,130 --> 00:00:57,290
+this section is a little weird,
+but it's an essential
 
 20
-00:00:57,137 --> 00:00:58,400
-essential part of
+00:00:57,290 --> 00:01:00,710
+part of computers,
+an essential part of the fetch
 
 21
-00:00:58,400 --> 00:01:01,768
-computers, an essential part of the
-fetch execute cycle, and then we're
+00:01:00,710 --> 00:01:03,050
+-execute cycle, and then we're
+going to, after this, we're
 
 22
-00:01:01,768 --> 00:01:02,480
-going to, after
-
-23
-00:01:02,480 --> 00:01:06,000
-this, we're going to work into
-the fetch execute cycle. Cheers.
+00:01:03,050 --> 00:01:05,970
+going to work into the
+fetch-execute cycle. Cheers!
