@@ -1,0 +1,894 @@
+1
+00:00:00,000 --> 00:00:05,510
+Now we're going to talk about physical
+digital devices. So there are no
+
+2
+00:00:05,510 --> 00:00:07,200
+real digital devices.
+
+3
+00:00:07,200 --> 00:00:11,730
+Everything in this world is analog.
+So we sort of layer an abstraction
+
+4
+00:00:11,730 --> 00:00:13,840
+on top of an analog world.
+
+5
+00:00:13,840 --> 00:00:20,320
+And so think of digital as analog
+systems that are built to have two
+
+6
+00:00:20,320 --> 00:00:22,400
+relatively stable states.
+
+7
+00:00:22,400 --> 00:00:27,480
+And they require some kind of an
+input to change the state. But once
+
+8
+00:00:27,480 --> 00:00:29,120
+the state is changed,
+
+9
+00:00:29,680 --> 00:00:35,540
+it's stable again. Okay, so it there's
+a state state transition. So if
+
+10
+00:00:35,540 --> 00:00:36,560
+we look at a pen,
+
+11
+00:00:36,560 --> 00:00:41,640
+by the way, capturing the new state,
+the technical term for that is
+
+12
+00:00:41,640 --> 00:00:43,440
+called latching, you know,
+
+13
+00:00:43,440 --> 00:00:47,170
+here comes a change state, you like
+latch it, you grab it and you keep
+
+14
+00:00:47,170 --> 00:00:51,280
+it. And then the stable time is when
+you've kept the state. So you often
+
+15
+00:00:51,280 --> 00:00:51,680
+find,
+
+16
+00:00:51,680 --> 00:00:55,990
+at least in physical digital devices,
+there is a clicking associated
+
+17
+00:00:55,990 --> 00:00:57,520
+with it. So here's a pen,
+
+18
+00:00:58,080 --> 00:01:03,190
+a retractable pen. All right, there
+you go. Retractable pen, click,
+
+19
+00:01:03,190 --> 00:01:04,480
+click, click, click.
+
+20
+00:01:04,480 --> 00:01:12,080
+Okay, now, so we'll decide that zero
+is when it's retracted. And one is
+
+21
+00:01:12,080 --> 00:01:14,000
+when it's not. And so it's
+
+22
+00:01:14,000 --> 00:01:17,860
+stable, I don't have to touch it to
+keep the one. And when it's zero, I
+
+23
+00:01:17,860 --> 00:01:19,200
+don't have to touch it to
+
+24
+00:01:19,200 --> 00:01:24,550
+keep the zero. But it's also, you
+have to put input to switch it from
+
+25
+00:01:24,550 --> 00:01:26,080
+zero to one. But if you
+
+26
+00:01:26,080 --> 00:01:30,760
+don't push it far enough, it goes
+back to zero. So zero is stable and
+
+27
+00:01:30,760 --> 00:01:32,720
+slight variations of input
+
+28
+00:01:32,720 --> 00:01:36,970
+does not disturb the zero, it comes
+back to zero. But if you put enough
+
+29
+00:01:36,970 --> 00:01:38,240
+input, hear the click,
+
+30
+00:01:38,240 --> 00:01:45,280
+then it's a one, right? And so there
+is a two states and a transition
+
+31
+00:01:45,280 --> 00:01:46,720
+period. And that transition
+
+32
+00:01:46,720 --> 00:01:51,920
+period is when there is some input
+required to change the state. And so
+
+33
+00:01:51,920 --> 00:01:54,240
+that is the notion of
+
+34
+00:01:54,240 --> 00:01:58,920
+digital. We call one of the states
+one and one of the states zero. So a
+
+35
+00:01:58,920 --> 00:02:01,360
+classic use of this for
+
+36
+00:02:01,360 --> 00:02:07,750
+hundreds of years is clocks. So
+clocks are sort of a digital where the
+
+37
+00:02:07,750 --> 00:02:09,440
+pendulum would go back and
+
+38
+00:02:09,440 --> 00:02:14,780
+forth, tick, tock, tick, tock.
+And then inside of it, a little gear
+
+39
+00:02:14,780 --> 00:02:17,680
+would move for each second.
+
+40
+00:02:17,680 --> 00:02:21,020
+And then that would count up the
+seconds to make a minute and then
+
+41
+00:02:21,020 --> 00:02:22,720
+count up the minutes to make an
+
+42
+00:02:22,720 --> 00:02:27,220
+hour with a series of gears, very
+much like the Antikythera mechanism.
+
+43
+00:02:27,220 --> 00:02:28,720
+And what's even cooler
+
+44
+00:02:28,720 --> 00:02:33,910
+for a cuckoo clock is that at
+particular moments in time, it runs a
+
+45
+00:02:33,910 --> 00:02:36,160
+little mechanical program
+
+46
+00:02:36,160 --> 00:02:40,410
+to make a little birdie come out
+and tweet. So cuckoo clocks are an
+
+47
+00:02:40,410 --> 00:02:42,400
+early form of programming
+
+48
+00:02:42,400 --> 00:02:46,880
+that's all hardware and all analog,
+but it's analog digital because of
+
+49
+00:02:46,880 --> 00:02:48,000
+the tick tock and
+
+50
+00:02:48,000 --> 00:02:55,600
+the counters that count the ticks
+and the tocks. So another device that
+
+51
+00:02:55,600 --> 00:02:58,080
+is a counter that carries,
+
+52
+00:02:58,080 --> 00:03:02,340
+and frankly this device could be
+the inside of a cuckoo clock. It's
+
+53
+00:03:02,340 --> 00:03:04,000
+just a little easier for us
+
+54
+00:03:04,000 --> 00:03:07,790
+to understand it. So what these are,
+let me show you close up here. So
+
+55
+00:03:07,790 --> 00:03:09,360
+these are little devices
+
+56
+00:03:09,360 --> 00:03:13,560
+that are used for shopping and they
+have dollars. Let me get my pen
+
+57
+00:03:13,560 --> 00:03:16,080
+here. They have dollars, dimes,
+
+58
+00:03:16,080 --> 00:03:21,500
+and cents. And if you're going to
+buy something for 15 cents, you can
+
+59
+00:03:21,500 --> 00:03:23,200
+put the five in for five
+
+60
+00:03:23,200 --> 00:03:28,412
+cents and then one in. And then I
+buy something for 25 cents, put two
+
+61
+00:03:28,412 --> 00:03:28,790
+dimes
+
+62
+00:03:28,790 --> 00:03:31,920
+and five cents. And
+
+63
+00:03:31,920 --> 00:03:37,050
+it's carrying all along. Now how
+does this work? It is a physical
+
+64
+00:03:37,050 --> 00:03:39,840
+digital device. You can see that
+
+65
+00:03:39,840 --> 00:03:45,650
+it's clicking. So let's take a look
+inside the device. So here's the
+
+66
+00:03:45,650 --> 00:03:47,520
+inside of the device and
+
+67
+00:03:47,520 --> 00:03:52,270
+you can see right away that there is
+some springs in here. Each one has
+
+68
+00:03:52,270 --> 00:03:53,600
+a spring and there's a
+
+69
+00:03:53,600 --> 00:03:58,000
+specific shape of the of the thing
+we're pushing down and there's some
+
+70
+00:03:58,000 --> 00:03:59,920
+flexibility in it. So all
+
+71
+00:03:59,920 --> 00:04:05,000
+of this is to get to the point
+where we can press an input and that
+
+72
+00:04:05,000 --> 00:04:07,120
+input changes it, right? So if
+
+73
+00:04:07,120 --> 00:04:11,010
+I press it down, it doesn't quite
+change. That's the old stable part.
+
+74
+00:04:11,010 --> 00:04:12,640
+But if I press it far enough,
+
+75
+00:04:12,640 --> 00:04:16,890
+it clicks and then it changes. Now
+we're about to see, we're on nine
+
+76
+00:04:16,890 --> 00:04:17,760
+right now, and we're going to
+
+77
+00:04:17,760 --> 00:04:21,030
+click one more time and we're going
+to see the carry. This is a ripple
+
+78
+00:04:21,030 --> 00:04:22,240
+carry. We're going to
+
+79
+00:04:22,240 --> 00:04:25,480
+learn about later in half adders and
+full adders, we're going to learn
+
+80
+00:04:25,480 --> 00:04:27,040
+about ripple carry. But you
+
+81
+00:04:27,040 --> 00:04:31,490
+can watch as the ripple carry happens.
+This little white thing here is
+
+82
+00:04:31,490 --> 00:04:32,960
+going to go up and push.
+
+83
+00:04:33,760 --> 00:04:38,010
+It's going to act as if it pushed
+the middle one. It's going to move it
+
+84
+00:04:38,010 --> 00:04:39,120
+but instead pushing
+
+85
+00:04:39,120 --> 00:04:43,380
+the sense is going to, oops I pushed
+the wrong one, pushing the sense
+
+86
+00:04:43,380 --> 00:04:46,720
+is going to move that.
+
+87
+00:04:46,720 --> 00:04:50,240
+So if I go around and do 10 more of
+these you'll see it'll come down.
+
+88
+00:04:50,240 --> 00:04:52,720
+It's seven and now it's clicked
+
+89
+00:04:52,720 --> 00:04:58,280
+to eight. So that that's how we
+carry when we get beyond 10. And so
+
+90
+00:04:58,280 --> 00:05:00,800
+this notion of ripple carry and
+
+91
+00:05:00,800 --> 00:05:05,040
+multiple values, we're going to
+build this into actual electronic
+
+92
+00:05:05,040 --> 00:05:07,280
+hardware coming up. So once you
+
+93
+00:05:07,280 --> 00:05:11,530
+can build an adding machine, with
+some kind of iteration you can turn
+
+94
+00:05:11,530 --> 00:05:13,360
+addition into multiplication.
+
+95
+00:05:13,360 --> 00:05:17,840
+And that's because multiplication
+is merely repeated addition. Now I
+
+96
+00:05:17,840 --> 00:05:19,040
+don't have a multiplier
+
+97
+00:05:19,040 --> 00:05:23,600
+but I do have an adder that's a
+little tougher. This is metal, it's
+
+98
+00:05:23,600 --> 00:05:25,680
+many things. It can do addition,
+
+99
+00:05:25,680 --> 00:05:29,600
+it can do subtraction. And then
+eventually you would put something like
+
+100
+00:05:29,600 --> 00:05:30,720
+this with a motor on
+
+101
+00:05:30,720 --> 00:05:35,800
+it or a crank on it and then you
+could build a physical mechanical
+
+102
+00:05:35,800 --> 00:05:38,240
+multiplier. Addition and
+
+103
+00:05:38,240 --> 00:05:41,820
+subtraction and multiplication are
+not the only things that we needed
+
+104
+00:05:41,820 --> 00:05:43,840
+to do. We need to do things
+
+105
+00:05:43,840 --> 00:05:50,370
+like logarithms, sine, and cosine.
+And today we would just use a hand
+
+106
+00:05:50,370 --> 00:05:52,400
+calculator and we put in
+
+107
+00:05:52,400 --> 00:05:55,590
+whatever and we click the sine
+button and out it comes. Now that to
+
+108
+00:05:55,590 --> 00:05:57,440
+someone in the 1930s would be
+
+109
+00:05:57,440 --> 00:06:01,980
+a miracle that you can ask for the
+sine or cosine or logarithm of any
+
+110
+00:06:01,980 --> 00:06:03,680
+number and it just comes out
+
+111
+00:06:03,680 --> 00:06:10,040
+on a little screen. This is more
+powerful than any computer in 1930. So
+
+112
+00:06:10,040 --> 00:06:11,920
+what they had to do though,
+
+113
+00:06:11,920 --> 00:06:15,220
+those functions are still there. Sine
+and cosine and logarithms have to
+
+114
+00:06:15,220 --> 00:06:17,200
+do with things like curves
+
+115
+00:06:17,200 --> 00:06:21,450
+and the motion of spacecraft etc.
+And so we needed to know all this
+
+116
+00:06:21,450 --> 00:06:22,960
+stuff. So there's a couple ways
+
+117
+00:06:22,960 --> 00:06:27,300
+to do it. Now one of the things we
+talked about already with logarithms
+
+118
+00:06:27,300 --> 00:06:29,360
+was the fact that we have
+
+119
+00:06:29,360 --> 00:06:36,960
+a slide rule. And the slide rule
+is not upside down. The slide rule
+
+120
+00:06:36,960 --> 00:06:38,400
+that basically just converts
+
+121
+00:06:38,400 --> 00:06:42,640
+linear numbers to logarithmic
+numbers and then it uses sliding and
+
+122
+00:06:42,640 --> 00:06:44,880
+addition, adding by moving
+
+123
+00:06:44,880 --> 00:06:49,960
+along this line, that equates to
+multiplication. So logarithms in the
+
+124
+00:06:49,960 --> 00:06:52,080
+30s, 40s, and 50s we use
+
+125
+00:06:52,080 --> 00:06:57,520
+slide rules with carefully crafted
+scales and movement to turn the more
+
+126
+00:06:57,520 --> 00:06:59,520
+complex multiplication
+
+127
+00:06:59,520 --> 00:07:03,820
+into addition. But for things like
+sine and cosine and just looking up
+
+128
+00:07:03,820 --> 00:07:04,880
+logarithms a little
+
+129
+00:07:04,880 --> 00:07:09,560
+more precisely, we basically
+created this book. We had this book,
+
+130
+00:07:09,560 --> 00:07:11,680
+Standard Mathematical Tables,
+
+131
+00:07:11,680 --> 00:07:15,580
+and this was a thing you every engineer
+would buy. And if you wanted to
+
+132
+00:07:15,580 --> 00:07:16,800
+look logarithms up,
+
+133
+00:07:16,800 --> 00:07:21,880
+this is a book of four-place decimal
+common logarithms. And you would
+
+134
+00:07:21,880 --> 00:07:22,720
+look things up and
+
+135
+00:07:22,720 --> 00:07:27,220
+you would find four or five digits
+of precision. And if you keep going
+
+136
+00:07:27,220 --> 00:07:28,800
+you got logarithms of
+
+137
+00:07:28,800 --> 00:07:33,880
+trigonometric functions, squares,
+sine and cosine in their product,
+
+138
+00:07:33,880 --> 00:07:35,920
+hyperbolic functions, okay we
+
+139
+00:07:35,920 --> 00:07:43,050
+didn't want to know that stuff,
+integrals. Okay so this was the way you
+
+140
+00:07:43,050 --> 00:07:45,600
+did complex calculations
+
+141
+00:07:45,600 --> 00:07:49,390
+before we had hand calculators. This
+is all replaced, for all intents
+
+142
+00:07:49,390 --> 00:07:50,160
+and purposes,
+
+143
+00:07:50,160 --> 00:07:54,720
+by modern hand calculators, but the
+transistor hasn't been invented yet.
+
+144
+00:07:54,720 --> 00:07:58,320
+Now there were devices
+
+145
+00:07:58,320 --> 00:08:03,064
+that were designed in a sense
+to create that book. The Babbage
+
+146
+00:08:03,064 --> 00:08:03,830
+Difference
+
+147
+00:08:03,830 --> 00:08:05,040
+Engine was something that
+
+148
+00:08:05,040 --> 00:08:10,700
+was imagined in the 1820s that had
+gears and little cogs, little carry
+
+149
+00:08:10,700 --> 00:08:11,840
+adders, just like the
+
+150
+00:08:11,840 --> 00:08:17,140
+stuff we just saw, that could compute
+up to seventh-order polynomials,
+
+151
+00:08:17,140 --> 00:08:18,880
+like x to the seventh,
+
+152
+00:08:18,880 --> 00:08:22,430
+x to the sixth, x to the fifth. And
+the reason that was so important is
+
+153
+00:08:22,430 --> 00:08:24,160
+you can approximate a lot of
+
+154
+00:08:24,160 --> 00:08:28,870
+functions using polynomials with
+various constants on those polynomials.
+
+155
+00:08:28,870 --> 00:08:30,640
+So if you could put a
+
+156
+00:08:30,640 --> 00:08:34,910
+seventh-order polynomial into this
+machine and then run it for a while,
+
+157
+00:08:34,910 --> 00:08:37,360
+you could generate a table of
+
+158
+00:08:37,360 --> 00:08:41,610
+sine, or a different polynomial
+would generate a table of cosine or
+
+159
+00:08:41,610 --> 00:08:43,440
+logarithms. And the cool thing
+
+160
+00:08:43,440 --> 00:08:47,500
+about this is this was designed to
+actually have a printer which would
+
+161
+00:08:47,500 --> 00:08:48,960
+do the computation and then
+
+162
+00:08:48,960 --> 00:08:52,950
+print the result out so that you
+could make a book out of this thing.
+
+163
+00:08:52,950 --> 00:08:54,640
+And Charles Babbage designed
+
+164
+00:08:54,640 --> 00:08:58,120
+it all in the 1800s and he built
+a tiny prototype, but it turns out
+
+165
+00:08:58,120 --> 00:08:59,840
+that, you know, ran out of money,
+
+166
+00:08:59,840 --> 00:09:04,150
+ran out of time. A full-scale system
+based on his designs was built in
+
+167
+00:09:04,150 --> 00:09:06,640
+1991 and it worked exactly
+
+168
+00:09:06,640 --> 00:09:10,890
+as Babbage expected it. It was intended
+to be powered by a steam engine,
+
+169
+00:09:10,890 --> 00:09:11,440
+although
+
+170
+00:09:11,440 --> 00:09:22,560
+if you ever see one running, usually
+it's a human that's cranking it.
+
+171
+00:09:22,560 --> 00:09:30,770
+Now another way that we built the
+content of these tables in these
+
+172
+00:09:30,770 --> 00:09:33,200
+books is using computers,
+
+173
+00:09:33,840 --> 00:09:38,410
+except in the early days computer
+was a word for a job description for
+
+174
+00:09:38,410 --> 00:09:39,600
+a human being.
+
+175
+00:09:39,600 --> 00:09:44,000
+So the idea of a computer is they
+would have some kind of calculator,
+
+176
+00:09:44,000 --> 00:09:45,040
+probably could do addition and
+
+177
+00:09:45,040 --> 00:09:50,360
+multiplication, and this person would
+carefully put numbers in, run the
+
+178
+00:09:50,360 --> 00:09:52,480
+calculator, and compute
+
+179
+00:09:52,480 --> 00:09:56,260
+using some of those polynomial
+things often, sign and log, and then
+
+180
+00:09:56,260 --> 00:09:59,120
+record the results. And these
+
+181
+00:09:59,120 --> 00:10:02,250
+rooms full of people would do these
+calculations over and over and over
+
+182
+00:10:02,250 --> 00:10:03,600
+for different input values
+
+183
+00:10:04,160 --> 00:10:06,970
+and get the output values for
+various functions and then write them
+
+184
+00:10:06,970 --> 00:10:08,560
+down. And that's what built
+
+185
+00:10:08,560 --> 00:10:13,770
+human computers built many of the
+early data in, or these early books.
+
+186
+00:10:13,770 --> 00:10:16,160
+Now computers, when computers
+
+187
+00:10:16,160 --> 00:10:20,460
+started, electronic computers
+started to happen, it was natural to
+
+188
+00:10:20,460 --> 00:10:22,240
+think of the task that these
+
+189
+00:10:22,240 --> 00:10:25,500
+electronic computers were doing
+as very similar to the task, the
+
+190
+00:10:25,500 --> 00:10:27,280
+repetitive tasks, that the human
+
+191
+00:10:27,280 --> 00:10:30,450
+computers were doing. And so that's
+how things we call computers today
+
+192
+00:10:30,450 --> 00:10:31,600
+were named computers,
+
+193
+00:10:31,600 --> 00:10:35,950
+they're named after people. And the
+movie, one of my favorite movies,
+
+194
+00:10:35,950 --> 00:10:36,960
+Hidden Figures,
+
+195
+00:10:36,960 --> 00:10:40,760
+explores the shift from sort of
+human to electronic computers where
+
+196
+00:10:40,760 --> 00:10:42,800
+they were a bunch of people and
+
+197
+00:10:42,800 --> 00:10:48,430
+they were doing human computer
+work and then they moved into the
+
+198
+00:10:48,430 --> 00:10:50,000
+electronic computer work
+
+199
+00:10:50,000 --> 00:11:02,320
+and using Fortran, etc.

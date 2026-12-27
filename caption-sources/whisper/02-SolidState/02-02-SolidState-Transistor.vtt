@@ -1,0 +1,734 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.230
+Hello, and welcome to our lecture
+on semiconductors. In this lecture,
+
+00:00:04.230 --> 00:00:07.160
+we go from tubes to transistors
+
+00:00:07.160 --> 00:00:11.390
+and semiconductors. So transistors
+were something that was discovered
+
+00:00:11.390 --> 00:00:12.920
+at Bell Labs in the quest
+
+00:00:12.920 --> 00:00:16.950
+to build a better triode. They were
+trying to build a better tube. And
+
+00:00:16.950 --> 00:00:17.320
+there are three
+
+00:00:17.320 --> 00:00:21.534
+basic kinds of materials with
+respect to electricity. There are
+
+00:00:21.534 --> 00:00:22.270
+conductors,
+
+00:00:22.270 --> 00:00:24.200
+like metal. This is
+
+00:00:24.200 --> 00:00:28.860
+a wire. Inside the wire is metal.
+Then there are insulators, like
+
+00:00:28.860 --> 00:00:29.900
+plastic, the outside
+
+00:00:29.900 --> 00:00:32.980
+of this wire is plastic. That's why
+if there's electricity inside the
+
+00:00:32.980 --> 00:00:33.780
+wire, you can grab
+
+00:00:33.780 --> 00:00:38.150
+it by the plastic, because the
+plastic insulates you. But for
+
+00:00:38.150 --> 00:00:39.010
+transistors,
+
+00:00:39.010 --> 00:00:40.180
+there's this thing
+
+00:00:40.180 --> 00:00:43.710
+called a semiconductor, and it's
+certain crystalline materials, like
+
+00:00:43.710 --> 00:00:45.320
+silicon, that can be modified
+
+00:00:45.320 --> 00:00:49.570
+by adding certain impurities. They
+call that doping. So these conduct
+
+00:00:49.570 --> 00:00:50.640
+electricity under
+
+00:00:50.640 --> 00:00:56.690
+certain conditions, and hence they
+call them semiconductors, sometimes
+
+00:00:56.690 --> 00:00:57.480
+conductors. Here's
+
+00:00:57.480 --> 00:01:03.570
+the basic picture of a Nobel Prize.
+You can create a transistor by
+
+00:01:03.570 --> 00:01:04.900
+taking some silicon
+
+00:01:04.900 --> 00:01:08.000
+with a particular kind of doping,
+and a silicon with different, and
+
+00:01:08.000 --> 00:01:09.320
+touching them. And so
+
+00:01:09.320 --> 00:01:13.550
+when voltages are applied to these
+crystals, subatomic stuff happens at
+
+00:01:13.550 --> 00:01:14.480
+the boundary that
+
+00:01:14.480 --> 00:01:19.590
+allows electricity to flow from one
+to the other. So it's actually at
+
+00:01:19.590 --> 00:01:20.480
+the boundaries.
+
+00:01:20.480 --> 00:01:24.960
+So when these two kinds of material
+touch, that's what creates the
+
+00:01:24.960 --> 00:01:26.080
+transistor. And in
+
+00:01:26.080 --> 00:01:31.240
+the early days, it was a quest to
+take an input and a voltage and make
+
+00:01:31.240 --> 00:01:32.360
+an amplified
+
+00:01:32.360 --> 00:01:38.630
+output. And so it turned out that
+transistors kind of did that, but you
+
+00:01:38.630 --> 00:01:39.920
+couldn't do what
+
+00:01:39.920 --> 00:01:45.130
+one tube did in a single transistor.
+And it turns out that the single
+
+00:01:45.130 --> 00:01:45.880
+transistor can be
+
+00:01:45.880 --> 00:01:48.960
+used to amplify, but it then flips
+the signal, and you've got to unflip
+
+00:01:48.960 --> 00:01:50.480
+the signal back up.
+
+00:01:50.480 --> 00:01:52.930
+And if you look at it, it's not
+quite as high a quality as a tube, so
+
+00:01:52.930 --> 00:01:53.760
+you had a couple more
+
+00:01:53.760 --> 00:01:58.710
+transistors, and a diode here and
+there, and a capacitor to affect them,
+
+00:01:58.710 --> 00:01:59.800
+to make sure that
+
+00:01:59.800 --> 00:02:04.390
+any large DC voltages don't go through,
+etc., etc., and some resistors.
+
+00:02:04.390 --> 00:02:04.760
+And you add all
+
+00:02:04.760 --> 00:02:09.070
+that stuff up, and you can make a
+pretty decent amplifier at that point
+
+00:02:09.070 --> 00:02:10.360
+out of transistors
+
+00:02:10.360 --> 00:02:14.260
+that you would have done originally
+with one tube. And so one of the
+
+00:02:14.260 --> 00:02:15.000
+first things that
+
+00:02:15.000 --> 00:02:19.340
+I saw coming out were transistor
+radios. And so what was a radio? Well,
+
+00:02:19.340 --> 00:02:20.740
+it used to be something
+
+00:02:20.740 --> 00:02:25.020
+that sat in your house, and you turned
+knobs and whatever, and you went
+
+00:02:25.020 --> 00:02:26.040
+to the store and
+
+00:02:26.040 --> 00:02:30.260
+bought tubes when the tubes broke
+down. But a portable radio, if you
+
+00:02:30.260 --> 00:02:31.440
+could use transistors,
+
+00:02:31.440 --> 00:02:36.050
+they were much smaller, and you
+could have a portable battery-powered
+
+00:02:36.050 --> 00:02:37.520
+transistor radio.
+
+00:02:37.520 --> 00:02:41.060
+Transistors are so exotic that in
+the early marketing of some of these
+
+00:02:41.060 --> 00:02:42.120
+radios, they told
+
+00:02:42.120 --> 00:02:48.220
+you how many transistors was in
+the radio. So here is a Sony 8
+
+00:02:48.220 --> 00:02:50.200
+transistor radio. And
+
+00:02:50.200 --> 00:02:55.600
+if you look closely, you can see it
+says 8 transistors. Now let's turn
+
+00:02:55.600 --> 00:02:56.400
+this on and see
+
+00:02:56.400 --> 00:03:05.900
+what we're going to get. This is
+the only radio station that I could
+
+00:03:05.900 --> 00:03:07.400
+get inside this
+
+00:03:07.400 --> 00:03:14.420
+room, etc., but that is real AM live
+radio that is coming to this radio
+
+00:03:14.420 --> 00:03:16.480
+and being amplified
+
+00:03:16.480 --> 00:03:21.520
+by transistors. So let's take
+a look at what's inside this.
+
+00:03:21.520 --> 00:03:24.620
+So now we have the back off of it.
+And you can see here some
+
+00:03:24.620 --> 00:03:25.240
+transistors,
+
+00:03:25.240 --> 00:03:26.440
+some capacitors,
+
+00:03:26.440 --> 00:03:30.910
+and some resistors, just like what
+was on that circuit. So you can see
+
+00:03:30.910 --> 00:03:31.980
+these ones that
+
+00:03:31.980 --> 00:03:35.740
+have kind of the, they're round and
+they have a little outline on top.
+
+00:03:35.740 --> 00:03:37.160
+Those are capacitors.
+
+00:03:37.160 --> 00:03:40.900
+So it has, you know, three, four,
+five, six capacitors. They're used to
+
+00:03:40.900 --> 00:03:41.780
+filter out sort
+
+00:03:41.780 --> 00:03:49.970
+of high transient voltages. And then
+the transistors are these little
+
+00:03:49.970 --> 00:03:51.620
+things that don't have a
+
+00:03:51.620 --> 00:03:54.810
+circle on the top. They're a little
+metal. You can take a look at the
+
+00:03:54.810 --> 00:03:55.560
+side of them to
+
+00:03:55.560 --> 00:04:00.150
+see how the transistors are built.
+Right there is a transistor. And
+
+00:04:00.150 --> 00:04:01.200
+then there's some resistors.
+
+00:04:01.200 --> 00:04:04.700
+You can kind of, hard to see them.
+They're kind of tucked in between
+
+00:04:04.700 --> 00:04:05.680
+things. And so we
+
+00:04:05.680 --> 00:04:09.380
+have, I don't know, I can count.
+Well, there's eight transistors
+
+00:04:09.380 --> 00:04:10.840
+because that's what it said
+
+00:04:10.840 --> 00:04:15.460
+it did. And so this is what's inside
+of it. It uses explicit transistors
+
+00:04:15.460 --> 00:04:16.360
+and it was able
+
+00:04:16.360 --> 00:04:20.590
+to create a radio. The top,
+this top bit right here, that is the
+
+00:04:20.590 --> 00:04:22.000
+antenna for the radio. And
+
+00:04:22.000 --> 00:04:28.640
+so there you go. An eight transistor
+radio, probably from the 1960s
+
+00:04:28.640 --> 00:04:30.900
+that still works today.
+
+00:04:30.900 --> 00:04:34.170
+So for a while, it seemed like
+transistors were magic and everything
+
+00:04:34.170 --> 00:04:34.960
+that used to be
+
+00:04:34.960 --> 00:04:38.230
+done by tubes was just slowly but
+surely replaced by transistors. The
+
+00:04:38.230 --> 00:04:39.720
+power was lower. Everything
+
+00:04:39.720 --> 00:04:43.330
+lasted longer. You didn't have to
+worry about replacing the tubes. But
+
+00:04:43.330 --> 00:04:44.240
+then what happened
+
+00:04:44.240 --> 00:04:48.610
+is if you look at the complexity of
+that circuit, you find that there's
+
+00:04:48.610 --> 00:04:49.960
+too many things in that
+
+00:04:49.960 --> 00:04:54.850
+circuit and purists who want perfect
+audio replication feel like so
+
+00:04:54.850 --> 00:04:56.200
+many transistors
+
+00:04:56.200 --> 00:05:01.110
+and resistors and capacitors introduce
+noise. And so in recent years,
+
+00:05:01.110 --> 00:05:02.200
+there has been sort
+
+00:05:02.200 --> 00:05:05.940
+of a throwback to tube-based
+amplifiers. And so you can buy these
+
+00:05:05.940 --> 00:05:07.400
+things, a brand new one
+
+00:05:07.400 --> 00:05:13.100
+can be over 50,000 and some of them
+are much higher than that. And so
+
+00:05:13.100 --> 00:05:14.040
+part of the reason
+
+00:05:14.040 --> 00:05:19.040
+is is that if you compare and
+contrast a single tube with a bunch of
+
+00:05:19.040 --> 00:05:21.000
+circuitry, you can see
+
+00:05:21.000 --> 00:05:24.680
+how it might have some advantages.
+So I'll leave it up to the audio
+
+00:05:24.680 --> 00:05:25.960
+files to decide which
+
+00:05:25.960 --> 00:05:30.830
+is better. Also, high end musicians
+tend to like amps that have tubes
+
+00:05:30.830 --> 00:05:31.820
+in them because
+
+00:05:31.820 --> 00:05:37.870
+they feel that they give a more a
+more pure sound. Before we completely
+
+00:05:37.870 --> 00:05:38.820
+leave tubes and
+
+00:05:38.820 --> 00:05:42.110
+say goodbye and moved on to transistors
+for the rest of the class, I
+
+00:05:42.110 --> 00:05:42.960
+want to show you
+
+00:05:42.960 --> 00:05:47.450
+one last tube. It's called a Nixie
+tube. And it's going to appear later
+
+00:05:47.450 --> 00:05:48.620
+in the class when
+
+00:05:48.620 --> 00:05:53.260
+we do some digital circuit design.
+This Nixie tube is a tube that has
+
+00:05:53.260 --> 00:05:54.640
+glowing numbers and
+
+00:05:54.640 --> 00:06:01.260
+you can see in the back, I have a
+working what we call Nixie tube clock.
+
+00:06:01.260 --> 00:06:01.560
+And I just
+
+00:06:01.560 --> 00:06:04.660
+want to show it to you to show
+how these numbers have sort of a
+
+00:06:04.660 --> 00:06:06.320
+dimensionality when they're
+
+00:06:06.320 --> 00:06:11.350
+moving forwards and backwards.
+But what I like about that the whole
+
+00:06:11.350 --> 00:06:12.160
+thing is I want
+
+00:06:12.160 --> 00:06:16.371
+to just show you the glow right
+that there's a certain glow and
+
+00:06:16.371 --> 00:06:17.040
+prettiness
+
+00:06:17.040 --> 00:06:17.880
+about tubes
+
+00:06:17.880 --> 00:06:23.940
+and those are electrons that are
+making the shapes that glow. And I can
+
+00:06:23.940 --> 00:06:24.920
+kind of understand
+
+00:06:24.920 --> 00:06:29.950
+why it is that people who love audio
+love tubes because not only can
+
+00:06:29.950 --> 00:06:31.320
+you listen to the
+
+00:06:31.320 --> 00:06:36.630
+audio but you can also watch the
+tubes as almost living analog creature
+
+00:06:36.630 --> 00:06:40.200
+doing your amplification.
+
+00:06:40.200 --> 00:06:43.780
+This is not a high end audio class,
+but this is kind of where we're
+
+00:06:43.780 --> 00:06:44.800
+going to take our
+
+00:06:44.800 --> 00:06:50.560
+leave of tubes and move forward
+into a transistor only world. So the
+
+00:06:50.560 --> 00:06:52.640
+first thing this is a graph
+
+00:06:52.640 --> 00:06:56.980
+that shows input voltage versus
+output voltage. And so you could think
+
+00:06:56.980 --> 00:06:57.680
+of the input voltage
+
+00:06:57.680 --> 00:07:01.570
+as something we're driving on the
+horizontal axis. And much like when
+
+00:07:01.570 --> 00:07:02.660
+we talked about making
+
+00:07:02.660 --> 00:07:07.410
+digital tubes, the earliest kind
+of transistor was very an amplifier
+
+00:07:07.410 --> 00:07:08.920
+style transistor and
+
+00:07:08.920 --> 00:07:15.010
+it had a very much like a tube
+response and that it had a nice gradual
+
+00:07:15.010 --> 00:07:16.120
+slope because you
+
+00:07:16.120 --> 00:07:20.710
+know you wanted the amplification
+of all the different frequencies and
+
+00:07:20.710 --> 00:07:22.120
+intensities of music
+
+00:07:22.120 --> 00:07:26.600
+to kind of be consistent as you
+turn the volume up and down. But
+
+00:07:26.600 --> 00:07:28.560
+digital transistors like
+
+00:07:28.560 --> 00:07:33.150
+digital tubes wanted to have a
+shorter transition. So again you see
+
+00:07:33.150 --> 00:07:35.240
+this now I'll point out that
+
+00:07:35.240 --> 00:07:40.030
+this is flipped from the tube one
+because when a transistor is doing
+
+00:07:40.030 --> 00:07:41.360
+amplification it
+
+00:07:41.360 --> 00:07:45.560
+kind of inverts at first and that's
+why we had to put extra transistors
+
+00:07:45.560 --> 00:07:46.080
+in to make a
+
+00:07:46.080 --> 00:07:50.490
+real amplifier. But the picture is
+kind of the same. You want for a
+
+00:07:50.490 --> 00:07:51.680
+digital transistor
+
+00:07:51.680 --> 00:07:56.900
+you want it to have a quick transition
+from high to low in terms of the
+
+00:07:56.900 --> 00:07:58.240
+output. So as
+
+00:07:58.240 --> 00:08:02.740
+the input voltage is increased you
+want it you know high high high high
+
+00:08:02.740 --> 00:08:03.640
+and snap low
+
+00:08:03.640 --> 00:08:07.090
+as fast as possible. The other thing
+you want is a regeneration thing.
+
+00:08:07.090 --> 00:08:07.900
+So you want it to
+
+00:08:07.900 --> 00:08:13.950
+kind of come down about one third
+of the input voltage and so that way
+
+00:08:13.950 --> 00:08:15.360
+that you have if you
+
+00:08:15.360 --> 00:08:19.185
+put these in a sequence from
+one to the other you're kind of
+
+00:08:19.185 --> 00:08:19.950
+regenerating
+
+00:08:19.950 --> 00:08:21.000
+the one and dealing
+
+00:08:21.000 --> 00:08:25.870
+with that sort of indeterminate
+state between zero and one. And so
+
+00:08:25.870 --> 00:08:27.280
+these are just designed
+
+00:08:27.280 --> 00:08:30.850
+slightly differently with different
+impurities and different silicon
+
+00:08:30.850 --> 00:08:32.400
+and different manufacturing
+
+00:08:32.400 --> 00:08:37.312
+techniques. So over time there
+was a couple of different kinds of
+
+00:08:37.312 --> 00:08:38.220
+transistors.
+
+00:08:38.220 --> 00:08:38.760
+One was
+
+00:08:38.760 --> 00:08:44.900
+the transistor called NMOS which
+conducts with the input gate is high
+
+00:08:44.900 --> 00:08:46.480
+and the PMOS that
+
+00:08:46.480 --> 00:08:50.940
+conducts with the input is low.
+And the most modern chips use a
+
+00:08:50.940 --> 00:08:52.760
+combination of NMOS and
+
+00:08:52.760 --> 00:08:58.860
+PMOS transistors. As a matter of
+fact there are four general areas of
+
+00:08:58.860 --> 00:09:00.600
+transistor manufacturing
+
+00:09:00.600 --> 00:09:05.970
+and usage. So the earliest was the
+bipolar junction transistor which is
+
+00:09:05.970 --> 00:09:07.200
+more like a tube
+
+00:09:07.200 --> 00:09:11.490
+with that kind of linear response.
+They were fast and they knew how to
+
+00:09:11.490 --> 00:09:12.560
+make them in the
+
+00:09:12.560 --> 00:09:17.320
+early days but they were power hungry
+and hard to integrate. And then
+
+00:09:17.320 --> 00:09:17.720
+what we did is
+
+00:09:17.720 --> 00:09:21.780
+we made a PMOS transistors which were
+kind of large and clunky but they
+
+00:09:21.780 --> 00:09:22.400
+were easier to
+
+00:09:22.400 --> 00:09:28.830
+put together with early manufacturing
+imperfections. And they were slow
+
+00:09:28.830 --> 00:09:30.820
+and then we switched to
+
+00:09:30.820 --> 00:09:36.880
+NMOS faster and simpler. But both
+PMOS and NMOS by themselves wasted
+
+00:09:36.880 --> 00:09:37.840
+power. And about
+
+00:09:37.840 --> 00:09:42.930
+1983 and like the Intel 486 we
+switched to what's called CMOS
+
+00:09:42.930 --> 00:09:44.600
+complementary metal on
+
+00:09:44.600 --> 00:09:48.920
+silicon. And it was very low power
+and it was very scalable and really
+
+00:09:48.920 --> 00:09:50.480
+from 1983 till
+
+00:09:50.480 --> 00:09:55.220
+now we have pretty much used CMOS.
+And it really has to do with
+
+00:09:55.220 --> 00:09:57.560
+improving manufacturing over
+
+00:09:57.560 --> 00:10:02.750
+time. So there's a whole bunch of
+different areas of manufacturing for
+
+00:10:02.750 --> 00:10:03.760
+transistors and
+
+00:10:03.760 --> 00:10:09.850
+we built computers throughout that
+whole era. But today we do CMOS
+
+00:10:09.850 --> 00:10:11.160
+transistor technology
+
+00:10:11.160 --> 00:10:12.960
+and we'll talk about
+that in the next section.
