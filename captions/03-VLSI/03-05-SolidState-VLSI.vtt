@@ -452,7 +452,7 @@ top to the P-doped silicon
 
 00:05:55.430 --> 00:05:58.690
 going down vertically.
-So here is a CMOS knot.
+So here is a CMOS NOT.
 
 00:05:58.750 --> 00:06:03.950
 And you can see that it
@@ -557,7 +557,7 @@ It's kind of like a
 kind of half parallel,
 
 00:07:23.200 --> 00:07:25.830
-half in series knot gate.
+half in series NOT gate.
 
 00:07:26.030 --> 00:07:28.670
 And if you trace the little picture,

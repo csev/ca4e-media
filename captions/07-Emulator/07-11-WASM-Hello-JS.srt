@@ -266,12 +266,12 @@ execute the resulting machine
 54
 00:02:50,990 --> 00:02:54,990
 code. And here is the actual WASM.
-So Watt is sort
+So WAT is sort of the assembly
 
 55
 00:02:54,990 --> 00:02:57,970
-of the assembly language,
-but the ultimate thing is this
+language, but the
+ultimate thing is this
 
 56
 00:02:57,970 --> 00:03:03,990

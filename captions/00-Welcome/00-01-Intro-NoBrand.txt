@@ -60,5 +60,5 @@ computer you will imagine the
 layers inside - machine language, CPUs, circuits, transistors - and
 maybe you'll smile just a little
 because computers won't feel so much like magic anymore. Welcome to
-Computer Architecture for
-everybody. Let's start peeling back the layers.
+Computer Architecture for Everybody
+. Let's start peeling back the layers.

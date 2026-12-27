@@ -6,7 +6,7 @@ And we're going to basically use a pattern much like
 this, except that this little adding hand calculator
 does numbers from 0 through 9. We're going to do the
 same thing with just 0 and 1, so they're going to
-do base to addition, but we're still going to do things
+do base two addition, but we're still going to do things
 like carry. So when we click over to the next one,
 it carries and goes on to the next number. So we're
 going to solve the carry problem. At this point, you

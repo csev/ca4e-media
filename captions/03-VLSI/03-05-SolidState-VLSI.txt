@@ -114,7 +114,7 @@ all the layers with a little kind of bit of metal
 poured in. So they're all actually connected. And
 so that via is how the metal, the positive charge
 goes from the metal at the top to the P-doped silicon
-going down vertically. So here is a CMOS knot.
+going down vertically. So here is a CMOS NOT.
 And you can see that it creates a PMOS transistor
 at the top and an NMOS transistor at the bottom.
 It uses metal to move the voltages around and V
@@ -141,7 +141,7 @@ than NOT. And so we talked a little bit about NAND
 gates. NAND gates have two PMOS transistors at the top
 and two NMOS transistors at the bottom.
 It's kind of like a kind of half parallel,
-half in series knot gate.
+half in series NOT gate.
 And if you trace the little picture,
 you can see that I've created that.
 You can see there's four transistors.

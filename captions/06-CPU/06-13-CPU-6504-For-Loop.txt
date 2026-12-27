@@ -1,6 +1,5 @@
 Hello and welcome to another walkthrough for Computer Architecture for
-Everybody
-. In this walkthrough,
+Everybody . In this walkthrough,
 we are going to do some more work with our CDC6504
 emulator. We're going to build our first loop. So
 let me go ahead and load that loop up and then turn
@@ -76,7 +75,7 @@ again, it already was zero because the program was
 just starting. But the PC has moved up to one. The zero
 is set because we cleared the X register. We touched
 the X register. We did a calculation, which means
-we set it to zero. Okay, and that sets the Z flat.
+we set it to zero. Okay, and that sets the Z flag.
 The next instruction is going to be compare to five.
 PC zero X zero one.
 Compare X register with immediate zero X zero five.

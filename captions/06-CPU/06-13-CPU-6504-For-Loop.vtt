@@ -4,11 +4,8 @@ WEBVTT
 Hello and welcome to another walkthrough
 for Computer Architecture for
 
-00:00:02.658 --> 00:00:03.000
-Everybody
-
-00:00:03.000 --> 00:00:05.160
-. In this walkthrough,
+00:00:02.658 --> 00:00:05.160
+Everybody . In this walkthrough,
 
 00:00:05.160 --> 00:00:08.280
 we are going to do some
@@ -311,7 +308,7 @@ We did a calculation, which means
 
 00:03:47.480 --> 00:03:50.540
 we set it to zero. Okay,
-and that sets the Z flat.
+and that sets the Z flag.
 
 00:03:50.540 --> 00:03:52.800
 The next instruction is

@@ -40,7 +40,7 @@ so they're going to
 
 9
 00:00:22,070 --> 00:00:24,290
-do base to addition,
+do base two addition,
 but we're still going to do things
 
 10

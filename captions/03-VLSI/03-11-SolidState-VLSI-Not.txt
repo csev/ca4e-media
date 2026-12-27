@@ -1,6 +1,5 @@
 Hello, and welcome to another walkthrough of Computer Architecture for
-Everybody
-. This is a walkthrough
+Everybody . This is a walkthrough
 of our VLSI design layout tool, very large scale
 integration. The tool where we sort of build circuits
 by painting layers that turn into photolithography,
@@ -15,7 +14,7 @@ area, and you see the positive voltage goes wherever
 the metal is, even though the way I drew it was I drew
 a piece, then I chopped a piece out of it, et cetera,
 et cetera. So let me clear this all out, and let
-me work on a knot gate, because a knot gate is a pretty
+me work on a NOT gate, because a NOT gate is a pretty
 good and simple way to understand how this works.
 So you could take a look at the image from the lecture
 and paint exactly the thing it does, and that's a good

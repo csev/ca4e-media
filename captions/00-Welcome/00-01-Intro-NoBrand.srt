@@ -281,9 +281,9 @@ much like magic anymore. Welcome to
 
 63
 00:03:12,420 --> 00:03:13,760
-Computer Architecture for
+Computer Architecture for Everybody
 
 64
 00:03:13,760 --> 00:03:27,760
-everybody. Let's start
-peeling back the layers.
+. Let's start peeling
+back the layers.

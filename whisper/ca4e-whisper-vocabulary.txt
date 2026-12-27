@@ -1,33 +1,42 @@
 # High-priority Whisper terms; remaining terms also serve as Ollama references.
+# Put observed recognition problems early; actual prompt length may truncate this list.
 WAT
 WASM
 WebAssembly
 Emscripten
-CDC6504
-CDC 6504
-CDC 8512
-CDC 6500
-MOS Technology 6502
+CMOS
 PMOS
 NMOS
-CMOS
+VLSI
+NOT gate
+exclusive or
+XOR gate
+NAND gate
+NOR gate
+Z flag
+CDC6504
+CDC 6504
+MOS Technology 6502
+CDC 8512
+CDC 6500
+Bombe
+Heinz Nixdorf
+Colossus
+polysilicon
+base two
+stdio.h
+
+# Extended course vocabulary
 MOSFET
 VDD
-polysilicon
 Antikythera
-Colossus
-Bombe
 Bletchley Park
 Tommy Flowers
 Dollis Hill
 Lorenz cipher machine
 Niklaus Wirth
-Heinz Nixdorf
 Field Marshal Kesselring
-
-# Extended course vocabulary
 Acorn RISC Machine
-stdio.h
 LDA
 BEQ
 BNE
@@ -70,7 +79,6 @@ CDC-6500
 CDC8512
 ACC
 PC
-Z flag
 N flag
 LDX
 LDY
@@ -187,16 +195,11 @@ die
 dies
 fab
 fabrication
-VLSI
 very large scale integration
 logic gate
 logic gates
 AND gate
 OR gate
-NOT gate
-NAND gate
-NOR gate
-XOR gate
 truth table
 combinational logic
 sequential logic
@@ -222,7 +225,6 @@ conditional branch
 memory map
 load store
 immediate value
-base two
 base ten
 base sixteen
 two's complement
@@ -245,3 +247,10 @@ lecture
 quiz
 assignment
 autograder
+CMOS NOT gate
+combinational circuit
+gate layout
+Nixie display
+Nixie tube
+zero flag
+WebAssembly compiler

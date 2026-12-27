@@ -51,8 +51,8 @@ going to call this function main. So let's go ahead
 and compile and run this. In this browser, there is a
 full WAT-to-WASM compiler, and then WASM to machine
 code, and then JavaScript to execute the resulting machine
-code. And here is the actual WASM. So Watt is sort
-of the assembly language, but the ultimate thing is this
+code. And here is the actual WASM. So WAT is sort of the assembly
+language, but the ultimate thing is this
 is just a few bytes, looks like about six times 16,
 about 100 bytes of character. And these are kind
 of like machine code, but it is interpreted. So this

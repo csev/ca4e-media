@@ -1,6 +1,5 @@
 Hello, and welcome to another walkthrough for Computer Architecture for
-Everybody
-. We're playing with
+Everybody . We're playing with
 our 6504 emulator programming and kind of working
 through some increasingly complex samples as we go. So
 we're going to go into the uppercase sample. Now, the
@@ -9,8 +8,8 @@ more of an if test. We're not going to do a loop,
 and the next thing we're going to have an if test
 and a loop. So we're not going to store any data here.
 It's really simple. We're just doing an if statement.
-We're going to check in this one, hard-coded
-valuables. We're going to check to see if P is greater
+We're going to check in this one, hard-coded values
+. We're going to check to see if P is greater
 than or less than A. So we're going to load into A,
 the constant P. We're going to compare the constant
 A with the accumulator. We're doing a convert to

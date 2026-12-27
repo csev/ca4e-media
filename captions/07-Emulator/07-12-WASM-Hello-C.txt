@@ -73,7 +73,7 @@ That's a pure WASM JavaScript example. And you can
 kind of read it. And you'll change it in your autograder
 in a bit. This is more like what WASM does because
 it ran the Emscripten compiler and produced the
-WASM. And then I converted the WASM to Watt so that
+WASM. And then I converted the WASM to WAT so that
 we could see it. And we're not going to change this.
 There's all kinds of stuff. FD write, FD close, FD
 seek. That's part of the standard library. And
@@ -84,8 +84,8 @@ And do we have any loops here? Let's see
 if we can get to a loop. There's a block,
 right? There's some blocks. There's some loops, right?
 and jumps and all kinds of stuff. This is the output
-of a compiler that is writing to a pseudo machine
-language in Watt. So I'll just scroll through this.
+of a compiler that is writing to a pseudo machine language in WAT
+. So I'll just scroll through this.
 That is a lot of Watt.
 Okay, and it's not very easy to see, but it's
 pretty yummy and delicious to the runtime environment

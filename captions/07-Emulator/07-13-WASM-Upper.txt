@@ -160,9 +160,9 @@ gone through our loop. We've converted all the
 stuff to uppercase, left the letters that are already
 uppercase alone, and then we print it all out. So
 with all that, let's compile it and run it. So
-remember in this screen, the Watt is being assembled
+remember in this screen, the WAT is being assembled
 inside the JavaScript. This is just a JavaScript
-button. The Watt is being assembled inside the JavaScript,
+button. The WAT is being assembled inside the JavaScript,
 and then it is being executed inside the browser,
 and the results are coming back to JavaScript.
 And that's it. So we got our uppercase. And your

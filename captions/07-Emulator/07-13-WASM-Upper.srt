@@ -808,7 +808,7 @@ let's compile it and run it. So
 163
 00:08:51,490 --> 00:08:54,730
 remember in this screen,
-the Watt is being assembled
+the WAT is being assembled
 
 164
 00:08:54,730 --> 00:08:57,870
@@ -817,7 +817,7 @@ This is just a JavaScript
 
 165
 00:08:57,870 --> 00:09:00,850
-button. The Watt is being
+button. The WAT is being
 assembled inside the JavaScript,
 
 166

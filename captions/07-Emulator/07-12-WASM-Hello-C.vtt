@@ -299,7 +299,7 @@ compiler and produced the
 
 00:04:16.280 --> 00:04:19.500
 WASM. And then I converted
-the WASM to Watt so that
+the WASM to WAT so that
 
 00:04:19.500 --> 00:04:22.560
 we could see it.
@@ -342,12 +342,11 @@ and jumps and all kinds of stuff.
 This is the output
 
 00:04:52.220 --> 00:04:57.300
-of a compiler that is
-writing to a pseudo machine
+of a compiler that is writing to
+a pseudo machine language in WAT
 
 00:04:57.300 --> 00:05:01.100
-language in Watt.
-So I'll just scroll through this.
+. So I'll just scroll through this.
 
 00:05:01.620 --> 00:05:04.360
 That is a lot of Watt.

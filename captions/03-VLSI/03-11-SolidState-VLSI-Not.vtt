@@ -4,11 +4,8 @@ WEBVTT
 Hello, and welcome to another
 walkthrough of Computer Architecture for
 
-00:00:02.487 --> 00:00:02.800
-Everybody
-
-00:00:02.800 --> 00:00:05.680
-. This is a walkthrough
+00:00:02.487 --> 00:00:05.680
+Everybody . This is a walkthrough
 
 00:00:05.680 --> 00:00:08.320
 of our VLSI design layout tool,
@@ -67,8 +64,8 @@ et cetera. So let me clear
 this all out, and let
 
 00:00:44.000 --> 00:00:47.800
-me work on a knot gate,
-because a knot gate is a pretty
+me work on a NOT gate,
+because a NOT gate is a pretty
 
 00:00:47.800 --> 00:00:51.320
 good and simple way to

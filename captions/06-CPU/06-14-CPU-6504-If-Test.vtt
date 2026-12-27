@@ -4,11 +4,8 @@ WEBVTT
 Hello, and welcome to another
 walkthrough for Computer Architecture for
 
-00:00:02.706 --> 00:00:03.050
-Everybody
-
-00:00:03.050 --> 00:00:05.130
-. We're playing with
+00:00:02.706 --> 00:00:05.130
+Everybody . We're playing with
 
 00:00:05.130 --> 00:00:08.610
 our 6504 emulator programming
@@ -43,12 +40,12 @@ It's really simple.
 We're just doing an if statement.
 
 00:00:29.230 --> 00:00:31.500
-We're going to check
-in this one, hard-coded
+We're going to check in this one,
+hard-coded values
 
 00:00:31.500 --> 00:00:34.250
-valuables. We're going to
-check to see if P is greater
+. We're going to check
+to see if P is greater
 
 00:00:34.250 --> 00:00:39.390
 than or less than A.
